@@ -140,9 +140,10 @@ struct CaliberDetailView: View {
                             .navigationTitle("\(caliber.name) Parts")
                             .navigationBarTitleDisplayMode(.inline)
                     } label: {
+                        let totalQty = caliber.parts.reduce(0) { $0 + $1.quantity }
                         actionButton(
                             title: "Parts List",
-                            subtitle: "\(caliber.parts.count) illustrated parts",
+                            subtitle: "\(totalQty) parts · \(caliber.specs.screwCountApprox) screws",
                             icon: "list.bullet.rectangle.portrait.fill",
                             accent: BenchTheme.bluedSteel
                         )

@@ -105,17 +105,27 @@ struct PartsListView: View {
     let caliber: Caliber
     @State private var searchText = ""
     @State private var selectedFilter: SubAssemblyID?
+    @State private var screwsOnly = false
     @State private var activePart: PartItem?
+
+    private var totalPieces: Int {
+        caliber.parts.reduce(0) { $0 + $1.quantity }
+    }
+
+    private var totalScrews: Int {
+        caliber.parts.filter { $0.name.localizedCaseInsensitiveContains("screw") }.reduce(0) { $0 + $1.quantity }
+    }
 
     private var filteredParts: [PartItem] {
         caliber.parts.filter { p in
             let matchesGroup = selectedFilter == nil || p.subAssembly == selectedFilter
+            let matchesScrew = !screwsOnly || p.name.localizedCaseInsensitiveContains("screw")
             let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
             let matchesQuery = q.isEmpty
                 || p.name.localizedCaseInsensitiveContains(q)
                 || p.oilType.localizedCaseInsensitiveContains(q)
                 || p.referenceCode.localizedCaseInsensitiveContains(q)
-            return matchesGroup && matchesQuery
+            return matchesGroup && matchesScrew && matchesQuery
         }
     }
 
@@ -130,10 +140,22 @@ struct PartsListView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                // Exact Unbundled Part & Screw Totals Banner
+                HStack(spacing: 10) {
+                    countBadge("TOTAL PARTS", "\(totalPieces)", BenchTheme.pearl)
+                    countBadge("UNIQUE ITEMS", "\(caliber.parts.count)", BenchTheme.brass)
+                    countBadge("SCREWS", "\(totalScrews)", BenchTheme.bluedSteel)
+                }
+                .padding(.horizontal, 16)
+
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        filterChip(title: "All", isSelected: selectedFilter == nil) {
+                        filterChip(title: "All", isSelected: selectedFilter == nil && !screwsOnly) {
                             selectedFilter = nil
+                            screwsOnly = false
+                        }
+                        filterChip(title: "Screws Only (\(totalScrews))", isSelected: screwsOnly) {
+                            screwsOnly.toggle()
                         }
                         ForEach(SubAssemblyID.allCases) { sub in
                             if caliber.parts.contains(where: { $0.subAssembly == sub }) {
@@ -216,6 +238,20 @@ struct PartsListView: View {
         .sheet(item: $activePart) { part in
             PartDetailSheet(part: part)
         }
+    }
+
+    private func countBadge(_ label: String, _ value: String, _ color: Color) -> some View {
+        VStack(spacing: 2) {
+            Text(label)
+                .font(BenchTheme.monoSpec(9, weight: .semibold))
+                .foregroundStyle(BenchTheme.pewter)
+            Text(value)
+                .font(BenchTheme.monoSpec(16, weight: .bold))
+                .foregroundStyle(color)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
+        .benchCard(cornerRadius: 14)
     }
 
     private func filterChip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {

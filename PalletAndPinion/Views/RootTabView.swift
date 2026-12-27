@@ -206,7 +206,8 @@ struct CaliberLibraryView: View {
             }
 
             HStack {
-                Text("\(cal.parts.count) parts · \(cal.steps.count) steps · Interactive 3D")
+                let totalQty = cal.parts.reduce(0) { $0 + $1.quantity }
+                Text("\(totalQty) parts · \(cal.specs.screwCountApprox) screws · \(cal.steps.count) steps")
                     .font(BenchTheme.monoSpec(10))
                     .foregroundStyle(BenchTheme.brass)
                 Spacer()
