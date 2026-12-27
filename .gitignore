@@ -1,0 +1,11 @@
+.DS_Store
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+*.dSYM/
+*.p8
+*.cer
+*.mobileprovision

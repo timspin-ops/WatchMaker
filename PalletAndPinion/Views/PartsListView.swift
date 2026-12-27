@@ -1,0 +1,240 @@
+import SwiftUI
+
+struct PartDetailSheet: View {
+    let part: PartItem
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Image(part.imageName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 240)
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .stroke(BenchTheme.brass.opacity(0.28), lineWidth: 1)
+                        )
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(part.subAssembly.displayName.uppercased())
+                            .font(BenchTheme.monoSpec(11, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brass)
+                            .tracking(1.1)
+
+                        Text(part.name)
+                            .font(BenchTheme.displayTitle(26))
+                            .foregroundStyle(BenchTheme.pearl)
+
+                        HStack(spacing: 12) {
+                            Label("Qty \(part.quantity)", systemImage: "number.circle.fill")
+                                .font(BenchTheme.monoSpec(12))
+                                .foregroundStyle(BenchTheme.pewter)
+                            Text("·")
+                                .foregroundStyle(BenchTheme.pewter.opacity(0.5))
+                            Text(part.referenceCode)
+                                .font(BenchTheme.monoSpec(12))
+                                .foregroundStyle(BenchTheme.pewter)
+                        }
+                    }
+
+                    // Cleaning Rule Badge Card
+                    HStack(spacing: 12) {
+                        Image(systemName: part.cleaningRule.icon)
+                            .font(.title2)
+                            .foregroundStyle(part.cleaningRule.color)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("CLEANING RULE")
+                                .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                .foregroundStyle(BenchTheme.pewter)
+                            Text(part.cleaningRule.rawValue)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(part.cleaningRule.color)
+                        }
+                        Spacer()
+                    }
+                    .padding(14)
+                    .benchCard(border: part.cleaningRule.color.opacity(0.45))
+
+                    // Lubrication / Oil Type
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("LUBRICATION / OIL SPEC", systemImage: "drop.fill")
+                            .font(BenchTheme.monoSpec(11, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brass)
+                        Text(part.oilType)
+                            .font(.body)
+                            .foregroundStyle(BenchTheme.pearl)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .benchCard()
+
+                    // Bench Tip
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("WATCHMAKER BENCH TIP", systemImage: "lightbulb.fill")
+                            .font(BenchTheme.monoSpec(11, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brassBright)
+                        Text(part.benchTip)
+                            .font(.body)
+                            .foregroundStyle(BenchTheme.pearl.opacity(0.92))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .benchCard()
+                }
+                .padding(20)
+            }
+            .benchBackdrop()
+            .navigationTitle("Part Card")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                        .foregroundStyle(BenchTheme.brass)
+                }
+            }
+        }
+    }
+}
+
+struct PartsListView: View {
+    let caliber: Caliber
+    @State private var searchText = ""
+    @State private var selectedFilter: SubAssemblyID?
+    @State private var activePart: PartItem?
+
+    private var filteredParts: [PartItem] {
+        caliber.parts.filter { p in
+            let matchesGroup = selectedFilter == nil || p.subAssembly == selectedFilter
+            let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+            let matchesQuery = q.isEmpty
+                || p.name.localizedCaseInsensitiveContains(q)
+                || p.oilType.localizedCaseInsensitiveContains(q)
+                || p.referenceCode.localizedCaseInsensitiveContains(q)
+            return matchesGroup && matchesQuery
+        }
+    }
+
+    private var groupedParts: [(SubAssemblyID, [PartItem])] {
+        let grouped = Dictionary(grouping: filteredParts, by: \.subAssembly)
+        return SubAssemblyID.allCases.compactMap { sub in
+            guard let items = grouped[sub], !items.isEmpty else { return nil }
+            return (sub, items)
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        filterChip(title: "All", isSelected: selectedFilter == nil) {
+                            selectedFilter = nil
+                        }
+                        ForEach(SubAssemblyID.allCases) { sub in
+                            if caliber.parts.contains(where: { $0.subAssembly == sub }) {
+                                filterChip(title: sub.shortName, isSelected: selectedFilter == sub) {
+                                    selectedFilter = (selectedFilter == sub) ? nil : sub
+                                }
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+
+                ForEach(groupedParts, id: \.0) { sub, items in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(sub.displayName.uppercased())
+                            .font(BenchTheme.monoSpec(11, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brass)
+                            .tracking(1.0)
+                            .padding(.horizontal, 16)
+                            .padding(.top, 6)
+
+                        ForEach(items) { item in
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.45)
+                                activePart = item
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(item.imageName)
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 58, height: 58)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                .stroke(BenchTheme.slateBorder, lineWidth: 0.8)
+                                        )
+
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(item.name)
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(BenchTheme.pearl)
+                                            .multilineTextAlignment(.leading)
+
+                                        Text("Oil: \(item.oilType)")
+                                            .font(.caption)
+                                            .foregroundStyle(BenchTheme.pewter)
+                                            .lineLimit(1)
+
+                                        HStack(spacing: 6) {
+                                            Text(item.cleaningRule.shortLabel)
+                                                .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                                .foregroundStyle(item.cleaningRule.color)
+                                                .padding(.horizontal, 7)
+                                                .padding(.vertical, 3)
+                                                .background(item.cleaningRule.color.opacity(0.14), in: Capsule())
+
+                                            Text("×\(item.quantity)")
+                                                .font(BenchTheme.monoSpec(10))
+                                                .foregroundStyle(BenchTheme.pewter)
+                                        }
+                                    }
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(BenchTheme.pewter.opacity(0.6))
+                                }
+                                .padding(12)
+                                .benchCard(cornerRadius: 16)
+                                .padding(.horizontal, 16)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+            .padding(.vertical, 12)
+        }
+        .searchable(text: $searchText, prompt: "Search parts, oil types, codes")
+        .benchBackdrop()
+        .sheet(item: $activePart) { part in
+            PartDetailSheet(part: part)
+        }
+    }
+
+    private func filterChip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            HapticsManager.shared.detent(intensity: 0.35)
+            action()
+        } label: {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(isSelected ? BenchTheme.obsidian : BenchTheme.pearl)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(
+                    Capsule().fill(isSelected ? BenchTheme.brass : BenchTheme.slateSurface.opacity(0.85))
+                )
+                .overlay(
+                    Capsule().stroke(isSelected ? BenchTheme.brassBright : BenchTheme.slateBorder, lineWidth: 0.8)
+                )
+        }
+        .buttonStyle(.plain)
+    }
+}

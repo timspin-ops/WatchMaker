@@ -1,0 +1,96 @@
+name: CI Build
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "LAUNCH_KIT.md"
+      - "docs/**"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "LAUNCH_KIT.md"
+      - "docs/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build iOS (Simulator)
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select newest installed Xcode (prefer 26+)
+        run: |
+          set -euo pipefail
+          SELECTED=""
+          BEST_VER="0"
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app" ] || continue
+            PLIST="$app/Contents/Info.plist"
+            [ -f "$PLIST" ] || continue
+            VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST" 2>/dev/null || echo "0")
+            MAJOR=$(echo "$VER" | cut -d. -f1)
+            MINOR=$(echo "$VER" | cut -d. -f2)
+            SCORE=$(printf "%03d%03d" "${MAJOR:-0}" "${MINOR:-0}")
+            echo "Found $app ($VER)"
+            if [ "$SCORE" -gt "$BEST_VER" ]; then
+              BEST_VER="$SCORE"
+              SELECTED="$app"
+            fi
+          done
+          if [ -n "$SELECTED" ]; then
+            echo "Selecting newest Xcode: $SELECTED"
+            sudo xcode-select -s "$SELECTED/Contents/Developer"
+          fi
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Read version from project.yml
+        id: ver
+        run: |
+          MV=$(grep -E 'MARKETING_VERSION:' project.yml | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "marketing_version=${MV}" >> "$GITHUB_OUTPUT"
+          echo "Detected MARKETING_VERSION=${MV}"
+
+      - name: Verify AppIcon is opaque 1024x1024 PNG
+        run: |
+          python3 - <<'PY'
+          import struct, sys
+          path = "PalletAndPinion/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          with open(path, "rb") as f:
+              sig = f.read(8)
+              assert sig == b"\x89PNG\r\n\x1a\n", "Not a valid PNG"
+              length, chunk = struct.unpack(">I4s", f.read(8))
+              assert chunk == b"IHDR", "Missing IHDR"
+              w, h, depth, ctype = struct.unpack(">IIBB", f.read(10))
+          print(f"AppIcon: {w}x{h}, depth={depth}, color_type={ctype}")
+          assert (w, h) == (1024, 1024), f"Expected 1024x1024, got {w}x{h}"
+          assert ctype == 2, f"Expected RGB (no alpha, color_type=2), got {ctype}"
+          PY
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project PalletAndPinion.xcodeproj \
+            -scheme PalletAndPinion \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build

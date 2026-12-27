@@ -1,0 +1,258 @@
+import SwiftUI
+
+struct CaliberDetailView: View {
+    let caliber: Caliber
+    @EnvironmentObject private var store: BenchStore
+
+    @State private var explodeAmount: Double = 0.25
+    @State private var selectedSubAssembly: SubAssemblyID?
+    @State private var inspectedPart: PartItem?
+    @State private var showRescue = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                // Hero Interactive 3D Movement Viewer
+                ZStack(alignment: .bottom) {
+                    MovementScene3DView(
+                        caliber: caliber,
+                        explodeAmount: $explodeAmount,
+                        selectedSubAssembly: $selectedSubAssembly,
+                        onTapSubAssembly: { sub in
+                            if let part = caliber.parts.first(where: { $0.subAssembly == sub }) {
+                                inspectedPart = part
+                            }
+                        }
+                    )
+                    .frame(height: 360)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .stroke(BenchTheme.brass.opacity(0.26), lineWidth: 1)
+                    )
+
+                    // Top floating hint & isolate reset
+                    VStack {
+                        HStack {
+                            Text("DRAG TO ORBIT · PINCH TO EXPLODE")
+                                .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                .foregroundStyle(BenchTheme.pearl.opacity(0.85))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(.ultraThinMaterial, in: Capsule())
+
+                            Spacer()
+
+                            if selectedSubAssembly != nil {
+                                Button("Show All") {
+                                    selectedSubAssembly = nil
+                                    HapticsManager.shared.detent(intensity: 0.4)
+                                }
+                                .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                .foregroundStyle(BenchTheme.obsidian)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(BenchTheme.brass, in: Capsule())
+                            }
+                        }
+                        Spacer()
+
+                        // Sleek Brass Explode Slider Overlay
+                        HStack(spacing: 12) {
+                            Image(systemName: "square.stack.3d.down.right")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(BenchTheme.brass)
+                            Slider(value: $explodeAmount, in: 0...1)
+                                .tint(BenchTheme.brass)
+                            Text("\(Int(explodeAmount * 100))%")
+                                .font(BenchTheme.monoSpec(11, weight: .semibold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                                .frame(width: 38, alignment: .trailing)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 9)
+                        .background(BenchTheme.obsidian.opacity(0.78), in: Capsule())
+                        .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.8))
+                    }
+                    .padding(12)
+                }
+
+                // Title & Factual Attribution
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) {
+                        Text(caliber.difficulty.rawValue.uppercased())
+                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                            .foregroundStyle(caliber.difficulty.color)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(caliber.difficulty.color.opacity(0.15), in: Capsule())
+
+                        Text(caliber.windingType.rawValue.uppercased())
+                            .font(BenchTheme.monoSpec(10, weight: .semibold))
+                            .foregroundStyle(BenchTheme.pewter)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(BenchTheme.slateSurface, in: Capsule())
+                    }
+
+                    Text(caliber.name)
+                        .font(BenchTheme.displayTitle(30))
+                        .foregroundStyle(BenchTheme.pearl)
+
+                    Text(caliber.compatibilityNote)
+                        .font(.caption)
+                        .foregroundStyle(BenchTheme.pewter)
+
+                    Text(caliber.summary)
+                        .font(.subheadline)
+                        .foregroundStyle(BenchTheme.pearl.opacity(0.88))
+                        .padding(.top, 2)
+                }
+
+                // Primary Bench Action Cards
+                HStack(spacing: 10) {
+                    NavigationLink {
+                        GuidedServiceView(caliber: caliber, mode: .teardown)
+                    } label: {
+                        actionButton(
+                            title: "Teardown",
+                            subtitle: "\(store.completedTeardownCount(for: caliber))/\(caliber.steps.count) done",
+                            icon: "wrench.and.screwdriver.fill",
+                            accent: BenchTheme.brass
+                        )
+                    }
+
+                    NavigationLink {
+                        GuidedServiceView(caliber: caliber, mode: .rebuild)
+                    } label: {
+                        actionButton(
+                            title: "Rebuild",
+                            subtitle: "\(store.completedRebuildCount(for: caliber))/\(caliber.steps.count) done",
+                            icon: "arrow.uturn.backward.circle.fill",
+                            accent: BenchTheme.emerald
+                        )
+                    }
+                }
+
+                HStack(spacing: 10) {
+                    NavigationLink {
+                        PartsListView(caliber: caliber)
+                            .navigationTitle("\(caliber.name) Parts")
+                            .navigationBarTitleDisplayMode(.inline)
+                    } label: {
+                        actionButton(
+                            title: "Parts List",
+                            subtitle: "\(caliber.parts.count) illustrated parts",
+                            icon: "list.bullet.rectangle.portrait.fill",
+                            accent: BenchTheme.bluedSteel
+                        )
+                    }
+
+                    Button {
+                        HapticsManager.shared.warning()
+                        showRescue = true
+                    } label: {
+                        actionButton(
+                            title: "HELP Rescue",
+                            subtitle: "Stuck mid-teardown?",
+                            icon: "lifepreserver.fill",
+                            accent: BenchTheme.ruby
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                // Technical Specifications Grid
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("TECHNICAL SPECIFICATIONS")
+                        .font(BenchTheme.monoSpec(11, weight: .semibold))
+                        .foregroundStyle(BenchTheme.brass)
+                        .tracking(1.1)
+
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                        specTile("Diameter", caliber.specs.diameterMM)
+                        specTile("Height", caliber.specs.heightMM)
+                        specTile("Jewels", "\(caliber.specs.jewels)")
+                        specTile("Beat Rate", "\(caliber.specs.vph) vph (\(caliber.specs.frequencyHz))")
+                        specTile("Power Reserve", caliber.specs.powerReserveHours)
+                        specTile("Lift Angle", "\(caliber.specs.liftAngleDeg)°")
+                        specTile("Stem Tap", caliber.specs.stemTap)
+                        specTile("Screws (approx.)", "~\(caliber.specs.screwCountApprox)")
+                    }
+                }
+
+                // Layer Quick-Jump Pills
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("TAP A LAYER TO ISOLATE")
+                        .font(BenchTheme.monoSpec(11, weight: .semibold))
+                        .foregroundStyle(BenchTheme.brass)
+                        .tracking(1.1)
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(SubAssemblyID.allCases) { sub in
+                                if caliber.parts.contains(where: { $0.subAssembly == sub }) {
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.45)
+                                        selectedSubAssembly = (selectedSubAssembly == sub) ? nil : sub
+                                        if let part = caliber.parts.first(where: { $0.subAssembly == sub }) {
+                                            inspectedPart = part
+                                        }
+                                    } label: {
+                                        Text(sub.shortName)
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(selectedSubAssembly == sub ? BenchTheme.obsidian : BenchTheme.pearl)
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 8)
+                                            .background(selectedSubAssembly == sub ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(16)
+        }
+        .benchBackdrop()
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $inspectedPart) { part in
+            PartDetailSheet(part: part)
+        }
+        .sheet(isPresented: $showRescue) {
+            RescueModeView(preselectedCaliber: caliber)
+        }
+    }
+
+    private func actionButton(title: String, subtitle: String, icon: String, accent: Color) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: icon)
+                .font(.title3)
+                .foregroundStyle(accent)
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(BenchTheme.pearl)
+            Text(subtitle)
+                .font(.caption)
+                .foregroundStyle(BenchTheme.pewter)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .benchCard(cornerRadius: 16, border: accent.opacity(0.32))
+    }
+
+    private func specTile(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(label.uppercased())
+                .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                .foregroundStyle(BenchTheme.pewter)
+            Text(value)
+                .font(BenchTheme.monoSpec(14, weight: .semibold))
+                .foregroundStyle(BenchTheme.pearl)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .benchCard(cornerRadius: 14)
+    }
+}

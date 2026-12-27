@@ -1,0 +1,210 @@
+name: TestFlight Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "LAUNCH_KIT.md"
+      - "docs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: testflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Archive & Upload to TestFlight
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      RUNNER_FALLBACK: macos-15-intel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select newest installed Xcode (prefer 26+)
+        run: |
+          set -euo pipefail
+          SELECTED=""
+          BEST_VER="0"
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app" ] || continue
+            PLIST="$app/Contents/Info.plist"
+            [ -f "$PLIST" ] || continue
+            VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST" 2>/dev/null || echo "0")
+            MAJOR=$(echo "$VER" | cut -d. -f1)
+            MINOR=$(echo "$VER" | cut -d. -f2)
+            SCORE=$(printf "%03d%03d" "${MAJOR:-0}" "${MINOR:-0}")
+            echo "Found $app ($VER)"
+            if [ "$SCORE" -gt "$BEST_VER" ]; then
+              BEST_VER="$SCORE"
+              SELECTED="$app"
+            fi
+          done
+          if [ -n "$SELECTED" ]; then
+            echo "Selecting newest Xcode: $SELECTED"
+            sudo xcode-select -s "$SELECTED/Contents/Developer"
+          fi
+          xcodebuild -version
+
+      - name: Read MARKETING_VERSION from project.yml
+        id: ver
+        run: |
+          MV=$(grep -E 'MARKETING_VERSION:' project.yml | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ -z "$MV" ]; then
+            echo "ERROR: Could not read MARKETING_VERSION from project.yml"
+            exit 1
+          fi
+          BUILD_NUM="${{ github.run_number }}"
+          echo "marketing_version=${MV}" >> "$GITHUB_OUTPUT"
+          echo "build_number=${BUILD_NUM}" >> "$GITHUB_OUTPUT"
+          echo "Deploying version ${MV} (build ${BUILD_NUM})"
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Check App Store Connect secrets
+        id: check_secrets
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          if [ -n "$APPLE_TEAM_ID" ] && [ -n "$ASC_KEY_ID" ] && [ -n "$ASC_ISSUER_ID" ] && [ -n "$ASC_KEY_P8_BASE64" ]; then
+            echo "has_secrets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_secrets=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::One or more TestFlight secrets are missing (APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64). Will verify unsigned release build only."
+          fi
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Verify AppIcon is opaque 1024x1024 PNG
+        run: |
+          python3 - <<'PY'
+          import struct
+          path = "PalletAndPinion/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          with open(path, "rb") as f:
+              sig = f.read(8)
+              assert sig == b"\x89PNG\r\n\x1a\n", "Not a valid PNG"
+              _, chunk = struct.unpack(">I4s", f.read(8))
+              assert chunk == b"IHDR", "Missing IHDR"
+              w, h, depth, ctype = struct.unpack(">IIBB", f.read(10))
+          print(f"AppIcon: {w}x{h}, depth={depth}, color_type={ctype}")
+          assert (w, h) == (1024, 1024), f"Expected 1024x1024, got {w}x{h}"
+          assert ctype == 2, f"Expected RGB 24bpp (no alpha, color_type=2), got {ctype}"
+          PY
+
+      - name: Decode App Store Connect API Key
+        if: steps.check_secrets.outputs.has_secrets == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/private_keys"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archive Release build
+        if: steps.check_secrets.outputs.has_secrets == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          KEY_PATH="$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          xcodebuild archive \
+            -project PalletAndPinion.xcodeproj \
+            -scheme PalletAndPinion \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/PalletAndPinion.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            MARKETING_VERSION="${{ steps.ver.outputs.marketing_version }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.build_number }}" \
+            CODE_SIGN_STYLE=Automatic \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Export IPA
+        if: steps.check_secrets.outputs.has_secrets == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          KEY_PATH="$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>destination</key>
+            <string>export</string>
+            <key>teamID</key>
+            <string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>stripSwiftSymbols</key>
+            <true/>
+            <key>uploadSymbols</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/PalletAndPinion.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Upload to TestFlight
+        if: steps.check_secrets.outputs.has_secrets == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          IPA_PATH=$(ls "$RUNNER_TEMP/export/"*.ipa | head -n1)
+          mkdir -p ~/.appstoreconnect/private_keys
+          cp "$RUNNER_TEMP/private_keys/AuthKey_${ASC_KEY_ID}.p8" ~/.appstoreconnect/private_keys/
+          xcrun altool --upload-app \
+            --type ios \
+            --file "$IPA_PATH" \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Fallback unsigned verification build (secrets not configured)
+        if: steps.check_secrets.outputs.has_secrets != 'true'
+        run: |
+          xcodebuild \
+            -project PalletAndPinion.xcodeproj \
+            -scheme PalletAndPinion \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Cleanup sensitive key material
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/private_keys" ~/.appstoreconnect/private_keys
