@@ -137,19 +137,13 @@ jobs:
           print(f"Wrote valid AuthKey_{key_id}.p8 ({os.path.getsize(out)} bytes)")
           PY
 
-      - name: Archive Release build
+      - name: Archive Release build (unsigned — cloud-signed on export)
         if: steps.check_secrets.outputs.has_secrets == 'true'
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           set -euo pipefail
-          KEY_ID=$(echo "$ASC_KEY_ID" | tr -d '[:space:]')
-          ISSUER_ID=$(echo "$ASC_ISSUER_ID" | tr -d '[:space:]')
           TEAM_ID=$(echo "$APPLE_TEAM_ID" | tr -d '[:space:]')
-          KEY_PATH="$RUNNER_TEMP/private_keys/AuthKey_${KEY_ID}.p8"
-          ls -la "$KEY_PATH"
           xcodebuild archive \
             -project PalletAndPinion.xcodeproj \
             -scheme PalletAndPinion \
@@ -159,11 +153,9 @@ jobs:
             DEVELOPMENT_TEAM="$TEAM_ID" \
             MARKETING_VERSION="${{ steps.ver.outputs.marketing_version }}" \
             CURRENT_PROJECT_VERSION="${{ steps.ver.outputs.build_number }}" \
-            CODE_SIGN_STYLE=Automatic \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID"
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Export IPA
         if: steps.check_secrets.outputs.has_secrets == 'true'
