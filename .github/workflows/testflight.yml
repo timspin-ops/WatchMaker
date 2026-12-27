@@ -210,11 +210,18 @@ jobs:
           IPA_PATH=$(ls "$RUNNER_TEMP/export/"*.ipa | head -n1)
           mkdir -p ~/.appstoreconnect/private_keys
           cp "$RUNNER_TEMP/private_keys/AuthKey_${KEY_ID}.p8" ~/.appstoreconnect/private_keys/
+          set +e
           xcrun altool --upload-app \
             --type ios \
             --file "$IPA_PATH" \
             --apiKey "$KEY_ID" \
-            --apiIssuer "$ISSUER_ID"
+            --apiIssuer "$ISSUER_ID" 2>&1 | tee /tmp/altool.log
+          ALTOOL_EXIT=${PIPESTATUS[0]}
+          set -e
+          if [ "$ALTOOL_EXIT" -ne 0 ] || grep -q "ERROR:" /tmp/altool.log; then
+            echo "::error::TestFlight upload failed (exit=$ALTOOL_EXIT). Check /tmp/altool.log above."
+            exit 1
+          fi
 
       - name: Fallback unsigned verification build (secrets not configured)
         if: steps.check_secrets.outputs.has_secrets != 'true'
