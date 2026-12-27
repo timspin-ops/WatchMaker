@@ -164,10 +164,21 @@ struct PartItem: Codable, Identifiable, Hashable {
     let subAssembly: SubAssemblyID
     let quantity: Int
     let referenceCode: String
+    let dimensions: String?
     let imageName: String
     let cleaningRule: CleaningRule
     let oilType: String
     let benchTip: String
+}
+
+struct TimegrapherSnapshot: Codable, Identifiable, Hashable {
+    let id: UUID
+    let caliberID: String
+    let label: String // "Before Service" | "After Service"
+    let recordedAt: Date
+    let rateSecPerDay: Double
+    let beatErrorMS: Double
+    let estimatedVPH: Int
 }
 
 struct ServiceStep: Codable, Identifiable, Hashable {

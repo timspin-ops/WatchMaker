@@ -4,7 +4,7 @@ struct CaliberDetailView: View {
     let caliber: Caliber
     @EnvironmentObject private var store: BenchStore
 
-    @State private var explodeAmount: Double = 0.25
+    @State private var explodeAmount: Double = 0.0
     @State private var selectedSubAssembly: SubAssemblyID?
     @State private var inspectedPart: PartItem?
     @State private var showRescue = false
@@ -190,6 +190,36 @@ struct CaliberDetailView: View {
                     }
                     .padding(14)
                     .benchCard(cornerRadius: 16, border: BenchTheme.brass.opacity(0.42))
+                }
+                .buttonStyle(.plain)
+
+                // Acoustic Timegrapher & Tuning Guide
+                NavigationLink {
+                    TimegrapherView(caliber: caliber)
+                } label: {
+                    HStack(spacing: 14) {
+                        ZStack {
+                            Circle()
+                                .fill(BenchTheme.emerald.opacity(0.18))
+                                .frame(width: 44, height: 44)
+                            Image(systemName: "waveform.path.ecg")
+                                .font(.title3)
+                                .foregroundStyle(BenchTheme.emerald)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Mic Timegrapher & Tuning Guide")
+                                .font(.headline)
+                                .foregroundStyle(BenchTheme.pearl)
+                            Text("Measure rate & beat error, before/after, hairspring & stem guides")
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.pewter)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(BenchTheme.emerald)
+                    }
+                    .padding(14)
+                    .benchCard(cornerRadius: 16, border: BenchTheme.emerald.opacity(0.42))
                 }
                 .buttonStyle(.plain)
 

@@ -8,16 +8,25 @@ struct PartDetailSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Image(part.imageName)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 240)
-                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .stroke(BenchTheme.brass.opacity(0.28), lineWidth: 1)
-                        )
+                    // LIVE Interactive 360° 3D Part / Screw Inspector!
+                    ZStack(alignment: .topLeading) {
+                        IndividualPart3DView(part: part, interactive: true)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 255)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                    .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
+                            )
+
+                        Text("DRAG TO INSPECT 3D · PINCH TO ZOOM")
+                            .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                            .foregroundStyle(BenchTheme.pearl.opacity(0.9))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .padding(10)
+                    }
 
                     VStack(alignment: .leading, spacing: 6) {
                         Text(part.subAssembly.displayName.uppercased())
@@ -39,6 +48,25 @@ struct PartDetailSheet: View {
                                 .font(BenchTheme.monoSpec(12))
                                 .foregroundStyle(BenchTheme.pewter)
                         }
+                    }
+
+                    if let dims = part.dimensions, !dims.isEmpty {
+                        HStack(spacing: 12) {
+                            Image(systemName: "ruler.fill")
+                                .font(.title3)
+                                .foregroundStyle(BenchTheme.bluedSteel)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("DIMENSIONS & DRIVER SPEC")
+                                    .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.pewter)
+                                Text(dims)
+                                    .font(BenchTheme.monoSpec(13, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                            }
+                            Spacer()
+                        }
+                        .padding(14)
+                        .benchCard(border: BenchTheme.bluedSteel.opacity(0.42))
                     }
 
                     // Cleaning Rule Badge Card
@@ -203,6 +231,13 @@ struct PartsListView: View {
                                             .font(.caption)
                                             .foregroundStyle(BenchTheme.pewter)
                                             .lineLimit(1)
+
+                                        if let dims = item.dimensions, !dims.isEmpty {
+                                            Text(dims)
+                                                .font(BenchTheme.monoSpec(9.5, weight: .medium))
+                                                .foregroundStyle(BenchTheme.bluedSteel)
+                                                .lineLimit(1)
+                                        }
 
                                         HStack(spacing: 6) {
                                             Text(item.cleaningRule.shortLabel)

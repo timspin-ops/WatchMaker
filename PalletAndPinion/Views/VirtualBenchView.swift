@@ -237,6 +237,39 @@ struct VirtualBenchView: View {
                 .padding(14)
                 .benchCard(cornerRadius: 16, border: feedbackColor.opacity(0.45))
 
+                // Virtual Drop Baskets Area (shows removed parts & screws dropped into cleaning zones!)
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Label("VIRTUAL CLEANING BASKETS", systemImage: "tray.2.fill")
+                            .font(BenchTheme.monoSpec(10.5, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brass)
+                        Spacer()
+                        Text("\(removedLayers.count) / \(availableLayers.count) dropped")
+                            .font(BenchTheme.monoSpec(10))
+                            .foregroundStyle(BenchTheme.pewter)
+                    }
+
+                    HStack(spacing: 8) {
+                        basketDropZone(
+                            title: "Hand-Clean",
+                            color: BenchTheme.ruby,
+                            items: availableLayers.filter { removedLayers.contains($0) && ($0 == .balance || $0 == .pallet) }
+                        )
+                        basketDropZone(
+                            title: "Fine Mesh",
+                            color: BenchTheme.emerald,
+                            items: availableLayers.filter { removedLayers.contains($0) && ($0 == .geartrain || $0 == .keylessCalendar) }
+                        )
+                        basketDropZone(
+                            title: "Ultrasonic",
+                            color: BenchTheme.bluedSteel,
+                            items: availableLayers.filter { removedLayers.contains($0) && ($0 == .rotor || $0 == .mainplate || $0 == .chronograph) }
+                        )
+                    }
+                }
+                .padding(12)
+                .benchCard(cornerRadius: 16)
+
                 // Interactive Bench Tray / Sub-Assembly Controls
                 VStack(alignment: .leading, spacing: 8) {
                     Text(mode == .drillRebuild ? "TAP NEXT PART TO REINSTALL" : "BENCH TRAY (TAP TO REMOVE / RE-SEAT)")
@@ -380,6 +413,53 @@ struct VirtualBenchView: View {
             feedbackText = "Movement stripped bare! Tap the FIRST layer to reinstall."
             feedbackColor = BenchTheme.emerald
         }
+    }
+
+    private func basketDropZone(title: String, color: Color, items: [SubAssemblyID]) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(title.uppercased())
+                .font(BenchTheme.monoSpec(8.5, weight: .bold))
+                .foregroundStyle(color)
+            if items.isEmpty {
+                Text("Empty")
+                    .font(BenchTheme.monoSpec(9))
+                    .foregroundStyle(BenchTheme.pewter.opacity(0.45))
+                    .frame(maxWidth: .infinity, minHeight: 34, alignment: .center)
+            } else {
+                ForEach(items) { item in
+                    let screwCount = caliber.parts
+                        .filter { $0.subAssembly == item && $0.name.localizedCaseInsensitiveContains("screw") }
+                        .reduce(0) { $0 + $1.quantity }
+                    Button {
+                        if let part = caliber.parts.first(where: { $0.subAssembly == item }) {
+                            inspectedPart = part
+                        }
+                    } label: {
+                        HStack(spacing: 3) {
+                            Image(systemName: "circle.fill")
+                                .font(.system(size: 5))
+                                .foregroundStyle(color)
+                            Text(screwCount > 0 ? "\(item.shortName) (+\(screwCount)s)" : item.shortName)
+                                .font(BenchTheme.monoSpec(8.5, weight: .semibold))
+                                .foregroundStyle(BenchTheme.pearl)
+                                .lineLimit(1)
+                        }
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(color.opacity(0.16), in: RoundedRectangle(cornerRadius: 6))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, minHeight: 68, alignment: .topLeading)
+        .background(BenchTheme.obsidian.opacity(0.65), in: RoundedRectangle(cornerRadius: 12))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(items.isEmpty ? BenchTheme.slateBorder : color.opacity(0.5), style: StrokeStyle(lineWidth: 0.9, dash: items.isEmpty ? [3, 3] : []))
+        )
     }
 
     private func statPill(_ label: String, _ value: String, _ color: Color) -> some View {
