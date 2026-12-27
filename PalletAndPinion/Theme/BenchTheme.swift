@@ -66,30 +66,39 @@ struct GlassCardModifier: ViewModifier {
     }
 }
 
+struct BenchBackdropModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .scrollContentBackground(.hidden)
+            .background {
+                ZStack {
+                    BenchTheme.obsidian
+                    Image("BenchBackdrop")
+                        .resizable()
+                        .scaledToFill()
+                        .opacity(0.55)
+                    LinearGradient(
+                        colors: [
+                            BenchTheme.obsidian.opacity(0.45),
+                            BenchTheme.obsidian.opacity(0.65),
+                            BenchTheme.obsidian.opacity(0.92)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                }
+                .ignoresSafeArea()
+            }
+    }
+}
+
 extension View {
     func benchCard(cornerRadius: CGFloat = 18, border: Color = BenchTheme.slateBorder) -> some View {
         modifier(GlassCardModifier(cornerRadius: cornerRadius, borderColor: border))
     }
 
     func benchBackdrop() -> some View {
-        ZStack {
-            BenchTheme.obsidian.ignoresSafeArea()
-            Image("BenchBackdrop")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-                .opacity(0.55)
-            LinearGradient(
-                colors: [
-                    BenchTheme.obsidian.opacity(0.45),
-                    BenchTheme.obsidian.opacity(0.65),
-                    BenchTheme.obsidian.opacity(0.92)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
-        }
+        modifier(BenchBackdropModifier())
     }
 }
 

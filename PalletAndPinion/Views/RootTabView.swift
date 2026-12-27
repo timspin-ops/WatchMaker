@@ -70,6 +70,39 @@ struct CaliberLibraryView: View {
                     }
                     .padding(.horizontal, 16)
 
+                    // Prominent Virtual Teardown & Bench Drill Launch Card
+                    if let starter = store.calibers.first {
+                        NavigationLink {
+                            VirtualBenchView(caliber: starter)
+                        } label: {
+                            HStack(spacing: 14) {
+                                ZStack {
+                                    Circle()
+                                        .fill(BenchTheme.brass.opacity(0.2))
+                                        .frame(width: 46, height: 46)
+                                    Image(systemName: "cube.transparent.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                }
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Virtual Teardown & Bench Drill")
+                                        .font(.headline)
+                                        .foregroundStyle(BenchTheme.pearl)
+                                    Text("Dry-run 3D teardown or timed “What’s Next?” game mode")
+                                        .font(.caption)
+                                        .foregroundStyle(BenchTheme.pewter)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .foregroundStyle(BenchTheme.brass)
+                            }
+                            .padding(14)
+                            .benchCard(cornerRadius: 18, border: BenchTheme.brass.opacity(0.42))
+                            .padding(.horizontal, 16)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     // Prominent Emergency HELP Rescue Button
                     Button {
                         HapticsManager.shared.warning()

@@ -162,6 +162,36 @@ struct CaliberDetailView: View {
                     .buttonStyle(.plain)
                 }
 
+                // Virtual Teardown Sandbox & "What Comes Next?" Game Mode
+                NavigationLink {
+                    VirtualBenchView(caliber: caliber)
+                } label: {
+                    HStack(spacing: 14) {
+                        ZStack {
+                            Circle()
+                                .fill(BenchTheme.brass.opacity(0.18))
+                                .frame(width: 44, height: 44)
+                            Image(systemName: "cube.transparent.fill")
+                                .font(.title3)
+                                .foregroundStyle(BenchTheme.brassBright)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Virtual Teardown & Bench Drill")
+                                .font(.headline)
+                                .foregroundStyle(BenchTheme.pearl)
+                            Text("Dry-run removing 3D layers or beat your best teardown time")
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.pewter)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(BenchTheme.brass)
+                    }
+                    .padding(14)
+                    .benchCard(cornerRadius: 16, border: BenchTheme.brass.opacity(0.42))
+                }
+                .buttonStyle(.plain)
+
                 // Technical Specifications Grid
                 VStack(alignment: .leading, spacing: 10) {
                     Text("TECHNICAL SPECIFICATIONS")

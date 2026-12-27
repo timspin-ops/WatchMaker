@@ -17,13 +17,24 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 struct PalletAndPinionApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = BenchStore()
+    @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
-            RootTabView()
-                .environmentObject(store)
-                .preferredColorScheme(.dark)
-                .tint(BenchTheme.brass)
+            ZStack {
+                RootTabView()
+                    .environmentObject(store)
+                    .preferredColorScheme(.dark)
+                    .tint(BenchTheme.brass)
+
+                if showSplash {
+                    SplashOverlayView {
+                        showSplash = false
+                    }
+                    .transition(.opacity)
+                    .zIndex(10)
+                }
+            }
         }
     }
 }
