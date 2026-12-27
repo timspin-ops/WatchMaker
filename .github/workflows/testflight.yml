@@ -63,10 +63,16 @@ jobs:
           echo "build_number=${BUILD_NUM}" >> "$GITHUB_OUTPUT"
           echo "Deploying version ${MV} (build ${BUILD_NUM})"
 
-      - name: Install XcodeGen
+      - name: Install XcodeGen (prebuilt binary)
         run: |
+          set -euo pipefail
           if ! command -v xcodegen >/dev/null 2>&1; then
-            brew install xcodegen
+            XCG_VER="2.42.0"
+            curl -fsSL "https://github.com/yonaskolb/XcodeGen/releases/download/${XCG_VER}/xcodegen.zip" -o /tmp/xcodegen.zip
+            unzip -q -o /tmp/xcodegen.zip -d /tmp/xcodegen
+            sudo cp /tmp/xcodegen/xcodegen/bin/xcodegen /usr/local/bin/xcodegen
+            sudo chmod +x /usr/local/bin/xcodegen
+            rm -rf /tmp/xcodegen /tmp/xcodegen.zip
           fi
           xcodegen --version
 
