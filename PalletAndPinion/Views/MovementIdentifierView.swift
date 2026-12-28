@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// Offline-first "What's Inside My Watch?" Movement Identifier:
+/// Offline-first "What's Inside My Watch?" Movement Identifier — covers ALL 35 audited calibers:
 /// 1) Watch Makes & Models Lookup (common real-world examples — verify under caseback!)
-/// 2) Maker's Marks & Bridge Stamping Clues (where stamps live, what to look for)
-/// 3) Same-Architecture Cross-Reference (Swiss / Japanese / Chinese clones & subtle diffs)
-/// 4) Visual Quick-ID Specs (winding, complication, stem release, center vs small seconds)
+/// 2) Maker's Marks & Bridge Stamping Clues (where stamps live, jewel counts, stem-release method & crown pos.)
+/// 3) Same-Architecture Cross-Reference (Swiss / Japanese / Chinese clones & subtle differences)
 struct MovementIdentifierView: View {
     @EnvironmentObject private var store: BenchStore
     @Environment(\.dismiss) private var dismiss
@@ -46,122 +45,99 @@ struct MovementIdentifierView: View {
     }
 
     private let watchExamples: [WatchExample] = [
-        WatchExample(make: "Seiko", model: "SKX007 / SKX009 / SNK809", caliberID: "seiko-7s26", caliberLabel: "Seiko 7S26", note: "Automatic-only (no hacking, no hand-winding)."),
-        WatchExample(make: "Seiko", model: "5 Sports SRPD / SRPE", caliberID: "seiko-4r36", caliberLabel: "Seiko 4R36", note: "Branded sibling to TMI NH36A (hacking + hand-wind)."),
-        WatchExample(make: "Seiko / Microbrands", model: "SRPB / Many Dive & Field Microbrands", caliberID: "tmi-nh35a", caliberLabel: "TMI NH35A", note: "Date-only sibling to 4R35; common in Invicta Pro Diver, San Martin, Pagani Design."),
-        WatchExample(make: "Microbrands / Mods", model: "Custom Day-Date Builds & Field Watches", caliberID: "tmi-nh36a", caliberLabel: "TMI NH36A", note: "Day-date workhorse; check dial crown position (3h vs 3.8h vs 4h)."),
-        WatchExample(make: "Seiko / Microbrands", model: "SSK001 / SSK003 & NH34 GMT Homages", caliberID: "tmi-nh34a", caliberLabel: "TMI NH34A", note: "Caller GMT (24h hand). Seiko-branded equivalent is 4R34."),
-        WatchExample(make: "Citizen / Microbrands", model: "Tsuyosa / Classic Affordable Autos", caliberID: "miyota-8215", caliberLabel: "Miyota 8215", note: "Unidirectional CCW rotor; indirect sweep seconds. Citizen 8210 is close sibling."),
-        WatchExample(make: "Baltic / Lorier / Microbrands", model: "Slim Hi-Beat 28,800 vph Dress & Divers", caliberID: "miyota-9015", caliberLabel: "Miyota 9015", note: "3.90 mm slim; hacking + hand-wind; 3-screw rotor. No-date version is 9039."),
-        WatchExample(make: "Tissot / Hamilton / Oris / Tudor (older)", model: "Classic Swiss 3-Hand Autos", caliberID: "eta-2824-sw200", caliberLabel: "ETA 2824-2 / SW200-1", note: "Always check stamp under balance cock (25J = 2824-2, 26J = SW200-1)."),
-        WatchExample(make: "Panerai (base) / Pilot Watches", model: "Large 36.6 mm Manual-Wind Pilots & Pocket Watches", caliberID: "eta-6497-1", caliberLabel: "ETA / Unitas 6497-1", note: "Small seconds at 9 o'clock (6498-1 puts small seconds at 6 o'clock)."),
-        WatchExample(make: "Tissot / Hamilton / Sinn / Fortis", model: "Classic Automatic Chronographs (3-Register)", caliberID: "valjoux-7750", caliberLabel: "Valjoux / ETA 7750", note: "12h/6h/9h subdials + day-date at 3h; distinctive unidirectional rotor wobble."),
+        // Seiko / TMI / Orient
+        WatchExample(make: "Seiko", model: "SKX007 / SKX009 / SNK809", caliberID: "seiko-7s26", caliberLabel: "Seiko 7S26", note: "Auto-only (no hacking, no hand-winding)."),
+        WatchExample(make: "Seiko", model: "Seiko 5 SNZF17 / SNZH55", caliberID: "seiko-7s36", caliberLabel: "Seiko 7S36", note: "23J sibling to 7S26 with lower 3rd-wheel bridge."),
+        WatchExample(make: "Seiko", model: "5 Sports SRPD / SRPE / Samurai", caliberID: "seiko-4r36", caliberLabel: "Seiko 4R36", note: "Branded sibling to TMI NH36A (hacking + hand-wind)."),
+        WatchExample(make: "Seiko", model: "SARB033 / SARB017 / Sumo / SPB143", caliberID: "seiko-6r15", caliberLabel: "Seiko 6R15 / 6R35", note: "Spron 510 upgrade (23J 50h; 6R35 = 24J 70h)."),
+        WatchExample(make: "Seiko (Vintage)", model: "6309-7040 'Turtle' / 6309-7290", caliberID: "seiko-6309", caliberLabel: "Seiko 6309A", note: "17J vintage diver auto-only; side dial screws."),
+        WatchExample(make: "Seiko / Microbrands", model: "Invicta Pro Diver / San Martin / Pagani", caliberID: "tmi-nh35a", caliberLabel: "TMI NH35A", note: "Date-only sibling to 4R35; ubiquitous microbrand workhorse."),
+        WatchExample(make: "Microbrands / Mods", model: "Custom Day-Date Builds & Field Watches", caliberID: "tmi-nh36a", caliberLabel: "TMI NH36A", note: "Check crown position (3h vs 3.8h vs 4h day disc)."),
+        WatchExample(make: "Seiko / Microbrands", model: "SSK001 / SSK003 & NH34 GMT Watches", caliberID: "tmi-nh34a", caliberLabel: "TMI NH34A", note: "Caller GMT (24h hand). Seiko sibling is 4R34."),
+        WatchExample(make: "Orient", model: "Kamasu / Ray II / Mako II / Bambino", caliberID: "orient-f6922", caliberLabel: "Orient F6922", note: "In-house 22J hacking/hand-wind (OEM twin: YN56A)."),
+
+        // Citizen / Miyota
+        WatchExample(make: "Citizen / Microbrands", model: "Tsuyosa / Affordable 3-Hand Autos", caliberID: "miyota-8215", caliberLabel: "Miyota 8215", note: "Unidirectional CCW rotor; indirect sweep seconds."),
+        WatchExample(make: "Citizen / Timex / Microbrands", model: "Budget Day-Date Autos", caliberID: "miyota-8205", caliberLabel: "Miyota 8205", note: "Day-date sibling to 8215 (same 5.67 mm height)."),
+        WatchExample(make: "Citizen / Bulova / Microbrands", model: "Upgraded 60h Reserve Dress Autos", caliberID: "miyota-8315", caliberLabel: "Miyota 8315", note: "60h mainspring + hacking + blued screws."),
+        WatchExample(make: "Baltic / Lorier / Traska / Halios", model: "Slim Hi-Beat 28,800 vph Date Autos", caliberID: "miyota-9015", caliberLabel: "Miyota 9015", note: "3.90 mm slim; 3-screw rotor; direct-drive seconds."),
+        WatchExample(make: "Baltic / Lorier / Microbrands", model: "Slim No-Date Hi-Beat Autos", caliberID: "miyota-9039", caliberLabel: "Miyota 9039", note: "No phantom date position; shorter hand stack than 9015."),
+        WatchExample(make: "Lorier Hydra / Traska Venturer / Jack Mason", model: "Accessible True / Flyer GMTs", caliberID: "miyota-9075", caliberLabel: "Miyota 9075", note: "Independent jumping local hour hand; 4.92 mm height."),
+
+        // Swiss Modern 3-Hand & GMT
+        WatchExample(make: "Tissot / Hamilton / Oris / Tudor (older)", model: "Classic Swiss 3-Hand Autos", caliberID: "eta-2824-sw200", caliberLabel: "ETA 2824-2 / SW200-1", note: "Check stamp under balance (25J = 2824-2, 26J = SW200-1)."),
+        WatchExample(make: "Mido / Tissot / Hamilton / Oris", model: "Swiss Day-Date Autos", caliberID: "eta-2836-2", caliberLabel: "ETA 2836-2 / SW220-1", note: "+0.45 mm thicker than 2824-2 for day disc stack."),
+        WatchExample(make: "Longines / Omega (older) / IWC / Tudor", model: "Slim Luxury Swiss Date Autos", caliberID: "eta-2892-a2", caliberLabel: "ETA 2892-A2 / SW300-1", note: "3.60 mm slim; 3-screw rotor hub; 21J ETA / 25J SW300."),
+        WatchExample(make: "Tudor / Longines / Christopher Ward", model: "Swiss Caller / Office GMT Autos", caliberID: "eta-2893-2", caliberLabel: "ETA 2893-2 / SW330-2", note: "Independent quick-set 24h hand; 4.10 mm height."),
+        WatchExample(make: "Microbrands / Field & Dive Homages", model: "Value 2824-2 Drop-In Autos", caliberID: "pt5000", caliberLabel: "HKPT PT5000", note: "25J 2824-2 clone; check reversing wheels for hand-wind stiffness."),
+        WatchExample(make: "Bauhaus / Modern Swiss Indies", model: "Ronda Mecano Auto Watches", caliberID: "ronda-r150", caliberLabel: "Ronda R150", note: "4.40 mm Swiss alternative (NOT internal drop-in for 2824)."),
+        WatchExample(make: "Sinn / Baltic / Christopher Ward / Serica", model: "Slim Swiss M100 / A10 Autos", caliberID: "soprod-m100", caliberLabel: "Soprod M100", note: "3.60 mm 2892-footprint alternative (Seiko 4L25 lineage)."),
+
+        // Manual Wind & Vintage
+        WatchExample(make: "Panerai (base) / Pilot Watches", model: "36.6 mm Manual-Wind Pilots (9h Sec)", caliberID: "eta-6497-1", caliberLabel: "ETA / Unitas 6497-1", note: "Small seconds at 9 o'clock (Lépine straight layout)."),
+        WatchExample(make: "Nomos (early) / Stowa / Pilot Watches", model: "36.6 mm Hunter Manual Pilots (6h Sec)", caliberID: "eta-6498-1", caliberLabel: "ETA / Unitas 6498-1", note: "Small seconds at 6 o'clock (Hunter L-shaped layout)."),
+        WatchExample(make: "Steinhart / Parnis / Practice Kits", model: "Affordable 6497-Style Manual Pilots", caliberID: "seagull-st3600", caliberLabel: "Seagull ST3600", note: "Usually 21,600 vph (vs 18,000 vph on ETA 6497-1)."),
+        WatchExample(make: "Nomos / Stowa Antea / Junghans / Blancpain", model: "Ultra-Thin Dress Manuals (6h Sec)", caliberID: "eta-7001", caliberLabel: "ETA / Peseux 7001", note: "2.50 mm tall, 23.3 mm Ø; classic thin dress watch movement."),
+        WatchExample(make: "Vintage Military / German & Swiss Dress", model: "1950s–70s 'Wehrmachtswerk' Manuals", caliberID: "as-1130", caliberLabel: "A. Schild AS 1130", note: "17J 13''' manual; solid or split-bridge versions."),
+        WatchExample(make: "Omega (Vintage 1966–72)", model: "Seamaster / Genève / De Ville Date", caliberID: "omega-565", caliberLabel: "Omega Cal. 565", note: "Rose-copper plated 24J auto; pull-crown pump quick-set."),
+        WatchExample(make: "Vostok", model: "Amphibia / Komandirskie Auto", caliberID: "vostok-2416b", caliberLabel: "Vostok 2416B", note: "31J 19,800 vph; bayonet ring caseback & wobbly crown."),
+
+        // Chronographs
+        WatchExample(make: "Tissot / Hamilton / Sinn / Fortis / IWC", model: "Classic 3-Register Auto Chronos", caliberID: "valjoux-7750", caliberLabel: "Valjoux / ETA 7750", note: "12h/6h/9h subdials + day-date; unidirectional rotor wobble."),
+        WatchExample(make: "Oris / Sinn / Damasko / Bell & Ross", model: "Modern Swiss 7750-Family Chronos", caliberID: "sellita-sw500", caliberLabel: "Sellita SW500 / SW510", note: "SW500 = 25J 6-9-12; SW510 = 27J 3-6-9 / bi-compax."),
+        WatchExample(make: "Tudor Heritage / Omega Speedmaster Reduced", model: "Thin Modular Auto Chronographs", caliberID: "eta-2894-2", caliberLabel: "ETA 2894-2", note: "37J: 2892-A2 base + ETA #8510 dial-side chrono module."),
+        WatchExample(make: "Seagull 1963 / Baltic / Lorier / Studio Underd0g", model: "Column-Wheel Manual Chronos", caliberID: "seagull-st1901", caliberLabel: "Seagull ST1901", note: "Venus 175 lineage; 7-pillar column wheel; 2h/4h pushers."),
+        WatchExample(make: "Vintage 1940s–60s Dress Chronos", model: "Two-Register Cam Chronographs", caliberID: "landeron-48", caliberLabel: "Landeron 48 / 248", note: "Unique pushers: 2h = Start ONLY; 4h = Stop & Reset."),
+        WatchExample(make: "Rolex Daytona (vintage) / Heuer / UG", model: "Iconic 3-Register Vintage Chronos", caliberID: "valjoux-72", caliberLabel: "Valjoux 72", note: "17J 9-pillar column wheel + dial-side 12h recorder."),
     ]
 
     private let makerMarks: [MakerMarkClue] = [
-        MakerMarkClue(
-            caliberID: "eta-6497-1",
-            title: "Unitas / ETA 6497-1",
-            stampLocation: "Engraved beside/under the balance cock or mainplate recess",
-            visualClues: "Large 36.6 mm pocket-watch layout, manual wind (no rotor), big exposed ratchet & crown wheels, small seconds at 9h.",
-            stemRelease: "Threaded setting lever screw (#5443) — pull to Pos. 2, turn 1–1.5 turns CCW ONLY."
-        ),
-        MakerMarkClue(
-            caliberID: "eta-2824-sw200",
-            title: "ETA 2824-2 / Sellita SW200-1",
-            stampLocation: "Mainplate directly beneath the balance wheel",
-            visualClues: "ETA shield + '2824-2' (25J) or Sellita 'SW200-1' (26J). Twin copper/gilt reversing wheels visible under auto bridge.",
-            stemRelease: "Push-button detent — pull crown to Pos. 2 (time-setting), press gently."
-        ),
-        MakerMarkClue(
-            caliberID: "tmi-nh35a",
-            title: "TMI NH35A",
-            stampLocation: "Stamped on the automatic rotor blade ('SII' / 'TMI' / 'NH35A')",
-            visualClues: "Unadorned brushed steel rotor, Magic Lever pawl arm visible when rotor turns, grey plastic spacer ring, 24 jewels.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "tmi-nh36a",
-            title: "TMI NH36A",
-            stampLocation: "Stamped on the rotor ('NH36A' / '24 JEWELS')",
-            visualClues: "Identical back-side layout to NH35A; dial side adds a bilingual day disc + retaining C-clip.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "tmi-nh34a",
-            title: "TMI NH34A",
-            stampLocation: "Stamped on the rotor ('NH34A' / '24 JEWELS')",
-            visualClues: "Same base plate as NH35A; dial side has taller GMT post + 24h wheel under a curved foil dial washer.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "seiko-7s26",
-            title: "Seiko 7S26 (A / B / C)",
-            stampLocation: "Stamped on rotor ('7S26A', '7S26B', or '7S26C')",
-            visualClues: "21 jewels, Magic Lever, NO manual winding gear on barrel side, NO hacking lever. 7S26B/C show slotted Etachron-style stud.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "seiko-4r36",
-            title: "Seiko 4R36",
-            stampLocation: "Stamped on rotor ('SEIKO' / '4R36A' / '4R36B')",
-            visualClues: "Seiko-branded sibling of NH36A; 24 jewels, gold/silver rotor variations, day-date + hacking + hand-wind.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "miyota-8215",
-            title: "Miyota 8215",
-            stampLocation: "Stamped on mainplate/bridge & rotor ('MIYOTA' / '8215' / '21 JEWELS')",
-            visualClues: "Gold-brass or nickel plates, distinct raised small center-seconds bridge/wheel, single central rotor screw, Parashock circular spring.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "miyota-9015",
-            title: "Miyota 9015",
-            stampLocation: "Engraved on rotor & slim auto bridge ('MIYOTA 9015' / '24 JEWELS')",
-            visualClues: "Very slim (3.90 mm), Geneva-striped auto bridge, 3 small rotor screws around ball bearing, direct-drive center seconds.",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
-        MakerMarkClue(
-            caliberID: "valjoux-7750",
-            title: "Valjoux / ETA 7750",
-            stampLocation: "Stamped under the balance cock ('7750' / ETA shield) & rotor",
-            visualClues: "Thick 7.90 mm profile, stacked steel chronograph levers/hammers/cam visible on top plate, 25 jewels, 2 pushers (2h & 4h).",
-            stemRelease: "Push-button dimple — crown PUSHED ALL THE WAY IN (Pos. 0)."
-        ),
+        MakerMarkClue(caliberID: "eta-6497-1", title: "Unitas / ETA 6497-1", stampLocation: "Engraved beside/under balance cock", visualClues: "36.6 mm manual, small sec 9h, straight-line layout, 17J.", stemRelease: "Screw #5443 — Pos. 2, turn 1–1.5 turns CCW only."),
+        MakerMarkClue(caliberID: "eta-6498-1", title: "Unitas / ETA 6498-1", stampLocation: "Engraved beside/under balance cock", visualClues: "36.6 mm manual, small sec 6h, L-shaped hunter layout, 17J.", stemRelease: "Screw #5443 — Pos. 2, turn 1–1.5 turns CCW only."),
+        MakerMarkClue(caliberID: "eta-7001", title: "ETA / Peseux 7001", stampLocation: "Mainplate under balance / barrel bridge", visualClues: "23.3 mm × 2.50 mm ultra-thin manual, small sec 6h, 17J.", stemRelease: "Screw #5443 — Pos. 2, turn 1–1.5 turns CCW only."),
+        MakerMarkClue(caliberID: "as-1130", title: "A. Schild AS 1130", stampLocation: "Under balance wheel ('AS 1130')", visualClues: "29.0 mm manual, small sec 6h, solid or split bridges, 17J.", stemRelease: "Screw #5443 — Pos. 0, turn 1–1.5 turns CCW only."),
+        MakerMarkClue(caliberID: "seagull-st3600", title: "Seagull ST3600 / TY3600", stampLocation: "Engraved or plain bridge (6497 clone)", visualClues: "36.6 mm, 21,600 vph, optional swan-neck regulator, 17J.", stemRelease: "Screw #5443 — Pos. 0, turn 1–1.5 turns CCW only."),
+        MakerMarkClue(caliberID: "tmi-nh35a", title: "TMI NH35A", stampLocation: "Rotor blade ('TMI' / 'NH35A')", visualClues: "24J, Magic Lever, grey spacer, date only.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "tmi-nh36a", title: "TMI NH36A", stampLocation: "Rotor blade ('NH36A' / '24 JEWELS')", visualClues: "24J, Magic Lever, day-date + C-clip.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "tmi-nh34a", title: "TMI NH34A", stampLocation: "Rotor blade ('NH34A' / '24 JEWELS')", visualClues: "24J, tall GMT post + curved foil dial washer.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "seiko-7s26", title: "Seiko 7S26 (A/B/C)", stampLocation: "Rotor blade ('7S26A/B/C')", visualClues: "21J, NO hand-wind, NO hacking, Magic Lever.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "seiko-7s36", title: "Seiko 7S36 (A/B/C)", stampLocation: "Rotor blade ('7S36A/B/C')", visualClues: "23J, extra lower 3rd-wheel bridge, auto-only.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "seiko-4r36", title: "Seiko 4R36", stampLocation: "Rotor blade ('SEIKO 4R36A/B')", visualClues: "24J, hacking + hand-wind, day-date.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "seiko-6r15", title: "Seiko 6R15 / NE15 / 6R35", stampLocation: "Rotor blade ('6R15C/D' / 'NE15')", visualClues: "23J (6R35: 24J), Etachron regulator, Spron 510.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "seiko-6309", title: "Seiko 6309A", stampLocation: "Rotor blade ('SEIKO 6309A')", visualClues: "17J vintage auto-only, 2 side dial screws.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "orient-f6922", title: "Orient F6922 (YN56A)", stampLocation: "Rotor ('ORIENT F6922')", visualClues: "22J, Magic Lever, LH ratchet screw, hacking.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "miyota-8215", title: "Miyota 8215", stampLocation: "Bridge/rotor ('MIYOTA 8215')", visualClues: "21J, single rotor screw, indirect seconds, Parashock.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "miyota-8205", title: "Miyota 8205", stampLocation: "Bridge/rotor ('MIYOTA 8205')", visualClues: "21J day-date sibling of 8215, 5.67 mm tall.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "miyota-8315", title: "Miyota 8315", stampLocation: "Bridge/rotor ('MIYOTA 8315')", visualClues: "21J, 60h reserve, hacking, blued screws.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "miyota-9015", title: "Miyota 9015", stampLocation: "Rotor & bridge ('MIYOTA 9015')", visualClues: "24J, 3.90 mm slim, 3-screw rotor, Geneva stripes.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "miyota-9039", title: "Miyota 9039", stampLocation: "Rotor & bridge ('MIYOTA 9039')", visualClues: "24J no-date twin of 9015, shorter hand stack.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "miyota-9075", title: "Miyota 9075", stampLocation: "Rotor & bridge ('MIYOTA 9075')", visualClues: "24J true/flyer GMT, 4.92 mm, 3-screw rotor.", stemRelease: "Push-detent dimple — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "eta-2824-sw200", title: "ETA 2824-2 / Sellita SW200-1", stampLocation: "Mainplate under balance wheel", visualClues: "25J (ETA) / 26J (SW200-1), twin reversing wheels.", stemRelease: "Push-detent — Pos. 2 (time-setting)."),
+        MakerMarkClue(caliberID: "eta-2836-2", title: "ETA 2836-2 / Sellita SW220-1", stampLocation: "Mainplate under balance wheel", visualClues: "25J/26J day-date, 5.05 mm height.", stemRelease: "Push-detent — Pos. 2 (time-setting)."),
+        MakerMarkClue(caliberID: "eta-2892-a2", title: "ETA 2892-A2 / Sellita SW300-1", stampLocation: "Mainplate under balance wheel", visualClues: "3.60 mm slim, 3-screw rotor hub, 21J/25J.", stemRelease: "Push-detent — Pos. 2 (time-setting)."),
+        MakerMarkClue(caliberID: "eta-2893-2", title: "ETA 2893-2 / Sellita SW330-2", stampLocation: "Mainplate under balance wheel", visualClues: "4.10 mm caller GMT, 21J/25J, 3-screw rotor hub.", stemRelease: "Push-detent — Pos. 2 (time-setting)."),
+        MakerMarkClue(caliberID: "pt5000", title: "HKPT PT5000", stampLocation: "Under balance ('PT5000' / '25 JEWELS')", visualClues: "2824-2 clone, Novodiac-style shock clip.", stemRelease: "Push-detent — Pos. 2 (light pressure!)."),
+        MakerMarkClue(caliberID: "ronda-r150", title: "Ronda R150", stampLocation: "Bridge/rotor ('RONDA R150' / '25 JEWELS')", visualClues: "4.40 mm Swiss auto, Incabloc, proprietary dial feet.", stemRelease: "Push-detent — Pos. 0/I (pushed IN)."),
+        MakerMarkClue(caliberID: "soprod-m100", title: "Soprod M100 (A10)", stampLocation: "Rotor/bridge ('SOPROD M100')", visualClues: "3.60 mm slim, 25J, 3-screw rotor hub, Incabloc.", stemRelease: "Push-detent — Pos. 0/I (pushed IN)."),
+        MakerMarkClue(caliberID: "omega-565", title: "Omega Cal. 565", stampLocation: "Rose-copper bridge ('OMEGA 565')", visualClues: "24J, 19,800 vph, swan-neck regulator, indirect sec.", stemRelease: "Push-detent pin — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "vostok-2416b", title: "Vostok 2416B", stampLocation: "Rotor/bridge ('2416B' / '31 JEWELS')", visualClues: "Bayonet ring caseback, 10 ruby reverser rollers.", stemRelease: "Push-detent — Pos. 3 (time-setting)."),
+        MakerMarkClue(caliberID: "valjoux-7750", title: "Valjoux / ETA 7750", stampLocation: "Under balance cock ('7750') & rotor", visualClues: "7.90 mm thick, stacked steel cam levers, 25J.", stemRelease: "Push-detent — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "sellita-sw500", title: "Sellita SW500 / SW510", stampLocation: "Under balance / rotor ('SW500')", visualClues: "25J (SW510: 27J), 50° lift angle, 56–62h reserve.", stemRelease: "Push-detent — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "eta-2894-2", title: "ETA 2894-2", stampLocation: "Under balance ('2894-2') on 2892 base", visualClues: "37J, 6.10 mm, dial-side #8510 module, 3h small sec.", stemRelease: "Push-detent — Pos. 2 (time-setting)."),
+        MakerMarkClue(caliberID: "seagull-st1901", title: "Seagull ST1901", stampLocation: "Visible 7-pillar column wheel & bridge", visualClues: "21J manual chrono, dual-arm Y-hammer, 21,600 vph.", stemRelease: "Push-detent — Pos. 0 (pushed IN)."),
+        MakerMarkClue(caliberID: "landeron-48", title: "Landeron 48 / 248", stampLocation: "Under balance ('48' / '248')", visualClues: "17J cam chrono, 2h=Start ONLY, 4h=Stop & Reset.", stemRelease: "Screw #5443 — Pos. 0, turn 1–1.5 turns CCW only."),
+        MakerMarkClue(caliberID: "valjoux-72", title: "Valjoux 72", stampLocation: "Under balance ('72' / 'R' stamp)", visualClues: "17J, 9-pillar column wheel, 3 registers + dial 12h.", stemRelease: "Screw #5443 — Pos. 2, turn 1–1.5 turns CCW only."),
     ]
 
     private let cloneFamilies: [CloneFamily] = [
-        CloneFamily(
-            familyTitle: "2824-2 Architecture (Swiss & Clones)",
-            caliberID: "eta-2824-sw200",
-            equivalents: ["ETA 2824-2 (25J)", "Sellita SW200-1 (26J)", "HKPT PT5000 (25J)", "Seagull ST2130 (26J/28J)"],
-            keyDifferences: "Drop-in external dimensions (25.6 × 4.6 mm). SW200-1 adds 1 extra jewel under the ratchet wheel. Chinese clones (PT5000/ST2130) often show slightly rougher bevels, different regulator stamps, and occasionally tighter keyless tolerances — inspect screw threads carefully."
-        ),
-        CloneFamily(
-            familyTitle: "6497-1 Architecture (Manual Pilot / Pocket)",
-            caliberID: "eta-6497-1",
-            equivalents: ["Unitas 6497 (vintage)", "ETA 6497-1 (18,000 vph)", "Seagull ST3600 (clone)", "Hangzhou 9000 series"],
-            keyDifferences: "External dimensions match (36.6 × 4.5 mm). Clones like ST3600 frequently have swan-neck regulators, blued screws, or extra engraving; internal screw pitches and jewel depths may differ slightly from genuine ETA parts."
-        ),
-        CloneFamily(
-            familyTitle: "Seiko 4R3x / TMI NH3x Siblings",
-            caliberID: "tmi-nh35a",
-            equivalents: ["Seiko 4R35 = TMI NH35A (date)", "Seiko 4R36 = TMI NH36A (day-date)", "Seiko 4R34 = TMI NH34A (GMT)", "Seiko 4R38 (open-heart)"],
-            keyDifferences: "Same core architecture built by Seiko Instruments / TMI. Differences are mainly rotor branding, plastic spacer ring color (grey vs black), and minor A/B revision codes. Most internal wheels, bridges, and gaskets interchange directly."
-        ),
-        CloneFamily(
-            familyTitle: "Valjoux 7750 Chronograph Family",
-            caliberID: "valjoux-7750",
-            equivalents: ["Valjoux / ETA 7750 (25J)", "Sellita SW500 (25J)", "La Joux-Perret L100", "Asian / Shanghai 7750 clones (25J/27J)"],
-            keyDifferences: "SW500 is largely interchangeable in casing and layout. Asian 7750 clones vary in cam geometry, polymer vs steel blocking levers, and dial-side date mechanisms — NEVER assume a genuine ETA screw or lever fits a clone without measuring first."
-        ),
-        CloneFamily(
-            familyTitle: "Miyota 8-Series Family",
-            caliberID: "miyota-8215",
-            equivalents: ["Miyota 8215 (date)", "Miyota 8205 (day-date)", "Miyota 821A (open/skeleton)", "Miyota 8315 (60h upgrade)"],
-            keyDifferences: "Same 26 mm diameter footprint. Older 8215s do NOT hack; newer batches (2019+) often include hacking. Verify whether your rotor bridge/balance shows a hacking stop lever before assuming."
-        ),
+        CloneFamily(familyTitle: "2824-2 Architecture (Swiss & Clones)", caliberID: "eta-2824-sw200", equivalents: ["ETA 2824-2 (25J)", "Sellita SW200-1 (26J)", "HKPT PT5000 (25J)", "Seagull ST2130 (26J/28J)"], keyDifferences: "Drop-in 25.6 × 4.6 mm footprint. SW200-1 adds 1 jewel under the ratchet wheel. Clones often have Novodiac-style shocks and tighter hand-winding reversers — check factory lubrication."),
+        CloneFamily(familyTitle: "2892-A2 Slim Family (Swiss & Clones)", caliberID: "eta-2892-a2", equivalents: ["ETA 2892-A2 (21J)", "Sellita SW300-1 (25J)", "ETA 2893-2 GMT", "Soprod M100 (same casing only)"], keyDifferences: "3.60 mm slim 3-screw rotor hub. SW300-1 uses 25J / ~56h reserve. Soprod M100 (Seiko 4L25 lineage) shares casing/hands ONLY — internal parts do NOT interchange."),
+        CloneFamily(familyTitle: "6497-1 / 6498-1 & ST3600", caliberID: "eta-6497-1", equivalents: ["Unitas 6497-1 (18k vph, 9h sec)", "Unitas 6498-1 (6h sec)", "Seagull ST3600 (21.6k vph)"], keyDifferences: "Same 36.6 × 4.5 mm envelope. 6498-1 rotates train/4th wheel to 6 o'clock. ST3600 usually beats at 21,600 vph with softer screw steel & optional swan-neck."),
+        CloneFamily(familyTitle: "Seiko 4R3x / TMI NH3x / 6R15", caliberID: "tmi-nh35a", equivalents: ["Seiko 4R35 = NH35A", "Seiko 4R36 = NH36A", "Seiko 4R34 = NH34A", "Seiko 6R15 / NE15 / 6R35"], keyDifferences: "Same Magic Lever core. 6R15/6R35 upgrades to Spron 510 mainspring (50h/70h) and Etachron regulator. 7S26 (21J) / 7S36 (23J) drop hacking & manual winding."),
+        CloneFamily(familyTitle: "Valjoux 7750 / Sellita SW500", caliberID: "valjoux-7750", equivalents: ["Valjoux / ETA 7750 (25J, 49°)", "Sellita SW500 (25J, 50°)", "SW510 (27J)", "Asian 7750 clones"], keyDifferences: "SW500 matches layout & casing closely with upgraded 56–62h reserve. Asian 7750 clones vary in cam tolerances and blocking lever material — always measure before swapping."),
+        CloneFamily(familyTitle: "Miyota 8-Series Family", caliberID: "miyota-8215", equivalents: ["Miyota 8215 (date)", "Miyota 8205 (day-date)", "Miyota 8315 (60h, hacking)", "Miyota 821A"], keyDifferences: "All share 26.0 × 5.67 mm indirect sweep-seconds layout & CCW pawl winding. 8315 adds 60h mainspring and two-part hacking linkage (`269-408` / `273-201`)."),
+        CloneFamily(familyTitle: "Miyota 9-Series Hi-Beat Family", caliberID: "miyota-9015", equivalents: ["Miyota 9015 (date, 3.9 mm)", "Miyota 9039 (no-date, 3.9 mm)", "Miyota 9075 (flyer GMT, 4.92 mm)"], keyDifferences: "All use 3-screw CW ball-bearing rotor & 28,800 vph direct-drive seconds. 9039 drops phantom date position; 9075 adds jumping local hour wheel."),
+        CloneFamily(familyTitle: "Orient F6922 / Epson YN56A", caliberID: "orient-f6922", equivalents: ["Orient F6922 (day-date)", "Seiko Epson YN56A (OEM)", "Orient F6722 (date)", "Legacy Orient 46943"], keyDifferences: "F6922 & YN56A are identical OEM siblings. Older 46943 drops hacking/hand-wind and uses a dedicated 2 o'clock day pusher."),
     ]
 
     var body: some View {
@@ -178,7 +154,7 @@ struct MovementIdentifierView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("NOTE: Brands occasionally swap movements mid-production. Always verify the actual stamp under the caseback before ordering parts or starting teardown.")
+                        Text("Covers all 35 audited calibers. Brands occasionally swap movements mid-production — always verify the stamp under the caseback before starting teardown.")
                             .font(.caption)
                             .foregroundStyle(BenchTheme.amberWarn)
                             .padding(12)
@@ -263,7 +239,7 @@ struct MovementIdentifierView: View {
             }
             .searchable(text: $searchText, prompt: "Search make, model, stamp, or clone...")
             .benchBackdrop()
-            .navigationTitle("ID My Movement")
+            .navigationTitle("ID My Movement (35)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
