@@ -44,12 +44,65 @@ struct IndividualPart3DView: UIViewRepresentable {
         let n = part.name.lowercased()
 
         if n.contains("screw") {
-            let isBlued = n.contains("balance") || n.contains("pallet") || n.contains("ratchet") || n.contains("crown") || n.contains("train") || n.contains("rotor")
+            let isBlued = n.contains("balance") || n.contains("pallet") || n.contains("ratchet") || n.contains("crown") || n.contains("train") || n.contains("rotor") || n.contains("auto") || n.contains("barrel")
             let mat = isBlued ? HorologyMaterials.bluedSteel : HorologyMaterials.polishedSteel
             let s = HorologyShapes.makeSlottedScrew(radius: 0.48, shaftLen: 1.05, mat: mat)
             s.eulerAngles = SCNVector3(0.35, 0.2, 0.2)
             s.position = SCNVector3(0, 0.35, 0)
             return s
+        }
+        if n.contains("caseback") {
+            let rim = SCNNode(geometry: SCNTube(innerRadius: 0.78, outerRadius: 1.05, height: 0.14))
+            rim.geometry?.materials = [HorologyMaterials.gunmetal]
+            for i in 0..<6 {
+                let a = (Float(i) / 6.0) * Float.pi * 2
+                let notch = SCNNode(geometry: SCNBox(width: 0.12, height: 0.16, length: 0.07, chamferRadius: 0.01))
+                notch.geometry?.materials = [HorologyMaterials.polishedSteel]
+                notch.position = SCNVector3(cos(a) * 0.90, 0, sin(a) * 0.90)
+                notch.eulerAngles = SCNVector3(0, -a, 0)
+                rim.addChildNode(notch)
+            }
+            return rim
+        }
+        if n.contains("spacer") || n.contains("holder ring") {
+            let ring = SCNNode(geometry: SCNTube(innerRadius: 0.86, outerRadius: 1.06, height: 0.46))
+            ring.geometry?.materials = [HorologyMaterials.gunmetal]
+            return ring
+        }
+        if n.contains("crystal") {
+            let c = SCNNode(geometry: SCNCylinder(radius: 1.0, height: 0.06))
+            let mat = SCNMaterial()
+            mat.lightingModel = .physicallyBased
+            mat.diffuse.contents = UIColor(red: 0.78, green: 0.88, blue: 0.98, alpha: 0.32)
+            mat.roughness.contents = 0.04
+            c.geometry?.materials = [mat]
+            return c
+        }
+        if n.contains("dial face") || n.contains("watch dial") {
+            let d = SCNNode(geometry: SCNTube(innerRadius: 0.08, outerRadius: 1.06, height: 0.04))
+            let mat = SCNMaterial()
+            mat.lightingModel = .physicallyBased
+            mat.diffuse.contents = HorologyTextures.watchDialTexture(isChrono: false, isSmallSeconds: false, hasDate: true)
+            mat.metalness.contents = 0.25
+            mat.roughness.contents = 0.42
+            d.geometry?.materials = [mat]
+            return d
+        }
+        if n.contains("hands") {
+            let g = SCNNode()
+            let hr = SCNNode(geometry: SCNBox(width: 0.12, height: 0.03, length: 0.78, chamferRadius: 0.01)); hr.geometry?.materials = [HorologyMaterials.goldWheel]; hr.position = SCNVector3(0, 0.03, -0.28)
+            let mn = SCNNode(geometry: SCNBox(width: 0.08, height: 0.026, length: 1.18, chamferRadius: 0.01)); mn.geometry?.materials = [HorologyMaterials.polishedSteel]; mn.position = SCNVector3(0.24, 0.06, 0.14); mn.eulerAngles = SCNVector3(0, 0.8, 0)
+            let sc = SCNNode(geometry: SCNBox(width: 0.04, height: 0.02, length: 1.28, chamferRadius: 0.006)); sc.geometry?.materials = [HorologyMaterials.ruby]; sc.position = SCNVector3(-0.20, 0.09, -0.10); sc.eulerAngles = SCNVector3(0, -0.9, 0)
+            g.addChildNode(hr); g.addChildNode(mn); g.addChildNode(sc)
+            return g
+        }
+        if n.contains("gasket") {
+            let o = SCNNode(geometry: SCNTorus(ringRadius: 0.94, pipeRadius: 0.045))
+            o.geometry?.materials = [HorologyMaterials.gunmetal]
+            return o
+        }
+        if n.contains("c-clip") || n.contains("clip") {
+            return CaliberPrimitives.makeCClip(radius: 0.72, thickness: 0.06, mat: HorologyMaterials.polishedSteel)
         }
         if n.contains("rotor") && !n.contains("bridge") {
             let r = HorologyShapes.makeRealisticRotor(

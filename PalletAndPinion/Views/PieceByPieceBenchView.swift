@@ -66,7 +66,6 @@ struct PieceByPiece3DView: UIViewRepresentable {
         var baseY: [MovementPieceID: Float] = [:]
         var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
         private var lastRemovedSet: Set<MovementPieceID> = []
-        private var lastFocusedPiece: MovementPieceID?
         private var beaconNode: SCNNode?
 
         init(_ parent: PieceByPiece3DView) {
@@ -87,12 +86,12 @@ struct PieceByPiece3DView: UIViewRepresentable {
             for (id, node) in pieceNodes {
                 let by = baseY[id] ?? 0
                 if hovering == id {
-                    // HOLD IN 3D SPACE right between the watch & basket so user can orbit/zoom/inspect as long as they want!
+                    // HOLD STEADILY in 3D space right above its seat (zero zooming off screen!) until next piece is removed or dropped!
                     node.removeAction(forKey: "pulse")
                     let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing || id == .frontCrystal)
-                    let hoverY = by + (isDialSide ? -1.45 : 1.55)
+                    let hoverY = by + (isDialSide ? -0.95 : 1.05)
                     SCNTransaction.begin()
-                    SCNTransaction.animationDuration = 0.55
+                    SCNTransaction.animationDuration = 0.45
                     SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
                     node.position.y = hoverY
                     node.opacity = 1.0
@@ -161,24 +160,10 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 beaconNode = halo
             }
 
-            // Auto-orbit camera to best view angle when step changes
-            if animated, let focus = highlight, focus != lastFocusedPiece, let cam = scnView?.pointOfView {
-                lastFocusedPiece = focus
-                let targetPos: SCNVector3 = {
-                    if focus == .handsStack || focus == .watchDial || focus == .dateRing || focus == .settingLeverScrew {
-                        return SCNVector3(0, -4.4, 5.4)
-                    }
-                    if focus == .windingStem {
-                        return SCNVector3(5.6, 1.4, 2.2)
-                    }
-                    return SCNVector3(0, 4.3, 6.2)
-                }()
-                SCNTransaction.begin()
-                SCNTransaction.animationDuration = 0.60
-                SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-                cam.position = targetPos
+            // Calm, steady overhead watchmaker bench view — ZERO jarring camera jumps when removing pieces!
+            if !animated, let cam = scnView?.pointOfView {
+                cam.position = SCNVector3(0, 5.4, 1.45)
                 cam.look(at: SCNVector3(0, 0.15, 0))
-                SCNTransaction.commit()
             }
         }
 
@@ -241,10 +226,11 @@ struct PieceByPieceBenchView: View {
     private var nextTeardownPiece: MovementPieceID? {
         activePieces.first { piece in
             !removed.contains(piece) &&
+            piece != hoveringPiece &&
             piece != .mainplate &&
             piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
                 .filter { activePieces.contains($0) }
-                .allSatisfy { removed.contains($0) }
+                .allSatisfy { removed.contains($0) || $0 == hoveringPiece }
         }
     }
 
@@ -587,11 +573,15 @@ struct PieceByPieceBenchView: View {
             return
         }
         HapticsManager.shared.doubleClick()
-        // HOLD piece hovering in 3D space between movement & basket until user taps "Drop into Basket"!
+        // Drop any previously hovering piece cleanly into its basket before lifting the next one!
+        if let prev = hoveringPiece, prev != piece {
+            removed.insert(prev)
+        }
+        // HOLD the newly removed piece steadily in space until user removes next piece OR taps Drop into Basket!
         hoveringPiece = piece
         lastActionPiece = piece
         messageColor = BenchTheme.brassBright
-        message = "Holding \(piece.displayName) in space! Orbit & inspect it, then tap Drop into Basket when ready."
+        message = "Holding \(piece.displayName) above its seat! Inspect freely—tap Drop into Basket or remove the next piece."
     }
 
     private func attemptInstall(_ piece: MovementPieceID) {
@@ -697,17 +687,15 @@ struct InspectMovementPieceSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     private var proxyPart: PartItem {
-        if let exact = caliber.parts.first(where: { $0.name.localizedCaseInsensitiveContains(piece.displayName.components(separatedBy: " ").first ?? "") }) {
-            return exact
-        }
-        return PartItem(
+        // EXACT name match — never fuzzy-match first word (which turned "Auto Bridge Screw" into "Auto Bridge"!)
+        PartItem(
             id: piece.rawValue,
             name: piece.displayName,
             subAssembly: MovementScene3DView.subAssembly(for: piece),
             quantity: 1,
             referenceCode: caliber.name,
             dimensions: piece.toolSpec,
-            imageName: "PartScrew",
+            imageName: piece.isScrew ? "PartScrew" : "PartWheelPinion",
             cleaningRule: piece.basket == .handCleanOnly ? .handCleanOnly : (piece.basket == .wheelsPinions ? .fineMeshBasket : .ultrasonicSafe),
             oilType: piece.oilCue,
             benchTip: piece.torqueCue
