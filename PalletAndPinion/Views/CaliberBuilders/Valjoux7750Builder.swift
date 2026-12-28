@@ -13,21 +13,28 @@ enum CaliberPrimitives {
     }
 
     static func addRecessedPocket(to plate: SCNNode, x: Float, z: Float, radius: CGFloat, surfaceY: Float, isBottom: Bool = false) {
-        // Subtle CNC-milled satin recess (flush chamfer — zero awkward floating black pancakes!)
-        let depth: CGFloat = 0.008
-        let floor = SCNNode(geometry: SCNCylinder(radius: radius, height: depth))
+        // Real 3D stepped CNC-milled recess: outer beveled wall + deeper satin inner floor + crisp lip!
+        let wallH: CGFloat = 0.022
+        let floor = SCNNode(geometry: SCNCylinder(radius: radius * 0.96, height: 0.010))
         let recessMat = SCNMaterial()
         recessMat.lightingModel = .physicallyBased
-        recessMat.diffuse.contents = UIColor(red: 0.24, green: 0.26, blue: 0.30, alpha: 1)
-        recessMat.metalness.contents = 0.78
-        recessMat.roughness.contents = 0.42
+        recessMat.diffuse.contents = UIColor(red: 0.22, green: 0.24, blue: 0.29, alpha: 1)
+        recessMat.metalness.contents = 0.80
+        recessMat.roughness.contents = 0.44
         floor.geometry?.materials = [recessMat]
-        floor.position = SCNVector3(x, isBottom ? surfaceY + 0.001 : surfaceY - 0.001, z)
+        floor.position = SCNVector3(x, isBottom ? surfaceY + 0.008 : surfaceY - 0.008, z)
         plate.addChildNode(floor)
-        let lip = SCNNode(geometry: SCNTorus(ringRadius: radius, pipeRadius: 0.0055))
-        lip.geometry?.materials = [HorologyMaterials.polishedSteel]
-        lip.position = SCNVector3(x, isBottom ? surfaceY - 0.003 : surfaceY + 0.003, z)
-        plate.addChildNode(lip)
+
+        // Vertical carved inner wall ring giving unmistakable 3D pocket depth!
+        let wall = SCNNode(geometry: SCNTube(innerRadius: radius * 0.94, outerRadius: radius, height: wallH))
+        wall.geometry?.materials = [HorologyMaterials.gunmetal]
+        wall.position = SCNVector3(x, isBottom ? surfaceY + 0.002 : surfaceY - 0.002, z)
+        plate.addChildNode(wall)
+
+        let chamfer = SCNNode(geometry: SCNTorus(ringRadius: radius, pipeRadius: 0.006))
+        chamfer.geometry?.materials = [HorologyMaterials.polishedSteel]
+        chamfer.position = SCNVector3(x, isBottom ? surfaceY - 0.004 : surfaceY + 0.004, z)
+        plate.addChildNode(chamfer)
     }
 
     static func makeCClip(radius: CGFloat, thickness: CGFloat = 0.028, mat: SCNMaterial = HorologyMaterials.polishedSteel) -> SCNNode {

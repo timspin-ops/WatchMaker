@@ -130,6 +130,27 @@ enum CaliberSceneRouter {
         orderedPieces.append(.watchDial)
         tag(dialNode, .watchDial)
 
+        // Optional Front Sapphire Crystal (domed/flat clear glass protecting the dial & hands!)
+        let crystalNode = SCNNode()
+        let crystalDisc = SCNNode(geometry: SCNCylinder(radius: caseR - 0.04, height: 0.032))
+        let crystalMat = SCNMaterial()
+        crystalMat.lightingModel = .physicallyBased
+        crystalMat.diffuse.contents = UIColor(red: 0.80, green: 0.88, blue: 0.98, alpha: 0.14)
+        crystalMat.metalness.contents = 0.06
+        crystalMat.roughness.contents = 0.03
+        crystalDisc.geometry?.materials = [crystalMat]
+        crystalNode.addChildNode(crystalDisc)
+        let crystalBezel = SCNNode(geometry: SCNTorus(ringRadius: caseR - 0.03, pipeRadius: 0.025))
+        crystalBezel.geometry?.materials = [HorologyMaterials.polishedSteel]
+        crystalNode.addChildNode(crystalBezel)
+        let crystalY: Float = dialY - 0.24
+        crystalNode.position.y = crystalY
+        base.scene.rootNode.addChildNode(crystalNode)
+        pieceNodes[.frontCrystal] = crystalNode
+        baseY[.frontCrystal] = crystalY
+        orderedPieces.append(.frontCrystal)
+        tag(crystalNode, .frontCrystal)
+
         return WatchmakerSceneBuilder.BuiltWatch(
             scene: base.scene,
             pieceNodes: pieceNodes,

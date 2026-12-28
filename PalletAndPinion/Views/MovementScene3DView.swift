@@ -53,7 +53,7 @@ struct MovementScene3DView: UIViewRepresentable {
 
     static func subAssembly(for piece: MovementPieceID) -> SubAssemblyID {
         switch piece {
-        case .caseBackPlate, .movementHolderRing: return .mainplate
+        case .caseBackPlate, .movementHolderRing, .frontCrystal: return .mainplate
         case .rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge: return .rotor
         case .balanceCockScrew, .balanceComplete: return .balance
         case .palletBridgeScrew1, .palletBridgeScrew2, .palletBridge, .palletFork: return .pallet
@@ -106,6 +106,7 @@ struct MovementScene3DView: UIViewRepresentable {
                 .settingLeverScrew: -1.05, .windingStem: -0.95,
                 .dateRing: -1.25,
                 .watchDial: -1.55,
+                .frontCrystal: -2.25,
                 .handsStack: -1.95
             ]
 

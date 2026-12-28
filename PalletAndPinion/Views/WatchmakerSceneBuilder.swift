@@ -4,28 +4,36 @@ import SceneKit
 // MARK: - Piece-by-Piece Dependency Graph Node IDs (Screw-by-Screw & Part-by-Part!)
 
 enum MovementPieceID: String, CaseIterable, Identifiable {
-    // Case & Enclosure (backplate + case ring so NOTHING ever looks like it's hanging in space!)
+    // 1. CASEBACK, STEM RELEASE & UNCASING (Real Watchmaker Order!)
     case caseBackPlate = "caseBackPlate"
+    case settingLeverScrew = "settingLeverScrew"
+    case windingStem = "windingStem"
     case movementHolderRing = "movementHolderRing"
+    case frontCrystal = "frontCrystal" // Optional crystal removal!
 
-    // Winding & Auto
+    // 2. DIAL SIDE FIRST (Hands → Dial → Date Ring come off BEFORE stripping the movement!)
+    case handsStack = "handsStack"
+    case watchDial = "watchDial"
+    case dateRing = "dateRing"
+
+    // 3. AUTOMATIC MODULE
     case rotorScrew = "rotorScrew"
     case rotor = "rotor"
     case autoBridgeScrew1 = "autoBridgeScrew1"
     case autoBridgeScrew2 = "autoBridgeScrew2"
     case autoBridge = "autoBridge"
 
-    // Balance & Shock
+    // 4. BALANCE & SHOCK
     case balanceCockScrew = "balanceCockScrew"
     case balanceComplete = "balanceComplete"
 
-    // Escapement
+    // 5. ESCAPEMENT
     case palletBridgeScrew1 = "palletBridgeScrew1"
     case palletBridgeScrew2 = "palletBridgeScrew2"
     case palletBridge = "palletBridge"
     case palletFork = "palletFork"
 
-    // Gear Train & Barrel
+    // 6. GEAR TRAIN
     case trainBridgeScrew1 = "trainBridgeScrew1"
     case trainBridgeScrew2 = "trainBridgeScrew2"
     case trainBridgeScrew3 = "trainBridgeScrew3"
@@ -35,7 +43,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     case thirdWheel = "thirdWheel"
     case centerWheel = "centerWheel"
 
-    // Winding Wheels & Barrel
+    // 7. WINDING WHEELS & BARREL
     case ratchetScrew = "ratchetScrew"
     case ratchetWheel = "ratchetWheel"
     case crownScrew = "crownScrew"
@@ -47,14 +55,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     case barrelBridge = "barrelBridge"
     case mainspringBarrel = "mainspringBarrel"
 
-    // Dial Side & Hands
-    case handsStack = "handsStack"
-    case watchDial = "watchDial"
-    case dateRing = "dateRing"
-    case settingLeverScrew = "settingLeverScrew"
-    case windingStem = "windingStem"
-
-    // Chassis
+    // 8. CHASSIS
     case mainplate = "mainplate"
 
     var id: String { rawValue }
@@ -63,6 +64,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         switch self {
         case .caseBackPlate: return "Screw-Down Caseback Plate"
         case .movementHolderRing: return "Case Spacer / Movement Ring"
+        case .frontCrystal: return "Front Sapphire Crystal (Optional)"
         case .rotorScrew: return "Rotor Retaining Screw"
         case .rotor: return "Automatic Crescent Rotor"
         case .autoBridgeScrew1: return "Auto Bridge Screw #1"
@@ -113,6 +115,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
             return .wheelsPinions
         case .rotor:
             return .caseRotor
+        case .frontCrystal:
+            return .caseRotor
         default:
             return .platesBridges
         }
@@ -122,6 +126,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         switch self {
         case .caseBackPlate: return "Caseback opener / rubber ball (CCW to unscrew)"
         case .movementHolderRing: return "Brass tweezers — lifts straight up around stem slot"
+        case .frontCrystal: return "Crystal press (optional — leave fitted unless scratched)"
         case .rotorScrew: return "1.60 mm flat blade (dressed) · M1.20 × 2.10 mm"
         case .autoBridgeScrew1, .autoBridgeScrew2: return "1.20 mm flat blade · M0.90 × 1.85 mm"
         case .balanceCockScrew: return "1.00 mm flat blade · M0.80 × 1.60 mm"
@@ -171,17 +176,26 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Physical blocking pieces that MUST be removed BEFORE this piece can be lifted!
+    /// Physical blocking pieces — TRUE watchmaker order:
+    /// Caseback -> Release Stem/Crown FIRST -> Uncase -> Hands/Dial/Date -> Rotor -> Balance -> Pallet -> Train -> Barrel -> Mainplate!
     func blockers(hasRotor: Bool, hasCalendar: Bool) -> [MovementPieceID] {
         switch self {
         case .caseBackPlate: return []
-        case .movementHolderRing: return [.caseBackPlate]
-        case .rotorScrew: return [.caseBackPlate]
+        case .settingLeverScrew: return [.caseBackPlate]
+        case .windingStem: return [.settingLeverScrew]
+        case .movementHolderRing: return [.windingStem]
+        case .frontCrystal: return [.movementHolderRing]
+
+        case .handsStack: return [.movementHolderRing]
+        case .watchDial: return [.handsStack]
+        case .dateRing: return hasCalendar ? [.watchDial] : []
+
+        case .rotorScrew: return hasCalendar ? [.dateRing] : [.watchDial]
         case .rotor: return [.rotorScrew]
         case .autoBridgeScrew1, .autoBridgeScrew2: return hasRotor ? [.rotor] : []
         case .autoBridge: return [.autoBridgeScrew1, .autoBridgeScrew2]
 
-        case .balanceCockScrew: return hasRotor ? [.autoBridge] : []
+        case .balanceCockScrew: return hasRotor ? [.autoBridge] : (hasCalendar ? [.dateRing] : [.watchDial])
         case .balanceComplete: return [.balanceCockScrew]
 
         case .palletBridgeScrew1, .palletBridgeScrew2: return [.balanceComplete]
@@ -202,12 +216,6 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .barrelBridgeScrew1, .barrelBridgeScrew2: return [.ratchetWheel, .crownWheel, .clickPawl]
         case .barrelBridge: return [.barrelBridgeScrew1, .barrelBridgeScrew2]
         case .mainspringBarrel: return [.barrelBridge]
-
-        case .handsStack: return []
-        case .watchDial: return [.handsStack]
-        case .dateRing: return hasCalendar ? [.watchDial] : []
-        case .settingLeverScrew: return []
-        case .windingStem: return [.settingLeverScrew]
 
         case .mainplate: return [.mainspringBarrel, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel]
         }
