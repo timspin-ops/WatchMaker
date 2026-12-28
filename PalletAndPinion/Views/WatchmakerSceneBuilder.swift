@@ -76,6 +76,27 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    func isPushDetent(for caliber: Caliber) -> Bool {
+        self == .settingLeverScrew && (caliber.id.hasPrefix("tmi-") || caliber.id.hasPrefix("seiko-") || caliber.id.hasPrefix("miyota-"))
+    }
+
+    /// Per-caliber stem release label & tool cue (push-detent button vs. threaded setting lever screw!)
+    func displayName(for caliber: Caliber) -> String {
+        if self == .settingLeverScrew {
+            return isPushDetent(for: caliber) ? "Stem Release Push-Detent Button" : "Setting Lever Screw"
+        }
+        return displayName
+    }
+
+    func toolSpec(for caliber: Caliber) -> String {
+        if self == .settingLeverScrew {
+            return isPushDetent(for: caliber)
+                ? "Pegwood / #3 tweezers — press recessed push-dimple gently in winding position (do NOT unscrew!)"
+                : "1.00 mm flat blade · Loosen setting lever screw 1–1.5 turns CCW ONLY (never remove fully!)"
+        }
+        return toolSpec
+    }
+
     var displayName: String {
         switch self {
         case .caseBackPlate: return "Screw-Down Caseback Plate"
@@ -231,15 +252,15 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     /// Physical blocking pieces — TRUE 100% watchmaker order:
     /// Caseback -> Gasket -> Stem -> Pushers -> Uncase -> Hands -> Dial Foot Screws -> Dial -> Washer -> Cannon/Minute -> Date Cover -> Date -> Day Clip -> Yoke -> Auto/Chrono -> Shock Lyre -> Endstone -> Balance -> Pallet -> Train -> Winding/Click Spring -> Barrel -> Mainspring -> Mainplate!
-    func blockers(hasRotor: Bool, hasCalendar: Bool) -> [MovementPieceID] {
+    func blockers(hasRotor: Bool, hasCalendar: Bool, hasDayWheel: Bool = false, hasChronograph: Bool = false) -> [MovementPieceID] {
         switch self {
         case .caseBackPlate: return []
         case .casebackGasket: return [.caseBackPlate]
         case .settingLeverScrew: return [.casebackGasket]
         case .windingStem: return [.settingLeverScrew]
-        case .chronoPushers: return [.windingStem]
-        case .pusherSpringsAndClips: return [.chronoPushers]
-        case .movementHolderRing: return [.windingStem]
+        case .chronoPushers: return hasChronograph ? [.windingStem] : []
+        case .pusherSpringsAndClips: return hasChronograph ? [.chronoPushers] : []
+        case .movementHolderRing: return hasChronograph ? [.windingStem, .chronoPushers] : [.windingStem]
         case .frontCrystal: return [.movementHolderRing]
 
         case .handsStack: return [.movementHolderRing]
@@ -248,24 +269,30 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .dialWasher: return [.watchDial]
         case .cannonPinionAndMinute: return [.dialWasher]
         case .dateCoverScrews: return hasCalendar ? [.cannonPinionAndMinute] : []
-        case .dateCoverPlate: return [.dateCoverScrews]
+        case .dateCoverPlate: return hasCalendar ? [.dateCoverScrews] : []
         case .dateRing: return hasCalendar ? [.dateCoverPlate] : []
-        case .dayWheelCClip: return hasCalendar ? [.dateRing] : []
+        case .dayWheelCClip: return hasDayWheel ? [.dateRing] : []
         case .yokeAndYokeSpring: return [.cannonPinionAndMinute]
 
         case .rotorScrew: return hasCalendar ? [.dateRing] : [.cannonPinionAndMinute]
-        case .rotor: return [.rotorScrew]
-        case .chronoShoulderScrews: return hasRotor ? [.rotor] : []
-        case .chronoBrakeAndJumper: return [.chronoShoulderScrews]
-        case .autoBridgeScrew1, .autoBridgeScrew2: return hasRotor ? [.rotor] : []
-        case .autoBridge: return [.autoBridgeScrew1, .autoBridgeScrew2]
+        case .rotor: return hasRotor ? [.rotorScrew] : []
+        case .chronoShoulderScrews: return hasChronograph ? (hasRotor ? [.rotor] : []) : []
+        case .chronoBrakeAndJumper: return hasChronograph ? [.chronoShoulderScrews] : []
+        case .autoBridgeScrew1, .autoBridgeScrew2:
+            if hasChronograph { return [.chronoBrakeAndJumper] }
+            return hasRotor ? [.rotor] : []
+        case .autoBridge: return hasRotor ? [.autoBridgeScrew1, .autoBridgeScrew2] : []
 
-        case .shockLyreSpring: return hasRotor ? [.autoBridge] : (hasCalendar ? [.dateRing] : [.cannonPinionAndMinute])
-        case .capJewelEndstone: return [.shockLyreSpring]
-        case .balanceCockScrew: return [.capJewelEndstone]
+        case .balanceCockScrew:
+            if hasRotor { return [.autoBridge] }
+            if hasChronograph { return [.chronoBrakeAndJumper] }
+            return hasCalendar ? [.dateRing] : [.cannonPinionAndMinute]
         case .balanceComplete: return [.balanceCockScrew]
+        // REAL WATCHMAKING ORDER: Remove Balance Complete FIRST, THEN unlatch Incabloc/Diashock lyre spring & lift flat endstone!
+        case .shockLyreSpring: return [.balanceComplete]
+        case .capJewelEndstone: return [.shockLyreSpring]
 
-        case .palletBridgeScrew1, .palletBridgeScrew2: return [.balanceComplete]
+        case .palletBridgeScrew1, .palletBridgeScrew2: return [.capJewelEndstone]
         case .palletBridge: return [.palletBridgeScrew1, .palletBridgeScrew2]
         case .palletFork: return [.palletBridge]
 

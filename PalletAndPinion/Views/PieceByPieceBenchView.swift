@@ -68,6 +68,12 @@ struct PieceByPiece3DView: UIViewRepresentable {
         private var lastRemovedSet: Set<MovementPieceID> = []
         private var beaconNode: SCNNode?
 
+        private static let dialSidePieces: Set<MovementPieceID> = [
+            .handsStack, .dialFootScrews, .watchDial, .dialWasher,
+            .cannonPinionAndMinute, .dateCoverScrews, .dateCoverPlate,
+            .dateRing, .dayWheelCClip, .yokeAndYokeSpring, .frontCrystal
+        ]
+
         init(_ parent: PieceByPiece3DView) {
             self.parent = parent
             self.currentCaliberID = parent.caliber.id
@@ -88,7 +94,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 if hovering == id {
                     // HOLD STEADILY in 3D space right above its seat (zero zooming off screen!) until next piece is removed or dropped!
                     node.removeAction(forKey: "pulse")
-                    let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing || id == .frontCrystal)
+                    let isDialSide = Self.dialSidePieces.contains(id)
                     let hoverY = by + (isDialSide ? -0.95 : 1.05)
                     SCNTransaction.begin()
                     SCNTransaction.animationDuration = 0.45
@@ -99,9 +105,10 @@ struct PieceByPiece3DView: UIViewRepresentable {
                     continue
                 }
                 if removed.contains(id) {
+                    let isDialSide = Self.dialSidePieces.contains(id)
+                    let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
                     if animated && newlyRemoved.contains(id) {
                         node.removeAction(forKey: "pulse")
-                        let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing)
                         let liftDelta: CGFloat = isDialSide ? -2.2 : 2.5
                         let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.65)
                         lift.timingMode = .easeInEaseOut
@@ -111,7 +118,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
                             let pullOut = SCNAction.moveBy(x: 2.8, y: 0, z: 0, duration: 0.65)
                             pullOut.timingMode = .easeInEaseOut
                             node.runAction(.sequence([pullOut, fade]))
-                        } else if id.isScrew || id == .caseBackPlate {
+                        } else if isThreadedScrew || id == .caseBackPlate {
                             let unscrew = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 0.55)
                             unscrew.timingMode = .easeInEaseOut
                             node.runAction(.sequence([.group([unscrew, lift]), fade]))
@@ -119,20 +126,21 @@ struct PieceByPiece3DView: UIViewRepresentable {
                             node.runAction(.sequence([lift, fade]))
                         }
                     } else if !animated {
-                        node.position.y = by + (id == .handsStack || id == .watchDial || id == .dateRing ? -2.2 : 2.5)
+                        node.position.y = by + (isDialSide ? -2.2 : 2.5)
                         node.opacity = 0.0
                     }
                 } else {
                     node.removeAction(forKey: "pulse")
                     if animated && newlyAdded.contains(id) {
-                        // Animate piece dropping back in (CW tighten for screws/caseback!)
-                        let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing)
+                        // Animate piece dropping back in (CW tighten for threaded screws/caseback!)
+                        let isDialSide = Self.dialSidePieces.contains(id)
+                        let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
                         node.position.y = by + (isDialSide ? -1.8 : 2.0)
                         node.opacity = 0.0
                         let drop = SCNAction.move(to: SCNVector3(node.position.x, by, node.position.z), duration: 0.62)
                         drop.timingMode = .easeInEaseOut
                         let fadeIn = SCNAction.fadeIn(duration: 0.25)
-                        if id.isScrew || id == .caseBackPlate {
+                        if isThreadedScrew || id == .caseBackPlate {
                             let tighten = SCNAction.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 0.58)
                             node.runAction(.group([drop, fadeIn, tighten]))
                         } else {
@@ -234,7 +242,12 @@ struct PieceByPieceBenchView: View {
         activePieces.first { piece in
             !removed.contains(piece) &&
             piece != .mainplate &&
-            piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
+            piece.blockers(
+                hasRotor: caliber.layer3D.hasRotor,
+                hasCalendar: caliber.layer3D.hasCalendar,
+                hasDayWheel: caliber.layer3D.hasDayWheel,
+                hasChronograph: caliber.layer3D.hasChronograph
+            )
                 .filter { activePieces.contains($0) }
                 .allSatisfy { removed.contains($0) }
         }
@@ -319,9 +332,9 @@ struct PieceByPieceBenchView: View {
                                 hintLevel = min(hintLevel + 1, 2)
                                 if let nxt = nextRebuildPiece {
                                     if hintLevel == 1 {
-                                        message = "HINT 1: Pick up \(nxt.displayName) from the \(nxt.basket.rawValue) basket."
+                                        message = "HINT 1: Pick up \(nxt.displayName(for: caliber)) from the \(nxt.basket.rawValue) basket."
                                     } else {
-                                        message = "HINT 2: Look at the pulsing gold ring on the 3D watch — place \(nxt.displayName) right there!"
+                                        message = "HINT 2: Look at the pulsing gold ring on the 3D watch — place \(nxt.displayName(for: caliber)) right there!"
                                     }
                                     messageColor = BenchTheme.brassBright
                                 }
@@ -337,7 +350,7 @@ struct PieceByPieceBenchView: View {
                             Button {
                                 if mode == .teardown { attemptRemove(target) } else { attemptInstall(target) }
                             } label: {
-                                Label(mode == .teardown ? "Remove Next: \(target.displayName)" : "Install Next: \(target.displayName)", systemImage: mode == .teardown ? "arrow.up.circle.fill" : "arrow.down.circle.fill")
+                                Label(mode == .teardown ? "Remove Next: \(target.displayName(for: caliber))" : "Install Next: \(target.displayName(for: caliber))", systemImage: mode == .teardown ? "arrow.up.circle.fill" : "arrow.down.circle.fill")
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(BenchTheme.obsidian)
                                     .lineLimit(1)
@@ -371,7 +384,7 @@ struct PieceByPieceBenchView: View {
                                                 IndividualPart3DView(part: proxyPart(for: item), interactive: false)
                                                     .frame(width: 72, height: 64)
                                                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                                Text(item.displayName)
+                                                Text(item.displayName(for: caliber))
                                                     .font(.system(size: 9.5, weight: .semibold))
                                                     .foregroundStyle(BenchTheme.pearl)
                                                     .lineLimit(2)
@@ -403,7 +416,10 @@ struct PieceByPieceBenchView: View {
 
                         if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
                             Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
-                            Text("TOOL: \(piece.toolSpec)")
+                            Text("PART: \(piece.displayName(for: caliber))")
+                                .font(BenchTheme.monoSpec(10.5, weight: .bold))
+                                .foregroundStyle(BenchTheme.pearl)
+                            Text("TOOL: \(piece.toolSpec(for: caliber))")
                                 .font(BenchTheme.monoSpec(10.5, weight: .semibold))
                                 .foregroundStyle(BenchTheme.brass)
                             Text("TORQUE: \(piece.torqueCue)")
@@ -463,10 +479,10 @@ struct PieceByPieceBenchView: View {
                                             }
                                         } label: {
                                             VStack(alignment: .leading, spacing: 2) {
-                                                Text(item.displayName)
+                                                Text(item.displayName(for: caliber))
                                                     .font(.subheadline.weight(.semibold))
                                                     .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
-                                                Text(item.toolSpec)
+                                                Text(item.toolSpec(for: caliber))
                                                     .font(.caption2)
                                                     .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.8) : BenchTheme.pewter)
                                                     .lineLimit(1)
@@ -560,13 +576,18 @@ struct PieceByPieceBenchView: View {
     }
 
     private func attemptRemove(_ piece: MovementPieceID) {
-        let blockers = piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
+        let blockers = piece.blockers(
+            hasRotor: caliber.layer3D.hasRotor,
+            hasCalendar: caliber.layer3D.hasCalendar,
+            hasDayWheel: caliber.layer3D.hasDayWheel,
+            hasChronograph: caliber.layer3D.hasChronograph
+        )
             .filter { activePieces.contains($0) && !removed.contains($0) }
         if let first = blockers.first {
             HapticsManager.shared.warning()
             blockedFlash = piece
             messageColor = BenchTheme.ruby
-            message = "Cannot lift \(piece.displayName) yet! Remove \(first.displayName) (\(first.toolSpec)) first."
+            message = "Cannot lift \(piece.displayName(for: caliber)) yet! Remove \(first.displayName(for: caliber)) (\(first.toolSpec(for: caliber))) first."
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { if blockedFlash == piece { blockedFlash = nil } }
             return
         }
@@ -577,7 +598,7 @@ struct PieceByPieceBenchView: View {
         lastActionPiece = piece
         selectedBasketTab = piece.basket
         messageColor = BenchTheme.emerald
-        message = "Removed \(piece.displayName) → tap it in the carousel below anytime for full-screen 3D!"
+        message = "Removed \(piece.displayName(for: caliber)) → tap it in the carousel below anytime for full-screen 3D!"
     }
 
     private func attemptInstall(_ piece: MovementPieceID) {
@@ -587,8 +608,8 @@ struct PieceByPieceBenchView: View {
             mistakes += 1
             messageColor = BenchTheme.ruby
             message = mode == .challenge
-                ? "Not quite! \(piece.displayName) cannot go in yet. Try another piece or tap Hint!"
-                : "Install \(expected.displayName) before \(piece.displayName)."
+                ? "Not quite! \(piece.displayName(for: caliber)) cannot go in yet. Try another piece or tap Hint!"
+                : "Install \(expected.displayName(for: caliber)) before \(piece.displayName(for: caliber))."
             return
         }
         HapticsManager.shared.doubleClick()
@@ -599,7 +620,7 @@ struct PieceByPieceBenchView: View {
         if nextRebuildPiece == nil {
             message = "Complete! \(caliber.name) fully rebuilt with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"
         } else {
-            message = "Installed \(piece.displayName)! Torque: \(piece.torqueCue)"
+            message = "Installed \(piece.displayName(for: caliber))! Torque: \(piece.torqueCue)"
         }
     }
 
@@ -621,12 +642,12 @@ struct PieceByPieceBenchView: View {
                         if mode == .teardown {
                             HapticsManager.shared.detent(intensity: 0.35)
                             removed.remove(item)
-                            message = "Re-installed \(item.displayName)."
+                            message = "Re-installed \(item.displayName(for: caliber))."
                         } else {
                             attemptInstall(item)
                         }
                     } label: {
-                        Text(item.displayName)
+                        Text(item.displayName(for: caliber))
                             .font(.system(size: 8.8, weight: isHinted ? .bold : .medium))
                             .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
                             .lineLimit(2)
@@ -649,11 +670,11 @@ struct PieceByPieceBenchView: View {
     private func proxyPart(for piece: MovementPieceID) -> PartItem {
         PartItem(
             id: piece.rawValue,
-            name: piece.displayName,
+            name: piece.displayName(for: caliber),
             subAssembly: MovementScene3DView.subAssembly(for: piece),
             quantity: 1,
             referenceCode: caliber.name,
-            dimensions: piece.toolSpec,
+            dimensions: piece.toolSpec(for: caliber),
             imageName: "PartScrew",
             cleaningRule: piece.basket == .handCleanOnly ? .handCleanOnly : (piece.basket == .wheelsPinions ? .fineMeshBasket : .ultrasonicSafe),
             oilType: piece.oilCue,
@@ -686,12 +707,12 @@ struct InspectMovementPieceSheet: View {
         // EXACT name match — never fuzzy-match first word (which turned "Auto Bridge Screw" into "Auto Bridge"!)
         PartItem(
             id: piece.rawValue,
-            name: piece.displayName,
+            name: piece.displayName(for: caliber),
             subAssembly: MovementScene3DView.subAssembly(for: piece),
             quantity: 1,
             referenceCode: caliber.name,
-            dimensions: piece.toolSpec,
-            imageName: piece.isScrew ? "PartScrew" : "PartWheelPinion",
+            dimensions: piece.toolSpec(for: caliber),
+            imageName: piece.isScrew && !piece.isPushDetent(for: caliber) ? "PartScrew" : "PartWheelPinion",
             cleaningRule: piece.basket == .handCleanOnly ? .handCleanOnly : (piece.basket == .wheelsPinions ? .fineMeshBasket : .ultrasonicSafe),
             oilType: piece.oilCue,
             benchTip: piece.torqueCue
@@ -725,7 +746,7 @@ struct InspectMovementPieceSheet: View {
                         Text(piece.basket.rawValue.uppercased())
                             .font(BenchTheme.monoSpec(10.5, weight: .bold))
                             .foregroundStyle(piece.basket.color)
-                        Text(piece.displayName)
+                        Text(piece.displayName(for: caliber))
                             .font(BenchTheme.displayTitle(26))
                             .foregroundStyle(BenchTheme.pearl)
                     }
@@ -734,7 +755,7 @@ struct InspectMovementPieceSheet: View {
                         Label("TOOL & SCREWDRIVER GRADE", systemImage: "wrench.and.screwdriver.fill")
                             .font(BenchTheme.monoSpec(10, weight: .bold))
                             .foregroundStyle(BenchTheme.brass)
-                        Text(piece.toolSpec).font(.subheadline).foregroundStyle(BenchTheme.pearl)
+                        Text(piece.toolSpec(for: caliber)).font(.subheadline).foregroundStyle(BenchTheme.pearl)
 
                         Divider().overlay(BenchTheme.slateBorder)
 

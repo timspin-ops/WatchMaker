@@ -29,7 +29,7 @@ enum CaliberSceneRouter {
         var orderedPieces = base.orderedPieces
 
         let rf = caliber.layer3D.radiusScale
-        let caseR = CGFloat(2.08 * rf)
+        let caseR = CGFloat(2.18 * rf)
         let is6497 = (caliber.id == "eta-6497-1")
         let is7750 = (caliber.id == "valjoux-7750")
         let is9015 = (caliber.id == "miyota-9015")
@@ -363,6 +363,35 @@ enum CaliberSceneRouter {
         baseY[.barrelLidAndMainspring] = 0.20
         orderedPieces.append(.barrelLidAndMainspring)
         tag(msNode, .barrelLidAndMainspring)
+
+        // Apply REAL physical height-to-diameter aspect ratio so EVERY movement looks accurately slim!
+        // Reference ratios: 6497 (4.5/36.6=0.123), 9015 (3.9/26=0.150), 2824 (4.6/25.6=0.180),
+        // 7S26 (4.9/27.4=0.179), NH3x/4R36 (5.32/27.4=0.194), 8215 (5.67/26=0.218), 7750 (7.9/30=0.263).
+        let slimYScale: Float = {
+            switch caliber.id {
+            case "eta-6497-1": return 0.54
+            case "miyota-9015": return 0.78 // MiyotaBuilder already applies tMul=0.72 -> net 0.56
+            case "seiko-7s26": return 0.64  // 4.90/27.4 = 0.179
+            case "eta-2824-sw200": return 0.65 // 4.60/25.6 = 0.180
+            case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-4r36": return 0.69
+            case "miyota-8215": return 0.72 // MiyotaBuilder already applies tMul=1.05 -> net 0.756
+            case "valjoux-7750": return 0.82
+            default: return 0.68
+            }
+        }()
+        for (id, node) in pieceNodes {
+            // Scale vertical positions and main structural chassis thickness proportionally to real H/D ratio.
+            let origY = baseY[id] ?? node.position.y
+            let scaledY = origY * slimYScale
+            node.position.y = scaledY
+            baseY[id] = scaledY
+            if id == .movementHolderRing || id == .mainplate {
+                node.scale = SCNVector3(1.0, slimYScale, 1.0)
+            } else if id == .autoBridge || id == .trainBridge || id == .barrelBridge || id == .palletBridge || id == .balanceComplete {
+                let bridgeScaleY = min(1.0, slimYScale + 0.14)
+                node.scale = SCNVector3(1.0, bridgeScaleY, 1.0)
+            }
+        }
 
         return WatchmakerSceneBuilder.BuiltWatch(
             scene: base.scene,
