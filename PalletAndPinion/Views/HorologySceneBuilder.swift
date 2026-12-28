@@ -155,12 +155,12 @@ enum HorologyTextures {
 // MARK: - Studio Materials Palette
 
 enum HorologyMaterials {
-    static func pbr(diffuse: UIColor, metal: CGFloat, rough: CGFloat, bump: UIImage? = nil, bumpIntensity: CGFloat = 0.25, emit: UIColor? = nil) -> SCNMaterial {
+    static func pbr(diffuse: UIColor, metal: CGFloat, roughness: CGFloat, bump: UIImage? = nil, bumpIntensity: CGFloat = 0.25, emit: UIColor? = nil) -> SCNMaterial {
         let m = SCNMaterial()
         m.lightingModel = .physicallyBased
         m.diffuse.contents = diffuse
         m.metalness.contents = metal
-        m.roughness.contents = rough
+        m.roughness.contents = roughness
         if let bump {
             m.normal.contents = bump
             m.normal.intensity = bumpIntensity
