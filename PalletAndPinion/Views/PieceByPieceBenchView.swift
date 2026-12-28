@@ -203,7 +203,7 @@ struct PieceByPieceBenchView: View {
     @State private var hintLevel: Int = 0 // 0=hidden, 1=show which piece in basket, 2=highlight exact 3D placement beacon!
     @State private var mistakes: Int = 0
     @State private var lastActionPiece: MovementPieceID?
-    @State private var hoveringPiece: MovementPieceID?
+    @State private var removedHistory: [MovementPieceID] = []
     @State private var inspectingPiece: MovementPieceID?
     @State private var selectedBasketTab: CleaningBasket = .platesBridges
 
@@ -228,11 +228,10 @@ struct PieceByPieceBenchView: View {
     private var nextTeardownPiece: MovementPieceID? {
         activePieces.first { piece in
             !removed.contains(piece) &&
-            piece != hoveringPiece &&
             piece != .mainplate &&
             piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
                 .filter { activePieces.contains($0) }
-                .allSatisfy { removed.contains($0) || $0 == hoveringPiece }
+                .allSatisfy { removed.contains($0) }
         }
     }
 
@@ -250,107 +249,74 @@ struct PieceByPieceBenchView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                // Mode Selector: Teardown | Rebuild (Tear Up) | Basket Challenge
-                Picker("Mode", selection: $mode) {
-                    ForEach(BenchActionMode.allCases) { m in
-                        Text(m.rawValue).tag(m)
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    // Compact Top Progress Pill Row (frees maximum screen height for the 3D watch!)
+                    HStack(spacing: 8) {
+                        statBox(mode == .teardown ? "REMOVED" : "INSTALLED",
+                                mode == .teardown ? "\(removed.count)/\(activePieces.count)" : "\(activePieces.count - removed.count)/\(activePieces.count)",
+                                BenchTheme.emerald)
+                        statBox("IN BASKETS", "\(removed.count)", BenchTheme.bluedSteel)
+                        if mode == .challenge {
+                            statBox("MISTAKES", "\(mistakes)", mistakes == 0 ? BenchTheme.emerald : BenchTheme.ruby)
+                        } else {
+                            statBox("SCREWS", "\(activePieces.filter(\.isScrew).count)", BenchTheme.brassBright)
+                        }
                     }
-                }
-                .pickerStyle(.segmented)
-                .onChange(of: mode) { _, _ in setupMode() }
 
-                // Live Progress
-                HStack(spacing: 10) {
-                    statBox(mode == .teardown ? "REMOVED" : "INSTALLED",
-                            mode == .teardown ? "\(removed.count)/\(activePieces.count)" : "\(activePieces.count - removed.count)/\(activePieces.count)",
-                            BenchTheme.emerald)
-                    statBox("IN BASKETS", "\(removed.count)", BenchTheme.bluedSteel)
-                    if mode == .challenge {
-                        statBox("MISTAKES", "\(mistakes)", mistakes == 0 ? BenchTheme.emerald : BenchTheme.ruby)
-                    } else {
-                        statBox("SCREWS", "\(activePieces.filter(\.isScrew).count)", BenchTheme.brassBright)
-                    }
-                }
-
-                // 3D Stage + Controls
-                VStack(spacing: 8) {
-                    HStack {
-                        Text("TAP 3D PIECE · ORBIT · PINCH TO ZOOM")
-                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(BenchTheme.slateSurface, in: Capsule())
-
-                        Spacer()
-
-                        Button {
-                            HapticsManager.shared.detent(intensity: 0.5)
-                            setupMode()
-                        } label: {
-                            Label("Reset", systemImage: "arrow.counterclockwise")
-                                .font(BenchTheme.monoSpec(10, weight: .bold))
-                                .foregroundStyle(BenchTheme.obsidian)
+                    // 3D Watch Stage (Maximum clear viewport!)
+                    VStack(spacing: 8) {
+                        HStack {
+                            Text("TAP 3D PIECE · ORBIT · PINCH TO ZOOM")
+                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                .foregroundStyle(BenchTheme.pearl)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
-                                .background(BenchTheme.brass, in: Capsule())
-                        }
-                    }
+                                .background(BenchTheme.slateSurface, in: Capsule())
 
-                    PieceByPiece3DView(
-                        caliber: caliber,
-                        removedPieces: removed,
-                        hoveringPiece: hoveringPiece,
-                        activeHighlight: hoveringPiece ?? currentActiveTarget,
-                        blockedFlash: blockedFlash,
-                        onTapPiece: { piece in
-                            if mode == .teardown { attemptRemove(piece) }
-                        }
-                    )
-                    .frame(height: 330)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
-                    )
+                            Spacer()
 
-                    HStack(spacing: 10) {
-                        if let hovered = hoveringPiece {
                             Button {
-                                HapticsManager.shared.doubleClick()
-                                removed.insert(hovered)
-                                lastActionPiece = hovered
-                                hoveringPiece = nil
-                                messageColor = BenchTheme.emerald
-                                message = "Dropped \(hovered.displayName) into \(hovered.basket.rawValue) basket."
+                                HapticsManager.shared.detent(intensity: 0.5)
+                                setupMode()
                             } label: {
-                                Label("Drop into Basket", systemImage: "tray.and.arrow.down.fill")
-                                    .font(.subheadline.weight(.semibold))
+                                Label("Reset", systemImage: "arrow.counterclockwise")
+                                    .font(BenchTheme.monoSpec(10, weight: .bold))
                                     .foregroundStyle(BenchTheme.obsidian)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 44)
-                                    .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 12))
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 5)
+                                    .background(BenchTheme.brass, in: Capsule())
                             }
-                            Button {
-                                inspectingPiece = hovered
-                            } label: {
-                                Label("3D Inspect", systemImage: "cube.transparent")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(BenchTheme.pearl)
-                                    .frame(width: 118, height: 44)
-                                    .background(BenchTheme.slateSurface, in: RoundedRectangle(cornerRadius: 12))
+                        }
+
+                        PieceByPiece3DView(
+                            caliber: caliber,
+                            removedPieces: removed,
+                            hoveringPiece: nil,
+                            activeHighlight: currentActiveTarget,
+                            blockedFlash: blockedFlash,
+                            onTapPiece: { piece in
+                                if mode == .teardown { attemptRemove(piece) }
                             }
-                        } else if mode == .challenge {
+                        )
+                        .frame(height: 335)
+                        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
+                        )
+
+                        // ONE-TAP Primary Action Button
+                        if mode == .challenge {
                             Button {
                                 HapticsManager.shared.detent(intensity: 0.45)
                                 hintLevel = min(hintLevel + 1, 2)
                                 if let nxt = nextRebuildPiece {
                                     if hintLevel == 1 {
-                                        message = "HINT 1: Pick up **\(nxt.displayName)** from the \(nxt.basket.rawValue) basket."
+                                        message = "HINT 1: Pick up \(nxt.displayName) from the \(nxt.basket.rawValue) basket."
                                     } else {
-                                        message = "HINT 2: Look at the pulsing gold ring on the 3D watch — place **\(nxt.displayName)** right there!"
+                                        message = "HINT 2: Look at the pulsing gold ring on the 3D watch — place \(nxt.displayName) right there!"
                                     }
                                     messageColor = BenchTheme.brassBright
                                 }
@@ -366,7 +332,7 @@ struct PieceByPieceBenchView: View {
                             Button {
                                 if mode == .teardown { attemptRemove(target) } else { attemptInstall(target) }
                             } label: {
-                                Label(mode == .teardown ? "Animate Next: Remove \(target.displayName)" : "Animate Next: Install \(target.displayName)", systemImage: "play.fill")
+                                Label(mode == .teardown ? "Remove Next: \(target.displayName)" : "Install Next: \(target.displayName)", systemImage: mode == .teardown ? "arrow.up.circle.fill" : "arrow.down.circle.fill")
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(BenchTheme.obsidian)
                                     .lineLimit(1)
@@ -377,156 +343,189 @@ struct PieceByPieceBenchView: View {
                             }
                         }
                     }
-                }
 
-                // Bench Cue HUD (Exact Blade Grade, Torque & Oil!)
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Image(systemName: messageColor == BenchTheme.ruby ? "lock.fill" : "wrench.and.screwdriver.fill")
-                            .foregroundStyle(messageColor)
-                        Text(messageColor == BenchTheme.ruby ? "OUT OF SEQUENCE" : "WATCHMAKER BENCH CUE")
-                            .font(BenchTheme.monoSpec(10, weight: .bold))
-                            .foregroundStyle(messageColor)
-                    }
-                    Text(message)
-                        .font(.subheadline)
-                        .foregroundStyle(BenchTheme.pearl)
+                    // Visual 3D Carousel of Removed Pieces (Teardown) or Next Pieces (Rebuild) — tap any item for full-screen 3D!
+                    let carouselItems: [MovementPieceID] = mode == .teardown
+                        ? Array(removedHistory.reversed().prefix(8))
+                        : Array(activePieces.reversed().filter { removed.contains($0) }.prefix(8))
 
-                    if let spotlight = (lastActionPiece ?? (mode != .challenge ? (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) : nil)) {
-                        Button {
-                            HapticsManager.shared.detent(intensity: 0.45)
-                            inspectingPiece = spotlight
-                        } label: {
-                            HStack(spacing: 12) {
-                                // LIVE hovering 3D mini-preview — never vanishes off screen!
-                                IndividualPart3DView(part: proxyPart(for: spotlight), interactive: false)
-                                    .frame(width: 74, height: 74)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.9))
+                    if !carouselItems.isEmpty {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(mode == .teardown ? "JUST REMOVED (TAP FOR FULL-SCREEN 3D)" : "UP NEXT TO INSTALL (TAP FOR FULL-SCREEN 3D)")
+                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                .foregroundStyle(BenchTheme.brass)
 
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(lastActionPiece == spotlight ? "JUST REMOVED · IN 3D" : "NEXT PIECE · PREVIEW")
-                                        .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                        .foregroundStyle(BenchTheme.brass)
-                                    Text(spotlight.displayName)
-                                        .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(BenchTheme.pearl)
-                                        .multilineTextAlignment(.leading)
-                                    Text("Tap to spin 360° & zoom")
-                                        .font(.caption2)
-                                        .foregroundStyle(BenchTheme.pewter)
-                                }
-                                Spacer()
-                                Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                    .font(.caption)
-                                    .foregroundStyle(BenchTheme.brass)
-                            }
-                            .padding(10)
-                            .benchCard(cornerRadius: 14, border: BenchTheme.brass.opacity(0.45))
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
-                        Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
-                        Text("TOOL: \(piece.toolSpec)")
-                            .font(BenchTheme.monoSpec(10.5, weight: .semibold))
-                            .foregroundStyle(BenchTheme.brass)
-                        Text("TORQUE: \(piece.torqueCue)")
-                            .font(BenchTheme.monoSpec(10, weight: .medium))
-                            .foregroundStyle(BenchTheme.emerald)
-                        Text("OIL: \(piece.oilCue)")
-                            .font(BenchTheme.monoSpec(10))
-                            .foregroundStyle(BenchTheme.pewter)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(14)
-                .benchCard(cornerRadius: 16, border: messageColor.opacity(0.45))
-
-                // Readable Full-Width Tabbed Cleaning Baskets (zero tiny cramped text!)
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(mode == .teardown ? "CLEANING BASKETS (REMOVED PIECES)" : "TAP NEXT PIECE IN BASKET TO INSTALL")
-                        .font(BenchTheme.monoSpec(10, weight: .bold))
-                        .foregroundStyle(BenchTheme.brass)
-
-                    HStack(spacing: 6) {
-                        ForEach([CleaningBasket.handCleanOnly, .wheelsPinions, .platesBridges]) { b in
-                            let count = activePieces.filter { removed.contains($0) && $0.basket == b }.count
-                            let active = selectedBasketTab == b
-                            Button {
-                                HapticsManager.shared.detent(intensity: 0.35)
-                                selectedBasketTab = b
-                            } label: {
-                                Text(b == .handCleanOnly ? "Hand (\(count))" : (b == .wheelsPinions ? "Wheels (\(count))" : "Plates (\(count))"))
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(active ? BenchTheme.obsidian : b.color)
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 8)
-                                    .background(active ? b.color : b.color.opacity(0.14), in: Capsule())
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-
-                    let basketItems = activePieces.filter { removed.contains($0) && $0.basket == selectedBasketTab }
-                    if basketItems.isEmpty {
-                        Text("Basket is empty.")
-                            .font(.subheadline)
-                            .foregroundStyle(BenchTheme.pewter.opacity(0.7))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                    } else {
-                        VStack(spacing: 8) {
-                            ForEach(basketItems) { item in
-                                let isHinted = (mode == .challenge && hintLevel >= 1 && item == nextRebuildPiece)
+                            ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 10) {
-                                    Button {
-                                        if mode == .teardown {
+                                    ForEach(carouselItems) { item in
+                                        Button {
+                                            HapticsManager.shared.detent(intensity: 0.4)
                                             inspectingPiece = item
-                                        } else {
-                                            attemptInstall(item)
+                                        } label: {
+                                            VStack(spacing: 4) {
+                                                IndividualPart3DView(part: proxyPart(for: item), interactive: false)
+                                                    .frame(width: 72, height: 64)
+                                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                                Text(item.displayName)
+                                                    .font(.system(size: 9.5, weight: .semibold))
+                                                    .foregroundStyle(BenchTheme.pearl)
+                                                    .lineLimit(2)
+                                                    .multilineTextAlignment(.center)
+                                                    .frame(width: 78)
+                                            }
+                                            .padding(6)
+                                            .benchCard(cornerRadius: 12, border: (item == lastActionPiece ? BenchTheme.brassBright : BenchTheme.slateBorder))
                                         }
-                                    } label: {
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(item.displayName)
-                                                .font(.subheadline.weight(.semibold))
-                                                .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
-                                            Text(item.toolSpec)
-                                                .font(.caption2)
-                                                .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.8) : BenchTheme.pewter)
-                                                .lineLimit(1)
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .buttonStyle(.plain)
                                     }
-                                    .buttonStyle(.plain)
-
-                                    Button {
-                                        inspectingPiece = item
-                                    } label: {
-                                        Image(systemName: "cube.transparent")
-                                            .font(.body.weight(.semibold))
-                                            .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.brass)
-                                            .padding(8)
-                                            .background((isHinted ? Color.black.opacity(0.12) : BenchTheme.slateSurface), in: Circle())
-                                    }
-                                    .buttonStyle(.plain)
                                 }
-                                .padding(12)
-                                .background(isHinted ? BenchTheme.brassBright : BenchTheme.slateDeep.opacity(0.85), in: RoundedRectangle(cornerRadius: 12))
-                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(isHinted ? BenchTheme.brassBright : selectedBasketTab.color.opacity(0.45), lineWidth: 1))
                             }
                         }
                     }
+
+                    // Bench Cue HUD (Exact Tool, Blade Grade, Torque & Oil!)
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Image(systemName: messageColor == BenchTheme.ruby ? "lock.fill" : "wrench.and.screwdriver.fill")
+                                .foregroundStyle(messageColor)
+                            Text(messageColor == BenchTheme.ruby ? "OUT OF SEQUENCE" : "WATCHMAKER BENCH CUE")
+                                .font(BenchTheme.monoSpec(10, weight: .bold))
+                                .foregroundStyle(messageColor)
+                        }
+                        Text(message)
+                            .font(.subheadline)
+                            .foregroundStyle(BenchTheme.pearl)
+
+                        if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
+                            Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
+                            Text("TOOL: \(piece.toolSpec)")
+                                .font(BenchTheme.monoSpec(10.5, weight: .semibold))
+                                .foregroundStyle(BenchTheme.brass)
+                            Text("TORQUE: \(piece.torqueCue)")
+                                .font(BenchTheme.monoSpec(10, weight: .medium))
+                                .foregroundStyle(BenchTheme.emerald)
+                            Text("OIL: \(piece.oilCue)")
+                                .font(BenchTheme.monoSpec(10))
+                                .foregroundStyle(BenchTheme.pewter)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .benchCard(cornerRadius: 16, border: messageColor.opacity(0.45))
+
+                    // Readable Full-Width Tabbed Cleaning Baskets
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(mode == .teardown ? "CLEANING BASKETS (REMOVED PIECES)" : "TAP NEXT PIECE IN BASKET TO INSTALL")
+                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                            .foregroundStyle(BenchTheme.brass)
+
+                        HStack(spacing: 6) {
+                            ForEach([CleaningBasket.handCleanOnly, .wheelsPinions, .platesBridges]) { b in
+                                let count = activePieces.filter { removed.contains($0) && $0.basket == b }.count
+                                let active = selectedBasketTab == b
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.35)
+                                    selectedBasketTab = b
+                                } label: {
+                                    Text(b == .handCleanOnly ? "Hand (\(count))" : (b == .wheelsPinions ? "Wheels (\(count))" : "Plates (\(count))"))
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(active ? BenchTheme.obsidian : b.color)
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 8)
+                                        .background(active ? b.color : b.color.opacity(0.14), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+
+                        let basketItems = activePieces.filter { removed.contains($0) && $0.basket == selectedBasketTab }
+                        if basketItems.isEmpty {
+                            Text("Basket is empty.")
+                                .font(.subheadline)
+                                .foregroundStyle(BenchTheme.pewter.opacity(0.7))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 16)
+                        } else {
+                            VStack(spacing: 8) {
+                                ForEach(basketItems) { item in
+                                    let isHinted = (mode == .challenge && hintLevel >= 1 && item == nextRebuildPiece)
+                                    HStack(spacing: 10) {
+                                        Button {
+                                            if mode == .teardown {
+                                                inspectingPiece = item
+                                            } else {
+                                                attemptInstall(item)
+                                            }
+                                        } label: {
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text(item.displayName)
+                                                    .font(.subheadline.weight(.semibold))
+                                                    .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
+                                                Text(item.toolSpec)
+                                                    .font(.caption2)
+                                                    .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.8) : BenchTheme.pewter)
+                                                    .lineLimit(1)
+                                            }
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
+                                        .buttonStyle(.plain)
+
+                                        Button {
+                                            inspectingPiece = item
+                                        } label: {
+                                            Image(systemName: "cube.transparent")
+                                                .font(.body.weight(.semibold))
+                                                .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.brass)
+                                                .padding(8)
+                                                .background((isHinted ? Color.black.opacity(0.12) : BenchTheme.slateSurface), in: Circle())
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                    .padding(12)
+                                    .background(isHinted ? BenchTheme.brassBright : BenchTheme.slateDeep.opacity(0.85), in: RoundedRectangle(cornerRadius: 12))
+                                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(isHinted ? BenchTheme.brassBright : selectedBasketTab.color.opacity(0.45), lineWidth: 1))
+                                }
+                            }
+                        }
+                    }
+                    .padding(12)
+                    .benchCard(cornerRadius: 16)
                 }
-                .padding(12)
-                .benchCard(cornerRadius: 16)
+                .padding(14)
             }
-            .padding(16)
+
+            // BOTTOM MODE DOCK (frees up the entire top of the screen!)
+            HStack(spacing: 8) {
+                ForEach(BenchActionMode.allCases) { m in
+                    let selected = (mode == m)
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.4)
+                        mode = m
+                    } label: {
+                        Label(
+                            m.rawValue,
+                            systemImage: m == .teardown ? "arrow.up.circle.fill" : (m == .rebuild ? "arrow.down.circle.fill" : "trophy.fill")
+                        )
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(selected ? BenchTheme.obsidian : BenchTheme.pearl)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background(selected ? (m == .rebuild ? BenchTheme.emerald : BenchTheme.brass) : BenchTheme.slateSurface, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(BenchTheme.obsidian.opacity(0.95))
+            .overlay(alignment: .top) {
+                Divider().overlay(BenchTheme.slateBorder)
+            }
         }
         .benchBackdrop()
-        .navigationTitle("Screw-by-Screw Bench")
+        .navigationTitle(caliber.name)
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: mode) { _, _ in setupMode() }
         .onAppear { setupMode() }
         .sheet(item: $inspectingPiece) { piece in
             InspectMovementPieceSheet(piece: piece, caliber: caliber)
@@ -537,16 +536,16 @@ struct PieceByPieceBenchView: View {
         hintLevel = 0
         mistakes = 0
         blockedFlash = nil
-        hoveringPiece = nil
+        lastActionPiece = nil
+        removedHistory = []
         if mode == .teardown {
             removed = []
-            message = "Tap the glowing piece/screw directly on the 3D watch (or press Animate Next)."
+            message = "Tap the glowing piece/screw directly on the 3D watch (or press Remove Next) — one tap moves it right into your basket & carousel!"
             messageColor = BenchTheme.brassBright
         } else {
-            // Start bare with all non-mainplate pieces neatly in the baskets!
             removed = Set(activePieces.filter { $0 != .mainplate })
             if mode == .rebuild {
-                message = "Reverse Rebuild ready! Follow the pulsing gold ring and tap Animate Next (or pick from baskets)."
+                message = "Reverse Rebuild ready! Tap Install Next (or pick directly from baskets)."
                 messageColor = BenchTheme.emerald
             } else {
                 message = "BASKET CHALLENGE: Pick the next piece from the baskets to rebuild \(caliber.name) in order. Need help? Tap Hint!"
@@ -567,15 +566,13 @@ struct PieceByPieceBenchView: View {
             return
         }
         HapticsManager.shared.doubleClick()
-        // Drop any previously hovering piece cleanly into its basket before lifting the next one!
-        if let prev = hoveringPiece, prev != piece {
-            removed.insert(prev)
-        }
-        // HOLD the newly removed piece steadily in space until user removes next piece OR taps Drop into Basket!
-        hoveringPiece = piece
+        // ONE-TAP removal: cleanly places piece into its basket AND keeps it in the 3D visual carousel!
+        removed.insert(piece)
+        removedHistory.append(piece)
         lastActionPiece = piece
-        messageColor = BenchTheme.brassBright
-        message = "Holding \(piece.displayName) above its seat! Inspect freely—tap Drop into Basket or remove the next piece."
+        selectedBasketTab = piece.basket
+        messageColor = BenchTheme.emerald
+        message = "Removed \(piece.displayName) → tap it in the carousel below anytime for full-screen 3D!"
     }
 
     private func attemptInstall(_ piece: MovementPieceID) {

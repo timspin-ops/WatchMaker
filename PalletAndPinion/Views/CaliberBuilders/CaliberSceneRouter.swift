@@ -66,6 +66,14 @@ enum CaliberSceneRouter {
             ringNode.addChildNode(tab)
         }
 
+        // 4 sculpted wristwatch case lugs (makes it unmistakably a watch body on open!)
+        for (lx, lz) in [(-0.88, -1.0), (0.88, -1.0), (-0.88, 1.0), (0.88, 1.0)] {
+            let lug = SCNNode(geometry: SCNBox(width: 0.36, height: midH * 0.72, length: 0.78, chamferRadius: 0.09))
+            lug.geometry?.materials = [HorologyMaterials.polishedSteel]
+            lug.position = SCNVector3(Float(lx) * rf, -0.02, Float(lz) * Float(caseR + 0.16))
+            ringNode.addChildNode(lug)
+        }
+
         let ringY = (topY - 0.16) * 0.5
         ringNode.position.y = ringY
         base.scene.rootNode.addChildNode(ringNode)
