@@ -70,10 +70,10 @@ struct CaliberLibraryView: View {
                     }
                     .padding(.horizontal, 16)
 
-                    // Prominent Virtual Teardown & Bench Drill Launch Card
+                    // Prominent Screw-by-Screw 3D Teardown Launch Card
                     if let starter = store.calibers.first {
                         NavigationLink {
-                            VirtualBenchView(caliber: starter)
+                            PieceByPieceBenchView(caliber: starter)
                         } label: {
                             HStack(spacing: 14) {
                                 ZStack {
@@ -85,10 +85,10 @@ struct CaliberLibraryView: View {
                                         .foregroundStyle(BenchTheme.brassBright)
                                 }
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text("Virtual Teardown & Bench Drill")
+                                    Text("Screw-by-Screw 3D Teardown")
                                         .font(.headline)
                                         .foregroundStyle(BenchTheme.pearl)
-                                    Text("Dry-run 3D teardown or timed “What’s Next?” game mode")
+                                    Text("True sandwiched plates, locked screws, blade grades & baskets")
                                         .font(.caption)
                                         .foregroundStyle(BenchTheme.pewter)
                                 }

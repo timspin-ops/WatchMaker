@@ -1,0 +1,593 @@
+import UIKit
+import SceneKit
+
+// MARK: - Piece-by-Piece Dependency Graph Node IDs (Screw-by-Screw & Part-by-Part!)
+
+enum MovementPieceID: String, CaseIterable, Identifiable {
+    // Winding & Auto
+    case rotorScrew = "rotorScrew"
+    case rotor = "rotor"
+    case autoBridgeScrew1 = "autoBridgeScrew1"
+    case autoBridgeScrew2 = "autoBridgeScrew2"
+    case autoBridge = "autoBridge"
+
+    // Balance & Shock
+    case balanceCockScrew = "balanceCockScrew"
+    case balanceComplete = "balanceComplete"
+
+    // Escapement
+    case palletBridgeScrew1 = "palletBridgeScrew1"
+    case palletBridgeScrew2 = "palletBridgeScrew2"
+    case palletBridge = "palletBridge"
+    case palletFork = "palletFork"
+
+    // Gear Train & Barrel
+    case trainBridgeScrew1 = "trainBridgeScrew1"
+    case trainBridgeScrew2 = "trainBridgeScrew2"
+    case trainBridgeScrew3 = "trainBridgeScrew3"
+    case trainBridge = "trainBridge"
+    case escapeWheel = "escapeWheel"
+    case fourthWheel = "fourthWheel"
+    case thirdWheel = "thirdWheel"
+    case centerWheel = "centerWheel"
+
+    // Winding Wheels & Barrel
+    case ratchetScrew = "ratchetScrew"
+    case ratchetWheel = "ratchetWheel"
+    case crownScrew = "crownScrew"
+    case crownWheel = "crownWheel"
+    case clickScrew = "clickScrew"
+    case clickPawl = "clickPawl"
+    case barrelBridgeScrew1 = "barrelBridgeScrew1"
+    case barrelBridgeScrew2 = "barrelBridgeScrew2"
+    case barrelBridge = "barrelBridge"
+    case mainspringBarrel = "mainspringBarrel"
+
+    // Dial Side & Hands
+    case handsStack = "handsStack"
+    case dateRing = "dateRing"
+    case settingLeverScrew = "settingLeverScrew"
+    case windingStem = "windingStem"
+
+    // Chassis
+    case mainplate = "mainplate"
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .rotorScrew: return "Rotor Retaining Screw"
+        case .rotor: return "Automatic Crescent Rotor"
+        case .autoBridgeScrew1: return "Auto Bridge Screw #1"
+        case .autoBridgeScrew2: return "Auto Bridge Screw #2"
+        case .autoBridge: return "Automatic Winding Bridge"
+        case .balanceCockScrew: return "Balance Cock Screw"
+        case .balanceComplete: return "Balance Cock, Wheel & Hairspring"
+        case .palletBridgeScrew1: return "Pallet Bridge Screw #1"
+        case .palletBridgeScrew2: return "Pallet Bridge Screw #2"
+        case .palletBridge: return "Pallet Fork Bridge"
+        case .palletFork: return "Swiss Lever Pallet Fork"
+        case .trainBridgeScrew1: return "Train Bridge Screw #1"
+        case .trainBridgeScrew2: return "Train Bridge Screw #2"
+        case .trainBridgeScrew3: return "Train Bridge Screw #3"
+        case .trainBridge: return "Gear Train Bridge"
+        case .escapeWheel: return "Escape Wheel & Pinion"
+        case .fourthWheel: return "Fourth (Seconds) Wheel"
+        case .thirdWheel: return "Third Wheel & Pinion"
+        case .centerWheel: return "Center Wheel & Pinion"
+        case .ratchetScrew: return "Ratchet Wheel Screw"
+        case .ratchetWheel: return "Ratchet Wheel"
+        case .crownScrew: return "Crown Wheel Screw (Check LH!)"
+        case .crownWheel: return "Crown Winding Wheel"
+        case .clickScrew: return "Click Screw"
+        case .clickPawl: return "Click Pawl"
+        case .barrelBridgeScrew1: return "Barrel Bridge Screw #1"
+        case .barrelBridgeScrew2: return "Barrel Bridge Screw #2"
+        case .barrelBridge: return "Barrel Bridge"
+        case .mainspringBarrel: return "Mainspring Barrel"
+        case .handsStack: return "Hour / Minute / Seconds Hands"
+        case .dateRing: return "Date Indicator Ring (1–31)"
+        case .settingLeverScrew: return "Setting Lever Screw"
+        case .windingStem: return "Winding Stem & Crown"
+        case .mainplate: return "Mainplate Chassis"
+        }
+    }
+
+    var isScrew: Bool {
+        displayName.localizedCaseInsensitiveContains("screw")
+    }
+
+    var basket: CleaningBasket {
+        switch self {
+        case .balanceComplete, .palletFork, .dateRing, .handsStack:
+            return .handCleanOnly
+        case .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .mainspringBarrel, .ratchetWheel, .crownWheel, .clickPawl, .windingStem:
+            return .wheelsPinions
+        case .rotor:
+            return .caseRotor
+        default:
+            return .platesBridges
+        }
+    }
+
+    var toolSpec: String {
+        switch self {
+        case .rotorScrew: return "1.60 mm flat blade (dressed) · M1.20 × 2.10 mm"
+        case .autoBridgeScrew1, .autoBridgeScrew2: return "1.20 mm flat blade · M0.90 × 1.85 mm"
+        case .balanceCockScrew: return "1.00 mm flat blade · M0.80 × 1.60 mm"
+        case .palletBridgeScrew1, .palletBridgeScrew2: return "0.80 mm flat blade · M0.60 × 1.15 mm"
+        case .trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3: return "1.00 mm flat blade · M0.75 × 1.55 mm"
+        case .ratchetScrew: return "1.40 mm flat blade · M1.00 × 1.80 mm"
+        case .crownScrew: return "1.20 mm flat blade · CHECK REVERSE THREAD (CW loosens)"
+        case .clickScrew: return "1.00 mm flat blade · M0.85 × 1.60 mm"
+        case .barrelBridgeScrew1, .barrelBridgeScrew2: return "1.20 mm flat blade · M0.85 × 1.75 mm"
+        case .settingLeverScrew: return "1.00 mm flat blade · Loosen 1–1.5 turns only"
+        case .balanceComplete, .palletFork: return "Anti-magnetic #5 tweezers (NEVER magnetized steel!)"
+        case .handsStack: return "Hand levers + protective dial film"
+        case .dateRing: return "Pegwood + Rodico (NO ultrasonic!)"
+        case .windingStem: return "Pull gently after releasing detent"
+        default: return "Brass #3 tweezers + sharpened pegwood"
+        }
+    }
+
+    var oilCue: String {
+        switch self {
+        case .balanceComplete: return "Cap jewels: micro-dot Moebius 9010. Hairspring: DRY."
+        case .palletFork: return "Entry & exit ruby stones ONLY: trace Moebius 9415."
+        case .escapeWheel, .fourthWheel, .thirdWheel: return "Pivots only: Moebius 9010 after bridge is seated."
+        case .centerWheel: return "Center post friction: Moebius HP-1300."
+        case .mainspringBarrel: return "Spring: Moebius 8200. Auto barrel wall: 8217 grease."
+        case .windingStem, .crownWheel, .ratchetWheel: return "Winding square & core: light Moebius 9504 / HP-1300."
+        case .clickPawl: return "Dry or faint trace HP-1300 on pivot."
+        case .dateRing: return "Jumper tip only: trace 9010. Printed face: DRY."
+        default: return "Keep screw threads & bridges completely dry."
+        }
+    }
+
+    /// Physical blocking pieces that MUST be removed BEFORE this piece can be lifted!
+    func blockers(hasRotor: Bool, hasCalendar: Bool) -> [MovementPieceID] {
+        switch self {
+        case .rotorScrew: return []
+        case .rotor: return [.rotorScrew]
+        case .autoBridgeScrew1, .autoBridgeScrew2: return hasRotor ? [.rotor] : []
+        case .autoBridge: return [.autoBridgeScrew1, .autoBridgeScrew2]
+
+        case .balanceCockScrew: return hasRotor ? [.autoBridge] : []
+        case .balanceComplete: return [.balanceCockScrew]
+
+        case .palletBridgeScrew1, .palletBridgeScrew2: return [.balanceComplete]
+        case .palletBridge: return [.palletBridgeScrew1, .palletBridgeScrew2]
+        case .palletFork: return [.palletBridge]
+
+        case .trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3: return [.palletFork]
+        case .trainBridge: return [.trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3]
+        case .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel: return [.trainBridge]
+
+        case .ratchetScrew: return [.trainBridge]
+        case .ratchetWheel: return [.ratchetScrew]
+        case .crownScrew: return [.ratchetWheel]
+        case .crownWheel: return [.crownScrew]
+        case .clickScrew: return [.ratchetWheel]
+        case .clickPawl: return [.clickScrew]
+
+        case .barrelBridgeScrew1, .barrelBridgeScrew2: return [.ratchetWheel, .crownWheel, .clickPawl]
+        case .barrelBridge: return [.barrelBridgeScrew1, .barrelBridgeScrew2]
+        case .mainspringBarrel: return [.barrelBridge]
+
+        case .handsStack: return []
+        case .dateRing: return hasCalendar ? [.handsStack] : []
+        case .settingLeverScrew: return []
+        case .windingStem: return [.settingLeverScrew]
+
+        case .mainplate: return [.mainspringBarrel, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel]
+        }
+    }
+}
+
+// MARK: - Zero-Float Watchmaker-Grade Scene Builder (True Two-Plate Sandwich + Central Hole + Hands + Shock Jewel!)
+
+enum WatchmakerSceneBuilder {
+    struct BuiltWatch {
+        let scene: SCNScene
+        let pieceNodes: [MovementPieceID: SCNNode]
+        let baseY: [MovementPieceID: Float]
+        let nodePieceMap: [ObjectIdentifier: MovementPieceID]
+        let orderedPieces: [MovementPieceID]
+    }
+
+    /// Exact shared physical Y elevations so NOTHING EVER floats in mid-air!
+    private enum Elevation {
+        static let plateHalfH: Float = 0.11       // Mainplate spans [-0.11, +0.11]
+        static let dialBase: Float = -0.11        // Bottom face of mainplate
+        static let wheelsCenter: Float = 0.185    // Wheels sit flush inside [0.11, 0.26]
+        static let bridgeBottom: Float = 0.26     // Bridges rest solidly on pillars at Y=0.26
+        static let bridgeH: Float = 0.085         // Bridge top = 0.345
+        static let bridgeTop: Float = 0.345
+        static let windingTop: Float = 0.40       // Ratchet / crown sit cleanly on barrel bridge
+        static let palletBridgeTop: Float = 0.42
+        static let balanceCockTop: Float = 0.48
+        static let autoBridgeTop: Float = 0.56
+        static let rotorY: Float = 0.64
+    }
+
+    static func build(for caliber: Caliber, animated: Bool = true) -> BuiltWatch {
+        let scene = SCNScene()
+        addHorologyStudioLights(to: scene)
+
+        let cam = SCNNode()
+        cam.camera = SCNCamera()
+        cam.camera?.fieldOfView = 35
+        cam.camera?.zNear = 0.05
+        cam.camera?.zFar = 100
+        cam.position = SCNVector3(0, 4.3, 6.2)
+        cam.look(at: SCNVector3(0, 0.18, 0))
+        scene.rootNode.addChildNode(cam)
+
+        var pieceNodes: [MovementPieceID: SCNNode] = [:]
+        var baseY: [MovementPieceID: Float] = [:]
+        var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
+        var orderedPieces: [MovementPieceID] = []
+
+        let rf = caliber.layer3D.radiusScale
+        let rScale = CGFloat(rf)
+
+        let plateMat: SCNMaterial = {
+            switch caliber.layer3D.finish {
+            case "brass": return HorologyMaterials.brassPerlage
+            case "slate": return HorologyMaterials.slatePerlage
+            default: return HorologyMaterials.nickelPerlage
+            }
+        }()
+
+        let root = SCNNode()
+        scene.rootNode.addChildNode(root)
+
+        func tag(_ node: SCNNode, _ id: MovementPieceID) {
+            nodePieceMap[ObjectIdentifier(node)] = id
+            for c in node.childNodes { tag(c, id) }
+        }
+
+        func register(_ id: MovementPieceID, _ node: SCNNode, y: Float) {
+            node.position.y = y
+            pieceNodes[id] = node
+            baseY[id] = y
+            orderedPieces.append(id)
+            tag(node, id)
+            root.addChildNode(node)
+        }
+
+        // Helper for pillar posts connecting mainplate (+0.11) firmly to bridge undersides!
+        func addPillar(to node: SCNNode, x: Float, z: Float, height: CGFloat, mat: SCNMaterial = HorologyMaterials.goldWheel) {
+            let post = SCNNode(geometry: SCNCylinder(radius: 0.075, height: height))
+            post.geometry?.materials = [mat]
+            post.position = SCNVector3(x, Float(-height / 2), z)
+            node.addChildNode(post)
+        }
+
+        // ------------------------------------------------------------------
+        // MAINPLATE (TRUE SCNTube with CENTRAL HOLE for the hands arbor!)
+        // ------------------------------------------------------------------
+        let mainplate = SCNNode()
+        let plateTube = SCNNode(geometry: SCNTube(innerRadius: 0.14 * rScale, outerRadius: 1.94 * rScale, height: CGFloat(Elevation.plateHalfH * 2)))
+        plateTube.geometry?.materials = [plateMat]
+        mainplate.addChildNode(plateTube)
+
+        // Outer beveled gold case-fit ring (both top & bottom edges!)
+        let topRim = SCNNode(geometry: SCNTorus(ringRadius: 1.92 * rScale, pipeRadius: 0.038))
+        topRim.geometry?.materials = [HorologyMaterials.goldWheel]
+        topRim.position = SCNVector3(0, Elevation.plateHalfH - 0.015, 0)
+        mainplate.addChildNode(topRim)
+        let botRim = topRim.clone()
+        botRim.position = SCNVector3(0, -Elevation.plateHalfH + 0.015, 0)
+        mainplate.addChildNode(botRim)
+
+        // Embedded lower ruby jewel bearings seated right inside the mainplate!
+        let jewelCoords: [(Float, Float, CGFloat)] = [
+            (0.0, 0.0, 0.12),
+            (0.56 * rf, 0.42 * rf, 0.09),
+            (-0.08 * rf, 0.84 * rf, 0.09),
+            (0.46 * rf, -0.62 * rf, 0.085),
+            (0.84 * rf, 0.18 * rf, 0.125),
+            (0.68 * rf, -0.28 * rf, 0.075)
+        ]
+        for (jx, jz, jr) in jewelCoords {
+            let j = HorologyShapes.makeJewel(radius: jr, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+            j.position = SCNVector3(jx, Elevation.plateHalfH - 0.01, jz)
+            mainplate.addChildNode(j)
+        }
+        register(.mainplate, mainplate, y: 0.0)
+
+        // ------------------------------------------------------------------
+        // DIAL SIDE: REAL CENTRAL ARBOR, HOUR/MINUTE/SECONDS HANDS & DATE RING
+        // ------------------------------------------------------------------
+        let handsNode = SCNNode()
+        let centerPost = SCNNode(geometry: SCNCylinder(radius: 0.065, height: 0.42))
+        centerPost.geometry?.materials = [HorologyMaterials.polishedSteel]
+        centerPost.position = SCNVector3(0, 0.04, 0)
+        handsNode.addChildNode(centerPost)
+
+        let hourHand = SCNNode(geometry: SCNBox(width: 0.09, height: 0.025, length: 0.92 * rScale, chamferRadius: 0.01))
+        hourHand.geometry?.materials = [HorologyMaterials.goldWheel]
+        hourHand.pivot = SCNMatrix4MakeTranslation(0, 0, -0.36 * rf)
+        hourHand.position = SCNVector3(0, -0.10, 0)
+        hourHand.eulerAngles = SCNVector3(0, -0.95, 0)
+        handsNode.addChildNode(hourHand)
+
+        let minuteHand = SCNNode(geometry: SCNBox(width: 0.065, height: 0.022, length: 1.44 * rScale, chamferRadius: 0.01))
+        minuteHand.geometry?.materials = [HorologyMaterials.polishedSteel]
+        minuteHand.pivot = SCNMatrix4MakeTranslation(0, 0, -0.60 * rf)
+        minuteHand.position = SCNVector3(0, -0.145, 0)
+        minuteHand.eulerAngles = SCNVector3(0, 0.65, 0)
+        handsNode.addChildNode(minuteHand)
+
+        let secHand = SCNNode(geometry: SCNBox(width: 0.028, height: 0.018, length: 1.62 * rScale, chamferRadius: 0.006))
+        secHand.geometry?.materials = [HorologyMaterials.ruby]
+        secHand.pivot = SCNMatrix4MakeTranslation(0, 0, -0.68 * rf)
+        secHand.position = SCNVector3(0, -0.185, 0)
+        handsNode.addChildNode(secHand)
+        if animated {
+            secHand.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 12)))
+        }
+        register(.handsStack, handsNode, y: Elevation.dialBase - 0.01)
+
+        if caliber.layer3D.hasCalendar {
+            let dRing = SCNNode(geometry: SCNTube(innerRadius: 1.46 * rScale, outerRadius: 1.84 * rScale, height: 0.055))
+            dRing.geometry?.materials = [HorologyMaterials.dateRing]
+            register(.dateRing, dRing, y: Elevation.dialBase - 0.04)
+        }
+
+        // Winding stem & fluted crown passing through the mainplate edge!
+        let stemNode = SCNNode()
+        let shaft = SCNNode(geometry: SCNCylinder(radius: 0.052, height: 1.55 * rScale))
+        shaft.geometry?.materials = [HorologyMaterials.polishedSteel]
+        shaft.eulerAngles = SCNVector3(0, 0, Float.pi / 2)
+        shaft.position = SCNVector3(1.56 * rf, 0, 0)
+        stemNode.addChildNode(shaft)
+        let crown = HorologyShapes.makeFlutedCrown(radius: 0.24, height: 0.22, mat: HorologyMaterials.goldWheel)
+        crown.position = SCNVector3(2.34 * rf, 0, 0)
+        stemNode.addChildNode(crown)
+        register(.windingStem, stemNode, y: -0.02)
+
+        let slScrew = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.14, mat: HorologyMaterials.bluedSteel)
+        slScrew.position = SCNVector3(1.26 * rf, 0, 0.30 * rf)
+        register(.settingLeverScrew, slScrew, y: Elevation.dialBase - 0.03)
+
+        // ------------------------------------------------------------------
+        // GEAR TRAIN & BARREL (Seated FLUSH on mainplate Y=+0.11..+0.26!)
+        // ------------------------------------------------------------------
+        let barrelX: Float = -0.82 * rf
+        let barrelZ: Float = -0.46 * rf
+        let barrel = SCNNode(geometry: SCNCylinder(radius: 0.68 * rScale, height: 0.15))
+        barrel.geometry?.materials = [HorologyMaterials.roseCopper]
+        barrel.position = SCNVector3(barrelX, 0, barrelZ)
+        register(.mainspringBarrel, barrel, y: Elevation.wheelsCenter)
+
+        let centerWheel = HorologyShapes.makeWheelWithPinion(radius: 0.48 * rf, thickness: 0.055, teeth: 32, spokes: 5, rimMat: HorologyMaterials.goldWheel, pinionRadius: 0.13 * rf, pinionTeeth: 10)
+        centerWheel.position = SCNVector3(0, 0, 0)
+        if animated { centerWheel.runAction(.repeatForever(.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 24))) }
+        register(.centerWheel, centerWheel, y: Elevation.wheelsCenter)
+
+        let thirdWheel = HorologyShapes.makeWheelWithPinion(radius: 0.36 * rf, thickness: 0.05, teeth: 24, spokes: 4, rimMat: HorologyMaterials.goldWheel, pinionRadius: 0.11 * rf, pinionTeeth: 8)
+        thirdWheel.position = SCNVector3(0.56 * rf, 0, 0.42 * rf)
+        if animated { thirdWheel.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 15))) }
+        register(.thirdWheel, thirdWheel, y: Elevation.wheelsCenter)
+
+        let fourthWheel = HorologyShapes.makeWheelWithPinion(radius: 0.30 * rf, thickness: 0.05, teeth: 20, spokes: 4, rimMat: HorologyMaterials.roseCopper, pinionRadius: 0.095 * rf, pinionTeeth: 8)
+        fourthWheel.position = SCNVector3(-0.08 * rf, 0, 0.84 * rf)
+        if animated { fourthWheel.runAction(.repeatForever(.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 10))) }
+        register(.fourthWheel, fourthWheel, y: Elevation.wheelsCenter)
+
+        let escapeWheel = HorologyShapes.makeWheelWithPinion(radius: 0.25 * rf, thickness: 0.045, teeth: 15, spokes: 3, rimMat: HorologyMaterials.polishedSteel, pinionRadius: 0.08 * rf, pinionTeeth: 7)
+        escapeWheel.position = SCNVector3(0.46 * rf, 0, -0.62 * rf)
+        if animated { escapeWheel.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 5.5))) }
+        register(.escapeWheel, escapeWheel, y: Elevation.wheelsCenter)
+
+        // ------------------------------------------------------------------
+        // BARREL BRIDGE (True upper sandwich plate with pillars + screws!)
+        // ------------------------------------------------------------------
+        let barrelBridge = SCNNode()
+        let bbShape = HorologyShapes.makeCurvedBridge(length: 1.56 * rScale, width: 1.05 * rScale, thickness: CGFloat(Elevation.bridgeH), mat: HorologyMaterials.rhodiumGeneva)
+        bbShape.position = SCNVector3(barrelX + 0.12 * rf, 0, barrelZ)
+        barrelBridge.addChildNode(bbShape)
+        addPillar(to: barrelBridge, x: barrelX - 0.56 * rf, z: barrelZ + 0.26 * rf, height: 0.16)
+        addPillar(to: barrelBridge, x: barrelX + 0.62 * rf, z: barrelZ - 0.26 * rf, height: 0.16)
+        let bbJewel = HorologyShapes.makeJewel(radius: 0.10, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+        bbJewel.position = SCNVector3(barrelX, Elevation.bridgeH - 0.005, barrelZ)
+        barrelBridge.addChildNode(bbJewel)
+        register(.barrelBridge, barrelBridge, y: Elevation.bridgeBottom)
+
+        // Barrel Bridge Screws (seated FLUSH on top surface of bridge!)
+        let bbs1 = HorologyShapes.makeSlottedScrew(radius: 0.072, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel)
+        bbs1.position = SCNVector3(barrelX - 0.56 * rf, 0, barrelZ + 0.26 * rf)
+        register(.barrelBridgeScrew1, bbs1, y: Elevation.bridgeTop + 0.015)
+
+        let bbs2 = HorologyShapes.makeSlottedScrew(radius: 0.072, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel)
+        bbs2.position = SCNVector3(barrelX + 0.62 * rf, 0, barrelZ - 0.26 * rf)
+        register(.barrelBridgeScrew2, bbs2, y: Elevation.bridgeTop + 0.015)
+
+        // Winding Wheels & Click mounted SOLIDLY on top of the Barrel Bridge!
+        let ratchet = HorologyShapes.makeWheelWithPinion(radius: 0.52 * rf, thickness: 0.055, teeth: 28, spokes: 0, rimMat: HorologyMaterials.polishedSteel)
+        ratchet.position = SCNVector3(barrelX, 0, barrelZ)
+        register(.ratchetWheel, ratchet, y: Elevation.windingTop - 0.02)
+
+        let rScrew = HorologyShapes.makeSlottedScrew(radius: 0.095, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel)
+        rScrew.position = SCNVector3(barrelX, 0, barrelZ)
+        register(.ratchetScrew, rScrew, y: Elevation.windingTop + 0.03)
+
+        let crownWheel = HorologyShapes.makeWheelWithPinion(radius: 0.34 * rf, thickness: 0.055, teeth: 20, spokes: 0, rimMat: HorologyMaterials.polishedSteel)
+        crownWheel.position = SCNVector3(barrelX + 0.68 * rf, 0, barrelZ - 0.44 * rf)
+        register(.crownWheel, crownWheel, y: Elevation.windingTop - 0.02)
+
+        let cScrew = HorologyShapes.makeSlottedScrew(radius: 0.082, shaftLen: 0.16, mat: HorologyMaterials.bluedSteel)
+        cScrew.position = SCNVector3(barrelX + 0.68 * rf, 0, barrelZ - 0.44 * rf)
+        register(.crownScrew, cScrew, y: Elevation.windingTop + 0.03)
+
+        let click = HorologyShapes.makeCurvedBridge(length: 0.34, width: 0.14, thickness: 0.045, mat: HorologyMaterials.gunmetal)
+        click.position = SCNVector3(barrelX - 0.52 * rf, 0, barrelZ - 0.36 * rf)
+        register(.clickPawl, click, y: Elevation.windingTop - 0.02)
+
+        let clScrew = HorologyShapes.makeSlottedScrew(radius: 0.064, shaftLen: 0.14, mat: HorologyMaterials.polishedSteel)
+        clScrew.position = SCNVector3(barrelX - 0.52 * rf, 0, barrelZ - 0.36 * rf)
+        register(.clickScrew, clScrew, y: Elevation.windingTop + 0.025)
+
+        // ------------------------------------------------------------------
+        // GEAR TRAIN BRIDGE (Seated FLUSH over Center, Third, Fourth, Escape!)
+        // ------------------------------------------------------------------
+        let trainBridge = SCNNode()
+        let tbShape = HorologyShapes.makeCurvedBridge(length: 1.56 * rScale, width: 0.72 * rScale, thickness: CGFloat(Elevation.bridgeH), mat: HorologyMaterials.rhodiumGeneva)
+        tbShape.position = SCNVector3(0.18 * rf, 0, 0.32 * rf)
+        tbShape.eulerAngles = SCNVector3(-Float.pi / 2, 0.54, 0)
+        trainBridge.addChildNode(tbShape)
+        for (px, pz) in [(-0.32, 0.62), (0.64, 0.14), (0.28, 0.74)] {
+            addPillar(to: trainBridge, x: Float(px) * rf, z: Float(pz) * rf, height: 0.16)
+        }
+        // Upper jewel bearings in gold chatons!
+        for (jx, jz) in [(0.0, 0.0), (0.56 * rf, 0.42 * rf), (-0.08 * rf, 0.84 * rf)] {
+            let j = HorologyShapes.makeJewel(radius: 0.088, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+            j.position = SCNVector3(jx, Elevation.bridgeH - 0.005, jz)
+            trainBridge.addChildNode(j)
+        }
+        register(.trainBridge, trainBridge, y: Elevation.bridgeBottom)
+
+        for (id, sx, sz) in [
+            (MovementPieceID.trainBridgeScrew1, -0.32 * rf, 0.62 * rf),
+            (MovementPieceID.trainBridgeScrew2, 0.64 * rf, 0.14 * rf),
+            (MovementPieceID.trainBridgeScrew3, 0.28 * rf, 0.74 * rf)
+        ] {
+            let sc = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel)
+            sc.position = SCNVector3(sx, 0, sz)
+            register(id, sc, y: Elevation.bridgeTop + 0.015)
+        }
+
+        // ------------------------------------------------------------------
+        // SWISS LEVER ESCAPEMENT (Fork + Horns + Guard Pin + 2 Ruby Stones + Bridge!)
+        // ------------------------------------------------------------------
+        let palletFork = SCNNode()
+        let pfBody = HorologyShapes.makeCurvedBridge(length: 0.62, width: 0.14, thickness: 0.05, mat: HorologyMaterials.polishedSteel)
+        pfBody.position = SCNVector3(0.68 * rf, 0, -0.28 * rf)
+        pfBody.eulerAngles = SCNVector3(-Float.pi / 2, 0.65, 0)
+        palletFork.addChildNode(pfBody)
+        let entryStone = SCNNode(geometry: SCNBox(width: 0.095, height: 0.06, length: 0.042, chamferRadius: 0.006))
+        entryStone.geometry?.materials = [HorologyMaterials.ruby]
+        entryStone.position = SCNVector3(0.49 * rf, 0.02, -0.46 * rf)
+        palletFork.addChildNode(entryStone)
+        let exitStone = entryStone.clone()
+        exitStone.position = SCNVector3(0.66 * rf, 0.02, -0.42 * rf)
+        palletFork.addChildNode(exitStone)
+        // Guard pin facing balance impulse roller!
+        let guardPin = SCNNode(geometry: SCNCylinder(radius: 0.018, height: 0.14))
+        guardPin.geometry?.materials = [HorologyMaterials.goldWheel]
+        guardPin.eulerAngles = SCNVector3(Float.pi / 2, 0.65, 0)
+        guardPin.position = SCNVector3(0.78 * rf, 0.02, -0.06 * rf)
+        palletFork.addChildNode(guardPin)
+        register(.palletFork, palletFork, y: Elevation.wheelsCenter + 0.02)
+
+        let pBridge = SCNNode()
+        let pbShape = HorologyShapes.makeCurvedBridge(length: 0.72, width: 0.30, thickness: 0.075, mat: HorologyMaterials.gunmetal)
+        pbShape.position = SCNVector3(0.68 * rf, 0, -0.28 * rf)
+        pbShape.eulerAngles = SCNVector3(-Float.pi / 2, 0.65, 0)
+        pBridge.addChildNode(pbShape)
+        let pbJewel = HorologyShapes.makeJewel(radius: 0.072, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+        pbJewel.position = SCNVector3(0.68 * rf, 0.07, -0.28 * rf)
+        pBridge.addChildNode(pbJewel)
+        addPillar(to: pBridge, x: 0.48 * rf, z: -0.40 * rf, height: 0.18)
+        addPillar(to: pBridge, x: 0.88 * rf, z: -0.16 * rf, height: 0.18)
+        register(.palletBridge, pBridge, y: Elevation.palletBridgeTop - 0.08)
+
+        let pbs1 = HorologyShapes.makeSlottedScrew(radius: 0.056, shaftLen: 0.16, mat: HorologyMaterials.bluedSteel)
+        pbs1.position = SCNVector3(0.48 * rf, 0, -0.40 * rf)
+        register(.palletBridgeScrew1, pbs1, y: Elevation.palletBridgeTop + 0.01)
+
+        let pbs2 = HorologyShapes.makeSlottedScrew(radius: 0.056, shaftLen: 0.16, mat: HorologyMaterials.bluedSteel)
+        pbs2.position = SCNVector3(0.88 * rf, 0, -0.16 * rf)
+        register(.palletBridgeScrew2, pbs2, y: Elevation.palletBridgeTop + 0.01)
+
+        // ------------------------------------------------------------------
+        // BALANCE COMPLETE (Gold wheel + Poise Weights + Hairspring + Incabloc Shock + Lyre Spring!)
+        // ------------------------------------------------------------------
+        let balNode = SCNNode()
+        let bx: Float = 0.84 * rf
+        let bz: Float = 0.18 * rf
+        let wheelGrp = SCNNode()
+        wheelGrp.position = SCNVector3(bx, -0.06, bz)
+        let rim = SCNNode(geometry: SCNTorus(ringRadius: 0.62 * rScale, pipeRadius: 0.048))
+        rim.geometry?.materials = [HorologyMaterials.goldWheel]
+        wheelGrp.addChildNode(rim)
+        for i in 0..<3 {
+            let sp = SCNNode(geometry: SCNBox(width: 1.20 * rScale, height: 0.025, length: 0.048, chamferRadius: 0.008))
+            sp.geometry?.materials = [HorologyMaterials.goldWheel]
+            sp.eulerAngles = SCNVector3(0, Float(i) * Float.pi / 3, 0)
+            wheelGrp.addChildNode(sp)
+        }
+        let spiral = HorologyShapes.makeSpiralHairspring(turns: 4.5, startR: 0.075 * rf, endR: 0.40 * rf, mat: HorologyMaterials.bluedSteel)
+        spiral.position = SCNVector3(0, 0.048, 0)
+        wheelGrp.addChildNode(spiral)
+        if animated {
+            let swL = SCNAction.rotateBy(x: 0, y: 1.35, z: 0, duration: 0.25); swL.timingMode = .easeInEaseOut
+            let swR = SCNAction.rotateBy(x: 0, y: -1.35, z: 0, duration: 0.25); swR.timingMode = .easeInEaseOut
+            wheelGrp.runAction(.repeatForever(.sequence([swL, swR])))
+        }
+        balNode.addChildNode(wheelGrp)
+
+        let cock = HorologyShapes.makeCurvedBridge(length: 1.02 * rScale, width: 0.34 * rScale, thickness: 0.09, mat: HorologyMaterials.rhodiumGeneva)
+        cock.position = SCNVector3(bx + 0.20 * rf, 0.06, bz)
+        balNode.addChildNode(cock)
+        addPillar(to: balNode, x: bx + 0.56 * rf, z: bz, height: 0.32)
+
+        // Visible Incabloc/Diashock Ruby Chaton + Lyre Shock Spring!
+        let shockJewel = HorologyShapes.makeJewel(radius: 0.135, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+        shockJewel.position = SCNVector3(bx, 0.14, bz)
+        balNode.addChildNode(shockJewel)
+        let lyreSpring = SCNNode(geometry: SCNTorus(ringRadius: 0.11, pipeRadius: 0.015))
+        lyreSpring.geometry?.materials = [HorologyMaterials.polishedSteel]
+        lyreSpring.position = SCNVector3(bx, 0.175, bz)
+        balNode.addChildNode(lyreSpring)
+        register(.balanceComplete, balNode, y: Elevation.balanceCockTop - 0.09)
+
+        let bcs = HorologyShapes.makeSlottedScrew(radius: 0.078, shaftLen: 0.22, mat: HorologyMaterials.bluedSteel)
+        bcs.position = SCNVector3(bx + 0.56 * rf, 0, bz)
+        register(.balanceCockScrew, bcs, y: Elevation.balanceCockTop + 0.075)
+
+        // ------------------------------------------------------------------
+        // AUTOMATIC WINDING BRIDGE & CURVED CRESCENT ROTOR
+        // ------------------------------------------------------------------
+        if caliber.layer3D.hasRotor {
+            let autoBridge = SCNNode()
+            let abShape = HorologyShapes.makeCurvedBridge(length: 1.62 * rScale, width: 0.72 * rScale, thickness: 0.075, mat: HorologyMaterials.rhodiumGeneva)
+            abShape.position = SCNVector3(0, 0, 0.12 * rf)
+            autoBridge.addChildNode(abShape)
+            addPillar(to: autoBridge, x: -0.62 * rf, z: 0.12 * rf, height: 0.42)
+            addPillar(to: autoBridge, x: 0.62 * rf, z: 0.12 * rf, height: 0.42)
+            register(.autoBridge, autoBridge, y: Elevation.autoBridgeTop - 0.07)
+
+            let abs1 = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel)
+            abs1.position = SCNVector3(-0.62 * rf, 0, 0.12 * rf)
+            register(.autoBridgeScrew1, abs1, y: Elevation.autoBridgeTop + 0.02)
+
+            let abs2 = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel)
+            abs2.position = SCNVector3(0.62 * rf, 0, 0.12 * rf)
+            register(.autoBridgeScrew2, abs2, y: Elevation.autoBridgeTop + 0.02)
+
+            let rotor = HorologyShapes.makeRealisticRotor(
+                outerRadius: 1.88 * rScale,
+                hubMat: HorologyMaterials.goldWheel,
+                bladeMat: HorologyMaterials.rhodiumGeneva,
+                rimMat: HorologyMaterials.gunmetal,
+                steelMat: HorologyMaterials.polishedSteel,
+                screwMat: HorologyMaterials.bluedSteel
+            )
+            if animated {
+                let sA = SCNAction.rotateBy(x: 0, y: 1.0, z: 0, duration: 3.8); sA.timingMode = .easeInEaseOut
+                let sB = SCNAction.rotateBy(x: 0, y: -1.0, z: 0, duration: 3.8); sB.timingMode = .easeInEaseOut
+                rotor.runAction(.repeatForever(.sequence([sA, sB])))
+            }
+            register(.rotor, rotor, y: Elevation.rotorY)
+
+            let rotorScrew = HorologyShapes.makeSlottedScrew(radius: 0.095, shaftLen: 0.22, mat: HorologyMaterials.bluedSteel)
+            rotorScrew.position = SCNVector3(0, 0, 0)
+            register(.rotorScrew, rotorScrew, y: Elevation.rotorY + 0.085)
+        }
+
+        return BuiltWatch(scene: scene, pieceNodes: pieceNodes, baseY: baseY, nodePieceMap: nodePieceMap, orderedPieces: orderedPieces)
+    }
+}

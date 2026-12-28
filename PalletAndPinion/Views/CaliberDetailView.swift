@@ -163,9 +163,9 @@ struct CaliberDetailView: View {
                     .buttonStyle(.plain)
                 }
 
-                // Virtual Teardown Sandbox & "What Comes Next?" Game Mode
+                // Virtual Teardown Sandbox & Screw-by-Screw Dependency-Gated Mode
                 NavigationLink {
-                    VirtualBenchView(caliber: caliber)
+                    PieceByPieceBenchView(caliber: caliber)
                 } label: {
                     HStack(spacing: 14) {
                         ZStack {
@@ -177,10 +177,10 @@ struct CaliberDetailView: View {
                                 .foregroundStyle(BenchTheme.brassBright)
                         }
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Virtual Teardown & Bench Drill")
+                            Text("Screw-by-Screw 3D Teardown")
                                 .font(.headline)
                                 .foregroundStyle(BenchTheme.pearl)
-                            Text("Dry-run removing 3D layers or beat your best teardown time")
+                            Text("Every screw locks its bridge · exact blade grade, oil cue & baskets")
                                 .font(.caption)
                                 .foregroundStyle(BenchTheme.pewter)
                         }

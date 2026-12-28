@@ -211,15 +211,8 @@ struct PartsListView: View {
                                 activePart = item
                             } label: {
                                 HStack(spacing: 12) {
-                                    Image(item.imageName)
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 58, height: 58)
-                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                        .overlay(
-                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                                .stroke(BenchTheme.slateBorder, lineWidth: 0.8)
-                                        )
+                                    // Unique component-specific icon badge (ZERO duplicate static thumbnails!)
+                                    partTypeBadge(for: item)
 
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(item.name)
@@ -273,6 +266,53 @@ struct PartsListView: View {
         .sheet(item: $activePart) { part in
             PartDetailSheet(part: part)
         }
+    }
+
+    private func partTypeBadge(for part: PartItem) -> some View {
+        let n = part.name.lowercased()
+        let (icon, color): (String, Color) = {
+            if n.contains("screw") {
+                return ("minus.circle.fill", (n.contains("balance") || n.contains("pallet") || n.contains("ratchet") || n.contains("crown") || n.contains("train") || n.contains("rotor")) ? BenchTheme.bluedSteel : BenchTheme.pearl)
+            }
+            if n.contains("jewel") || n.contains("endstone") || n.contains("shock") {
+                return ("diamond.fill", BenchTheme.ruby)
+            }
+            if n.contains("hairspring") || n.contains("spring") || n.contains("clip") {
+                return ("aqi.medium", BenchTheme.bluedSteel)
+            }
+            if n.contains("wheel") || n.contains("pinion") || n.contains("clutch") || n.contains("cam") {
+                return ("gearshape.fill", n.contains("fourth") ? BenchTheme.amberWarn : BenchTheme.brass)
+            }
+            if n.contains("barrel") {
+                return ("cylinder.fill", BenchTheme.amberWarn)
+            }
+            if n.contains("stem") {
+                return ("key.horizontal.fill", BenchTheme.pearl)
+            }
+            if n.contains("rotor") {
+                return ("circle.bottomhalf.filled", BenchTheme.brassBright)
+            }
+            if n.contains("pallet fork") {
+                return ("arrow.left.arrow.right.circle.fill", BenchTheme.ruby)
+            }
+            if n.contains("date") || n.contains("day") {
+                return ("calendar.circle.fill", BenchTheme.pewter)
+            }
+            return ("rectangle.roundedtop.fill", BenchTheme.brass.opacity(0.85))
+        }()
+
+        return ZStack {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(color.opacity(0.14))
+                .frame(width: 52, height: 52)
+            Image(systemName: icon)
+                .font(.title3)
+                .foregroundStyle(color)
+        }
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(color.opacity(0.35), lineWidth: 0.9)
+        )
     }
 
     private func countBadge(_ label: String, _ value: String, _ color: Color) -> some View {
