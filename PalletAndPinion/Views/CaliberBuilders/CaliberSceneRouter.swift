@@ -189,7 +189,172 @@ enum CaliberSceneRouter {
             baseY[.chronoPushers] = 0.0
             orderedPieces.append(.chronoPushers)
             tag(pushersNode, .chronoPushers)
+
+            // Pusher internal micro-springs & retaining C-clips (7750)
+            let pSprings = SCNNode()
+            for angleDeg in [32.0, -32.0] {
+                let rad = Float(angleDeg * Double.pi / 180.0)
+                let clip = CaliberPrimitives.makeCClip(radius: 0.11, thickness: 0.025, mat: HorologyMaterials.bluedSteel)
+                let dist = Float(caseR - 0.02)
+                clip.position = SCNVector3(cos(rad) * dist, 0.04, sin(rad) * dist)
+                pSprings.addChildNode(clip)
+            }
+            base.scene.rootNode.addChildNode(pSprings)
+            pieceNodes[.pusherSpringsAndClips] = pSprings
+            baseY[.pusherSpringsAndClips] = 0.0
+            orderedPieces.append(.pusherSpringsAndClips)
+            tag(pSprings, .pusherSpringsAndClips)
+
+            // 5x Chronograph lever step-shoulder screws (7750)
+            let shScrews = SCNNode()
+            for (sx, sz) in [(-0.78, 0.44), (-0.46, 0.52), (0.0, 0.0), (0.32, 0.42), (-0.28, -0.44)] {
+                let s = HorologyShapes.makeSlottedScrew(radius: 0.056, shaftLen: 0.12, mat: HorologyMaterials.bluedSteel)
+                s.position = SCNVector3(Float(sx), 0, Float(sz))
+                shScrews.addChildNode(s)
+            }
+            shScrews.position.y = 0.78
+            base.scene.rootNode.addChildNode(shScrews)
+            pieceNodes[.chronoShoulderScrews] = shScrews
+            baseY[.chronoShoulderScrews] = 0.78
+            orderedPieces.append(.chronoShoulderScrews)
+            tag(shScrews, .chronoShoulderScrews)
+
+            // Chronograph brake lever & minute recording jumper (7750)
+            let brake = CaliberPrimitives.makeJumperSpring(length: 0.58, mat: HorologyMaterials.bluedSteel)
+            brake.position = SCNVector3(0.18, 0.74, -0.32)
+            base.scene.rootNode.addChildNode(brake)
+            pieceNodes[.chronoBrakeAndJumper] = brake
+            baseY[.chronoBrakeAndJumper] = 0.74
+            orderedPieces.append(.chronoBrakeAndJumper)
+            tag(brake, .chronoBrakeAndJumper)
         }
+
+        // UNIVERSAL MICRO-PARTS FOR 100% COVERAGE ACROSS ALL 10 CALIBER ARCHITECTURES:
+        // 1) Dial Foot Securing Screws (×2)
+        let dfNode = SCNNode()
+        for a in [1.2, 4.35] {
+            let ds = HorologyShapes.makeSlottedScrew(radius: 0.048, shaftLen: 0.09, mat: HorologyMaterials.polishedSteel)
+            ds.position = SCNVector3(Float(cos(a)) * Float(1.78 * rf), 0, Float(sin(a)) * Float(1.78 * rf))
+            dfNode.addChildNode(ds)
+        }
+        let dfY = dialY + 0.06
+        dfNode.position.y = dfY
+        base.scene.rootNode.addChildNode(dfNode)
+        pieceNodes[.dialFootScrews] = dfNode
+        baseY[.dialFootScrews] = dfY
+        orderedPieces.append(.dialFootScrews)
+        tag(dfNode, .dialFootScrews)
+
+        // 2) Dial Washer (curved brass foil hour-wheel spring)
+        let dWasher = SCNNode(geometry: SCNTube(innerRadius: 0.14, outerRadius: 0.34, height: 0.015))
+        dWasher.geometry?.materials = [HorologyMaterials.goldWheel]
+        let dwY = dialY + 0.04
+        dWasher.position.y = dwY
+        base.scene.rootNode.addChildNode(dWasher)
+        pieceNodes[.dialWasher] = dWasher
+        baseY[.dialWasher] = dwY
+        orderedPieces.append(.dialWasher)
+        tag(dWasher, .dialWasher)
+
+        // 3) Cannon Pinion & Minute Wheel Stack
+        let cpNode = HorologyShapes.makeWheelWithPinion(radius: 0.28, thickness: 0.045, teeth: 20, spokes: 0, rimMat: HorologyMaterials.polishedSteel, pinionRadius: 0.14, pinionTeeth: 10)
+        let cpY = dialY + 0.08
+        cpNode.position.y = cpY
+        base.scene.rootNode.addChildNode(cpNode)
+        pieceNodes[.cannonPinionAndMinute] = cpNode
+        baseY[.cannonPinionAndMinute] = cpY
+        orderedPieces.append(.cannonPinionAndMinute)
+        tag(cpNode, .cannonPinionAndMinute)
+
+        // 4) Date Cover Plate + 3× Micro Screws (calibers with calendar)
+        if caliber.layer3D.hasCalendar {
+            let dcPlate = SCNNode(geometry: SCNTube(innerRadius: 1.38 * CGFloat(rf), outerRadius: 1.82 * CGFloat(rf), height: 0.02))
+            dcPlate.geometry?.materials = [HorologyMaterials.polishedSteel]
+            let dcY = dialY + 0.10
+            dcPlate.position.y = dcY
+            base.scene.rootNode.addChildNode(dcPlate)
+            pieceNodes[.dateCoverPlate] = dcPlate
+            baseY[.dateCoverPlate] = dcY
+            orderedPieces.append(.dateCoverPlate)
+            tag(dcPlate, .dateCoverPlate)
+
+            let dcScrews = SCNNode()
+            for a in [0.4, 2.5, 4.6] {
+                let ms = HorologyShapes.makeSlottedScrew(radius: 0.044, shaftLen: 0.08, mat: HorologyMaterials.polishedSteel)
+                ms.position = SCNVector3(Float(cos(a)) * Float(1.58 * rf), 0, Float(sin(a)) * Float(1.58 * rf))
+                dcScrews.addChildNode(ms)
+            }
+            dcScrews.position.y = dcY - 0.015
+            base.scene.rootNode.addChildNode(dcScrews)
+            pieceNodes[.dateCoverScrews] = dcScrews
+            baseY[.dateCoverScrews] = dcY - 0.015
+            orderedPieces.append(.dateCoverScrews)
+            tag(dcScrews, .dateCoverScrews)
+        }
+
+        // 5) Day Wheel Retaining C-Clip (day-date calibers)
+        if caliber.layer3D.hasDayWheel {
+            let dcClip = CaliberPrimitives.makeCClip(radius: 0.24, thickness: 0.028, mat: HorologyMaterials.polishedSteel)
+            let dcClipY = dialY + 0.07
+            dcClip.position.y = dcClipY
+            base.scene.rootNode.addChildNode(dcClip)
+            pieceNodes[.dayWheelCClip] = dcClip
+            baseY[.dayWheelCClip] = dcClipY
+            orderedPieces.append(.dayWheelCClip)
+            tag(dcClip, .dayWheelCClip)
+        }
+
+        // 6) Yoke & Tension Yoke Spring (all calibers)
+        let yNode = CaliberPrimitives.makeYokeAndSpring(x: 0.96 * rf, z: -0.24 * rf)
+        let yY = dialY + 0.12
+        yNode.position.y = yY
+        base.scene.rootNode.addChildNode(yNode)
+        pieceNodes[.yokeAndYokeSpring] = yNode
+        baseY[.yokeAndYokeSpring] = yY
+        orderedPieces.append(.yokeAndYokeSpring)
+        tag(yNode, .yokeAndYokeSpring)
+
+        // 7) Shock Absorber Lyre Spring (Hinge) + Flat Cap Jewel Endstone (all calibers!)
+        let bx: Float = is6497 ? 0.94 : (is7750 ? 0.86 : 0.82)
+        let bz: Float = is6497 ? 0.20 : 0.18
+        let shockY: Float = is7750 ? 0.62 : (is6497 ? 0.60 : 0.56)
+
+        let lyre = SCNNode(geometry: SCNTorus(ringRadius: 0.12, pipeRadius: 0.016))
+        lyre.geometry?.materials = [HorologyMaterials.polishedSteel]
+        lyre.position = SCNVector3(bx, shockY, bz)
+        base.scene.rootNode.addChildNode(lyre)
+        pieceNodes[.shockLyreSpring] = lyre
+        baseY[.shockLyreSpring] = shockY
+        orderedPieces.append(.shockLyreSpring)
+        tag(lyre, .shockLyreSpring)
+
+        let endstone = HorologyShapes.makeJewel(radius: 0.105, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+        endstone.position = SCNVector3(bx, shockY - 0.025, bz)
+        base.scene.rootNode.addChildNode(endstone)
+        pieceNodes[.capJewelEndstone] = endstone
+        baseY[.capJewelEndstone] = shockY - 0.025
+        orderedPieces.append(.capJewelEndstone)
+        tag(endstone, .capJewelEndstone)
+
+        // 8) Click Return Spring (all calibers!)
+        let cSpring = CaliberPrimitives.makeJumperSpring(length: 0.34, mat: HorologyMaterials.bluedSteel)
+        let barX: Float = is6497 ? -0.96 : (is7750 ? -0.84 : -0.78)
+        let barZ: Float = is6497 ? -0.46 : -0.44
+        cSpring.position = SCNVector3(barX - 0.42, 0.40, barZ - 0.28)
+        base.scene.rootNode.addChildNode(cSpring)
+        pieceNodes[.clickReturnSpring] = cSpring
+        baseY[.clickReturnSpring] = 0.40
+        orderedPieces.append(.clickReturnSpring)
+        tag(cSpring, .clickReturnSpring)
+
+        // 9) Barrel Lid & Coiled Steel Mainspring (all calibers!)
+        let msNode = HorologyShapes.makeSpiralHairspring(turns: 5.0, startR: 0.14, endR: 0.56, mat: HorologyMaterials.bluedSteel)
+        msNode.position = SCNVector3(barX, 0.20, barZ)
+        base.scene.rootNode.addChildNode(msNode)
+        pieceNodes[.barrelLidAndMainspring] = msNode
+        baseY[.barrelLidAndMainspring] = 0.20
+        orderedPieces.append(.barrelLidAndMainspring)
+        tag(msNode, .barrelLidAndMainspring)
 
         return WatchmakerSceneBuilder.BuiltWatch(
             scene: base.scene,

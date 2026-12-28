@@ -10,22 +10,34 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     case settingLeverScrew = "settingLeverScrew"
     case windingStem = "windingStem"
     case chronoPushers = "chronoPushers"
+    case pusherSpringsAndClips = "pusherSpringsAndClips"
     case movementHolderRing = "movementHolderRing"
     case frontCrystal = "frontCrystal"
 
-    // 2. DIAL SIDE FIRST (Hands → Dial → Date Ring come off BEFORE stripping the movement!)
+    // 2. DIAL SIDE FIRST (Hands → Dial Foot Screws → Dial → Washer → Cannon/Minute → Date Cover → Date Ring → Day Clip → Keyless!)
     case handsStack = "handsStack"
+    case dialFootScrews = "dialFootScrews"
     case watchDial = "watchDial"
+    case dialWasher = "dialWasher"
+    case cannonPinionAndMinute = "cannonPinionAndMinute"
+    case dateCoverScrews = "dateCoverScrews"
+    case dateCoverPlate = "dateCoverPlate"
     case dateRing = "dateRing"
+    case dayWheelCClip = "dayWheelCClip"
+    case yokeAndYokeSpring = "yokeAndYokeSpring"
 
-    // 3. AUTOMATIC MODULE
+    // 3. AUTOMATIC / CHRONOGRAPH MODULE
     case rotorScrew = "rotorScrew"
     case rotor = "rotor"
+    case chronoShoulderScrews = "chronoShoulderScrews"
+    case chronoBrakeAndJumper = "chronoBrakeAndJumper"
     case autoBridgeScrew1 = "autoBridgeScrew1"
     case autoBridgeScrew2 = "autoBridgeScrew2"
     case autoBridge = "autoBridge"
 
-    // 4. BALANCE & SHOCK
+    // 4. BALANCE & SHOCK (Lyre Spring Hinge -> Endstone -> Cock Screw -> Balance!)
+    case shockLyreSpring = "shockLyreSpring"
+    case capJewelEndstone = "capJewelEndstone"
     case balanceCockScrew = "balanceCockScrew"
     case balanceComplete = "balanceComplete"
 
@@ -45,17 +57,19 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     case thirdWheel = "thirdWheel"
     case centerWheel = "centerWheel"
 
-    // 7. WINDING WHEELS & BARREL
+    // 7. WINDING WHEELS, CLICK SPRING & BARREL MAINSPRING
     case ratchetScrew = "ratchetScrew"
     case ratchetWheel = "ratchetWheel"
     case crownScrew = "crownScrew"
     case crownWheel = "crownWheel"
     case clickScrew = "clickScrew"
     case clickPawl = "clickPawl"
+    case clickReturnSpring = "clickReturnSpring"
     case barrelBridgeScrew1 = "barrelBridgeScrew1"
     case barrelBridgeScrew2 = "barrelBridgeScrew2"
     case barrelBridge = "barrelBridge"
     case mainspringBarrel = "mainspringBarrel"
+    case barrelLidAndMainspring = "barrelLidAndMainspring"
 
     // 8. CHASSIS
     case mainplate = "mainplate"
@@ -67,13 +81,18 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .caseBackPlate: return "Screw-Down Caseback Plate"
         case .casebackGasket: return "Caseback O-Ring Gasket"
         case .chronoPushers: return "Chronograph Pushers (2 & 4 o’clock)"
+        case .pusherSpringsAndClips: return "Pusher Micro-Springs & C-Clips"
         case .movementHolderRing: return "Case Spacer / Movement Ring"
         case .frontCrystal: return "Front Sapphire Crystal"
         case .rotorScrew: return "Rotor Retaining Screw"
         case .rotor: return "Automatic Crescent Rotor"
+        case .chronoShoulderScrews: return "Chrono Lever Shoulder Screws (×5)"
+        case .chronoBrakeAndJumper: return "Brake Lever & Minute Jumper"
         case .autoBridgeScrew1: return "Auto Bridge Screw #1"
         case .autoBridgeScrew2: return "Auto Bridge Screw #2"
         case .autoBridge: return "Automatic Winding Bridge"
+        case .shockLyreSpring: return "Shock Absorber Lyre Spring (Hinge)"
+        case .capJewelEndstone: return "Balance Cap Jewel (Endstone)"
         case .balanceCockScrew: return "Balance Cock Screw"
         case .balanceComplete: return "Balance Cock, Wheel & Hairspring"
         case .palletBridgeScrew1: return "Pallet Bridge Screw #1"
@@ -94,13 +113,22 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .crownWheel: return "Crown Winding Wheel"
         case .clickScrew: return "Click Screw"
         case .clickPawl: return "Click Pawl"
+        case .clickReturnSpring: return "Click Return Spring"
         case .barrelBridgeScrew1: return "Barrel Bridge Screw #1"
         case .barrelBridgeScrew2: return "Barrel Bridge Screw #2"
         case .barrelBridge: return "Barrel Bridge"
-        case .mainspringBarrel: return "Mainspring Barrel"
+        case .mainspringBarrel: return "Mainspring Barrel Drum"
+        case .barrelLidAndMainspring: return "Barrel Lid & Coiled Mainspring"
         case .handsStack: return "Hour / Minute / Seconds Hands"
+        case .dialFootScrews: return "Dial Foot Screws / Tabs (×2)"
         case .watchDial: return "Watch Dial Face"
+        case .dialWasher: return "Dial Washer (Curved Foil)"
+        case .cannonPinionAndMinute: return "Cannon Pinion & Minute Wheel"
+        case .dateCoverScrews: return "Date Cover Micro-Screws (×3)"
+        case .dateCoverPlate: return "Date Retaining Cover Plate"
         case .dateRing: return "Date Indicator Ring (1–31)"
+        case .dayWheelCClip: return "Day Wheel Retaining C-Clip"
+        case .yokeAndYokeSpring: return "Yoke & Tension Yoke Spring"
         case .settingLeverScrew: return "Setting Lever Screw"
         case .windingStem: return "Winding Stem & Crown"
         case .mainplate: return "Mainplate Chassis"
@@ -113,13 +141,11 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     var basket: CleaningBasket {
         switch self {
-        case .balanceComplete, .palletFork, .dateRing, .watchDial, .handsStack:
+        case .balanceComplete, .palletFork, .dateRing, .watchDial, .handsStack, .shockLyreSpring, .capJewelEndstone, .dialWasher, .dayWheelCClip, .yokeAndYokeSpring, .clickReturnSpring, .pusherSpringsAndClips:
             return .handCleanOnly
-        case .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .mainspringBarrel, .ratchetWheel, .crownWheel, .clickPawl, .windingStem:
+        case .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .mainspringBarrel, .barrelLidAndMainspring, .ratchetWheel, .crownWheel, .clickPawl, .windingStem, .cannonPinionAndMinute, .chronoBrakeAndJumper:
             return .wheelsPinions
-        case .rotor:
-            return .caseRotor
-        case .frontCrystal, .casebackGasket, .chronoPushers:
+        case .rotor, .frontCrystal, .casebackGasket, .chronoPushers:
             return .caseRotor
         default:
             return .platesBridges
@@ -131,8 +157,22 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .caseBackPlate: return "Caseback opener / rubber ball (CCW to unscrew)"
         case .casebackGasket: return "Plastic/brass tweezers — inspect for cracks, silicone grease on rebuild"
         case .chronoPushers: return "Release inner C-clips before withdrawing Start/Stop (2h) & Reset (4h) pushers"
+        case .pusherSpringsAndClips: return "Film shield + Rodico — inner pusher micro-springs & C-clips launch fast!"
         case .movementHolderRing: return "Brass tweezers — lifts straight up around stem slot"
         case .frontCrystal: return "Crystal press (nylon dies — lift straight up cleanly)"
+        case .dialFootScrews: return "0.80 mm flat blade · Turn half-turn CCW to unlock dial feet (M0.60 × 1.10 mm)"
+        case .dialWasher: return "Brass tweezers — lift ultra-thin curved foil washer cleanly"
+        case .cannonPinionAndMinute: return "Cannon pinion puller + film guard — pull strictly vertically"
+        case .dateCoverScrews: return "0.80 mm flat blade · M0.60 × 1.05 mm (3× micro screws)"
+        case .dateCoverPlate: return "Pegwood holding jumper spring while lifting plate evenly"
+        case .dayWheelCClip: return "Clear film shield + Rodico — pop C-clip gently without scratching print!"
+        case .yokeAndYokeSpring: return "Cup spring with Rodico/pegwood — NEVER unhook uncovered!"
+        case .chronoShoulderScrews: return "1.00 mm flat blade · Step-shoulder screws — macro-photo every length!"
+        case .chronoBrakeAndJumper: return "Brass #3 tweezers — unhook return spring smoothly first"
+        case .shockLyreSpring: return "15x–20x loupe + pegwood — unlatch BOTH lyre ends & hinge open gently"
+        case .capJewelEndstone: return "Rodico + pithwood — lift flat endstone; NEVER touch clean face with fingers!"
+        case .clickReturnSpring: return "Clear film shield + pegwood — control tension before lifting"
+        case .barrelLidAndMainspring: return "Finger cots + mainspring winder — ONLY open when fully unwound!"
         case .rotorScrew: return "1.60 mm flat blade (dressed) · M1.20 × 2.10 mm"
         case .autoBridgeScrew1, .autoBridgeScrew2: return "1.20 mm flat blade · M0.90 × 1.85 mm"
         case .balanceCockScrew: return "1.00 mm flat blade · M0.80 × 1.60 mm"
@@ -164,6 +204,13 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .settingLeverScrew: return "Snug (~0.5 N·cm) — test winding, quick-set, and time-set clicks."
         case .autoBridgeScrew1, .autoBridgeScrew2: return "Alternating snug (~0.6 N·cm) — check free rotor glide."
         case .clickScrew: return "Snug (~0.5 N·cm) — verify crisp click spring snap-back."
+        case .dialFootScrews: return "Half-turn CCW to unlock; half-turn CW snug only (~0.25 N·cm) to clamp dial feet."
+        case .dateCoverScrews: return "VERY LIGHT (~0.25 N·cm) — tiny M0.60 micro-threads strip easily!"
+        case .chronoShoulderScrews: return "Snug (~0.6 N·cm) — lever must pivot smoothly underneath shoulder height."
+        case .shockLyreSpring: return "Zero forcing — hinge lyre closed until BOTH legs click smoothly under the bezel."
+        case .capJewelEndstone: return "Seat dead flat over the ruby hole jewel; confirm centered Moebius 9010 oil ring."
+        case .barrelLidAndMainspring: return "Snap barrel lid evenly flush all 360° with zero pinched spring edge."
+        case .pusherSpringsAndClips: return "Confirm inner C-clip seats 360° in the pusher groove; test crisp spring return."
         default: return "Seat squarely on locating pins; zero forcing."
         }
     }
@@ -182,8 +229,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Physical blocking pieces — TRUE watchmaker order:
-    /// Caseback -> Release Stem/Crown FIRST -> Uncase -> Hands/Dial/Date -> Rotor -> Balance -> Pallet -> Train -> Barrel -> Mainplate!
+    /// Physical blocking pieces — TRUE 100% watchmaker order:
+    /// Caseback -> Gasket -> Stem -> Pushers -> Uncase -> Hands -> Dial Foot Screws -> Dial -> Washer -> Cannon/Minute -> Date Cover -> Date -> Day Clip -> Yoke -> Auto/Chrono -> Shock Lyre -> Endstone -> Balance -> Pallet -> Train -> Winding/Click Spring -> Barrel -> Mainspring -> Mainplate!
     func blockers(hasRotor: Bool, hasCalendar: Bool) -> [MovementPieceID] {
         switch self {
         case .caseBackPlate: return []
@@ -191,19 +238,31 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .settingLeverScrew: return [.casebackGasket]
         case .windingStem: return [.settingLeverScrew]
         case .chronoPushers: return [.windingStem]
+        case .pusherSpringsAndClips: return [.chronoPushers]
         case .movementHolderRing: return [.windingStem]
         case .frontCrystal: return [.movementHolderRing]
 
         case .handsStack: return [.movementHolderRing]
-        case .watchDial: return [.handsStack]
-        case .dateRing: return hasCalendar ? [.watchDial] : []
+        case .dialFootScrews: return [.handsStack]
+        case .watchDial: return [.dialFootScrews]
+        case .dialWasher: return [.watchDial]
+        case .cannonPinionAndMinute: return [.dialWasher]
+        case .dateCoverScrews: return hasCalendar ? [.cannonPinionAndMinute] : []
+        case .dateCoverPlate: return [.dateCoverScrews]
+        case .dateRing: return hasCalendar ? [.dateCoverPlate] : []
+        case .dayWheelCClip: return hasCalendar ? [.dateRing] : []
+        case .yokeAndYokeSpring: return [.cannonPinionAndMinute]
 
-        case .rotorScrew: return hasCalendar ? [.dateRing] : [.watchDial]
+        case .rotorScrew: return hasCalendar ? [.dateRing] : [.cannonPinionAndMinute]
         case .rotor: return [.rotorScrew]
+        case .chronoShoulderScrews: return hasRotor ? [.rotor] : []
+        case .chronoBrakeAndJumper: return [.chronoShoulderScrews]
         case .autoBridgeScrew1, .autoBridgeScrew2: return hasRotor ? [.rotor] : []
         case .autoBridge: return [.autoBridgeScrew1, .autoBridgeScrew2]
 
-        case .balanceCockScrew: return hasRotor ? [.autoBridge] : (hasCalendar ? [.dateRing] : [.watchDial])
+        case .shockLyreSpring: return hasRotor ? [.autoBridge] : (hasCalendar ? [.dateRing] : [.cannonPinionAndMinute])
+        case .capJewelEndstone: return [.shockLyreSpring]
+        case .balanceCockScrew: return [.capJewelEndstone]
         case .balanceComplete: return [.balanceCockScrew]
 
         case .palletBridgeScrew1, .palletBridgeScrew2: return [.balanceComplete]
@@ -220,12 +279,14 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .crownWheel: return [.crownScrew]
         case .clickScrew: return [.ratchetWheel]
         case .clickPawl: return [.clickScrew]
+        case .clickReturnSpring: return [.clickPawl]
 
-        case .barrelBridgeScrew1, .barrelBridgeScrew2: return [.ratchetWheel, .crownWheel, .clickPawl]
+        case .barrelBridgeScrew1, .barrelBridgeScrew2: return [.ratchetWheel, .crownWheel, .clickReturnSpring]
         case .barrelBridge: return [.barrelBridgeScrew1, .barrelBridgeScrew2]
         case .mainspringBarrel: return [.barrelBridge]
+        case .barrelLidAndMainspring: return [.mainspringBarrel]
 
-        case .mainplate: return [.mainspringBarrel, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel]
+        case .mainplate: return [.barrelLidAndMainspring, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel]
         }
     }
 }

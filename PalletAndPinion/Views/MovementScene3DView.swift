@@ -53,13 +53,20 @@ struct MovementScene3DView: UIViewRepresentable {
 
     static func subAssembly(for piece: MovementPieceID) -> SubAssemblyID {
         switch piece {
-        case .caseBackPlate, .casebackGasket, .chronoPushers, .movementHolderRing, .frontCrystal: return .mainplate
-        case .rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge: return .rotor
-        case .balanceCockScrew, .balanceComplete: return .balance
-        case .palletBridgeScrew1, .palletBridgeScrew2, .palletBridge, .palletFork: return .pallet
-        case .trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3, .trainBridge, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .ratchetScrew, .ratchetWheel, .crownScrew, .crownWheel, .clickScrew, .clickPawl, .barrelBridgeScrew1, .barrelBridgeScrew2, .barrelBridge, .mainspringBarrel: return .geartrain
-        case .handsStack, .watchDial, .dateRing, .settingLeverScrew, .windingStem: return .keylessCalendar
-        case .mainplate: return .mainplate
+        case .caseBackPlate, .casebackGasket, .chronoPushers, .pusherSpringsAndClips, .movementHolderRing, .frontCrystal, .mainplate:
+            return .mainplate
+        case .rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge:
+            return .rotor
+        case .chronoShoulderScrews, .chronoBrakeAndJumper:
+            return .chronograph
+        case .shockLyreSpring, .capJewelEndstone, .balanceCockScrew, .balanceComplete:
+            return .balance
+        case .palletBridgeScrew1, .palletBridgeScrew2, .palletBridge, .palletFork:
+            return .pallet
+        case .trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3, .trainBridge, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .ratchetScrew, .ratchetWheel, .crownScrew, .crownWheel, .clickScrew, .clickPawl, .clickReturnSpring, .barrelBridgeScrew1, .barrelBridgeScrew2, .barrelBridge, .mainspringBarrel, .barrelLidAndMainspring:
+            return .geartrain
+        case .handsStack, .dialFootScrews, .watchDial, .dialWasher, .cannonPinionAndMinute, .dateCoverScrews, .dateCoverPlate, .dateRing, .dayWheelCClip, .yokeAndYokeSpring, .settingLeverScrew, .windingStem:
+            return .keylessCalendar
         }
     }
 

@@ -212,10 +212,13 @@ struct PieceByPieceBenchView: View {
             if !caliber.layer3D.hasRotor && [.rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge].contains(p) {
                 return false
             }
-            if !caliber.layer3D.hasCalendar && p == .dateRing {
+            if !caliber.layer3D.hasCalendar && [.dateRing, .dateCoverPlate, .dateCoverScrews].contains(p) {
                 return false
             }
-            if !caliber.layer3D.hasChronograph && p == .chronoPushers {
+            if !caliber.layer3D.hasDayWheel && p == .dayWheelCClip {
+                return false
+            }
+            if !caliber.layer3D.hasChronograph && [.chronoPushers, .pusherSpringsAndClips, .chronoShoulderScrews, .chronoBrakeAndJumper].contains(p) {
                 return false
             }
             return true
