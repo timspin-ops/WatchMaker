@@ -203,6 +203,8 @@ struct PieceByPieceBenchView: View {
     @State private var messageColor: Color = BenchTheme.brassBright
     @State private var hintLevel: Int = 0 // 0=hidden, 1=show which piece in basket, 2=highlight exact 3D placement beacon!
     @State private var mistakes: Int = 0
+    @State private var lastActionPiece: MovementPieceID?
+    @State private var inspectingPiece: MovementPieceID?
 
     private var activePieces: [MovementPieceID] {
         MovementPieceID.allCases.filter { p in
@@ -356,6 +358,34 @@ struct PieceByPieceBenchView: View {
                         .font(.subheadline)
                         .foregroundStyle(BenchTheme.pearl)
 
+                    if let spotlight = (lastActionPiece ?? (mode != .challenge ? (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) : nil)) {
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.45)
+                            inspectingPiece = spotlight
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "cube.transparent.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(lastActionPiece == spotlight ? "EXAMINE REMOVED PIECE IN 3D" : "PREVIEW NEXT PIECE IN 3D")
+                                        .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                        .foregroundStyle(BenchTheme.brass)
+                                    Text("\(spotlight.displayName) — orbit 360° & zoom")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                }
+                                Spacer()
+                                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                    .font(.caption)
+                                    .foregroundStyle(BenchTheme.brass)
+                            }
+                            .padding(12)
+                            .benchCard(cornerRadius: 14, border: BenchTheme.brass.opacity(0.45))
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
                         Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
                         Text("TOOL: \(piece.toolSpec)")
@@ -393,6 +423,9 @@ struct PieceByPieceBenchView: View {
         .navigationTitle("Screw-by-Screw Bench")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { setupMode() }
+        .sheet(item: $inspectingPiece) { piece in
+            InspectMovementPieceSheet(piece: piece, caliber: caliber)
+        }
     }
 
     private func setupMode() {
@@ -429,6 +462,7 @@ struct PieceByPieceBenchView: View {
         }
         HapticsManager.shared.doubleClick()
         removed.insert(piece)
+        lastActionPiece = piece
         messageColor = BenchTheme.emerald
         message = "Removed \(piece.displayName) → placed in \(piece.basket.rawValue) basket."
     }
@@ -446,6 +480,7 @@ struct PieceByPieceBenchView: View {
         }
         HapticsManager.shared.doubleClick()
         removed.remove(piece)
+        lastActionPiece = piece
         hintLevel = 0
         messageColor = BenchTheme.emerald
         if nextRebuildPiece == nil {
@@ -510,5 +545,100 @@ struct PieceByPieceBenchView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 9)
         .benchCard(cornerRadius: 12)
+    }
+}
+
+/// Hovering 3D Spotlight Sheet to orbit & zoom any single removed or next-to-install piece from all angles!
+struct InspectMovementPieceSheet: View {
+    let piece: MovementPieceID
+    let caliber: Caliber
+    @Environment(\.dismiss) private var dismiss
+
+    private var proxyPart: PartItem {
+        if let exact = caliber.parts.first(where: { $0.name.localizedCaseInsensitiveContains(piece.displayName.components(separatedBy: " ").first ?? "") }) {
+            return exact
+        }
+        return PartItem(
+            id: piece.rawValue,
+            name: piece.displayName,
+            subAssembly: MovementScene3DView.subAssembly(for: piece),
+            quantity: 1,
+            referenceCode: caliber.name,
+            dimensions: piece.toolSpec,
+            imageName: "PartScrew",
+            cleaningRule: piece.basket == .handCleanOnly ? .handCleanOnly : (piece.basket == .wheelsPinions ? .fineMeshBasket : .ultrasonicSafe),
+            oilType: piece.oilCue,
+            benchTip: piece.torqueCue
+        )
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    ZStack(alignment: .topLeading) {
+                        IndividualPart3DView(part: proxyPart, interactive: true)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 310)
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                    .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                            )
+
+                        Text("DRAG TO ORBIT 360° · PINCH TO ZOOM")
+                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                            .foregroundStyle(BenchTheme.pearl)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .padding(12)
+                    }
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(piece.basket.rawValue.uppercased())
+                            .font(BenchTheme.monoSpec(10.5, weight: .bold))
+                            .foregroundStyle(piece.basket.color)
+                        Text(piece.displayName)
+                            .font(BenchTheme.displayTitle(26))
+                            .foregroundStyle(BenchTheme.pearl)
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("TOOL & SCREWDRIVER GRADE", systemImage: "wrench.and.screwdriver.fill")
+                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                            .foregroundStyle(BenchTheme.brass)
+                        Text(piece.toolSpec).font(.subheadline).foregroundStyle(BenchTheme.pearl)
+
+                        Divider().overlay(BenchTheme.slateBorder)
+
+                        Label("REBUILD TORQUE / TIGHTNESS", systemImage: "dial.medium.fill")
+                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                            .foregroundStyle(BenchTheme.emerald)
+                        Text(piece.torqueCue).font(.subheadline).foregroundStyle(BenchTheme.pearl)
+
+                        Divider().overlay(BenchTheme.slateBorder)
+
+                        Label("LUBRICATION / OIL CUE", systemImage: "drop.fill")
+                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                            .foregroundStyle(BenchTheme.bluedSteel)
+                        Text(piece.oilCue).font(.subheadline).foregroundStyle(BenchTheme.pearl)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .benchCard()
+                }
+                .padding(18)
+            }
+            .benchBackdrop()
+            .navigationTitle("3D Piece Spotlight")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                        .foregroundStyle(BenchTheme.brass)
+                }
+            }
+        }
     }
 }
