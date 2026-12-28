@@ -1,7 +1,7 @@
 # Pallet & Pinion — App Store Connect Launch Kit
 
 ## App Identity
-- **App Name:** Pallet & Pinion
+- **App Name:** WatchBench
 - **Bundle ID:** `com.palletandpinion.app`
 - **Category:** Utilities / Reference
 - **Price:** Free (no ads, no subscriptions, no tracking, no account)

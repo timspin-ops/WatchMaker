@@ -138,10 +138,10 @@ struct SplashOverlayView: View {
                         .offset(y: -28)
                         .rotationEffect(.degrees(-52))
                 }
-                .rotation3DEffect(.degrees(14), axis: (x: 1, y: -0.35, z: 0))
+                .frame(width: 290, height: 290)
 
                 VStack(spacing: 6) {
-                    Text("Pallet & Pinion")
+                    Text("WatchBench")
                         .font(BenchTheme.displayTitle(36))
                         .foregroundStyle(BenchTheme.pearl)
 

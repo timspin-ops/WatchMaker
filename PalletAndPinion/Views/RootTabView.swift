@@ -37,6 +37,7 @@ struct CaliberLibraryView: View {
     @State private var searchText = ""
     @State private var windingFilter: WindingType?
     @State private var difficultyFilter: DifficultyLevel?
+    @State private var showTeardownPicker = false
 
     private var filteredCalibers: [Caliber] {
         store.calibers.filter { cal in
@@ -61,7 +62,7 @@ struct CaliberLibraryView: View {
                             .font(BenchTheme.monoSpec(10.5, weight: .semibold))
                             .foregroundStyle(BenchTheme.brass)
                             .tracking(1.6)
-                        Text("Pallet & Pinion")
+                        Text("WatchBench")
                             .font(BenchTheme.displayTitle(34))
                             .foregroundStyle(BenchTheme.pearl)
                         Text("No accounts · No ads · 100% on-device guides")
@@ -70,38 +71,37 @@ struct CaliberLibraryView: View {
                     }
                     .padding(.horizontal, 16)
 
-                    // Prominent Screw-by-Screw 3D Teardown Launch Card
-                    if let starter = store.calibers.first {
-                        NavigationLink {
-                            PieceByPieceBenchView(caliber: starter)
-                        } label: {
-                            HStack(spacing: 14) {
-                                ZStack {
-                                    Circle()
-                                        .fill(BenchTheme.brass.opacity(0.2))
-                                        .frame(width: 46, height: 46)
-                                    Image(systemName: "cube.transparent.fill")
-                                        .font(.title2)
-                                        .foregroundStyle(BenchTheme.brassBright)
-                                }
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("Screw-by-Screw 3D Teardown")
-                                        .font(.headline)
-                                        .foregroundStyle(BenchTheme.pearl)
-                                    Text("True sandwiched plates, locked screws, blade grades & baskets")
-                                        .font(.caption)
-                                        .foregroundStyle(BenchTheme.pewter)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .foregroundStyle(BenchTheme.brass)
+                    // Prominent Screw-by-Screw 3D Teardown Launch Card (pick ANY of the 10 calibers!)
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.45)
+                        showTeardownPicker = true
+                    } label: {
+                        HStack(spacing: 14) {
+                            ZStack {
+                                Circle()
+                                    .fill(BenchTheme.brass.opacity(0.2))
+                                    .frame(width: 46, height: 46)
+                                Image(systemName: "cube.transparent.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(BenchTheme.brassBright)
                             }
-                            .padding(14)
-                            .benchCard(cornerRadius: 18, border: BenchTheme.brass.opacity(0.42))
-                            .padding(.horizontal, 16)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Screw-by-Screw 3D Teardown")
+                                    .font(.headline)
+                                    .foregroundStyle(BenchTheme.pearl)
+                                Text("Choose any of the 10 movements for full 3D teardown, rebuild & baskets")
+                                    .font(.caption)
+                                    .foregroundStyle(BenchTheme.pewter)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(BenchTheme.brass)
                         }
-                        .buttonStyle(.plain)
+                        .padding(14)
+                        .benchCard(cornerRadius: 18, border: BenchTheme.brass.opacity(0.42))
+                        .padding(.horizontal, 16)
                     }
+                    .buttonStyle(.plain)
 
                     // Prominent Emergency HELP Rescue Button
                     Button {
@@ -174,6 +174,47 @@ struct CaliberLibraryView: View {
             .searchable(text: $searchText, prompt: "Search calibers, GMT, chronograph...")
             .benchBackdrop()
             .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showTeardownPicker) {
+                NavigationStack {
+                    ScrollView {
+                        VStack(spacing: 10) {
+                            ForEach(store.calibers) { cal in
+                                NavigationLink {
+                                    PieceByPieceBenchView(caliber: cal)
+                                } label: {
+                                    HStack {
+                                        VStack(alignment: .leading, spacing: 3) {
+                                            Text(cal.name)
+                                                .font(.headline)
+                                                .foregroundStyle(BenchTheme.pearl)
+                                            Text("\(cal.windingType.rawValue) · \(cal.specs.diameterMM) · \(cal.specs.screwCountApprox) screws")
+                                                .font(.caption)
+                                                .foregroundStyle(BenchTheme.pewter)
+                                        }
+                                        Spacer()
+                                        Text(cal.difficulty.rawValue.uppercased())
+                                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                            .foregroundStyle(cal.difficulty.color)
+                                    }
+                                    .padding(14)
+                                    .benchCard(cornerRadius: 14)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(16)
+                    }
+                    .benchBackdrop()
+                    .navigationTitle("Pick Movement for 3D Bench")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") { showTeardownPicker = false }
+                                .foregroundStyle(BenchTheme.brass)
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -318,7 +359,7 @@ struct BenchGuideView: View {
                     guideCard("Moebius HP-1300 / 9504", "High-pressure oil & grease for barrel arbors, cannon pinion friction fits, setting lever posts, and chronograph cams.", BenchTheme.bluedSteel)
                     guideCard("Moebius 8200 / 8217", "Mainspring lubrication (8200) and automatic slipping bridle braking grease (8217) on barrel walls.", BenchTheme.emerald)
                     guideCard("Cleaning Golden Rule", "NEVER put balance hairsprings, pallet forks (shellac!), or printed date/day wheels into an ultrasonic cleaner.", BenchTheme.amberWarn)
-                    guideCard("Zero Tracking Promise", "Pallet & Pinion works 100% offline. Macro photos, pin maps, and tray notes stay strictly inside your iPhone’s Documents storage.", BenchTheme.pewter)
+                    guideCard("Zero Tracking Promise", "WatchBench works 100% offline. Macro photos, pin maps, and tray notes stay strictly inside your iPhone’s Documents storage.", BenchTheme.pewter)
                 }
                 .padding(16)
             }

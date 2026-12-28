@@ -31,7 +31,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.palletandpinion.app
         INFOPLIST_FILE: PalletAndPinion/Info.plist
-        PRODUCT_NAME: "Pallet & Pinion"
+        PRODUCT_NAME: "WatchBench"
         EXECUTABLE_NAME: PalletAndPinion
         SUPPORTS_MACCATALYST: NO
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"

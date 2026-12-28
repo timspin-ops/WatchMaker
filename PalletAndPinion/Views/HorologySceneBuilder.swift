@@ -67,7 +67,7 @@ enum HorologyTextures {
                 cg.stroke(CGRect(x: 745, y: 472, width: 108, height: 80))
             }
             // Crisp brand signature at 12 o'clock
-            let brand = "PALLET & PINION" as NSString
+            let brand = "WATCHBENCH" as NSString
             let attrs: [NSAttributedString.Key: Any] = [
                 .font: UIFont.systemFont(ofSize: 28, weight: .semibold),
                 .foregroundColor: UIColor(red: 0.94, green: 0.85, blue: 0.62, alpha: 0.95),
