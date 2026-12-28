@@ -1,0 +1,1284 @@
+{
+  "id": "seiko-6309",
+  "name": "Seiko 6309A",
+  "compatibilityNote": "Compatible with Seiko 6309A automatic day-date diver architecture (independent reference).",
+  "summary": "Classic 17-jewel vintage automatic-only day-date caliber famous in 6309-7040/7049 divers. Runs at 21,600 vph (3 Hz) with roughly 47 hours of power reserve, bi-directional Magic Lever winding, Diashock balance protection, direct-drive center seconds, and NO manual hand-winding or hacking. Push-button stem release in Position 0; timegrapher lift angle is 54.5° (rounded to 55°). Inspect vintage barrel arbor holes for oval wear and handle aging plastic calendar driving wheels gently.",
+  "windingType": "Automatic",
+  "complications": [
+    "Day-Date",
+    "Auto Only"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "27.00 mm",
+    "heightMM": "5.20 mm",
+    "jewels": 17,
+    "vph": 21600,
+    "frequencyHz": "3 Hz",
+    "powerReserveHours": "47 h",
+    "liftAngleDeg": 55,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 21,
+    "hacking": false,
+    "handWinding": false
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": true,
+    "hasDayWheel": true,
+    "hasGMTHand": false,
+    "radiusScale": 0.96,
+    "thicknessScale": 1.04,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "seiko-6309-rotor",
+      "name": "Oscillating Weight (Rotor) with Ball Bearing",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "500 601",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Clean and dry — optional micro-trace Moebius 9010 on steel ball race only",
+      "benchTip": "Integrated steel ball bearing (not counted among the 17 ruby jewels). Handle by the hub to avoid marking the brushed weight rim."
+    },
+    {
+      "id": "seiko-6309-rotor-screw",
+      "name": "Oscillating Weight (Rotor) Screw",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "022 458",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread (CCW to loosen). Seat a tightly fitted hollow-ground blade to prevent chewing the wide slot."
+    },
+    {
+      "id": "seiko-6309-auto-framework",
+      "name": "Automatic Device Framework (Holder for Transmission Wheel & Pawl Lever)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "839 601 / 193 601",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light Moebius HP-1300 on transmission wheel bearing seat",
+      "benchTip": "Houses the eccentric transmission wheel and Magic Lever. Verify clean seating flat against the combined barrel and train bridge."
+    },
+    {
+      "id": "seiko-6309-auto-framework-screws",
+      "name": "Automatic Device Framework Screws",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Keep separate from the longer train bridge screws. Confirm thread direction gently before applying torque."
+    },
+    {
+      "id": "seiko-6309-magic-lever",
+      "name": "Pawl Lever (Magic Lever) with Jewel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "831 611",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny trace Moebius HP-1300 at eccentric post and pawl tips",
+      "benchTip": "Inspect both twin pawl hooks under 10x magnification for rounded or flattened tips — worn tips severely reduce bi-directional winding."
+    },
+    {
+      "id": "seiko-6309-transmission-wheel",
+      "name": "Transmission Wheel (Reduction Drive)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "505 601",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius HP-1300 on pivot journals",
+      "benchTip": "Transfers Magic Lever pawling directly to the ratchet wheel. If any auxiliary reduction wheel screw is encountered on variants, check carefully for reverse (LH) thread before loosening."
+    },
+    {
+      "id": "seiko-6309-transmission-jewels",
+      "name": "Transmission Wheel Hole Jewels (Upper & Lower)",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "011 147 / 011 724",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Micro-droplet Moebius HP-1300 after cleaning",
+      "benchTip": "Pressed-in synthetic ruby jewels — leave pressed in place during cleaning and inspect with pegwood for dried oil rings."
+    },
+    {
+      "id": "seiko-6309-balance-cock",
+      "name": "Balance Cock",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "0171 611",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (lubricate Diashock cap jewel only)",
+      "benchTip": "Remove the balance wheel assembly before ultrasonic cleaning the bare cock, or clean the hairspring separately by hand only."
+    },
+    {
+      "id": "seiko-6309-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "022 493",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Tighten gently while checking that the balance foot seats cleanly and the wheel maintains even endshake."
+    },
+    {
+      "id": "seiko-6309-balance-complete",
+      "name": "Balance Wheel Complete (Rim, Staff, Roller, Collet & Hairspring)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "311 601",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — NEVER oil hairspring coils or impulse jewel",
+      "benchTip": "Never place a hairspring into an ultrasonic tank. Dip briefly in clean One-Dip/naphtha, blow gently dry, and verify concentric breathing."
+    },
+    {
+      "id": "seiko-6309-regulator",
+      "name": "Regulator Assembly with Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "341 601",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Check that the hairspring terminal curve sits centered between the regulator pins with minimal side play."
+    },
+    {
+      "id": "seiko-6309-stud-holder",
+      "name": "Hairspring Stud Holder (Beat Error Carrier)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "345 601",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Pivot carefully when correcting beat error on the timegrapher; hold the balance cock flat so the hairspring is never kinked."
+    },
+    {
+      "id": "seiko-6309-stud-screw",
+      "name": "Hairspring Stud Locking Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "022 160",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Extremely tiny screw — work inside a rimmed tray or dome so it cannot bounce away when backing out."
+    },
+    {
+      "id": "seiko-6309-diashock-cap-jewels",
+      "name": "Diashock Cap Jewels (Upper Cock & Lower Mainplate)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "011 210",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Centered micro-droplet Moebius 9010 (1/3–1/2 jewel diameter)",
+      "benchTip": "Clean flat faces spotless before oiling. Place the oil droplet precisely on the flat side facing the hole jewel."
+    },
+    {
+      "id": "seiko-6309-diashock-hole-jewels",
+      "name": "Diashock Hole Jewels with Settings",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "014 365",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Clean dry — oil transfers from cap jewel droplet",
+      "benchTip": "Inspect both olive holes for varnish residue using pegwood sharpened to a needle point."
+    },
+    {
+      "id": "seiko-6309-diashock-frames",
+      "name": "Diashock Setting Frames (Upper & Lower)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "014 363 / 014 364",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Upper frame sits in the balance cock; lower frame sits on the dial side of the mainplate. Do not force if misaligned."
+    },
+    {
+      "id": "seiko-6309-diashock-springs",
+      "name": "Diashock Retaining Springs (Upper & Lower)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "014 317",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Rotate gently out of their frame notches under magnification while shielding with a fingertip so they never launch."
+    },
+    {
+      "id": "seiko-6309-pallet-bridge",
+      "name": "Pallet Cock / Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (do NOT oil pallet fork pivots)",
+      "benchTip": "Seat squarely over the two locating pins before tightening screws so the pallet arbor never binds."
+    },
+    {
+      "id": "seiko-6309-pallet-bridge-screws",
+      "name": "Pallet Cock / Bridge Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "022 468",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Snug evenly in alternating turns after verifying the pallet fork pivots move freely inside both jewels."
+    },
+    {
+      "id": "seiko-6309-pallet-fork",
+      "name": "Pallet Fork with Entry & Exit Stones",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "301 611 / 301 612",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 on entry and exit pallet stone impulse faces only",
+      "benchTip": "Avoid ultrasonic baths that can soften shellac securing the ruby stones. Clean gently in fresh rinsing solvent and check shellac security under 20x."
+    },
+    {
+      "id": "seiko-6309-pallet-jewels",
+      "name": "Pallet Fork Hole Jewels (Upper & Lower)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "011 503 / 011 723",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry — pallet fork pivots run unlubricated",
+      "benchTip": "Clean with sharpened pegwood before rinsing to eliminate any stray escapement grease migrated from the stones."
+    },
+    {
+      "id": "seiko-6309-barrel-train-bridge",
+      "name": "Combined Barrel & Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0112 601",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on barrel arbor hole; 9010 on train pivot jewels",
+      "benchTip": "Critical vintage check: inspect the unjeweled brass upper barrel arbor hole for oval wear. Egg-shaped bores tilt the barrel and drag the train — bush or jewel if worn."
+    },
+    {
+      "id": "seiko-6309-bridge-screws",
+      "name": "Barrel & Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "022 493",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Never force bridge screws down to pull a tilted pivot into its jewel. Confirm all wheels spin freely before tightening."
+    },
+    {
+      "id": "seiko-6309-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "285 611",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (light trace HP-1300 on barrel arbor square only if dry)",
+      "benchTip": "Check every tooth for rounding caused by worn Magic Lever pawls or slipped click engagement."
+    },
+    {
+      "id": "seiko-6309-ratchet-screw",
+      "name": "Ratchet Wheel Screw (RH Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "022 467",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verified standard RIGHT-HAND thread (CCW to loosen, CW to tighten). Always verify mainspring is fully let down before removing."
+    },
+    {
+      "id": "seiko-6309-click",
+      "name": "Click & Integrated Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "381 601",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny trace Moebius 9504 / HP-1300 at click pivot recess",
+      "benchTip": "Separate spring-loaded click seated in the mainplate recess. Hook the tip cleanly into its arrow-marked notch before dropping the combined bridge."
+    },
+    {
+      "id": "seiko-6309-barrel-complete",
+      "name": "Mainspring Barrel Drum & Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "205 613",
+      "dimensions": "10.50 mm Ø (approx.)",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8217 braking grease on inner wall for automatic bridle slip",
+      "benchTip": "Separate drum and lid part numbers are unpublished; supplied together as barrel complete. Pry lid evenly to avoid warping the rim."
+    },
+    {
+      "id": "seiko-6309-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "213 612",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light Moebius HP-1300 on arbor journals",
+      "benchTip": "Examine the hook and both bearing journals for scoring or stepped wear from decades of running dry in brass plates."
+    },
+    {
+      "id": "seiko-6309-mainspring",
+      "name": "Automatic Mainspring (Slipping Bridle)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "401 615",
+      "dimensions": "1.05 × 0.115 × 420 mm",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light wipe of Moebius 8200 along spring blade (wall uses 8217)",
+      "benchTip": "Check that the outer slipping bridle is flat and un-kinked. Always reinstall into the drum using a mainspring winder — never by hand."
+    },
+    {
+      "id": "seiko-6309-center-wheel",
+      "name": "Center Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "221 611",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 on upper & lower pivots",
+      "benchTip": "Check the hollow center pipe for smooth cannon pinion friction and clean out old hardened grease inside the bore."
+    },
+    {
+      "id": "seiko-6309-center-wheel-screw",
+      "name": "Center Wheel Bridge / Retaining Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "022 257",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verify the center wheel turns effortlessly with crisp endshake before advancing to the rest of the train."
+    },
+    {
+      "id": "seiko-6309-center-jewels",
+      "name": "Center Wheel Hole Jewels (Upper & Lower)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "011 145 / 011 146",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300",
+      "benchTip": "Inspect both pressed-in ruby jewels for cracks or hairline fractures before reassembly."
+    },
+    {
+      "id": "seiko-6309-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "231 601",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on both pivots",
+      "benchTip": "Peg out pinion leaves carefully before ultrasonic cleaning to prevent hardened debris from causing amplitude drops."
+    },
+    {
+      "id": "seiko-6309-third-wheel-jewel",
+      "name": "Third Wheel Lower Hole Jewel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "011 532",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010",
+      "benchTip": "Only lower jewel ref is published publicly; inspect upper bearing surface in the bridge for wear during service."
+    },
+    {
+      "id": "seiko-6309-fourth-wheel",
+      "name": "Fourth Wheel & Pinion (Direct-Drive Center Seconds)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "241 611",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots (light trace inside hollow center pipe if rubbing)",
+      "benchTip": "Long extended seconds pivot runs straight through the hollow center wheel pipe. Handle vertically to avoid bending the delicate seconds tip."
+    },
+    {
+      "id": "seiko-6309-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "251 611",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots (teeth stay dry; grease goes on pallet stones)",
+      "benchTip": "Inspect every club tooth tip for burrs or wear before reinstalling. Never drop onto a metal tray."
+    },
+    {
+      "id": "seiko-6309-escape-jewels",
+      "name": "Escape Wheel Hole Jewels (Upper & Lower)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "011 406",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (small clean drop)",
+      "benchTip": "Over-oiling escape jewels migrates oil onto the club teeth and causes erratic amplitude."
+    },
+    {
+      "id": "seiko-6309-mainplate",
+      "name": "Mainplate (Pillar Plate)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "27.00 mm casing Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on lower barrel arbor hole; dry elsewhere",
+      "benchTip": "Inspect the unjeweled lower barrel arbor bore for oval wear — a classic vintage 6309A failure point requiring reaming and jeweling if egg-shaped."
+    },
+    {
+      "id": "seiko-6309-locating-pins",
+      "name": "Steady / Locating Pins",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Factory-pressed alignment pins on bridges and mainplate. Never pry sideways against a bridge or you will bend or sheer the pins."
+    },
+    {
+      "id": "seiko-6309-winding-stem",
+      "name": "Winding / Setting Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "354 601",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Thin film Moebius 9504 on sliding square and detent groove",
+      "benchTip": "Remove and insert ONLY in Position 0 (crown pushed fully in) using the push-button detent pin — never turn a screw to release this stem."
+    },
+    {
+      "id": "seiko-6309-clutch-wheel",
+      "name": "Clutch Wheel (Sliding Pinion)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "282 601",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 inside square bore and yoke groove",
+      "benchTip": "Check Breguet/setting teeth for chips caused by rough hand-setting transitions."
+    },
+    {
+      "id": "seiko-6309-winding-pinion",
+      "name": "Winding / Keyless Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0283 603",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 lightly on stem shoulder",
+      "benchTip": "Present in 6309A keyless geometry despite auto-only architecture (does NOT connect to wind the mainspring barrel)."
+    },
+    {
+      "id": "seiko-6309-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "388 601",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on pivot post and stem pin",
+      "benchTip": "Depressing the release dimple in any position other than Pos. 0 can pop the pin out of the stem groove and lock the keyless works."
+    },
+    {
+      "id": "seiko-6309-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "384 601",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 at pivot post and clutch groove horn",
+      "benchTip": "Verify crisp engagement into the clutch wheel groove before seating the setting lever spring."
+    },
+    {
+      "id": "seiko-6309-setting-lever-spring",
+      "name": "Setting Lever Spring (Jumper)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius 9504 at sliding contact tips",
+      "benchTip": "Gives crisp detents across Pos. 0 (rest), Pos. 1 (quickset day/date), and Pos. 2 (time setting). Shield with a finger while releasing tension."
+    },
+    {
+      "id": "seiko-6309-setting-lever-spring-screw",
+      "name": "Setting Lever Spring Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "022 257",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Make sure the spring rests flat on its locating pin before driving this screw home."
+    },
+    {
+      "id": "seiko-6309-unlocking-levers",
+      "name": "Unlocking Stem Levers",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "397 601 / 397 602",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light trace Moebius 9504 on pivot pads",
+      "benchTip": "Secondary keyless actuation linkage unique to 63-series architecture; photograph orientation before lifting."
+    },
+    {
+      "id": "seiko-6309-joint-stem-spring",
+      "name": "Joint Stem Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "996 521",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry or micro-trace 9504 at contact",
+      "benchTip": "Fine flat spring — handle with smooth brass tweezers to prevent bending."
+    },
+    {
+      "id": "seiko-6309-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "261 611",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius 9010 on post",
+      "benchTip": "Check tooth meshing smoothly between cannon pinion and hour wheel before securing the minute wheel bridge."
+    },
+    {
+      "id": "seiko-6309-minute-wheel-bridge",
+      "name": "Minute Wheel Bridge",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "387 601",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Keeps the minute wheel from riding upward off its pin during time-setting."
+    },
+    {
+      "id": "seiko-6309-minute-wheel-bridge-screw",
+      "name": "Minute Wheel Bridge Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "022 491",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Store paired with the minute wheel bridge to prevent swapping with calendar plate screws."
+    },
+    {
+      "id": "seiko-6309-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "225 611",
+      "dimensions": "0.90 mm hand tube (approx.)",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 inside center bore (friction fit)",
+      "benchTip": "Pull straight upward with cannon pinion pullers — never pry sideways against the center wheel pipe."
+    },
+    {
+      "id": "seiko-6309-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "271 611",
+      "dimensions": "1.50 mm hand tube (approx.)",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius 9010 on exterior of cannon pinion bore",
+      "benchTip": "Verify the dial washer (if fitted) stays flat and does not drag on the dial underside."
+    },
+    {
+      "id": "seiko-6309-date-driving-wheel",
+      "name": "Date Driving Wheel (Vintage Plastic Gear)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "802 601",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Micro-trace Moebius 9010 on post only",
+      "benchTip": "CAUTION: Vintage plastic becomes brittle with age. Inspect every tooth for hairline cracks and avoid harsh solvents or hot drying cycles."
+    },
+    {
+      "id": "seiko-6309-date-driving-wheel-screw",
+      "name": "Date Driving Wheel Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "022 468",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Snug lightly — over-tightening will bind or crack the aging plastic wheel hub."
+    },
+    {
+      "id": "seiko-6309-intermediate-date-wheel",
+      "name": "Intermediate Date Wheel (Vintage Plastic Gear)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "817 610 / 817 611",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Tiny trace Moebius 9010 on pivot pin",
+      "benchTip": "Common failure point if quickset was forced between 9:00 PM and 3:00 AM. Inspect closely under 10x for sheared or splayed teeth."
+    },
+    {
+      "id": "seiko-6309-date-corrector-lever",
+      "name": "Setting Wheel Lever / Date Corrector",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "803 601",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius 9504 at sliding detent contact",
+      "benchTip": "Drives quickset day in one crown direction and quickset date in the opposite direction at Pos. 1."
+    },
+    {
+      "id": "seiko-6309-date-jumper",
+      "name": "Date Jumper & Integrated Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "810 601",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny trace Moebius 9504 on tooth-contact nose",
+      "benchTip": "Always cover with a piece of Rodico or fingertip when lifting or seating — the spring easily launches across the bench."
+    },
+    {
+      "id": "seiko-6309-date-dial",
+      "name": "Date Ring (Printed 1–31 Disc)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "801 601",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (light trace 9010 on inner sliding tracks only)",
+      "benchTip": "Never ultrasonically wash painted date numerals. Wipe lightly with Rodico or dry lens tissue; match correct crown-position variant (3 o'clock vs 4 o'clock)."
+    },
+    {
+      "id": "seiko-6309-date-guard",
+      "name": "Date Dial Guard A (Calendar Maintaining Plate)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "808 601",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Retains the date ring and shields the fragile plastic calendar wheels underneath."
+    },
+    {
+      "id": "seiko-6309-date-guard-screws",
+      "name": "Date Dial Guard A Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "022 760",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Confirm exact screw count on your movement during teardown (commonly 3 pcs on 6309A). Tighten evenly so the date ring glides cleanly."
+    },
+    {
+      "id": "seiko-6309-day-star-disc",
+      "name": "Day Disc with Integrated Day Star Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "870 510",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry printed face; micro-trace 9010 on star center bore",
+      "benchTip": "Bilingual disc (e.g., English / Spanish or Arabic). Never clean painted lettering in chemical baths or ultrasonic tanks."
+    },
+    {
+      "id": "seiko-6309-day-c-clip",
+      "name": "Day Disc Retaining C-Clip (Snap Ring)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0963 300",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "EXTREME LAUNCH HAZARD: Slide off under a fingertip or clear plastic dome. Note its orientation before removal so it seats cleanly in the groove on rebuild."
+    },
+    {
+      "id": "seiko-6309-day-jumper",
+      "name": "Day Jumper",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "873 601",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-trace Moebius 9504 at nose touching day star",
+      "benchTip": "Positions each weekday square in the dial aperture window."
+    },
+    {
+      "id": "seiko-6309-day-jumper-screw",
+      "name": "Day Jumper Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "022 760",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Shared part ref with the date dial guard screws — check length and thread cleanliness."
+    },
+    {
+      "id": "seiko-6309-dial-holding-ring",
+      "name": "Dial Holding Ring / Movement Spacer",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "884 931 / 884 007",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Combined dial holding and casing ring around the perimeter of the 6309A. Inspect for brittle cracks or missing tabs before re-casing."
+    },
+    {
+      "id": "seiko-6309-dial-screws",
+      "name": "Dial Foot Holding Screws (Side Edge)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "022 761",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Loosen slightly to free the dial feet — DO NOT back them all the way out or they are easily dropped and lost."
+    },
+    {
+      "id": "seiko-6309-dial",
+      "name": "Watch Dial (with Dial Feet)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Store face-up under a dust dome. Never touch luminous plots or painted markers with bare fingers or liquids."
+    },
+    {
+      "id": "seiko-6309-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 mm tube",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press level at exact midnight turnover so day/date change aligns visually with 12:00."
+    },
+    {
+      "id": "seiko-6309-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.90 mm tube",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check clearance parallel to the hour hand across a full 12-hour rotation."
+    },
+    {
+      "id": "seiko-6309-seconds-hand",
+      "name": "Sweep Seconds Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.20 mm tube",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press vertically straight down onto the fourth wheel pipe using a correctly sized hand-setting tool without flexing the pivot."
+    },
+    {
+      "id": "seiko-6309-crystal",
+      "name": "Hardlex Crystal (6309-7040/7049 Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "320W34GA00",
+      "dimensions": "32.00 mm Ø (6309-704x)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Inspect bevel edge and gasket seat for chips before pressure-testing the diver case."
+    },
+    {
+      "id": "seiko-6309-caseback",
+      "name": "Screw-Down Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads (lubricate gasket only)",
+      "benchTip": "Use a well-fitted case wrench or Jaxa tool to avoid slipping across the caseback notches."
+    },
+    {
+      "id": "seiko-6309-caseback-gasket",
+      "name": "Caseback O-Ring Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "0C3060B0A",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Thin uniform wipe of silicone watch gasket grease",
+      "benchTip": "Always replace flattened or cracked vintage gaskets and pressure-test before exposing to water."
+    },
+    {
+      "id": "seiko-6309-crown",
+      "name": "Screw-Down Crown with Gasket (6309-704x Reference)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "OK0240 (ref family)",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease on crown gasket",
+      "benchTip": "Do not soak rubber gaskets in solvent. Inspect case tube threads for cross-threading before re-assembly."
+    },
+    {
+      "id": "seiko-6309-chapter-ring",
+      "name": "Dial Chapter Ring (Case Reference Specific)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Align positioning tab cleanly into the case recess at 12:00 so minute ticks stay true."
+    }
+  ],
+  "steps": [
+    {
+      "id": "seiko-6309-step-01",
+      "order": 1,
+      "title": "Auto-Only Power Let-Down & Caseback Opening",
+      "subAssembly": "rotor",
+      "instruction": "Because the Seiko 6309A has NO manual hand-winding connection to the crown, you cannot unwind the mainspring with the crown. First unscrew the screw-down crown (if diver cased) and caseback, then verify whether the watch still holds mainspring tension. Allow it to run down naturally if possible; if servicing immediately under tension, release the rotor and automatic framework first (Step 3) so you can control the ratchet wheel screw with a screwdriver while gently easing the click back.",
+      "hints": [
+        "Turning the crown in Position 0 rotates free — it does NOT wind or unwind the barrel.",
+        "Never pop the click loose with a bare blade or let the ratchet wheel spin free."
+      ],
+      "caution": "Releasing tension uncontrolled can sheer escape wheel teeth, crack pallet stones, or snap mainspring hooks.",
+      "tools": [
+        "Caseback wrench / Jaxa tool",
+        "Fine screwdriver",
+        "Wooden pegwood",
+        "Case cushion"
+      ],
+      "recommendedTray": "Case & Exterior",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Lubricate caseback gasket with a thin wipe of silicone grease before final closing; verify crown gasket integrity.",
+      "rebuildCheck": "Caseback screws down smoothly without pinching the gasket; pressure-test diver case if rated for water exposure."
+    },
+    {
+      "id": "seiko-6309-step-02",
+      "order": 2,
+      "title": "Release Winding Stem (Pos. 0 Detent) & Uncase Movement",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Push the crown completely IN to Position 0 (rest position) so the setting lever detent dimple rises clearly into view beside the crown tube slot. Gently press the push-button detent pin downward with a fine screwdriver or oiler tip while pulling the stem straight out. Never unscrew anything to release the stem. Tilt the movement out of the case onto a movement holder.",
+      "hints": [
+        "The release point is a small push-button pin — NOT a retaining screw.",
+        "Keep the stem horizontal and pull straight out with light steady force."
+      ],
+      "caution": "Pressing the detent in Pos. 1 or Pos. 2 can unseat the setting lever or yoke inside the keyless works, forcing a dial-side reset.",
+      "tools": [
+        "Fine flathead blade / oiler tip",
+        "Brass tweezers",
+        "Seiko 61/63 movement holder"
+      ],
+      "recommendedTray": "Keyless / Case",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply a thin film of Moebius 9504 to the stem square and detent groove before inserting.",
+      "rebuildCheck": "Insert stem squarely in Pos. 0 until it clicks home; test crisp detents across Pos. 0, Pos. 1 (quickset), and Pos. 2 (time set)."
+    },
+    {
+      "id": "seiko-6309-step-03",
+      "order": 3,
+      "title": "Remove Oscillating Weight (Rotor) & Automatic Framework",
+      "subAssembly": "rotor",
+      "instruction": "Place the movement dial-down in the movement holder. Use a tightly fitted screwdriver on the central rotor screw (standard RH thread, CCW to loosen) and lift the oscillating weight straight off. Unscrew the two automatic framework screws and lift the framework holding the transmission wheel and Magic Lever straight up. If mainspring tension remained from Step 1, hold the ratchet wheel screw slot firmly, ease the click back with pegwood, and slowly unwind the spring.",
+      "hints": [
+        "Grip the Magic Lever by its solid center body — never bend the twin spring arms.",
+        "Inspect the two Magic Lever pawl hooks under 10x magnification for rounding."
+      ],
+      "caution": "Check carefully before turning any unfamiliar reduction wheel screw — some Seiko 6xxx/7xxx automatic winding screws use reverse (LH) threads.",
+      "tools": [
+        "Hollow-ground screwdrivers",
+        "Brass tweezers",
+        "Wooden pegwood",
+        "10x loupe"
+      ],
+      "recommendedTray": "Rotor / Auto",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Trace Moebius HP-1300 on transmission wheel bearing, pawl pivot, and pawl tips; keep rotor ball race dry or with a micro-trace of 9010.",
+      "rebuildCheck": "Spin the rotor gently — it should swing freely with smooth ratcheting engagement in both directions."
+    },
+    {
+      "id": "seiko-6309-step-04",
+      "order": 4,
+      "title": "Pull Hands & Remove Dial + Dial Holding Ring",
+      "subAssembly": "mainplate",
+      "instruction": "Flip movement dial-up. Place a protective dial foil sheet around the hand stack. Pull the sweep seconds (0.20 mm), minute (0.90 mm), and hour (1.50 mm) hands squarely upward using hand levers or a Presto-type puller. Loosen the two side-facing dial foot holding screws (022 761) slightly — do NOT back them completely out — then lift the dial and combined plastic dial holding ring (spacer) straight off together.",
+      "hints": [
+        "Set hands to 12:00 before pulling so they stack neatly and align cleanly on inspection.",
+        "Store hands and dial immediately face-up under a dust dome."
+      ],
+      "caution": "Backing the tiny dial foot screws all the way out makes them easy to drop and lose.",
+      "tools": [
+        "Dial protector sheet",
+        "Hand levers / Presto puller",
+        "Fine screwdriver",
+        "Dust dome"
+      ],
+      "recommendedTray": "Hands & Dial",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep dial, hands, and spacer completely dry and fingerprint-free.",
+      "rebuildCheck": "Press hands level at exact midnight turnover; check parallel clearance between all hands, dial indices, and crystal across 24 hours."
+    },
+    {
+      "id": "seiko-6309-step-05",
+      "order": 5,
+      "title": "Remove Day Disc C-Clip & Day Star Disc",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Cover the center of the movement with a fingertip or clear plastic dome to prevent launch. Carefully slide the day disc retaining C-clip (0963 300) off its groove using a fine flat blade or tweezers. Note which side faces up, then lift the bilingual day star disc straight off the cannon pinion hub.",
+      "hints": [
+        "Never leave the C-clip uncovered while lifting — it can spring several feet across the room.",
+        "Store the painted day disc face-up under a dome away from solvents."
+      ],
+      "caution": "Installing the C-clip upside down on rebuild can bind the day disc against the dial underside.",
+      "tools": [
+        "Fine flat blade",
+        "Fine tweezers",
+        "Clear plastic dome"
+      ],
+      "recommendedTray": "Calendar",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep painted numerals dry; apply a micro-trace of Moebius 9010 on the star center bore if needed.",
+      "rebuildCheck": "Confirm the day disc rotates freely with a crisp click at each weekday once the C-clip snaps home in its groove."
+    },
+    {
+      "id": "seiko-6309-step-06",
+      "order": 6,
+      "title": "Remove Date Dial Guard, Date Jumper & Date Ring",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew the date dial guard A screws (022 760 — commonly 3 pcs) and lift the maintaining plate clear. Lightly hold down the date jumper nose with pegwood while relieving spring tension, then lift out the date jumper and spring. Lift the printed date ring (1–31) carefully off the mainplate recess.",
+      "hints": [
+        "Photograph the exact routing of the date jumper spring before lifting it free.",
+        "Count guard screws during removal and keep them together in one compartment."
+      ],
+      "caution": "Printed date numerals will strip or smear in ultrasonic cleaning baths — hand-clean dry with Rodico or lens tissue only.",
+      "tools": [
+        "Fine screwdriver",
+        "Wooden pegwood",
+        "Fine tweezers"
+      ],
+      "recommendedTray": "Calendar",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Tiny trace Moebius 9504 on date jumper nose; ultra-light 9010 on inner date ring sliding track only.",
+      "rebuildCheck": "Tighten guard screws evenly and verify the date ring advances crisply with zero drag or lifting."
+    },
+    {
+      "id": "seiko-6309-step-07",
+      "order": 7,
+      "title": "Remove Plastic Day/Date Driving Wheels, Day Jumper & Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew the day jumper screw (022 760) and remove the day jumper. Unscrew the date driving wheel screw (022 468) and lift out the plastic date driving wheel (802 601), intermediate date wheel (817 610), and date corrector lever (803 601). Inspect every plastic gear tooth immediately for age cracks or sheared tips. Lift off the hour wheel and carefully pull the cannon pinion straight up using cannon pinion pullers.",
+      "hints": [
+        "Do NOT soak vintage plastic calendar wheels in harsh solvents or hot drying air.",
+        "Pull the cannon pinion straight vertical so the center wheel pipe cannot bend."
+      ],
+      "caution": "Cracked teeth on vintage 6309A plastic driving wheels are a primary cause of stuck date flips — replace damaged wheels before rebuilding.",
+      "tools": [
+        "Fine screwdriver",
+        "Brass tweezers",
+        "Cannon pinion puller",
+        "10x loupe"
+      ],
+      "recommendedTray": "Calendar",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Micro-trace Moebius 9010 on wheel posts and cannon pinion exterior; light Moebius HP-1300 inside cannon pinion bore.",
+      "rebuildCheck": "Advance hands slowly past midnight to verify smooth day & date flips. Move hands to 6:30 (outside 9 PM–3 AM danger zone) and verify both quicksets."
+    },
+    {
+      "id": "seiko-6309-step-08",
+      "order": 8,
+      "title": "Disassemble Keyless Works & Minute Wheel Bridge",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew the minute wheel bridge screw (022 491), lift the bridge, and remove the minute wheel. Unscrew the setting lever spring screw (022 257) while shielding the spring, then lift off the setting lever spring, yoke, setting lever, unlocking stem levers, joint stem spring, clutch wheel, and winding pinion. Photograph linkage positions before separating.",
+      "hints": [
+        "Keep keyless screws separate from calendar and bridge screws.",
+        "The winding pinion is present in the 6309A keyless stack even though it does not wind the mainspring."
+      ],
+      "caution": "Verify the exact orientation of both unlocking stem levers (397 601 / 397 602) before removing them.",
+      "tools": [
+        "Fine screwdriver",
+        "Brass tweezers",
+        "Camera / bench reference photo"
+      ],
+      "recommendedTray": "Keyless",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 on sliding clutch bore, yoke horn, setting lever pin, and detent spring contact points; light 9010 on minute wheel post.",
+      "rebuildCheck": "Cycle crown smoothly across Pos. 0, Pos. 1, and Pos. 2 confirming positive detent clicks and smooth hand-setting drag."
+    },
+    {
+      "id": "seiko-6309-step-09",
+      "order": 9,
+      "title": "Remove Balance Cock & Balance Wheel Complete",
+      "subAssembly": "balance",
+      "instruction": "Flip movement bridge-side up. Confirm zero power remains on the train. Remove the balance cock screw (022 493), lift the balance cock gently clear of its steady pin, and extract the complete balance cock + balance wheel + hairspring assembly together. Lay it inverted inside a covered tray or under a dust dome. Never ultrasonic-clean the hairspring.",
+      "hints": [
+        "Check hairspring flatness and concentricity before placing it under the dome.",
+        "Keep the tiny stud locking screw (022 160) undisturbed unless unpinning for hairspring correction."
+      ],
+      "caution": "Even a slight lateral slip while lifting the balance cock can bend the balance staff pivots or kink the hairspring.",
+      "tools": [
+        "Fine screwdriver",
+        "Non-magnetic tweezers",
+        "Dust dome"
+      ],
+      "recommendedTray": "Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep balance, hairspring, and impulse jewel bone-dry. Lubricate Diashock cap jewels only.",
+      "rebuildCheck": "Drop cock squarely onto its locating pin; verify free oscillation and concentric hairspring breathing. Check timegrapher at 54.5° / 55° lift angle."
+    },
+    {
+      "id": "seiko-6309-step-10",
+      "order": 10,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew the two pallet bridge screws (022 468) evenly, lift the pallet cock straight up off its locating pins, and lift the pallet fork cleanly out with fine tweezers. Inspect both ruby pallet stones under 20x magnification for chips, dried grease, or loose shellac.",
+      "hints": [
+        "Hand-clean the pallet fork gently in fresh rinsing solvent — never immerse in an ultrasonic tank.",
+        "Use sharpened pegwood on the dry pallet fork hole jewels."
+      ],
+      "caution": "Ultrasonic cavitation can dissolve or fracture the shellac holding the pallet stones inside the fork.",
+      "tools": [
+        "Fine screwdriver",
+        "Non-magnetic tweezers",
+        "20x loupe"
+      ],
+      "recommendedTray": "Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Tiny application of Moebius 9415 on entry & exit pallet stone impulse faces only. Leave pallet arbor pivots completely dry.",
+      "rebuildCheck": "Nudge fork gently with pegwood after assembly — confirm crisp lock, banking clearance, and visible draw pulling the fork back."
+    },
+    {
+      "id": "seiko-6309-step-11",
+      "order": 11,
+      "title": "Remove Ratchet Wheel, Click & Combined Barrel/Train Bridge",
+      "subAssembly": "geartrain",
+      "instruction": "Confirm zero mainspring tension remains. Remove the ratchet wheel screw (022 467 — verified standard RIGHT-HAND thread, CCW to loosen) and lift off the ratchet wheel. Remove the three barrel & train wheel bridge screws (022 493), lift the combined bridge straight upward off its steady pins, and extract the click (381 601) from its mainplate recess.",
+      "hints": [
+        "Use a snug blade on the ratchet wheel screw to preserve the crisp slot.",
+        "Inspect the upper unjeweled brass barrel arbor hole in the bridge for oval wear before cleaning."
+      ],
+      "caution": "Do not pry sideways on the combined bridge — you will bend steady pins or snap fine train wheel pivots.",
+      "tools": [
+        "Hollow-ground screwdrivers",
+        "Brass tweezers",
+        "10x loupe"
+      ],
+      "recommendedTray": "Gear Train",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius HP-1300 in upper barrel arbor bore and click pivot recess; Moebius 9010 on train jewels.",
+      "rebuildCheck": "Seat click tip into its arrow-marked recess before dropping the bridge. Confirm crisp train endshake and recoil spin test before fitting pallet fork."
+    },
+    {
+      "id": "seiko-6309-step-12",
+      "order": 12,
+      "title": "Extract Going Train Wheels & Center Wheel",
+      "subAssembly": "geartrain",
+      "instruction": "Lift out the escape wheel (251 611), direct-drive fourth wheel (241 611), and third wheel (231 601) straight upward. Unscrew the center wheel retaining screw (022 257) if fitted and remove the center wheel (221 611). Examine every pinion leaf and pivot tip under magnification for bending, rust, or scoring.",
+      "hints": [
+        "The fourth wheel has a long delicate sweep-seconds pivot extending straight through the center wheel pipe.",
+        "Peg out all pinion leaves carefully before placing them in fine mesh baskets."
+      ],
+      "caution": "Handle the escape wheel by its rim or arbor shoulders — never pinch delicate club teeth with metal tweezers.",
+      "tools": [
+        "Brass tweezers",
+        "Wooden pegwood",
+        "Fine mesh cleaning basket",
+        "10x loupe"
+      ],
+      "recommendedTray": "Gear Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on 3rd, 4th, and escape wheel pivots; Moebius HP-1300 on center wheel pivots.",
+      "rebuildCheck": "Give the ratchet wheel a light quarter-turn without the pallet fork installed — the train should accelerate smoothly and recoil backward."
+    },
+    {
+      "id": "seiko-6309-step-13",
+      "order": 13,
+      "title": "Service Mainspring Barrel, Arbor & Slipping-Bridle Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Lift the complete barrel assembly (205 613) off the mainplate. Pop the barrel lid evenly, lift out the arbor (213 612), and carefully unwind the bridled automatic mainspring (401 615) wearing finger cots. Clean barrel drum, lid, arbor, and spring. Inspect the slipping bridle for flattening or kinks, then wind the spring back into the drum using a properly sized mainspring winder.",
+      "hints": [
+        "Confirm mainspring specs: 1.05 mm height × 0.115 mm thickness × 420 mm length.",
+        "Check both lower (mainplate) and upper (bridge) barrel arbor bores for egg-shaped wear — bush or jewel if oval."
+      ],
+      "caution": "Never force an automatic mainspring into the barrel by hand; twisting warps the coils and degrades amplitude.",
+      "tools": [
+        "Finger cots",
+        "Barrel lid opener / bench knife",
+        "Mainspring winder",
+        "10x loupe"
+      ],
+      "recommendedTray": "Barrel / Mainspring",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 8217 braking grease on inner barrel wall for controlled bridle slip; light Moebius 8200 wipe on spring coils; HP-1300 on arbor journals.",
+      "rebuildCheck": "After closing barrel and fitting ratchet/click, wind gently past full tension to verify smooth, consistent slipping bridle action."
+    },
+    {
+      "id": "seiko-6309-step-14",
+      "order": 14,
+      "title": "Strip Bare Mainplate & Service Both Diashock Assemblies",
+      "subAssembly": "balance",
+      "instruction": "With the mainplate and balance cock stripped bare, rotate both the upper (balance cock) and lower (mainplate) Diashock retaining springs (014 317) gently out of their frame notches under magnification while shielding with a fingertip. Lift out both cap jewels (011 210) and hole jewel settings (014 365). Clean separately in fresh rinsing solvent, inspect under 20x magnification, lubricate each cap jewel flat with a centered droplet of Moebius 9010, and snap springs back home.",
+      "hints": [
+        "Clean olive holes of the hole jewels with needle-sharpened pegwood before final rinse.",
+        "A centered cap jewel droplet should span roughly 1/3 to 1/2 of the cap jewel diameter."
+      ],
+      "caution": "Diashock springs are tiny and launch effortlessly if not shielded with a finger or Rodico dab during rotation.",
+      "tools": [
+        "Fine oiler / flat blade",
+        "Fine non-magnetic tweezers",
+        "20x loupe",
+        "Pegwood"
+      ],
+      "recommendedTray": "Escapement / Shock",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Centered micro-droplet Moebius 9010 on the inner flat face of both upper and lower cap jewels.",
+      "rebuildCheck": "Verify both Diashock springs click firmly into all frame notches with zero wobble or tilted cap jewels."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "seiko-6309-ts-01",
+      "symptom": "Low amplitude, erratic stopping, or short power reserve despite clean escapement",
+      "causeAndFix": "Classic vintage Seiko 6309A failure: oval (egg-shaped) wear in the unjeweled brass barrel arbor holes in the mainplate and/or combined barrel & train bridge. Inspect under 10x magnification; ream and install brass bushings or ruby jewels to restore concentric barrel geometry.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "seiko-6309-ts-02",
+      "symptom": "Day or date sticks, skips teeth, or fails to flip at midnight",
+      "causeAndFix": "Cracked or sheared teeth on vintage plastic date driving wheel (802 601) or intermediate date wheel (817 610) — often from quicksetting inside the 9:00 PM–3:00 AM danger zone or solvent damage. Inspect every tooth and replace damaged plastic wheels.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "seiko-6309-ts-03",
+      "symptom": "Watch winds poorly on the wrist and stops overnight",
+      "causeAndFix": "Rounded or flattened pawl hooks on the Magic Lever (831 611) or dry/gummed transmission wheel jewels (011 147 / 011 724). Inspect pawl tips under 10x magnification and replace the pawl lever if hooks no longer bite crisply onto the ratchet/transmission teeth.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "seiko-6309-ts-04",
+      "symptom": "Stem will not pull out or crown locks up after removal attempt",
+      "causeAndFix": "Detent button was pressed while the crown was pulled to Pos. 1 or Pos. 2, unseating the setting lever or yoke. Remove hands, dial, and calendar stack to reposition the setting lever pin cleanly into the stem groove with the crown seated in Pos. 0.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "seiko-6309-ts-05",
+      "symptom": "Large positional amplitude drop (dial-up vs dial-down)",
+      "causeAndFix": "Dried, fouled, or over-oiled Diashock cap jewels (011 210) or worn balance staff pivots. Strip both upper and lower Diashock assemblies, clean thoroughly, and apply a fresh centered droplet of Moebius 9010 (1/3–1/2 jewel diameter).",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}

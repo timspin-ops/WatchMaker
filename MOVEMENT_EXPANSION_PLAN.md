@@ -9,13 +9,14 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 
 ---
 
-## Completed Foundation (Waves 0–4 — 30 Calibers Live!)
+## Completed Foundation (ALL 5 Waves — 35 Calibers Live!)
 - **Wave 0 (10):** `eta-6497-1` · `tmi-nh35a` · `tmi-nh36a` · `tmi-nh34a` · `miyota-8215` · `miyota-9015` · `eta-2824-sw200` · `seiko-7s26` · `seiko-4r36` · `valjoux-7750`
 - **Wave 1 (5):** `eta-2892-a2` · `eta-2836-2` · `seiko-6r15` · `miyota-9039` · `eta-6498-1`
 - **Wave 2 (5):** `miyota-9075` · `eta-2893-2` · `eta-7001` · `miyota-8205` · `seiko-7s36`
 - **Wave 3 (5):** `seagull-st1901` · `orient-f6922` · `pt5000` · `seagull-st3600` · `vostok-2416b`
 - **Wave 4 (5):** `sellita-sw500` · `eta-2894-2` · `ronda-r150` · `soprod-m100` · `miyota-8315`
-- **Totals:** `2,676` part entries · `3,555` physical pieces · `738` screws · `617` sequential steps.
+- **Wave 5 (5):** `seiko-6309` · `as-1130` · `landeron-48` · `valjoux-72` · `omega-565`
+- **Totals:** `3,149` part entries · `4,153` physical pieces · `901` screws · `708` sequential steps.
 
 ---
 
@@ -47,7 +48,7 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 19. **`soprod-m100`** — Soprod M100 (modern Swiss A10/4L25 architecture, 25J)
 20. **`miyota-8315`** — Miyota 8315 (60h power-reserve upgraded 8-series, 21J)
 
-## Wave 5 — Beloved Vintage Bench Classics (5 Calibers)
+## Wave 5 — COMPLETED ✅ (All 5 Merged & Validated)
 21. **`seiko-6309`** — Seiko 6309A (iconic vintage diver auto day-date, 17J)
 22. **`as-1130`** — A. Schild AS 1130 "Wehrmachtswerk" (classic vintage manual, 17J)
 23. **`landeron-48`** — Landeron 48 / 248 (cam-switched vintage chronograph, 17J)

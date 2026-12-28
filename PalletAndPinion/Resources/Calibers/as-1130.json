@@ -1,0 +1,1256 @@
+{
+  "id": "as-1130",
+  "name": "A. Schild AS 1130 (\"Wehrmachtswerk\")",
+  "compatibilityNote": "Compatible with A. Schild AS 1130 architecture (independent reference, no manufacturer affiliation).",
+  "summary": "Legendary 13-ligne (29.00–29.40 mm Ø, 3.80 mm tall) vintage Swiss manual-wind caliber with small seconds at 6 o'clock, zero rotor, and zero date mechanism. Nicknamed the 'Wehrmachtswerk' for its robust military-grade reliability, the 17-jewel execution pairs generous spacing with classic solid-bridge (and occasional split-bridge / separate escape-cock) variants, making it a benchmark beginner restoration movement.",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "29.40 mm",
+    "heightMM": "3.80 mm",
+    "jewels": 17,
+    "vph": 18000,
+    "frequencyHz": "2.5 Hz",
+    "powerReserveHours": "41–45 h",
+    "liftAngleDeg": 49,
+    "stemTap": "Tap 7 (1.20 mm)",
+    "screwCountApprox": 16,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.0,
+    "thicknessScale": 0.78,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "as-1130-case-middle",
+      "name": "Watch Case Middle (Body)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (no oil on case walls)",
+      "benchTip": "Third-party case part varies by brand. Clean bare metal case only after removing the movement, crystal, crown seals, and gaskets."
+    },
+    {
+      "id": "as-1130-caseback",
+      "name": "Caseback (Snap-On or Screw-Down)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (light silicone grease on gasket only)",
+      "benchTip": "Use a properly fitted case knife (snap-on) or multi-pin wrench / rubber ball (screw-down) so you never slip across vintage lugs."
+    },
+    {
+      "id": "as-1130-caseback-gasket",
+      "name": "Caseback O-Ring Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+      "benchTip": "Inspect vintage gaskets for flattening, cracks, or brittleness. Replace if dry and seat evenly without stretching."
+    },
+    {
+      "id": "as-1130-front-crystal",
+      "name": "Front Crystal (Domed Acrylic / Mineral)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Most vintage AS 1130 watches carry domed acrylic crystals that polish cleanly with PolyWatch; keep clear of harsh watch-cleaning solvents."
+    },
+    {
+      "id": "as-1130-movement-spacer",
+      "name": "Movement Spacer Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Case-specific ring that centers the 13''' AS 1130 movement inside the watch case. Align the stem notch cleanly with the pendant tube."
+    },
+    {
+      "id": "as-1130-casing-clamps",
+      "name": "Casing Clamps (Tabs)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Hold the AS 1130 flange against the case step. Always verify whether the case uses screw-in clamps or a compression ring."
+    },
+    {
+      "id": "as-1130-casing-clamp-screws",
+      "name": "Casing Clamp Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Keep separate from movement bridge screws — these are third-party case hardware."
+    },
+    {
+      "id": "as-1130-crown",
+      "name": "Winding Crown (Tap 7)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Tap 7 (1.20 mm thread)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease on crown gasket (if fitted)",
+      "benchTip": "Verify Tap 7 / 1.20 mm thread matches stem #401. Never soak vintage crowns with leather/rubber gaskets in ultrasonic tanks."
+    },
+    {
+      "id": "as-1130-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "401",
+      "dimensions": "Tap 7 (1.20 mm thread)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (thin film on square, bearing & groove)",
+      "benchTip": "Inspect the square for rounded edges and the collar groove for wear. Release via setting lever screw #5443 (1–1.5 turns CCW only at Pos. 0)."
+    },
+    {
+      "id": "as-1130-dial",
+      "name": "Dial (Small Seconds at 6h)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (never oil or solvent-clean)",
+      "benchTip": "Brand-specific vintage dial. Check for aged radium or tritium lume before dusting; handle strictly by the edge with finger cots and Rodico."
+    },
+    {
+      "id": "as-1130-dial-feet",
+      "name": "Dial Feet (Attached to Dial)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Inspect both brazed dial feet for bends before reseating; lift the dial strictly straight up to avoid shearing a foot at the dial back."
+    },
+    {
+      "id": "as-1130-dial-screws",
+      "name": "Dial Foot Clamping Screws (Side-Entry Radial)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "5750 (Bestfit 5750/282)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Positioned radially around the mainplate edge. Loosen only 1/2 to 1 turn to release the dial feet — backing them all the way out invites loss."
+    },
+    {
+      "id": "as-1130-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 mm hole",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Protect the dial with thin polyethylene film before lifting straight up with parallel hand levers. Verify clear separation above the dial indices."
+    },
+    {
+      "id": "as-1130-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.80 mm hole",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Confirm parallel clearance above the hour hand across the full 360° sweep and underneath the domed crystal."
+    },
+    {
+      "id": "as-1130-hand-seconds",
+      "name": "Small Seconds Hand (6 o'clock)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.20 mm hole",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Extremely delicate! Lift vertically using narrow hand levers over a dial protector to avoid bending the elongated 4th-wheel seconds pivot."
+    },
+    {
+      "id": "as-1130-dial-washer",
+      "name": "Dial Washer (Tension Foil Washer)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (trace of oil on hour wheel contact only if needed)",
+      "benchTip": "Domed foil washer sits over the hour wheel to keep gentle downward pressure and prevent skipping. Confirm presence and correct dome orientation."
+    },
+    {
+      "id": "as-1130-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "250 / 255",
+      "dimensions": "1.50 mm hand pipe",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (tiny trace HP 1300 on cannon pinion shoulder)",
+      "benchTip": "Inspect the pipe lip for cracks and teeth for burrs. Verify smooth engagement with the minute wheel pinion."
+    },
+    {
+      "id": "as-1130-cannon-pinion",
+      "name": "Cannon Pinion (Friction-Fit)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "240",
+      "dimensions": "0.80 mm hand seat",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (micro film on center arbor)",
+      "benchTip": "Pull straight up with a proper cannon pinion remover — never pry sideways against the mainplate. Check friction on rebuild so hands set smoothly without slipping."
+    },
+    {
+      "id": "as-1130-minute-wheel",
+      "name": "Minute Wheel & Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (tiny drop on post)",
+      "benchTip": "Seats over its fixed mainplate post and bridges cannon pinion #240 to hour wheel #250/255 and setting wheel #450."
+    },
+    {
+      "id": "as-1130-setting-wheel",
+      "name": "Setting Wheel (Intermediate / Renvoi)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "450",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (tiny drop on stud)",
+      "benchTip": "Connects clutch wheel #407 to minute wheel #260 in time-setting position (Pos. 2). Confirm smooth tooth mesh."
+    },
+    {
+      "id": "as-1130-keyless-bridge",
+      "name": "Setting Lever Jumper / Minute-Work Bridge",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "445 / 462",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (tiny film on jumper tip contact)",
+      "benchTip": "Indexes Pos. 0 (winding) vs Pos. 2 (time-setting) detents cleanly. Block spring tension with pegwood during removal so it never launches."
+    },
+    {
+      "id": "as-1130-keyless-screws",
+      "name": "Keyless / Jumper / Minute-Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "5445 / 5462",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Exact bridge/screw layout varies slightly across AS 1130 client revisions — verify screw lengths before reinstalling."
+    },
+    {
+      "id": "as-1130-setting-lever",
+      "name": "Setting Lever (Tirette)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "443",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (pin & pivot tip)",
+      "benchTip": "Its nose engages the winding stem groove; its pivot accepts setting lever screw #5443 from the bridge side."
+    },
+    {
+      "id": "as-1130-setting-lever-screw",
+      "name": "Setting Lever Screw (Vis de Tirette)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "5443",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (tiny trace 9504 on thread tip optional)",
+      "benchTip": "Standard RH thread. CRITICAL: turn 1 to 1.5 turns CCW ONLY at Pos. 0 to release stem #401. Further loosening drops setting lever #443 inside!"
+    },
+    {
+      "id": "as-1130-yoke",
+      "name": "Yoke (Clutch Lever / Bascule)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "435",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (fork tip & pivot)",
+      "benchTip": "Captures the circular groove of sliding pinion (clutch wheel) #407 and pivots under yoke spring #440 tension."
+    },
+    {
+      "id": "as-1130-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "440",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (minimal contact film)",
+      "benchTip": "Classic bench launcher! Always place a finger or pegwood firmly over the spring body before unseating or sliding into place."
+    },
+    {
+      "id": "as-1130-clutch-wheel",
+      "name": "Clutch Wheel (Sliding Pinion)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "407",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (grove & interior square)",
+      "benchTip": "One face carries Breguet (ratchet-style) winding teeth engaging #410; the opposite face carries square setting teeth engaging #450."
+    },
+    {
+      "id": "as-1130-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "410",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (minimal bearing film)",
+      "benchTip": "Inspect Breguet teeth for chipping caused by slipping vintage stems or reversed clutch assembly."
+    },
+    {
+      "id": "as-1130-mainplate",
+      "name": "Mainplate (Platine)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "100",
+      "dimensions": "29.40 mm Ø ref (13''')",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil only jewel holes & posts at rebuild)",
+      "benchTip": "Strip removable Incabloc endstones and all keyless steel parts before cleaning. Peg out every jewel countersink and post bore carefully."
+    },
+    {
+      "id": "as-1130-steady-pins",
+      "name": "Steady / Locating Pins (Bridge Alignment)",
+      "subAssembly": "mainplate",
+      "quantity": 6,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Press-fitted locating pins align barrel bridge #105, train bridge #110, pallet cock #125, and balance cock #121. Exact count/diameter varies by solid vs. split-bridge revision."
+    },
+    {
+      "id": "as-1130-barrel-bridge",
+      "name": "Barrel Bridge (Pont de Barillet)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "105",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP 1300 on upper barrel arbor bearing",
+      "benchTip": "Carries ratchet wheel #415, crown wheel #420, click #425, and click spring #430. Always verify crown wheel recess is spotless."
+    },
+    {
+      "id": "as-1130-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "5105",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Tighten evenly only after confirming the barrel bridge rests completely flat on its steady pins."
+    },
+    {
+      "id": "as-1130-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "415",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (tiny trace HP 1300 on arbor shoulder)",
+      "benchTip": "Fits squarely onto the upper barrel arbor. Never force down onto an unaligned square or you will round the hub."
+    },
+    {
+      "id": "as-1130-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "5415",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "STANDARD RIGHT-HAND (RH) thread: turn CCW to loosen, CW to tighten. Always unwind mainspring fully BEFORE loosening!"
+    },
+    {
+      "id": "as-1130-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "420",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (core seat & underside)",
+      "benchTip": "Transfers torque from winding pinion #410 to ratchet wheel #415. Keep matched with its core ring/washer if your revision uses one."
+    },
+    {
+      "id": "as-1130-crown-wheel-core",
+      "name": "Crown Wheel Core Ring / Washer",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (thin film)",
+      "benchTip": "Variant-dependent steel core ring beneath the crown wheel screw head. Confirm smooth free rotation after snugging LH screw #5420."
+    },
+    {
+      "id": "as-1130-crown-wheel-screw",
+      "name": "Crown Wheel Screw (LEFT-HAND Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "5420",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "LEFT-HAND (reverse) thread! Turn CLOCKWISE (CW) to loosen and CCW to tighten. Turning CCW shears the screw head flush in bridge #105!"
+    },
+    {
+      "id": "as-1130-click",
+      "name": "Click (Sperrkegel)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "425",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (pivot & tooth tip sparingly)",
+      "benchTip": "Inspect the nose for wear. After reassembly, verify it snaps smoothly back into every ratchet wheel tooth without binding."
+    },
+    {
+      "id": "as-1130-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "430",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood or a finger when lifting or seating so spring tension does not flick it across the bench."
+    },
+    {
+      "id": "as-1130-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "5425",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Shoulder screw allows the click to pivot freely even when snugged firmly."
+    },
+    {
+      "id": "as-1130-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "180",
+      "dimensions": "≈ 11.5 mm OD (BD ref)",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Thin film Moebius 8200 / braking grease on wall if dry",
+      "benchTip": "Inspect barrel teeth for impact marks from snapped mainsprings and verify the drum wall has zero deep scoring."
+    },
+    {
+      "id": "as-1130-barrel-lid",
+      "name": "Mainspring Barrel Lid (Cover)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "182",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (arbor hole bearing)",
+      "benchTip": "Pop open carefully with thumbnail or plastic lever so you never bend the rim. Press flat all around after reloading the mainspring."
+    },
+    {
+      "id": "as-1130-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "195",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (upper/lower bearings & hook)",
+      "benchTip": "Check the inner hook for wear and confirm both bearing shoulders rotate smoothly inside drum #180 and lid #182."
+    },
+    {
+      "id": "as-1130-mainspring",
+      "name": "Mainspring (Manual-Wind, Hook End)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "770 / GR 5170",
+      "dimensions": "1.75 × 0.135 × 340 mm",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Thin uniform film Moebius 8200",
+      "benchTip": "Alt. vintage catalog specs list 1.70 × 0.130 × 340–360 mm. Replace set, kinked, or blued carbon-steel springs with fresh alloy stock using a mainspring winder."
+    },
+    {
+      "id": "as-1130-train-bridge",
+      "name": "Train Wheel Bridge (Solid One-Piece / Split-Bridge Variant)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "110",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP 1300 (center) & 9010 (3rd, 4th, escape)",
+      "benchTip": "Classic AS 1130 uses a single solid train bridge covering 3rd, 4th, and escape wheels. Some client-finished runs use a split-bridge / separate escape cock — never mix across plates!"
+    },
+    {
+      "id": "as-1130-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "5110",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Solid bridge #110 typically takes 2 screws; split-bridge variants may use 3. Never pull screws tight until all pivots spin freely!"
+    },
+    {
+      "id": "as-1130-center-wheel",
+      "name": "Center Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "200",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP 1300 (upper & lower jewel bearings)",
+      "benchTip": "Jeweled in the 17-jewel execution (the 15j->17j upgrade). Inspect the arbor carefully before fitting cannon pinion #240."
+    },
+    {
+      "id": "as-1130-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "210",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots after bridge seated)",
+      "benchTip": "Verify pivot straightness and pinion leaf cleanliness under 10x loupe before dropping into the train."
+    },
+    {
+      "id": "as-1130-fourth-wheel",
+      "name": "Fourth Wheel & Pinion (Small Seconds, 6h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "220",
+      "dimensions": "0.20 mm dial-side hand pivot",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (jewel pivots)",
+      "benchTip": "Fragile extended lower pivot projects through the dial side to drive the 6h small seconds hand. Lift and lower strictly vertically!"
+    },
+    {
+      "id": "as-1130-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "705",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); teeth dry (stones oiled with 9415)",
+      "benchTip": "Inspect every club tooth tip for burrs or flattening. Verify crisp endshake and free train backlash before seating the pallet fork."
+    },
+    {
+      "id": "as-1130-train-jewels",
+      "name": "Going-Train Ruby Hole Jewels (Center, 3rd, 4th, Escape)",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 (center 2) / 9010 (3rd, 4th, escape 6)",
+      "benchTip": "Exact 8 of 17 jewels: 2 Center (15j->17j upgrade), 2 Third, 2 Fourth, 2 Escape (upper bridge #110 + lower mainplate #100)."
+    },
+    {
+      "id": "as-1130-pallet-bridge",
+      "name": "Pallet Cock (Bridge)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "125",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (standard lever pallet pivots run dry)",
+      "benchTip": "Houses the upper pallet arbor ruby hole jewel. Lower vertically over steady pins after confirming both pallet pivots are centered."
+    },
+    {
+      "id": "as-1130-pallet-bridge-screw",
+      "name": "Pallet Cock Screw",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "5125",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Never tighten until you see the pallet fork flick freely from bank to bank under slight mainspring power."
+    },
+    {
+      "id": "as-1130-pallet-fork",
+      "name": "Pallet Fork & Staff (Jeweled Lever)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "710",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pivots; Moebius 9415 on exit/entry stone faces only",
+      "benchTip": "Brief solvent dip (One-Dip/naphtha) and pithwood only — harsh heated ultrasonics soften the shellac holding pallet stones!"
+    },
+    {
+      "id": "as-1130-pallet-stones",
+      "name": "Pallet Stones (Entrance & Exit Rubies)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (thin film on impulse planes)",
+      "benchTip": "Exact 2 of 17 jewels. Shellac-set into pallet fork #710. Never touch with metal picks or heated ultrasonic baths."
+    },
+    {
+      "id": "as-1130-pallet-jewels",
+      "name": "Pallet Staff Ruby Hole Jewels (Upper & Lower)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (no oil on lever pallet arbor pivots)",
+      "benchTip": "Exact 2 of 17 jewels: 1 in pallet cock #125 and 1 in mainplate #100. Peg clean before rebuild."
+    },
+    {
+      "id": "as-1130-balance-cock",
+      "name": "Balance Cock (Bridge)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "121",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil cap jewel inside shock setting only)",
+      "benchTip": "Lift straight up off steady pins with balance complete attached; invert gently on a balance tack or dedicated covered dish."
+    },
+    {
+      "id": "as-1130-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "5121",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard RH thread. Verify balance oscillates cleanly in all positions before final torque."
+    },
+    {
+      "id": "as-1130-balance-wheel",
+      "name": "Balance Wheel (Complete w/ Roller Table)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "721",
+      "dimensions": "18,000 vph / 49° lift angle",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check timing screws / rim poise and roller table cleanliness. Hand-clean gently in One-Dip / pure naphtha to protect shellac-set impulse jewel."
+    },
+    {
+      "id": "as-1130-balance-staff",
+      "name": "Balance Staff",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "723",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (lubricated via cap jewels)",
+      "benchTip": "Verify shocked (Incabloc) vs. early unshocked pivot shoulder variant before ordering a replacement staff — they are not interchangeable!"
+    },
+    {
+      "id": "as-1130-hairspring-assembly",
+      "name": "Hairspring, Collet & Stud",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (zero oil ever on hairspring coils!)",
+      "benchTip": "Inspect concentricity and flatness between regulator pins. Even a trace of oil glues coils together and causes massive rate gain."
+    },
+    {
+      "id": "as-1130-regulator",
+      "name": "Regulator Lever & Regulator Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Standard friction pointer or Reed's fine-adjust regulator depending on client finish. Confirm hairspring runs centered between pins."
+    },
+    {
+      "id": "as-1130-impulse-jewel",
+      "name": "Impulse (Roller) Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (picks up micro film from pallet fork)",
+      "benchTip": "Exact 1 of 17 jewels. D-shaped ruby cemented with shellac into the roller table; inspect vertical alignment and secure seating."
+    },
+    {
+      "id": "as-1130-shock-chaton-upper",
+      "name": "Upper Shock Setting / Chaton (Cock #121)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Later AS 1130 uses Incabloc shock blocks; early Wehrmachtswerk examples may be unshocked fixed jewel settings. Confirm variant before prying!"
+    },
+    {
+      "id": "as-1130-shock-spring-upper",
+      "name": "Upper Incabloc Lyre Spring (Cock #121)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Not present on unshocked early variants. Rotate spring open gently with fine tweezers — never pry upward or distort the curved arms."
+    },
+    {
+      "id": "as-1130-balance-hole-upper",
+      "name": "Upper Balance Ruby Hole Jewel (Cock #121)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Receives oil from upper cap jewel",
+      "benchTip": "Exact 1 of 17 jewels. Keep matched with its cock-side cap jewel; clean with One-Dip and sharpened pegwood."
+    },
+    {
+      "id": "as-1130-balance-cap-upper",
+      "name": "Upper Balance Cap Jewel / Endstone (Cock #121)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (single centered micro-drop ~50% Ø)",
+      "benchTip": "Exact 1 of 17 jewels. Inspect flat face for pitting under 20x loupe before placing one crisp centered micro-drop of Moebius 9010."
+    },
+    {
+      "id": "as-1130-shock-chaton-lower",
+      "name": "Lower Shock Setting / Chaton (Plate #100)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Dial-side shock block (Incabloc on shocked variants, fixed setting on early unshocked runs). Keep labeled separately from cock-side pair."
+    },
+    {
+      "id": "as-1130-shock-spring-lower",
+      "name": "Lower Incabloc Lyre Spring (Plate #100)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Not present on unshocked early variants. Latch both arms fully flat into the setting slots so the balance maintains exact endshake."
+    },
+    {
+      "id": "as-1130-balance-hole-lower",
+      "name": "Lower Balance Ruby Hole Jewel (Plate #100)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Receives oil from lower cap jewel",
+      "benchTip": "Exact 1 of 17 jewels. Clean thoroughly with One-Dip and fresh pegwood; never swap with the upper balance jewel."
+    },
+    {
+      "id": "as-1130-balance-cap-lower",
+      "name": "Lower Balance Cap Jewel / Endstone (Plate #100)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (single centered micro-drop ~50% Ø)",
+      "benchTip": "Exact 1 of 17 jewels. Confirm mirror-clean flat endstone before applying one centered micro-drop of Moebius 9010."
+    }
+  ],
+  "steps": [
+    {
+      "id": "as-1130-s01",
+      "order": 1,
+      "title": "Let Down Mainspring Power Completely",
+      "subAssembly": "geartrain",
+      "instruction": "Open the caseback carefully with a fitted tool or friction ball. Before touching any train, pallet, or balance screw, grip the winding crown firmly between thumb and forefinger, gently ease click #425 clear of ratchet wheel #415 using pegwood, and let the crown unwind smoothly under finger control until zero tension remains.",
+      "hints": [
+        "Hold steady back-pressure on the crown the entire time so the click never slips violently.",
+        "Confirm the balance wheel is completely motionless before moving on."
+      ],
+      "caution": "Never disassemble an AS 1130 under mainspring tension — escaping energy can strip escape wheel teeth, crack pallet stones, or snap balance pivots.",
+      "tools": [
+        "Caseback Opener / Rubber Ball",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "On rebuild, wind gently after balance starts oscillating and verify click #425 locks crisply on every ratchet tooth.",
+      "rebuildCheck": "Balance ticks evenly at low winds and amplitude builds cleanly on a timing machine (49° lift angle)."
+    },
+    {
+      "id": "as-1130-s02",
+      "order": 2,
+      "title": "Release Winding Stem (#401) & Uncase Movement",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Keep the crown pushed in at Pos. 0 (winding position). Locate setting lever screw #5443 on the bridge side of the mainplate. Turn #5443 counter-clockwise (CCW) ONLY 1 to 1.5 turns while gently testing stem #401 outward until it slides free. Remove casing clamps/screws and spacer ring, lift the movement from the case, and mount it securely in a 13''' movement holder.",
+      "hints": [
+        "Pos. 0 (winding) keeps setting lever #443 and yoke #435 cleanly aligned to reduce drop risk.",
+        "If the stem still catches slightly, add just 1/4 turn CCW — never spin the screw freely."
+      ],
+      "caution": "Backing out setting lever screw #5443 beyond ~1.5–2 turns drops setting lever #443 loose on the dial side, forcing full dial/hand removal to reset.",
+      "tools": [
+        "1.00–1.20 mm Screwdriver",
+        "13''' Movement Holder",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply a thin film of Moebius 9504 to stem #401 square, bearing shoulder, and setting lever groove before inserting.",
+      "rebuildCheck": "Snug #5443 firmly, tug crown lightly to confirm stem retention, and verify smooth Pos. 0 winding and Pos. 2 hand-setting clicks."
+    },
+    {
+      "id": "as-1130-s03",
+      "order": 3,
+      "title": "Remove Hands (Small Seconds 6h, Hour & Minute)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lay a thin polyethylene dial protector over the dial face. Using narrow hand levers, lift the delicate 6 o'clock small-seconds hand (0.20 mm) strictly straight up first. Then remove the minute (0.80 mm) and hour (1.50 mm) hands evenly with parallel upward pressure. Store hands safely on clean tissue or inside a dedicated compartment.",
+      "hints": [
+        "Always check for aged vintage radium/tritium lume before brushing or blowing near the hands.",
+        "Support the levers evenly so you never score the dial varnish."
+      ],
+      "caution": "The elongated 4th-wheel seconds pivot at 6 o'clock is the easiest pivot to bend or snap on the AS 1130 — pull strictly straight up!",
+      "tools": [
+        "Dial Protector",
+        "Parallel Hand Levers",
+        "Rodico / Finger Cots"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Hands install completely dry.",
+      "rebuildCheck": "Confirm crisp 360° clearance between dial, hour hand, minute hand, domed crystal, and 6h small-seconds sub-dial."
+    },
+    {
+      "id": "as-1130-s04",
+      "order": 4,
+      "title": "Remove Dial & Dial Washer",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Locate the two radial side-entry dial foot clamping screws (#5750) along the perimeter edge of mainplate #100. Loosen each screw only 1/2 to 1 turn until the dial feet release. Lift the dial strictly vertically so neither brazed foot bends. Lift off the domed dial washer above the hour wheel and note its orientation.",
+      "hints": [
+        "Never drop #5750 completely out of the plate edge unless cleaning — backing out 1 turn is usually plenty.",
+        "Store the vintage dial face-up inside a covered dust box."
+      ],
+      "caution": "Never clean painted vintage dials in ultrasonic or watch-cleaning solvents.",
+      "tools": [
+        "0.80–1.00 mm Screwdriver",
+        "Brass Tweezers",
+        "Covered Dial Box"
+      ],
+      "recommendedTray": "Tray A4",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dial and dial feet install dry; dial washer sits domed cleanly over hour wheel #250/255.",
+      "rebuildCheck": "Confirm the dial sits flush against the mainplate step and both radial screws #5750 hold firmly without canting."
+    },
+    {
+      "id": "as-1130-s05",
+      "order": 5,
+      "title": "Remove Motion Works (Hour, Cannon Pinion, Minute & Setting Wheels)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift hour wheel #250/255 straight off the cannon pinion pipe. Pull cannon pinion #240 strictly vertically off the center wheel arbor using a cannon pinion remover or parallel levers. Lift minute wheel #260 off its post and setting wheel #450 off its stud.",
+      "hints": [
+        "Perform cannon pinion removal BEFORE lifting train bridge #110 so the center wheel arbor remains supported vertically.",
+        "Inspect the cannon pinion friction groove for wear."
+      ],
+      "caution": "Never pry sideways under cannon pinion #240 against the mainplate — you will scar the plate or bend center arbor #200.",
+      "tools": [
+        "Cannon Pinion Remover / Presto Tool",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Micro film of Moebius 9504 on center arbor for cannon pinion friction; tiny HP 1300 drops on minute wheel post and setting wheel stud.",
+      "rebuildCheck": "Hands turn smoothly in Pos. 2 with firm but not excessive cannon pinion friction."
+    },
+    {
+      "id": "as-1130-s06",
+      "order": 6,
+      "title": "Remove Keyless Works (Jumper, Setting Lever, Yoke & Pinions)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Place pegwood or a finger over jumper/minute-work bridge #445/462 to guard spring tension, remove screws #5445/5462, and lift the bridge clear. Finish unscrewing setting lever screw #5443 from the bridge side while supporting setting lever #443. Lift out setting lever #443, carefully block and unseat yoke spring #440, then lift yoke #435, sliding pinion (clutch wheel) #407, and winding pinion #410.",
+      "hints": [
+        "Note how the setting lever nose engages the stem groove while the yoke tips ride in clutch wheel #407's groove.",
+        "Keep screws #5445/5462 sorted together by length."
+      ],
+      "caution": "Yoke spring #440 and jumper spring #445 are classic bench launchers — always block them with pegwood before relieving tension.",
+      "tools": [
+        "0.80–1.00 mm Screwdriver",
+        "Sharpened Pegwood",
+        "Non-Magnetic Tweezers"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Thin, controlled film of Moebius 9504 on setting lever pin, yoke contact tips, clutch groove, and stem square/grooves.",
+      "rebuildCheck": "Snap crown cleanly between Pos. 0 (winding) and Pos. 2 (time-setting) — zero grinding or skipped detent clicks."
+    },
+    {
+      "id": "as-1130-s07",
+      "order": 7,
+      "title": "Remove Ratchet Wheel (#415) & Click (#425 / #430)",
+      "subAssembly": "geartrain",
+      "instruction": "Flip the movement bridge-side up. Confirm zero mainspring tension once more. Unscrew ratchet wheel screw #5415 (standard RIGHT-HAND thread — CCW to loosen) and lift ratchet wheel #415 straight off the barrel arbor square. Shield click spring #430 with pegwood, remove click screw #5425, lift click #425, and carefully unseat click spring #430.",
+      "hints": [
+        "Standard RH thread on #5415 (CCW loosens) — opposite of crown wheel screw #5420!"
+      ],
+      "caution": "Always guard click spring #430 so it cannot launch across the workshop during removal or reassembly.",
+      "tools": [
+        "1.20–1.40 mm Screwdriver",
+        "Sharpened Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Tiny trace of Moebius HP 1300 on barrel arbor square shoulder and click pivot.",
+      "rebuildCheck": "Click #425 pivots effortlessly and snaps squarely into every ratchet tooth."
+    },
+    {
+      "id": "as-1130-s08",
+      "order": 8,
+      "title": "Remove Crown Wheel (#420) — LEFT-HAND Screw!",
+      "subAssembly": "geartrain",
+      "instruction": "Use a properly dressed hollow-ground screwdriver blade matching the wide slot of crown wheel screw #5420. Turn CLOCKWISE (CW) to loosen — #5420 is a LEFT-HAND (reverse) thread! Lift off screw #5420, crown wheel #420, and the core ring/washer underneath (if fitted on your revision).",
+      "hints": [
+        "Test gently clockwise first before applying torque.",
+        "Keep crown wheel #420 matched to its core ring so endshake remains exact."
+      ],
+      "caution": "LEFT-HAND THREAD: Turning crown wheel screw #5420 counter-clockwise will tighten it until the head shears flush inside barrel bridge #105!",
+      "tools": [
+        "1.40–1.60 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B4",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light film of Moebius HP 1300 on the crown wheel core seat and underside contact ring.",
+      "rebuildCheck": "Tighten #5420 CCW until seated; crown wheel must spin smoothly without rocking."
+    },
+    {
+      "id": "as-1130-s09",
+      "order": 9,
+      "title": "Remove Balance Cock (#121) & Complete Balance Assembly",
+      "subAssembly": "balance",
+      "instruction": "Unscrew balance cock screw #5121 while keeping the blade perfectly upright. Gently lift balance cock #121 straight up off its steady pins, watching the hairspring clear the train bridge and pallet fork. Invert the complete balance assembly gently onto a clean balance tack or inside a dedicated covered tray dish.",
+      "hints": [
+        "Check whether your AS 1130 is an early unshocked Wehrmachtswerk or a later Incabloc-equipped version before touching any jewel spring.",
+        "Never drag the hairspring coils across the mainplate."
+      ],
+      "caution": "Early unshocked AS 1130 balances have exposed pivots with zero shock cushioning — even light lateral pressure snaps a balance staff pivot instantly.",
+      "tools": [
+        "1.00–1.20 mm Screwdriver",
+        "Non-Magnetic Fine Tweezers",
+        "Balance Tack / Covered Dish"
+      ],
+      "recommendedTray": "Dedicated Dish",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Leave balance wheel, staff, hairspring, and roller jewel completely DRY (oil only the cap jewel endstones).",
+      "rebuildCheck": "Lower impulse jewel cleanly between pallet fork horns; confirm lively oscillation and zero hairspring rub."
+    },
+    {
+      "id": "as-1130-s10",
+      "order": 10,
+      "title": "Service Both Shock Settings (Cock-Side & Dial-Side)",
+      "subAssembly": "balance",
+      "instruction": "On Incabloc-equipped AS 1130 variants, rotate the lyre spring open gently on balance cock #121 (upper), lift out the cap jewel and hole jewel setting, and repeat on the dial side of mainplate #100 (lower). Keep upper and lower jewel pairs strictly separated and labeled. On early unshocked variants, leave pressed jewels seated and peg-clean in situ.",
+      "hints": [
+        "Flip Incabloc lyre springs open without prying upward or deforming the spring arms.",
+        "Inspect both flat cap jewels under 20x loupe for pitting or dried oil rings."
+      ],
+      "caution": "Hand-clean cap and hole jewels gently in One-Dip / pure naphtha — never drop tiny endstones loose into a coarse cleaning basket.",
+      "tools": [
+        "Fine Non-Magnetic Tweezers",
+        "Rodico / Pegwood",
+        "20x Loupe"
+      ],
+      "recommendedTray": "Dedicated Dish",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Place a single centered micro-drop (~50% Ø) of Moebius 9010 on the flat face of each clean cap jewel before reassembling hole jewel and latching lyre spring flat.",
+      "rebuildCheck": "Confirm both lyre springs sit fully latched and flat inside their slots with symmetrical balance endshake."
+    },
+    {
+      "id": "as-1130-s11",
+      "order": 11,
+      "title": "Remove Pallet Cock (#125) & Pallet Fork (#710)",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew pallet cock screw #5125. Lift pallet cock #125 strictly straight up off its steady pins. Gently lift pallet fork #710 straight out of the lower ruby hole jewel and place it directly into a hand-clean dish away from heated ultrasonic tanks.",
+      "hints": [
+        "Never pry sideways under pallet cock #125 — steady pins keep the delicate upper pallet pivot perfectly vertical."
+      ],
+      "caution": "Pallet stones are cemented with shellac. Ultrasonic heat or harsh solvents dissolve shellac and shift the locking angles.",
+      "tools": [
+        "0.80–1.00 mm Screwdriver",
+        "Non-Magnetic Fine Tweezers"
+      ],
+      "recommendedTray": "Dedicated Dish",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Pallet arbor pivots stay DRY. Apply a tiny film of Moebius 9415 strictly to the impulse planes of the pallet stones.",
+      "rebuildCheck": "With a tiny click of mainspring power, nudge the fork gently — it must snap sharply across from bank to bank."
+    },
+    {
+      "id": "as-1130-s12",
+      "order": 12,
+      "title": "Remove Train Wheel Bridge(s) (#110)",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew train wheel bridge screws #5110 (typically 2 on the classic solid one-piece bridge; check for 3 on split-bridge / separate escape-cock variants). Gently ease the bridge straight up off its steady pins using vertical pressure at the recessed cutout. On split-bridge AS 1130 variants, remove the escape cock first, then the 3rd/4th bridge.",
+      "hints": [
+        "Solid-bridge AS 1130 releases 3rd, 4th, and escape pivots together — lift dead flat!",
+        "Never swap bridges or screws between solid-bridge and split-bridge ebauches."
+      ],
+      "caution": "Twisting bridge #110 during lift can snap the upper escape or fourth-wheel pivots right at the shoulder.",
+      "tools": [
+        "1.00–1.20 mm Screwdriver",
+        "Pegwood / Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Wait until bridge #110 is fully seated and wheels spin freely before oiling pivots from outside: HP 1300 on center wheel, Moebius 9010 sparingly on 3rd, 4th, and escape pivots.",
+      "rebuildCheck": "Zero binding — gently turning center wheel #200 makes the entire going train coast smoothly backward and forward."
+    },
+    {
+      "id": "as-1130-s13",
+      "order": 13,
+      "title": "Remove Going Train Wheels (Escape, 4th, 3rd & Center)",
+      "subAssembly": "geartrain",
+      "instruction": "Lift the going train wheels in order: escape wheel #705, fourth wheel #220 (small seconds at 6h), third wheel #210, and finally center wheel #200. Inspect every pivot tip and pinion leaf under a 10x–20x loupe as each wheel leaves the plate.",
+      "hints": [
+        "Fourth wheel #220 carries an elongated dial-side pivot protruding through the plate to hold the 6h small-seconds hand — lift strictly straight up!",
+        "Place wheels flat on clean lint-free tissue before loading the fine mesh basket."
+      ],
+      "caution": "Never grip wheel spokes near pinion teeth or squeeze the elongated fourth-wheel pivot with hard steel tweezers.",
+      "tools": [
+        "Brass / Non-Magnetic Tweezers",
+        "10x–20x Loupe"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Oil jewel bearings after bridge #110 is confirmed seated flat (HP 1300 on center, 9010 on 3rd/4th/escape).",
+      "rebuildCheck": "Verify crisp radial freedom, proper endshake on every wheel, and straight dial-side small-seconds pivot tip."
+    },
+    {
+      "id": "as-1130-s14",
+      "order": 14,
+      "title": "Remove Barrel Bridge (#105)",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the two barrel bridge screws #5105. Lift barrel bridge #105 strictly straight up off its steady pins and set it aside for ultrasonic cleaning.",
+      "hints": [
+        "Confirm crown wheel #420, ratchet wheel #415, click #425, and spring #430 are already stripped so the bridge goes into the basket bare."
+      ],
+      "caution": "Do not lever #105 against the bare mainplate rim — steady pins release cleanly with gentle balanced vertical lift.",
+      "tools": [
+        "1.00–1.20 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Small drop of Moebius HP 1300 inside the upper barrel arbor bearing hole.",
+      "rebuildCheck": "Confirm barrel drum #180 turns smoothly inside bridge #105 without rubbing underside teeth or mainplate."
+    },
+    {
+      "id": "as-1130-s15",
+      "order": 15,
+      "title": "Open Mainspring Barrel & Service Mainspring (GR 5170)",
+      "subAssembly": "geartrain",
+      "instruction": "Lift the complete barrel out of mainplate #100. Pop barrel lid #182 gently off drum #180 using a thumbnail or plastic lever without distorting the lid rim. Extract barrel arbor #195, then carefully unwind mainspring #770 / GR 5170 (1.75 × 0.135 × 340 mm) by hand with finger cots. Inspect for kinks, set, or blued carbon-steel cracking.",
+      "hints": [
+        "If replacing a fatigued or blued steel mainspring, load fresh alloy stock using a mainspring winder sized to the ~11.5 mm barrel OD.",
+        "Always check the barrel hook slot and arbor hook tip for burrs."
+      ],
+      "caution": "Wear eye protection and finger cots — a released mainspring can whip suddenly and cut skin or mar coils.",
+      "tools": [
+        "Finger Cots",
+        "Plastic Opening Lever",
+        "Mainspring Winder",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Apply a thin uniform film of Moebius 8200 along the mainspring coils and tiny drops of HP 1300 on arbor bearings inside drum #180 and lid #182.",
+      "rebuildCheck": "Snap lid #182 flush all around drum #180 and verify smooth zero-wobble arbor rotation."
+    },
+    {
+      "id": "as-1130-s16",
+      "order": 16,
+      "title": "Inspect Bare Mainplate (#100), Steady Pins & All 17 Jewels",
+      "subAssembly": "mainplate",
+      "instruction": "With mainplate #100 stripped bare (and dial-side Incabloc serviced), inspect every pressed-in ruby hole jewel, steady pin, minute-wheel post, and threaded screw hole under 10x–20x loupe. Gently peg out hardened oil rings from every jewel countersink with freshly sharpened pegwood before loading the cleaning baskets.",
+      "hints": [
+        "Cross-check exact 17-jewel count: 5 balance (2 hole + 2 cap + 1 impulse), 4 pallet (2 stones + 2 hole), 2 escape, 2 fourth, 2 third, 2 center.",
+        "Cross-check exact 16 screws (14 movement + 2 third-party case clamp screws) and remember #5420 is LEFT-HAND thread!"
+      ],
+      "caution": "Never poke steel broaches or sharp needles inside synthetic ruby jewel holes — always clean gently with soft sharpened pegwood.",
+      "tools": [
+        "10x–20x Loupe",
+        "Sharpened Pegwood",
+        "Cleaning Baskets"
+      ],
+      "recommendedTray": "Tray C4",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Clean, completely dry chassis ready for strictly reverse-order rebuild starting from barrel #180 outward.",
+      "rebuildCheck": "Zero lint, cracked jewels, bent steady pins, or dried oil haze remaining before reassembly."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "as-1130-t1",
+      "symptom": "Crown wheel screw #5420 refuses to loosen or feels locked solid",
+      "causeAndFix": "AS 1130 crown wheel screw #5420 has a LEFT-HAND (reverse) thread. Stop turning CCW immediately — turn CLOCKWISE (CW) to loosen and CCW to tighten.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "as-1130-t2",
+      "symptom": "Setting lever drops loose inside keyless works after removing winding stem",
+      "causeAndFix": "Setting lever screw #5443 was loosened beyond 1–1.5 turns CCW. Remove hands, dial, and jumper/bridge #445/462 to re-seat setting lever #443 cleanly onto screw #5443, then always release at Pos. 0 with 1–1.5 turns CCW only.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "as-1130-t3",
+      "symptom": "Small-seconds hand wobbles, stops, or binds at 6 o'clock",
+      "causeAndFix": "Inspect the elongated dial-side pivot of fourth wheel #220 for slight bending from hand removal, and check that the 0.20 mm seconds hand clears both the dial track and hour/minute hands.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "as-1130-t4",
+      "symptom": "Train wheel bridge #110 will not drop flat onto steady pins",
+      "causeAndFix": "On the classic solid one-piece AS 1130 bridge, 3rd, 4th, and escape pivots must align simultaneously. Never force screws #5110 — lift slightly, align pivots with pegwood under loupe, and feel every wheel drop home with smooth endshake.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "as-1130-t5",
+      "symptom": "Replacement train bridge or screw will not align with mainplate holes",
+      "causeAndFix": "AS 1130 was built in both solid one-piece and split-bridge / separate escape-cock layouts across decades. Always match replacement bridges directly to the baseplate ebauche footprint — never mix across variants.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "as-1130-t6",
+      "symptom": "Balance wheel dies or shows erratic low amplitude after seating balance cock #121",
+      "causeAndFix": "Confirm impulse jewel seats cleanly inside pallet fork horns, verify both Incabloc lyre springs (if shocked variant) are latched flat, and check that each cap jewel received only a single centered micro-drop of Moebius 9010. On early unshocked runs, inspect pivots for microscopic cracks.",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}
