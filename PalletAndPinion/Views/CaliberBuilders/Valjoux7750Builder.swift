@@ -13,14 +13,20 @@ enum CaliberPrimitives {
     }
 
     static func addRecessedPocket(to plate: SCNNode, x: Float, z: Float, radius: CGFloat, surfaceY: Float, isBottom: Bool = false) {
-        let depth: CGFloat = 0.018
+        // Subtle CNC-milled satin recess (flush chamfer — zero awkward floating black pancakes!)
+        let depth: CGFloat = 0.008
         let floor = SCNNode(geometry: SCNCylinder(radius: radius, height: depth))
-        floor.geometry?.materials = [HorologyMaterials.gunmetal]
-        floor.position = SCNVector3(x, isBottom ? surfaceY + Float(depth / 2) - 0.002 : surfaceY - Float(depth / 2) + 0.002, z)
+        let recessMat = SCNMaterial()
+        recessMat.lightingModel = .physicallyBased
+        recessMat.diffuse.contents = UIColor(red: 0.24, green: 0.26, blue: 0.30, alpha: 1)
+        recessMat.metalness.contents = 0.78
+        recessMat.roughness.contents = 0.42
+        floor.geometry?.materials = [recessMat]
+        floor.position = SCNVector3(x, isBottom ? surfaceY + 0.001 : surfaceY - 0.001, z)
         plate.addChildNode(floor)
-        let lip = SCNNode(geometry: SCNTorus(ringRadius: radius, pipeRadius: 0.011))
-        lip.geometry?.materials = [HorologyMaterials.goldWheel]
-        lip.position = SCNVector3(x, isBottom ? surfaceY - 0.001 : surfaceY + 0.001, z)
+        let lip = SCNNode(geometry: SCNTorus(ringRadius: radius, pipeRadius: 0.0055))
+        lip.geometry?.materials = [HorologyMaterials.polishedSteel]
+        lip.position = SCNVector3(x, isBottom ? surfaceY - 0.003 : surfaceY + 0.003, z)
         plate.addChildNode(lip)
     }
 

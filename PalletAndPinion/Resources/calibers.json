@@ -683,6 +683,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "eta-6497-1-jewel-oil-10",
+        "order": 10,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -1566,6 +1589,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "tmi-nh35a-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -2473,6 +2519,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "tmi-nh36a-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -3381,6 +3450,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "tmi-nh34a-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -4263,6 +4355,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "miyota-8215-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -5147,6 +5262,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "miyota-9015-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -6031,6 +6169,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "eta-2824-sw200-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -6937,6 +7098,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "seiko-7s26-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -7844,6 +8028,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "seiko-4r36-jewel-oil-12",
+        "order": 12,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [
@@ -8869,6 +9076,29 @@
         "recommendedBasket": "Hand-Clean Only",
         "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
         "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
+      },
+      {
+        "id": "valjoux-7750-jewel-oil-13",
+        "order": 13,
+        "title": "Remove, Clean & Re-Oil Balance Shock Jewels",
+        "subAssembly": "balance",
+        "instruction": "Working under 15x–20x loupe, use a fine brass needle or pegwood to gently unlatch both ends of the Incabloc/Diashock lyre shock spring and hinge it open (do NOT unhook the pivot hinge completely unless replacing). Lift the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces in one-dip solvent + pithwood, then place one microscopic dome droplet of Moebius 9010 directly at the center of the cap jewel before closing.",
+        "hints": [
+          "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the flat cap jewel surface—too much floods the balance staff.",
+          "Always service BOTH the balance-cock shock jewel AND the dial-side mainplate shock jewel."
+        ],
+        "caution": "Never touch the flat face of a clean endstone with fingers or metal tweezers—skin oil kills capillary retention immediately.",
+        "tools": [
+          "15x–20x Loupe",
+          "0.05 mm Red Micro-Oiler",
+          "Moebius 9010",
+          "Pithwood",
+          "Rodico"
+        ],
+        "recommendedTray": "Tray A3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel.",
+        "rebuildCheck": "Inspect through the closed cap jewel under loupe—you should see a crisp, centered oil ring touching the hole jewel with zero spillover."
       }
     ],
     "troubleshooting": [

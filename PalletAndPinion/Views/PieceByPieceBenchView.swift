@@ -2,6 +2,14 @@ import SwiftUI
 import SceneKit
 import UIKit
 
+enum BenchActionMode: String, CaseIterable, Identifiable {
+    case teardown = "Teardown"
+    case rebuild = "Rebuild"
+    case challenge = "Challenge"
+
+    var id: String { rawValue }
+}
+
 struct PieceByPiece3DView: UIViewRepresentable {
     let caliber: Caliber
     let removedPieces: Set<MovementPieceID>
@@ -28,7 +36,9 @@ struct PieceByPiece3DView: UIViewRepresentable {
 
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
         tap.cancelsTouchesInView = false
+        tap.delegate = context.coordinator
         v.addGestureRecognizer(tap)
+
         context.coordinator.scnView = v
         context.coordinator.sync(removed: removedPieces, highlight: activeHighlight, blocked: blockedFlash, animated: false)
         return v
@@ -47,7 +57,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
         context.coordinator.sync(removed: removedPieces, highlight: activeHighlight, blocked: blockedFlash, animated: true)
     }
 
-    final class Coordinator: NSObject {
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var parent: PieceByPiece3DView
         weak var scnView: SCNView?
         var currentCaliberID = ""
@@ -56,28 +66,33 @@ struct PieceByPiece3DView: UIViewRepresentable {
         var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
         private var lastRemovedSet: Set<MovementPieceID> = []
         private var lastFocusedPiece: MovementPieceID?
+        private var beaconNode: SCNNode?
 
         init(_ parent: PieceByPiece3DView) {
             self.parent = parent
             self.currentCaliberID = parent.caliber.id
         }
 
+        // CRITICAL FIX: Allows tap hit-testing to work seamlessly alongside SCNCameraControl orbit/zoom!
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith o: UIGestureRecognizer) -> Bool {
+            true
+        }
+
         func sync(removed: Set<MovementPieceID>, highlight: MovementPieceID?, blocked: MovementPieceID?, animated: Bool) {
             let newlyRemoved = removed.subtracting(lastRemovedSet)
+            let newlyAdded = lastRemovedSet.subtracting(removed)
             lastRemovedSet = removed
 
             for (id, node) in pieceNodes {
                 let by = baseY[id] ?? 0
                 if removed.contains(id) {
                     if animated && newlyRemoved.contains(id) {
-                        // REAL watchmaker action animation!
-                        // Screws & screw-down caseback spin 360° CCW as they lift off!
                         node.removeAction(forKey: "pulse")
                         let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing)
                         let liftDelta: CGFloat = isDialSide ? -2.2 : 2.5
-                        let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.72)
+                        let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.65)
                         lift.timingMode = .easeInEaseOut
-                        let fade = SCNAction.fadeOut(duration: 0.42)
+                        let fade = SCNAction.fadeOut(duration: 0.35)
                         if id.isScrew || id == .caseBackPlate {
                             let unscrew = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 0.55)
                             unscrew.timingMode = .easeInEaseOut
@@ -91,36 +106,61 @@ struct PieceByPiece3DView: UIViewRepresentable {
                     }
                 } else {
                     node.removeAction(forKey: "pulse")
-                    SCNTransaction.begin()
-                    SCNTransaction.animationDuration = animated ? 0.35 : 0.0
-                    node.position.y = by
-                    node.eulerAngles.y = 0
-                    node.opacity = (blocked == id) ? 0.45 : 1.0
-                    SCNTransaction.commit()
-
-                    // Gentle brass pulsing highlight on the NEXT piece to remove!
-                    if highlight == id {
-                        let up = SCNAction.fadeOpacity(to: 0.62, duration: 0.55)
-                        let dn = SCNAction.fadeOpacity(to: 1.0, duration: 0.55)
-                        node.runAction(.repeatForever(.sequence([up, dn])), forKey: "pulse")
+                    if animated && newlyAdded.contains(id) {
+                        // Animate piece dropping back in (CW tighten for screws/caseback!)
+                        let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing)
+                        node.position.y = by + (isDialSide ? -1.8 : 2.0)
+                        node.opacity = 0.0
+                        let drop = SCNAction.moveTo(x: node.position.x, y: CGFloat(by), z: node.position.z, duration: 0.62)
+                        drop.timingMode = .easeInEaseOut
+                        let fadeIn = SCNAction.fadeIn(duration: 0.25)
+                        if id.isScrew || id == .caseBackPlate {
+                            let tighten = SCNAction.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 0.58)
+                            node.runAction(.group([drop, fadeIn, tighten]))
+                        } else {
+                            node.runAction(.group([drop, fadeIn]))
+                        }
+                    } else {
+                        SCNTransaction.begin()
+                        SCNTransaction.animationDuration = animated ? 0.32 : 0.0
+                        node.position.y = by
+                        node.opacity = (blocked == id) ? 0.42 : 1.0
+                        SCNTransaction.commit()
                     }
                 }
             }
 
-            // Smoothly auto-orbit camera for the best view of the active piece!
+            // UNMISTAKABLE glowing champagne-gold halo beacon ring around the next active piece / target seat!
+            beaconNode?.removeFromParentNode()
+            if let focus = highlight, let target = pieceNodes[focus], let scene = scnView?.scene {
+                let halo = SCNNode(geometry: SCNTorus(ringRadius: focus.isScrew ? 0.20 : 0.52, pipeRadius: 0.025))
+                let hMat = SCNMaterial()
+                hMat.lightingModel = .constant
+                hMat.diffuse.contents = UIColor(red: 1.0, green: 0.84, blue: 0.34, alpha: 0.95)
+                halo.geometry?.materials = [hMat]
+                let wp = target.worldPosition
+                halo.position = SCNVector3(wp.x, baseY[focus] ?? wp.y, wp.z)
+                let pUp = SCNAction.scale(to: 1.24, duration: 0.52); pUp.timingMode = .easeInEaseOut
+                let pDn = SCNAction.scale(to: 0.90, duration: 0.52); pDn.timingMode = .easeInEaseOut
+                halo.runAction(.repeatForever(.sequence([pUp, pDn])))
+                scene.rootNode.addChildNode(halo)
+                beaconNode = halo
+            }
+
+            // Auto-orbit camera to best view angle when step changes
             if animated, let focus = highlight, focus != lastFocusedPiece, let cam = scnView?.pointOfView {
                 lastFocusedPiece = focus
                 let targetPos: SCNVector3 = {
                     if focus == .handsStack || focus == .watchDial || focus == .dateRing || focus == .settingLeverScrew {
-                        return SCNVector3(0, -4.4, 5.4) // Flip cleanly to Dial Side!
+                        return SCNVector3(0, -4.4, 5.4)
                     }
                     if focus == .windingStem {
-                        return SCNVector3(5.6, 1.4, 2.2) // Side angle on crown/stem!
+                        return SCNVector3(5.6, 1.4, 2.2)
                     }
-                    return SCNVector3(0, 4.3, 6.2) // Crisp top watchmaker bench view!
+                    return SCNVector3(0, 4.3, 6.2)
                 }()
                 SCNTransaction.begin()
-                SCNTransaction.animationDuration = 0.65
+                SCNTransaction.animationDuration = 0.60
                 SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
                 cam.position = targetPos
                 cam.look(at: SCNVector3(0, 0.15, 0))
@@ -131,30 +171,38 @@ struct PieceByPiece3DView: UIViewRepresentable {
         @objc func handleTap(_ gesture: UITapGestureRecognizer) {
             guard let scnView else { return }
             let loc = gesture.location(in: scnView)
-            let hits = scnView.hitTest(loc, options: [SCNHitTestOption.searchMode: SCNHitTestSearchMode.closest.rawValue])
-            guard let first = hits.first else { return }
-            var cursor: SCNNode? = first.node
-            while let node = cursor {
-                if let id = nodePieceMap[ObjectIdentifier(node)], !parent.removedPieces.contains(id) {
-                    parent.onTapPiece(id)
-                    return
+            let hits = scnView.hitTest(loc, options: [
+                SCNHitTestOption.searchMode: SCNHitTestSearchMode.all.rawValue,
+                SCNHitTestOption.boundingBoxOnly: false
+            ])
+            for hit in hits {
+                var cursor: SCNNode? = hit.node
+                while let node = cursor {
+                    if let id = nodePieceMap[ObjectIdentifier(node)],
+                       node.opacity > 0.15,
+                       !parent.removedPieces.contains(id) {
+                        parent.onTapPiece(id)
+                        return
+                    }
+                    cursor = node.parent
                 }
-                cursor = node.parent
             }
         }
     }
 }
 
-// MARK: - Watchmaker-Grade Screw-by-Screw Guided Virtual Teardown
+// MARK: - Watchmaker-Grade Screw-by-Screw Teardown, Reverse Rebuild & Basket Challenge!
 
 struct PieceByPieceBenchView: View {
     let caliber: Caliber
 
+    @State private var mode: BenchActionMode = .teardown
     @State private var removed: Set<MovementPieceID> = []
     @State private var blockedFlash: MovementPieceID?
-    @State private var message: String = "Tap the Rotor Retaining Screw (1.60 mm blade) to begin — bridges stay locked until every screw is out."
+    @State private var message: String = "Tap the glowing piece/screw directly on the 3D watch (or press Animate Next)."
     @State private var messageColor: Color = BenchTheme.brassBright
-    @State private var lastRemoved: MovementPieceID?
+    @State private var hintLevel: Int = 0 // 0=hidden, 1=show which piece in basket, 2=highlight exact 3D placement beacon!
+    @State private var mistakes: Int = 0
 
     private var activePieces: [MovementPieceID] {
         MovementPieceID.allCases.filter { p in
@@ -168,8 +216,8 @@ struct PieceByPieceBenchView: View {
         }
     }
 
-    private var nextUnlockable: [MovementPieceID] {
-        activePieces.filter { piece in
+    private var nextTeardownPiece: MovementPieceID? {
+        activePieces.first { piece in
             !removed.contains(piece) &&
             piece != .mainplate &&
             piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
@@ -178,20 +226,48 @@ struct PieceByPieceBenchView: View {
         }
     }
 
+    private var nextRebuildPiece: MovementPieceID? {
+        // Strict reverse order (install deepest parts first, caseback last!)
+        activePieces.reversed().first { removed.contains($0) }
+    }
+
+    private var currentActiveTarget: MovementPieceID? {
+        switch mode {
+        case .teardown: return nextTeardownPiece
+        case .rebuild: return nextRebuildPiece
+        case .challenge: return hintLevel >= 2 ? nextRebuildPiece : nil
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                // Live Progress & Screw Counter
+                // Mode Selector: Teardown | Rebuild (Tear Up) | Basket Challenge
+                Picker("Mode", selection: $mode) {
+                    ForEach(BenchActionMode.allCases) { m in
+                        Text(m.rawValue).tag(m)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: mode) { _, _ in setupMode() }
+
+                // Live Progress
                 HStack(spacing: 10) {
-                    statBox("REMOVED", "\(removed.count) / \(activePieces.count)", BenchTheme.emerald)
-                    statBox("SCREWS OUT", "\(removed.filter(\.isScrew).count) / \(activePieces.filter(\.isScrew).count)", BenchTheme.bluedSteel)
-                    statBox("UNLOCKED", "\(nextUnlockable.count)", BenchTheme.brassBright)
+                    statBox(mode == .teardown ? "REMOVED" : "INSTALLED",
+                            mode == .teardown ? "\(removed.count)/\(activePieces.count)" : "\(activePieces.count - removed.count)/\(activePieces.count)",
+                            BenchTheme.emerald)
+                    statBox("IN BASKETS", "\(removed.count)", BenchTheme.bluedSteel)
+                    if mode == .challenge {
+                        statBox("MISTAKES", "\(mistakes)", mistakes == 0 ? BenchTheme.emerald : BenchTheme.ruby)
+                    } else {
+                        statBox("SCREWS", "\(activePieces.filter(\.isScrew).count)", BenchTheme.brassBright)
+                    }
                 }
 
-                // Interactive Full Sandwiched 3D Movement
+                // 3D Stage + Controls
                 VStack(spacing: 8) {
                     HStack {
-                        Text("ORBIT 360° · FLIP FOR HANDS & DIAL SIDE")
+                        Text("TAP 3D PIECE · ORBIT · PINCH TO ZOOM")
                             .font(BenchTheme.monoSpec(9.5, weight: .bold))
                             .foregroundStyle(BenchTheme.pearl)
                             .padding(.horizontal, 10)
@@ -202,10 +278,7 @@ struct PieceByPieceBenchView: View {
 
                         Button {
                             HapticsManager.shared.detent(intensity: 0.5)
-                            removed.removeAll()
-                            lastRemoved = nil
-                            message = "Reassembled cleanly! Tap the first unlocked screw to start again."
-                            messageColor = BenchTheme.brassBright
+                            setupMode()
                         } label: {
                             Label("Reset", systemImage: "arrow.counterclockwise")
                                 .font(BenchTheme.monoSpec(10, weight: .bold))
@@ -219,37 +292,63 @@ struct PieceByPieceBenchView: View {
                     PieceByPiece3DView(
                         caliber: caliber,
                         removedPieces: removed,
-                        activeHighlight: nextUnlockable.first,
+                        activeHighlight: currentActiveTarget,
                         blockedFlash: blockedFlash,
-                        onTapPiece: attemptRemove
+                        onTapPiece: { piece in
+                            if mode == .teardown { attemptRemove(piece) }
+                        }
                     )
-                    .frame(height: 340)
+                    .frame(height: 330)
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 22, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
 
-                    if let nextPiece = nextUnlockable.first {
-                        Button {
-                            attemptRemove(nextPiece)
-                        } label: {
-                            Label("Animate Next: \(nextPiece.displayName)", systemImage: "play.fill")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(BenchTheme.obsidian)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 44)
-                                .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
+                    HStack(spacing: 10) {
+                        if mode == .challenge {
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.45)
+                                hintLevel = min(hintLevel + 1, 2)
+                                if let nxt = nextRebuildPiece {
+                                    if hintLevel == 1 {
+                                        message = "HINT 1: Pick up **\(nxt.displayName)** from the \(nxt.basket.rawValue) basket."
+                                    } else {
+                                        message = "HINT 2: Look at the pulsing gold ring on the 3D watch — place **\(nxt.displayName)** right there!"
+                                    }
+                                    messageColor = BenchTheme.brassBright
+                                }
+                            } label: {
+                                Label(hintLevel == 0 ? "Hint: Which Piece?" : (hintLevel == 1 ? "Hint: Where On Watch?" : "Hint Active"), systemImage: "lightbulb.fill")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 44)
+                                    .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
+                            }
+                        } else if let target = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
+                            Button {
+                                if mode == .teardown { attemptRemove(target) } else { attemptInstall(target) }
+                            } label: {
+                                Label(mode == .teardown ? "Animate Next: Remove \(target.displayName)" : "Animate Next: Install \(target.displayName)", systemImage: "play.fill")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 44)
+                                    .padding(.horizontal, 10)
+                                    .background(mode == .teardown ? BenchTheme.brass : BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 12))
+                            }
                         }
                     }
                 }
 
-                // Coaching / Dependency-Block HUD (Exact Screwdriver Grade & Oil Cue!)
+                // Bench Cue HUD (Exact Blade Grade, Torque & Oil!)
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Image(systemName: messageColor == BenchTheme.ruby ? "lock.fill" : "wrench.and.screwdriver.fill")
                             .foregroundStyle(messageColor)
-                        Text(messageColor == BenchTheme.ruby ? "BLOCKED — REMOVE FASTENERS FIRST" : "WATCHMAKER BENCH CUE")
+                        Text(messageColor == BenchTheme.ruby ? "OUT OF SEQUENCE" : "WATCHMAKER BENCH CUE")
                             .font(BenchTheme.monoSpec(10, weight: .bold))
                             .foregroundStyle(messageColor)
                     }
@@ -257,15 +356,15 @@ struct PieceByPieceBenchView: View {
                         .font(.subheadline)
                         .foregroundStyle(BenchTheme.pearl)
 
-                    if let piece = nextUnlockable.first {
+                    if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
                         Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
-                        Text("NEXT TOOL: \(piece.toolSpec)")
+                        Text("TOOL: \(piece.toolSpec)")
                             .font(BenchTheme.monoSpec(10.5, weight: .semibold))
                             .foregroundStyle(BenchTheme.brass)
-                        Text("REBUILD TORQUE: \(piece.torqueCue)")
+                        Text("TORQUE: \(piece.torqueCue)")
                             .font(BenchTheme.monoSpec(10, weight: .medium))
                             .foregroundStyle(BenchTheme.emerald)
-                        Text("REBUILD OIL: \(piece.oilCue)")
+                        Text("OIL: \(piece.oilCue)")
                             .font(BenchTheme.monoSpec(10))
                             .foregroundStyle(BenchTheme.pewter)
                     }
@@ -274,12 +373,12 @@ struct PieceByPieceBenchView: View {
                 .padding(14)
                 .benchCard(cornerRadius: 16, border: messageColor.opacity(0.45))
 
-                // Virtual Cleaning Baskets (shows every individual screw & part dropped!)
+                // Interactive Cleaning Baskets (Pick directly from basket in Rebuild / Challenge!)
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("CLEANING BASKETS (INDIVIDUAL PIECES & SCREWS)")
+                    Text(mode == .teardown ? "CLEANING BASKETS (REMOVED PIECES)" : "TAP NEXT PIECE IN BASKET TO INSTALL")
                         .font(BenchTheme.monoSpec(10, weight: .bold))
                         .foregroundStyle(BenchTheme.brass)
-                    HStack(spacing: 8) {
+                    HStack(alignment: .top, spacing: 8) {
                         basketColumn(.handCleanOnly, color: BenchTheme.ruby)
                         basketColumn(.wheelsPinions, color: BenchTheme.emerald)
                         basketColumn(.platesBridges, color: BenchTheme.bluedSteel)
@@ -287,108 +386,114 @@ struct PieceByPieceBenchView: View {
                 }
                 .padding(12)
                 .benchCard(cornerRadius: 16)
-
-                // Exact Unlockable Next Pieces List (tap here OR directly on 3D!)
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("ALL PIECES & SCREWS (UNLOCKED FIRST)")
-                        .font(BenchTheme.monoSpec(10, weight: .bold))
-                        .foregroundStyle(BenchTheme.brass)
-
-                    ForEach(activePieces) { piece in
-                        let isOut = removed.contains(piece)
-                        let blockers = piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
-                            .filter { activePieces.contains($0) && !removed.contains($0) }
-                        let unlocked = !isOut && blockers.isEmpty
-
-                        Button {
-                            if isOut {
-                                HapticsManager.shared.detent(intensity: 0.35)
-                                removed.remove(piece)
-                                message = "Re-installed \(piece.displayName)."
-                                messageColor = BenchTheme.emerald
-                            } else {
-                                attemptRemove(piece)
-                            }
-                        } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: isOut ? "checkmark.circle.fill" : (unlocked ? "circle.dotted" : "lock.fill"))
-                                    .font(.headline)
-                                    .foregroundStyle(isOut ? BenchTheme.emerald : (unlocked ? BenchTheme.brassBright : BenchTheme.pewter.opacity(0.45)))
-
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(piece.displayName)
-                                        .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(isOut ? BenchTheme.pewter : BenchTheme.pearl)
-                                    Text(isOut ? "In \(piece.basket.rawValue) basket" : piece.toolSpec)
-                                        .font(BenchTheme.monoSpec(9.5))
-                                        .foregroundStyle(unlocked ? BenchTheme.brass : BenchTheme.pewter.opacity(0.7))
-                                        .lineLimit(1)
-                                }
-                                Spacer()
-                                if !blockers.isEmpty && !isOut {
-                                    Text("Locked (\(blockers.count))")
-                                        .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                        .foregroundStyle(BenchTheme.ruby)
-                                }
-                            }
-                            .padding(11)
-                            .benchCard(cornerRadius: 12, border: unlocked ? BenchTheme.brass.opacity(0.45) : BenchTheme.slateBorder)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
             }
             .padding(16)
         }
         .benchBackdrop()
-        .navigationTitle("Screw-by-Screw Teardown")
+        .navigationTitle("Screw-by-Screw Bench")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { setupMode() }
+    }
+
+    private func setupMode() {
+        hintLevel = 0
+        mistakes = 0
+        blockedFlash = nil
+        if mode == .teardown {
+            removed = []
+            message = "Tap the glowing piece/screw directly on the 3D watch (or press Animate Next)."
+            messageColor = BenchTheme.brassBright
+        } else {
+            // Start bare with all non-mainplate pieces neatly in the baskets!
+            removed = Set(activePieces.filter { $0 != .mainplate })
+            if mode == .rebuild {
+                message = "Reverse Rebuild ready! Follow the pulsing gold ring and tap Animate Next (or pick from baskets)."
+                messageColor = BenchTheme.emerald
+            } else {
+                message = "BASKET CHALLENGE: Pick the next piece from the baskets to rebuild \(caliber.name) in order. Need help? Tap Hint!"
+                messageColor = BenchTheme.brassBright
+            }
+        }
     }
 
     private func attemptRemove(_ piece: MovementPieceID) {
         let blockers = piece.blockers(hasRotor: caliber.layer3D.hasRotor, hasCalendar: caliber.layer3D.hasCalendar)
             .filter { activePieces.contains($0) && !removed.contains($0) }
-
-        if let firstBlocker = blockers.first {
+        if let first = blockers.first {
             HapticsManager.shared.warning()
             blockedFlash = piece
             messageColor = BenchTheme.ruby
-            message = "Cannot lift \(piece.displayName) yet! Remove \(firstBlocker.displayName) (\(firstBlocker.toolSpec)) first."
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                if blockedFlash == piece { blockedFlash = nil }
-            }
+            message = "Cannot lift \(piece.displayName) yet! Remove \(first.displayName) (\(first.toolSpec)) first."
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { if blockedFlash == piece { blockedFlash = nil } }
             return
         }
-
         HapticsManager.shared.doubleClick()
         removed.insert(piece)
-        lastRemoved = piece
         messageColor = BenchTheme.emerald
         message = "Removed \(piece.displayName) → placed in \(piece.basket.rawValue) basket."
     }
 
+    private func attemptInstall(_ piece: MovementPieceID) {
+        guard let expected = nextRebuildPiece else { return }
+        if piece != expected {
+            HapticsManager.shared.warning()
+            mistakes += 1
+            messageColor = BenchTheme.ruby
+            message = mode == .challenge
+                ? "Not quite! \(piece.displayName) cannot go in yet. Try another piece or tap Hint!"
+                : "Install \(expected.displayName) before \(piece.displayName)."
+            return
+        }
+        HapticsManager.shared.doubleClick()
+        removed.remove(piece)
+        hintLevel = 0
+        messageColor = BenchTheme.emerald
+        if nextRebuildPiece == nil {
+            message = "Complete! \(caliber.name) fully rebuilt with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"
+        } else {
+            message = "Installed \(piece.displayName)! Torque: \(piece.torqueCue)"
+        }
+    }
+
     private func basketColumn(_ basket: CleaningBasket, color: Color) -> some View {
         let items = activePieces.filter { removed.contains($0) && $0.basket == basket }
-        return VStack(alignment: .leading, spacing: 4) {
-            Text(basket == .handCleanOnly ? "HAND CLEAN" : (basket == .wheelsPinions ? "WHEELS" : "PLATES/SCREWS"))
+        return VStack(alignment: .leading, spacing: 5) {
+            Text(basket == .handCleanOnly ? "HAND CLEAN (\(items.count))" : (basket == .wheelsPinions ? "WHEELS (\(items.count))" : "PLATES/SCR (\(items.count))"))
                 .font(BenchTheme.monoSpec(8, weight: .bold))
                 .foregroundStyle(color)
-            Text("\(items.count)")
-                .font(BenchTheme.monoSpec(16, weight: .bold))
-                .foregroundStyle(color)
-            if let last = items.last {
-                Text(last.displayName)
-                    .font(.system(size: 8.5))
-                    .foregroundStyle(BenchTheme.pearl.opacity(0.85))
-                    .lineLimit(2)
-            } else {
+            if items.isEmpty {
                 Text("Empty")
-                    .font(.system(size: 8.5))
+                    .font(.system(size: 9))
                     .foregroundStyle(BenchTheme.pewter.opacity(0.5))
+                    .padding(.vertical, 6)
+            } else {
+                ForEach(items) { item in
+                    let isHinted = (mode == .challenge && hintLevel >= 1 && item == nextRebuildPiece)
+                    Button {
+                        if mode == .teardown {
+                            HapticsManager.shared.detent(intensity: 0.35)
+                            removed.remove(item)
+                            message = "Re-installed \(item.displayName)."
+                        } else {
+                            attemptInstall(item)
+                        }
+                    } label: {
+                        Text(item.displayName)
+                            .font(.system(size: 8.8, weight: isHinted ? .bold : .medium))
+                            .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 4)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(isHinted ? BenchTheme.brassBright : color.opacity(0.16), in: RoundedRectangle(cornerRadius: 6))
+                    }
+                    .buttonStyle(.plain)
+                }
             }
         }
-        .padding(8)
-        .frame(maxWidth: .infinity, minHeight: 74, alignment: .topLeading)
+        .padding(7)
+        .frame(maxWidth: .infinity, minHeight: 80, alignment: .topLeading)
         .background(BenchTheme.obsidian.opacity(0.68), in: RoundedRectangle(cornerRadius: 10))
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(color.opacity(items.isEmpty ? 0.25 : 0.6), lineWidth: 0.9))
     }
