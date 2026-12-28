@@ -40,31 +40,53 @@ enum HorologyTextures {
                 cg.strokePath()
             }
 
-            // Chronograph sub-dials (12 / 6 / 9) for Valjoux 7750
+            // Chronograph sub-dials (12 / 6 / 9) for Valjoux 7750 WITH printed numerals!
             if isChrono {
-                for (dx, dy) in [(512.0, 290.0), (512.0, 734.0), (290.0, 512.0)] {
+                let labels = ["30", "12", "60"]
+                for (i, pos) in [(512.0, 290.0), (512.0, 734.0), (290.0, 512.0)].enumerated() {
+                    let (dx, dy) = pos
                     cg.setFillColor(UIColor(red: 0.11, green: 0.12, blue: 0.15, alpha: 1).cgColor)
                     cg.fillEllipse(in: CGRect(x: dx - 115, y: dy - 115, width: 230, height: 230))
                     cg.setStrokeColor(UIColor(red: 0.85, green: 0.71, blue: 0.43, alpha: 0.9).cgColor)
                     cg.setLineWidth(3)
                     cg.strokeEllipse(in: CGRect(x: dx - 115, y: dy - 115, width: 230, height: 230))
+                    let lbl = labels[i] as NSString
+                    let la: [NSAttributedString.Key: Any] = [
+                        .font: UIFont.monospacedDigitSystemFont(ofSize: 28, weight: .semibold),
+                        .foregroundColor: UIColor(red: 0.93, green: 0.86, blue: 0.66, alpha: 0.95)
+                    ]
+                    let ls = lbl.size(withAttributes: la)
+                    lbl.draw(at: CGPoint(x: dx - ls.width / 2, y: dy - 94), withAttributes: la)
                 }
             }
-            // Small seconds sub-dial at 9 o'clock for Unitas 6497-1
+            // Small seconds sub-dial at 9 o'clock for Unitas 6497-1 WITH 60/30 numerals!
             if isSmallSeconds {
                 cg.setFillColor(UIColor(red: 0.11, green: 0.12, blue: 0.15, alpha: 1).cgColor)
                 cg.fillEllipse(in: CGRect(x: 185, y: 407, width: 210, height: 210))
                 cg.setStrokeColor(UIColor(red: 0.85, green: 0.71, blue: 0.43, alpha: 0.9).cgColor)
                 cg.setLineWidth(3)
                 cg.strokeEllipse(in: CGRect(x: 185, y: 407, width: 210, height: 210))
+                let la: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.monospacedDigitSystemFont(ofSize: 24, weight: .semibold),
+                    .foregroundColor: UIColor(red: 0.93, green: 0.86, blue: 0.66, alpha: 0.95)
+                ]
+                ("60" as NSString).draw(at: CGPoint(x: 274, y: 422), withAttributes: la)
+                ("30" as NSString).draw(at: CGPoint(x: 274, y: 575), withAttributes: la)
             }
-            // Date aperture at 3 o'clock
+            // Date aperture at 3 o'clock WITH crisp printed date number!
             if hasDate {
-                cg.setFillColor(UIColor(red: 0.04, green: 0.04, blue: 0.05, alpha: 1).cgColor)
+                cg.setFillColor(UIColor(red: 0.06, green: 0.07, blue: 0.09, alpha: 1).cgColor)
                 cg.fill(CGRect(x: 745, y: 472, width: 108, height: 80))
                 cg.setStrokeColor(UIColor(red: 0.85, green: 0.71, blue: 0.43, alpha: 0.95).cgColor)
                 cg.setLineWidth(4)
                 cg.stroke(CGRect(x: 745, y: 472, width: 108, height: 80))
+                let dateStr = "28" as NSString
+                let dAttrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.monospacedDigitSystemFont(ofSize: 48, weight: .bold),
+                    .foregroundColor: UIColor(red: 0.96, green: 0.95, blue: 0.90, alpha: 1)
+                ]
+                let dsz = dateStr.size(withAttributes: dAttrs)
+                dateStr.draw(at: CGPoint(x: 799 - dsz.width / 2, y: 512 - dsz.height / 2), withAttributes: dAttrs)
             }
             // Crisp brand signature at 12 o'clock
             let brand = "WATCHBENCH" as NSString
@@ -219,6 +241,59 @@ enum HorologyTextures {
         cachedDateRing = img
         return img
     }
+
+    /// Printed Day-of-Week Ring (SUN–SAT, with SUN in crimson red!)
+    static func dayRingTexture() -> UIImage {
+        let size = CGSize(width: 1024, height: 1024)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            let cg = ctx.cgContext
+            cg.setFillColor(UIColor(red: 0.13, green: 0.15, blue: 0.18, alpha: 1).cgColor)
+            cg.fill(CGRect(origin: .zero, size: size))
+            let days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
+            let c = CGPoint(x: 512, y: 512)
+            let r: CGFloat = 390
+            for (i, d) in days.enumerated() {
+                let a = (CGFloat(i) / 7.0) * CGFloat.pi * 2 - CGFloat.pi / 2
+                cg.saveGState()
+                cg.translateBy(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+                cg.rotate(by: a + CGFloat.pi / 2)
+                let attrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.systemFont(ofSize: 46, weight: .bold),
+                    .foregroundColor: i == 0 ? UIColor(red: 0.92, green: 0.32, blue: 0.36, alpha: 1) : UIColor(red: 0.96, green: 0.94, blue: 0.89, alpha: 1)
+                ]
+                let s = d as NSString
+                let sz = s.size(withAttributes: attrs)
+                s.draw(at: CGPoint(x: -sz.width / 2, y: -sz.height / 2), withAttributes: attrs)
+                cg.restoreGState()
+            }
+        }
+    }
+
+    /// Printed 24-Hour GMT Ring (2–24 in champagne gold on deep navy-slate)
+    static func gmtRingTexture() -> UIImage {
+        let size = CGSize(width: 1024, height: 1024)
+        return UIGraphicsImageRenderer(size: size).image { ctx in
+            let cg = ctx.cgContext
+            cg.setFillColor(UIColor(red: 0.08, green: 0.16, blue: 0.32, alpha: 1).cgColor)
+            cg.fill(CGRect(origin: .zero, size: size))
+            let c = CGPoint(x: 512, y: 512)
+            let r: CGFloat = 415
+            for h in stride(from: 2, through: 24, by: 2) {
+                let a = (CGFloat(h) / 24.0) * CGFloat.pi * 2 - CGFloat.pi / 2
+                cg.saveGState()
+                cg.translateBy(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+                cg.rotate(by: a + CGFloat.pi / 2)
+                let attrs: [NSAttributedString.Key: Any] = [
+                    .font: UIFont.monospacedDigitSystemFont(ofSize: 42, weight: .bold),
+                    .foregroundColor: UIColor(red: 0.95, green: 0.84, blue: 0.56, alpha: 1)
+                ]
+                let s = "\(h)" as NSString
+                let sz = s.size(withAttributes: attrs)
+                s.draw(at: CGPoint(x: -sz.width / 2, y: -sz.height / 2), withAttributes: attrs)
+                cg.restoreGState()
+            }
+        }
+    }
 }
 
 // MARK: - Studio Materials Palette
@@ -256,6 +331,22 @@ enum HorologyMaterials {
         m.diffuse.contents = HorologyTextures.dateRingTexture()
         m.metalness.contents = 0.06
         m.roughness.contents = 0.48
+        return m
+    }
+    static var dayRing: SCNMaterial {
+        let m = SCNMaterial()
+        m.lightingModel = .physicallyBased
+        m.diffuse.contents = HorologyTextures.dayRingTexture()
+        m.metalness.contents = 0.06
+        m.roughness.contents = 0.48
+        return m
+    }
+    static var gmtRing: SCNMaterial {
+        let m = SCNMaterial()
+        m.lightingModel = .physicallyBased
+        m.diffuse.contents = HorologyTextures.gmtRingTexture()
+        m.metalness.contents = 0.14
+        m.roughness.contents = 0.40
         return m
     }
 }

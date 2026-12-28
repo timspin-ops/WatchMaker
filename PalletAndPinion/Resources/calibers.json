@@ -489,6 +489,78 @@
         "oilType": "Moebius 9010 (light bore film)",
         "benchTip": "Remember to seat dial washer cleanly above the hour wheel if equipped.",
         "dimensions": null
+      },
+      {
+        "id": "eta-6497-1-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "eta-6497-1-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "eta-6497-1-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "eta-6497-1-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "eta-6497-1-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "eta-6497-1-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
       }
     ],
     "steps": [
@@ -1352,6 +1424,78 @@
         "oilType": "Moebius 9010 (pivot)",
         "benchTip": "Confirm date finger clears smoothly before turning hands past midnight.",
         "dimensions": null
+      },
+      {
+        "id": "tmi-nh35a-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "tmi-nh35a-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "tmi-nh35a-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "tmi-nh35a-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "tmi-nh35a-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "tmi-nh35a-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
       }
     ],
     "steps": [
@@ -2282,6 +2426,90 @@
         "oilType": "Dry",
         "benchTip": "Shield the printed disc with plastic film when popping the clip.",
         "dimensions": null
+      },
+      {
+        "id": "tmi-nh36a-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "tmi-nh36a-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "tmi-nh36a-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "tmi-nh36a-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "tmi-nh36a-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "tmi-nh36a-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
+      },
+      {
+        "id": "tmi-nh36a-day-corrector",
+        "name": "Day Corrector Star Gear",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Day Drive",
+        "dimensions": "Small toothed corrector wheel",
+        "imageName": "PartWheelPinion",
+        "cleaningRule": "Fine Mesh Basket",
+        "oilType": "Moebius 9010 (tiny trace on post)",
+        "benchTip": "Inspect teeth carefully for wear before refitting the day disc."
       }
     ],
     "steps": [
@@ -3213,6 +3441,78 @@
         "oilType": "Moebius 9010 (post)",
         "benchTip": "Confirm quick-set jumps cleanly in crown position 1.",
         "dimensions": null
+      },
+      {
+        "id": "tmi-nh34a-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "tmi-nh34a-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "tmi-nh34a-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "tmi-nh34a-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "tmi-nh34a-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "tmi-nh34a-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
       }
     ],
     "steps": [
@@ -4118,6 +4418,78 @@
         "oilType": "Moebius 9010 (pivot)",
         "benchTip": "Confirm date finger clears smoothly before turning hands past midnight.",
         "dimensions": null
+      },
+      {
+        "id": "miyota-8215-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "miyota-8215-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "miyota-8215-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "miyota-8215-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "miyota-8215-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "miyota-8215-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
       }
     ],
     "steps": [
@@ -5025,6 +5397,78 @@
         "oilType": "Moebius 9010 (pivot)",
         "benchTip": "Confirm date finger clears smoothly before turning hands past midnight.",
         "dimensions": null
+      },
+      {
+        "id": "miyota-9015-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "miyota-9015-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "miyota-9015-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "miyota-9015-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "miyota-9015-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "miyota-9015-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
       }
     ],
     "steps": [
@@ -5932,6 +6376,78 @@
         "oilType": "Moebius 9010 (pivot)",
         "benchTip": "Confirm date finger clears smoothly before turning hands past midnight.",
         "dimensions": null
+      },
+      {
+        "id": "eta-2824-sw200-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "eta-2824-sw200-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "eta-2824-sw200-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "eta-2824-sw200-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "eta-2824-sw200-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "eta-2824-sw200-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
       }
     ],
     "steps": [
@@ -6861,6 +7377,90 @@
         "oilType": "Dry",
         "benchTip": "Shield the printed disc with plastic film when popping the clip.",
         "dimensions": null
+      },
+      {
+        "id": "seiko-7s26-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "seiko-7s26-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "seiko-7s26-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "seiko-7s26-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "seiko-7s26-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "seiko-7s26-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
+      },
+      {
+        "id": "seiko-7s26-day-corrector",
+        "name": "Day Corrector Star Gear",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Day Drive",
+        "dimensions": "Small toothed corrector wheel",
+        "imageName": "PartWheelPinion",
+        "cleaningRule": "Fine Mesh Basket",
+        "oilType": "Moebius 9010 (tiny trace on post)",
+        "benchTip": "Inspect teeth carefully for wear before refitting the day disc."
       }
     ],
     "steps": [
@@ -7791,6 +8391,90 @@
         "oilType": "Dry",
         "benchTip": "Shield the printed disc with plastic film when popping the clip.",
         "dimensions": null
+      },
+      {
+        "id": "seiko-4r36-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "seiko-4r36-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "seiko-4r36-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "seiko-4r36-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "seiko-4r36-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "seiko-4r36-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
+      },
+      {
+        "id": "seiko-4r36-day-corrector",
+        "name": "Day Corrector Star Gear",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Day Drive",
+        "dimensions": "Small toothed corrector wheel",
+        "imageName": "PartWheelPinion",
+        "cleaningRule": "Fine Mesh Basket",
+        "oilType": "Moebius 9010 (tiny trace on post)",
+        "benchTip": "Inspect teeth carefully for wear before refitting the day disc."
       }
     ],
     "steps": [
@@ -8817,6 +9501,90 @@
         "oilType": "Dry threads",
         "benchTip": "Never swap shoulder screws — each clearance controls lever play.",
         "dimensions": "M0.75 × 1.90 mm (Step Shoulder) · 1.00 mm blade"
+      },
+      {
+        "id": "valjoux-7750-front-crystal",
+        "name": "Front Sapphire Crystal (Optional)",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Crystal",
+        "dimensions": "Thickness ~1.2–2.2 mm",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry — silicone gasket lip only",
+        "benchTip": "Leave pressed in place unless scratched, cracked, or replacing gasket."
+      },
+      {
+        "id": "valjoux-7750-case-gasket",
+        "name": "Caseback O-Ring Gasket",
+        "subAssembly": "mainplate",
+        "quantity": 1,
+        "referenceCode": "Seal",
+        "dimensions": "Varies by case Ø",
+        "imageName": "PartMainplate",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+        "benchTip": "Never stretch or pinch when closing the screw-down caseback."
+      },
+      {
+        "id": "valjoux-7750-dial-washer",
+        "name": "Dial Washer (Hour Wheel Spring)",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Foil Washer",
+        "dimensions": "Ultra-thin curved brass",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Easy to lose under the dial—keeps the hour wheel meshed cleanly with the minute wheel."
+      },
+      {
+        "id": "valjoux-7750-dial-foot-screw",
+        "name": "Dial Foot Securing Screw / Tab",
+        "subAssembly": "mainplate",
+        "quantity": 2,
+        "referenceCode": "Screw — Dial Foot",
+        "dimensions": "M0.60 × 1.10 mm · 0.80 mm blade",
+        "imageName": "PartScrew",
+        "cleaningRule": "Ultrasonic Safe",
+        "oilType": "Dry threads",
+        "benchTip": "Turn half-turn to release dial feet gently without bending them."
+      },
+      {
+        "id": "valjoux-7750-click-spring",
+        "name": "Click Return Spring",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "referenceCode": "Spring — Click",
+        "dimensions": "Fine curved steel",
+        "imageName": "PartKeyless",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Shield with clear film or Rodico when releasing ratchet tension."
+      },
+      {
+        "id": "valjoux-7750-reg-arm",
+        "name": "Regulator Lever & Stud Carrier",
+        "subAssembly": "balance",
+        "quantity": 1,
+        "referenceCode": "Index Assembly",
+        "dimensions": "Friction-fit on shock ring",
+        "imageName": "PartBalance",
+        "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+        "oilType": "Dry",
+        "benchTip": "Nudge only with sharpened pegwood—never magnetized steel tweezers."
+      },
+      {
+        "id": "valjoux-7750-day-corrector",
+        "name": "Day Corrector Star Gear",
+        "subAssembly": "keylessCalendar",
+        "quantity": 1,
+        "referenceCode": "Day Drive",
+        "dimensions": "Small toothed corrector wheel",
+        "imageName": "PartWheelPinion",
+        "cleaningRule": "Fine Mesh Basket",
+        "oilType": "Moebius 9010 (tiny trace on post)",
+        "benchTip": "Inspect teeth carefully for wear before refitting the day disc."
       }
     ],
     "steps": [

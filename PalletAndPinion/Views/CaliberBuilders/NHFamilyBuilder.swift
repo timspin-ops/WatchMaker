@@ -81,13 +81,15 @@ enum NHFamilyBuilder {
         let jumper = CaliberPrimitives.makeJumperSpring(length: 0.42)
         jumper.position = SCNVector3(1.10, 0.01, -0.78); jumper.eulerAngles = SCNVector3(0, 0.55, 0); calGrp.addChildNode(jumper)
         if hasDay {
-            let day = HorologyShapes.makeWheelWithPinion(radius: 0.86, thickness: 0.045, teeth: 7, spokes: 4, rimMat: HorologyMaterials.gunmetal, pinionRadius: 0.22, pinionTeeth: 8, pinionMat: HorologyMaterials.goldWheel)
+            let day = SCNNode(geometry: SCNTube(innerRadius: 0.34, outerRadius: 0.96, height: 0.045))
+            day.geometry?.materials = [HorologyMaterials.dayRing]
             day.position = SCNVector3(0, -0.025, 0); calGrp.addChildNode(day)
-            let clip = CaliberPrimitives.makeCClip(radius: 0.23); clip.position = SCNVector3(0, -0.05, 0); calGrp.addChildNode(clip)
+            let clip = CaliberPrimitives.makeCClip(radius: 0.24); clip.position = SCNVector3(0, -0.055, 0); calGrp.addChildNode(clip)
         }
         if hasGMT {
-            let gmtW = HorologyShapes.makeWheelWithPinion(radius: 0.62, thickness: 0.055, teeth: 24, spokes: 5, rimMat: HorologyMaterials.bluedSteel, pinionRadius: 0.20, pinionTeeth: 12, pinionMat: HorologyMaterials.goldWheel)
-            gmtW.position = SCNVector3(0, -0.04, 0); calGrp.addChildNode(gmtW)
+            let gmtW = SCNNode(geometry: SCNTube(innerRadius: 0.36, outerRadius: 0.88, height: 0.05))
+            gmtW.geometry?.materials = [HorologyMaterials.gmtRing]
+            gmtW.position = SCNVector3(0, -0.045, 0); calGrp.addChildNode(gmtW)
         }
         register(.dateRing, calGrp, y: plateBot - 0.04)
 

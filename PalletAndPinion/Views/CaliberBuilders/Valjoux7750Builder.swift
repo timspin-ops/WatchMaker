@@ -271,8 +271,9 @@ enum Valjoux7750Builder {
         let dRing = SCNNode(geometry: SCNTube(innerRadius: 1.52 * rScale, outerRadius: 1.90 * rScale, height: 0.055))
         dRing.geometry?.materials = [HorologyMaterials.dateRing]
         dateAndDay.addChildNode(dRing)
-        // Day star wheel + steel retaining C-clip!
-        let dayWheel = HorologyShapes.makeWheelWithPinion(radius: 0.90, thickness: 0.045, teeth: 7, spokes: 4, rimMat: HorologyMaterials.gunmetal, pinionRadius: 0.22, pinionTeeth: 8, pinionMat: HorologyMaterials.goldWheel)
+        // Printed Day-of-Week Ring (SUN–SAT) + steel retaining C-clip!
+        let dayWheel = SCNNode(geometry: SCNTube(innerRadius: 0.34, outerRadius: 0.96, height: 0.045))
+        dayWheel.geometry?.materials = [HorologyMaterials.dayRing]
         dayWheel.position = SCNVector3(0, 0.04, 0)
         dateAndDay.addChildNode(dayWheel)
         let cClip = CaliberPrimitives.makeCClip(radius: 0.24)

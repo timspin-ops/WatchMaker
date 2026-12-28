@@ -13,6 +13,7 @@ enum BenchActionMode: String, CaseIterable, Identifiable {
 struct PieceByPiece3DView: UIViewRepresentable {
     let caliber: Caliber
     let removedPieces: Set<MovementPieceID>
+    let hoveringPiece: MovementPieceID?
     let activeHighlight: MovementPieceID?
     let blockedFlash: MovementPieceID?
     let onTapPiece: (MovementPieceID) -> Void
@@ -40,7 +41,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
         v.addGestureRecognizer(tap)
 
         context.coordinator.scnView = v
-        context.coordinator.sync(removed: removedPieces, highlight: activeHighlight, blocked: blockedFlash, animated: false)
+        context.coordinator.sync(removed: removedPieces, hovering: hoveringPiece, highlight: activeHighlight, blocked: blockedFlash, animated: false)
         return v
     }
 
@@ -54,7 +55,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
             context.coordinator.nodePieceMap = built.nodePieceMap
             context.coordinator.currentCaliberID = caliber.id
         }
-        context.coordinator.sync(removed: removedPieces, highlight: activeHighlight, blocked: blockedFlash, animated: true)
+        context.coordinator.sync(removed: removedPieces, hovering: hoveringPiece, highlight: activeHighlight, blocked: blockedFlash, animated: true)
     }
 
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
@@ -78,13 +79,26 @@ struct PieceByPiece3DView: UIViewRepresentable {
             true
         }
 
-        func sync(removed: Set<MovementPieceID>, highlight: MovementPieceID?, blocked: MovementPieceID?, animated: Bool) {
+        func sync(removed: Set<MovementPieceID>, hovering: MovementPieceID?, highlight: MovementPieceID?, blocked: MovementPieceID?, animated: Bool) {
             let newlyRemoved = removed.subtracting(lastRemovedSet)
             let newlyAdded = lastRemovedSet.subtracting(removed)
             lastRemovedSet = removed
 
             for (id, node) in pieceNodes {
                 let by = baseY[id] ?? 0
+                if hovering == id {
+                    // HOLD IN 3D SPACE right between the watch & basket so user can orbit/zoom/inspect as long as they want!
+                    node.removeAction(forKey: "pulse")
+                    let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing || id == .frontCrystal)
+                    let hoverY = by + (isDialSide ? -1.45 : 1.55)
+                    SCNTransaction.begin()
+                    SCNTransaction.animationDuration = 0.55
+                    SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                    node.position.y = hoverY
+                    node.opacity = 1.0
+                    SCNTransaction.commit()
+                    continue
+                }
                 if removed.contains(id) {
                     if animated && newlyRemoved.contains(id) {
                         node.removeAction(forKey: "pulse")
@@ -204,6 +218,7 @@ struct PieceByPieceBenchView: View {
     @State private var hintLevel: Int = 0 // 0=hidden, 1=show which piece in basket, 2=highlight exact 3D placement beacon!
     @State private var mistakes: Int = 0
     @State private var lastActionPiece: MovementPieceID?
+    @State private var hoveringPiece: MovementPieceID?
     @State private var inspectingPiece: MovementPieceID?
     @State private var includeCrystal: Bool = false
     @State private var selectedBasketTab: CleaningBasket = .platesBridges
@@ -307,7 +322,8 @@ struct PieceByPieceBenchView: View {
                     PieceByPiece3DView(
                         caliber: caliber,
                         removedPieces: removed,
-                        activeHighlight: currentActiveTarget,
+                        hoveringPiece: hoveringPiece,
+                        activeHighlight: hoveringPiece ?? currentActiveTarget,
                         blockedFlash: blockedFlash,
                         onTapPiece: { piece in
                             if mode == .teardown { attemptRemove(piece) }
@@ -321,7 +337,32 @@ struct PieceByPieceBenchView: View {
                     )
 
                     HStack(spacing: 10) {
-                        if mode == .challenge {
+                        if let hovered = hoveringPiece {
+                            Button {
+                                HapticsManager.shared.doubleClick()
+                                removed.insert(hovered)
+                                lastActionPiece = hovered
+                                hoveringPiece = nil
+                                messageColor = BenchTheme.emerald
+                                message = "Dropped \(hovered.displayName) into \(hovered.basket.rawValue) basket."
+                            } label: {
+                                Label("Drop into Basket", systemImage: "tray.and.arrow.down.fill")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 44)
+                                    .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 12))
+                            }
+                            Button {
+                                inspectingPiece = hovered
+                            } label: {
+                                Label("3D Inspect", systemImage: "cube.transparent")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                    .frame(width: 118, height: 44)
+                                    .background(BenchTheme.slateSurface, in: RoundedRectangle(cornerRadius: 12))
+                            }
+                        } else if mode == .challenge {
                             Button {
                                 HapticsManager.shared.detent(intensity: 0.45)
                                 hintLevel = min(hintLevel + 1, 2)
@@ -516,6 +557,7 @@ struct PieceByPieceBenchView: View {
         hintLevel = 0
         mistakes = 0
         blockedFlash = nil
+        hoveringPiece = nil
         if mode == .teardown {
             removed = []
             message = "Tap the glowing piece/screw directly on the 3D watch (or press Animate Next)."
@@ -545,10 +587,11 @@ struct PieceByPieceBenchView: View {
             return
         }
         HapticsManager.shared.doubleClick()
-        removed.insert(piece)
+        // HOLD piece hovering in 3D space between movement & basket until user taps "Drop into Basket"!
+        hoveringPiece = piece
         lastActionPiece = piece
-        messageColor = BenchTheme.emerald
-        message = "Removed \(piece.displayName) → placed in \(piece.basket.rawValue) basket."
+        messageColor = BenchTheme.brassBright
+        message = "Holding \(piece.displayName) in space! Orbit & inspect it, then tap Drop into Basket when ready."
     }
 
     private func attemptInstall(_ piece: MovementPieceID) {
