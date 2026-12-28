@@ -375,11 +375,10 @@ struct CameraControllerView: View {
             } else {
                 // Demo bench preview mat (so user can test immediately with NO watch & NO 2nd phone!)
                 VStack(spacing: 8) {
-                    Image("PartMainplate")
+                    Image(CaliberHeroArt.imageName(for: cal))
                         .resizable()
                         .scaledToFit()
-                        .opacity(0.65)
-                        .padding(24)
+                        .padding(16)
                     Text(cam.state == .demo ? "DEMO BENCH FEED · \(cal.name.uppercased())" : "WAITING FOR CAMERA FEED...")
                         .font(BenchTheme.monoSpec(9.5, weight: .bold))
                         .foregroundStyle(BenchTheme.brass)

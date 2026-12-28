@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "HeroVintageCopper.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

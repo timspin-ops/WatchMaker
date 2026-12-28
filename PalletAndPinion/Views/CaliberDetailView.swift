@@ -8,10 +8,39 @@ struct CaliberDetailView: View {
     @State private var selectedSubAssembly: SubAssemblyID?
     @State private var inspectedPart: PartItem?
     @State private var showRescue = false
+    @State private var heroMode: HeroDisplayMode = .macro
+
+    enum HeroDisplayMode: String, CaseIterable, Identifiable {
+        case macro = "Macro Studio"
+        case model3D = "3D Explode"
+        var id: String { rawValue }
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                // Sleek Macro Studio ↔ 3D Explode Hero Switcher
+                Picker("Hero View", selection: $heroMode) {
+                    ForEach(HeroDisplayMode.allCases) { m in
+                        Text(m.rawValue).tag(m)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                if heroMode == .macro {
+                    InteractiveMacroHeroView(caliber: caliber) { sub in
+                        selectedSubAssembly = sub
+                        if let part = caliber.parts.first(where: { $0.subAssembly == sub }) {
+                            inspectedPart = part
+                        }
+                    }
+                    .frame(height: 360)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                            .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
+                    )
+                } else {
                 // Hero Interactive 3D Movement Viewer
                 ZStack(alignment: .bottom) {
                     MovementScene3DView(
@@ -76,6 +105,7 @@ struct CaliberDetailView: View {
                     }
                     .padding(12)
                 }
+                } // end heroMode == .model3D
 
                 // Title & Factual Attribution
                 VStack(alignment: .leading, spacing: 6) {

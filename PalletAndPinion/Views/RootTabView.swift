@@ -292,14 +292,26 @@ struct CaliberLibraryView: View {
 
     private func caliberCard(_ cal: Caliber) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(CaliberHeroArt.imageName(for: cal))
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 60, height: 60)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .stroke(BenchTheme.brass.opacity(0.35), lineWidth: 0.9)
+                    )
+
                 VStack(alignment: .leading, spacing: 4) {
                     Text(cal.name)
-                        .font(BenchTheme.displayTitle(22))
+                        .font(BenchTheme.displayTitle(20))
                         .foregroundStyle(BenchTheme.pearl)
+                        .lineLimit(1)
                     Text(cal.complications.joined(separator: " · "))
                         .font(.caption)
                         .foregroundStyle(BenchTheme.pewter)
+                        .lineLimit(1)
                 }
                 Spacer()
                 Text(cal.difficulty.rawValue.uppercased())
