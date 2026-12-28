@@ -22,10 +22,11 @@ enum ServiceMode {
 
 struct GuidedServiceView: View {
     let caliber: Caliber
-    let mode: ServiceMode
+    @State var mode: ServiceMode
     @EnvironmentObject private var store: BenchStore
 
     @State private var currentIndex: Int = 0
+    @State private var explodeAmount: Double = 0.20
     @State private var showCameraSheet = false
     @State private var showLibrarySheet = false
     @State private var showGhostCamera = false
@@ -55,8 +56,38 @@ struct GuidedServiceView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Top progress ribbon
+            // Top progress ribbon + clear-as-day Tear Down / Build Up toggle
             VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.4)
+                        mode = .teardown
+                        currentIndex = 0
+                    } label: {
+                        Text("Tear Down")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(mode == .teardown ? BenchTheme.obsidian : BenchTheme.pearl)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 7)
+                            .background(mode == .teardown ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.4)
+                        mode = .rebuild
+                        currentIndex = 0
+                    } label: {
+                        Text("Build Up")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(mode == .rebuild ? BenchTheme.obsidian : BenchTheme.pearl)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 7)
+                            .background(mode == .rebuild ? BenchTheme.emerald : BenchTheme.slateSurface, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 HStack {
                     Text("STEP \(currentIndex + 1) OF \(orderedSteps.count)")
                         .font(BenchTheme.monoSpec(11, weight: .bold))
@@ -76,6 +107,30 @@ struct GuidedServiceView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    // ALWAYS-ON Interactive 3D Movement highlighting the current step's sub-assembly!
+                    VStack(spacing: 6) {
+                        MovementScene3DView(
+                            caliber: caliber,
+                            explodeAmount: $explodeAmount,
+                            selectedSubAssembly: .constant(currentStep.subAssembly),
+                            onTapSubAssembly: { _ in }
+                        )
+                        .frame(height: 230)
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .stroke(mode.accent.opacity(0.38), lineWidth: 1)
+                        )
+                        HStack(spacing: 8) {
+                            Text("EXPLODE")
+                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                .foregroundStyle(mode.accent)
+                            Slider(value: $explodeAmount, in: 0...1)
+                                .tint(mode.accent)
+                        }
+                        .padding(.horizontal, 6)
+                    }
+
                     // Sub-assembly banner
                     HStack(spacing: 12) {
                         Image(currentStep.subAssembly.imageName)

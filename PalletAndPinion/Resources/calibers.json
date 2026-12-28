@@ -514,8 +514,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "6497-s2",
+        "id": "eta-6497-1-extra-8",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "6497-s2",
+        "order": 3,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -536,7 +558,7 @@
       },
       {
         "id": "6497-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -557,7 +579,7 @@
       },
       {
         "id": "6497-s4",
-        "order": 4,
+        "order": 5,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -578,7 +600,7 @@
       },
       {
         "id": "6497-s5",
-        "order": 5,
+        "order": 6,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -599,7 +621,7 @@
       },
       {
         "id": "6497-s6",
-        "order": 6,
+        "order": 7,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -621,7 +643,7 @@
       },
       {
         "id": "6497-s7",
-        "order": 7,
+        "order": 8,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -639,28 +661,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "eta-6497-1-extra-8",
-        "order": 8,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "eta-6497-1-extra-9",
@@ -1377,8 +1377,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "nh35-s2",
+        "id": "tmi-nh35a-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "nh35-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -1399,7 +1421,7 @@
       },
       {
         "id": "nh35-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -1420,7 +1442,7 @@
       },
       {
         "id": "nh35-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -1441,7 +1463,7 @@
       },
       {
         "id": "nh35-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -1462,7 +1484,7 @@
       },
       {
         "id": "nh35-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -1483,7 +1505,7 @@
       },
       {
         "id": "nh35-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring.",
@@ -1505,7 +1527,7 @@
       },
       {
         "id": "nh35-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -1527,7 +1549,7 @@
       },
       {
         "id": "nh35-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -1545,28 +1567,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "tmi-nh35a-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "tmi-nh35a-extra-11",
@@ -2307,8 +2307,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "nh36-s2",
+        "id": "tmi-nh36a-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "nh36-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -2329,7 +2351,7 @@
       },
       {
         "id": "nh36-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -2350,7 +2372,7 @@
       },
       {
         "id": "nh36-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -2371,7 +2393,7 @@
       },
       {
         "id": "nh36-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -2392,7 +2414,7 @@
       },
       {
         "id": "nh36-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -2413,7 +2435,7 @@
       },
       {
         "id": "nh36-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring and day star wheel.",
@@ -2435,7 +2457,7 @@
       },
       {
         "id": "nh36-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -2457,7 +2479,7 @@
       },
       {
         "id": "nh36-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -2475,28 +2497,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "tmi-nh36a-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "tmi-nh36a-extra-11",
@@ -3238,8 +3238,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "nh34-s2",
+        "id": "tmi-nh34a-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour & GMT)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour → GMT) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "nh34-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -3260,7 +3282,7 @@
       },
       {
         "id": "nh34-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -3281,7 +3303,7 @@
       },
       {
         "id": "nh34-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -3302,7 +3324,7 @@
       },
       {
         "id": "nh34-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -3323,7 +3345,7 @@
       },
       {
         "id": "nh34-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -3344,7 +3366,7 @@
       },
       {
         "id": "nh34-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring plus the 24-hour GMT wheel stack.",
@@ -3366,7 +3388,7 @@
       },
       {
         "id": "nh34-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -3388,7 +3410,7 @@
       },
       {
         "id": "nh34-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -3406,28 +3428,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "tmi-nh34a-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour & GMT)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour → GMT) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "tmi-nh34a-extra-11",
@@ -4143,8 +4143,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "m8215-s2",
+        "id": "miyota-8215-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "m8215-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -4165,7 +4187,7 @@
       },
       {
         "id": "m8215-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -4186,7 +4208,7 @@
       },
       {
         "id": "m8215-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -4207,7 +4229,7 @@
       },
       {
         "id": "m8215-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -4228,7 +4250,7 @@
       },
       {
         "id": "m8215-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -4249,7 +4271,7 @@
       },
       {
         "id": "m8215-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring.",
@@ -4271,7 +4293,7 @@
       },
       {
         "id": "m8215-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -4293,7 +4315,7 @@
       },
       {
         "id": "m8215-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -4311,28 +4333,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "miyota-8215-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "miyota-8215-extra-11",
@@ -5050,8 +5050,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "m9015-s2",
+        "id": "miyota-9015-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "m9015-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -5072,7 +5094,7 @@
       },
       {
         "id": "m9015-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -5093,7 +5115,7 @@
       },
       {
         "id": "m9015-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -5114,7 +5136,7 @@
       },
       {
         "id": "m9015-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -5135,7 +5157,7 @@
       },
       {
         "id": "m9015-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -5156,7 +5178,7 @@
       },
       {
         "id": "m9015-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring.",
@@ -5178,7 +5200,7 @@
       },
       {
         "id": "m9015-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -5200,7 +5222,7 @@
       },
       {
         "id": "m9015-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -5218,28 +5240,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "miyota-9015-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "miyota-9015-extra-11",
@@ -5957,8 +5957,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "eta2824-s2",
+        "id": "eta-2824-sw200-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "eta2824-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -5979,7 +6001,7 @@
       },
       {
         "id": "eta2824-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -6000,7 +6022,7 @@
       },
       {
         "id": "eta2824-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -6021,7 +6043,7 @@
       },
       {
         "id": "eta2824-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -6042,7 +6064,7 @@
       },
       {
         "id": "eta2824-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -6063,7 +6085,7 @@
       },
       {
         "id": "eta2824-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring.",
@@ -6085,7 +6107,7 @@
       },
       {
         "id": "eta2824-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -6107,7 +6129,7 @@
       },
       {
         "id": "eta2824-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -6125,28 +6147,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "eta-2824-sw200-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "eta-2824-sw200-extra-11",
@@ -6886,8 +6886,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "s7s26-s2",
+        "id": "seiko-7s26-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "s7s26-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -6908,7 +6930,7 @@
       },
       {
         "id": "s7s26-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -6929,7 +6951,7 @@
       },
       {
         "id": "s7s26-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -6950,7 +6972,7 @@
       },
       {
         "id": "s7s26-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -6971,7 +6993,7 @@
       },
       {
         "id": "s7s26-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -6992,7 +7014,7 @@
       },
       {
         "id": "s7s26-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring and day star wheel.",
@@ -7014,7 +7036,7 @@
       },
       {
         "id": "s7s26-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -7036,7 +7058,7 @@
       },
       {
         "id": "s7s26-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -7054,28 +7076,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "seiko-7s26-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "seiko-7s26-extra-11",
@@ -7816,8 +7816,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "s4r36-s2",
+        "id": "seiko-4r36-extra-10",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "s4r36-s2",
+        "order": 3,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -7838,7 +7860,7 @@
       },
       {
         "id": "s4r36-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -7859,7 +7881,7 @@
       },
       {
         "id": "s4r36-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -7880,7 +7902,7 @@
       },
       {
         "id": "s4r36-s5",
-        "order": 5,
+        "order": 6,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -7901,7 +7923,7 @@
       },
       {
         "id": "s4r36-s6",
-        "order": 6,
+        "order": 7,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -7922,7 +7944,7 @@
       },
       {
         "id": "s4r36-s7",
-        "order": 7,
+        "order": 8,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring and day star wheel.",
@@ -7944,7 +7966,7 @@
       },
       {
         "id": "s4r36-s8",
-        "order": 8,
+        "order": 9,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -7966,7 +7988,7 @@
       },
       {
         "id": "s4r36-s9",
-        "order": 9,
+        "order": 10,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -7984,28 +8006,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "seiko-4r36-extra-10",
-        "order": 10,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "seiko-4r36-extra-11",
@@ -8842,8 +8842,30 @@
         "rebuildCheck": "Confirm smooth click engagement when winding a half turn after reassembly."
       },
       {
-        "id": "v7750-s2",
+        "id": "valjoux-7750-extra-11",
         "order": 2,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "v7750-s2",
+        "order": 3,
         "title": "Document & Lift Chronograph Module",
         "subAssembly": "chronograph",
         "instruction": "Take a high-resolution macro photo of every lever, spring, and hammer tip. Unhook lever springs slowly with pegwood, loosen the chronograph bridge screws in an alternating cross pattern, and lift the upper chronograph layer straight upward.",
@@ -8865,7 +8887,7 @@
       },
       {
         "id": "v7750-s3",
-        "order": 3,
+        "order": 4,
         "title": "Remove Automatic Rotor & Winding Bridge",
         "subAssembly": "rotor",
         "instruction": "Loosen the central rotor screw (or retaining clip on ball-bearing mounts) using a freshly dressed screwdriver that fills the slot cleanly. Lift the oscillating weight straight off, then remove the automatic winding bridge screws and lift the module evenly.",
@@ -8886,7 +8908,7 @@
       },
       {
         "id": "v7750-s4",
-        "order": 4,
+        "order": 5,
         "title": "Remove Balance Cock & Balance Wheel",
         "subAssembly": "balance",
         "instruction": "Unscrew the balance cock fastener while keeping a finger-cot-free grip with brass tweezers near the steady pin. Lift the balance cock straight up to free the lower pivot from its ruby jewel, then invert and rest the complete assembly safely in a dedicated protective pocket.",
@@ -8907,7 +8929,7 @@
       },
       {
         "id": "v7750-s5",
-        "order": 5,
+        "order": 6,
         "title": "Remove Pallet Fork & Bridge",
         "subAssembly": "pallet",
         "instruction": "Loosen the pallet bridge screw carefully and lift the tiny bridge off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
@@ -8928,7 +8950,7 @@
       },
       {
         "id": "v7750-s6",
-        "order": 6,
+        "order": 7,
         "title": "Lift Gear Train Bridge & Train Wheels",
         "subAssembly": "geartrain",
         "instruction": "Back out the train bridge screws alternately in small steps. Gently tease the bridge off its alignment pins with pegwood—never pry upward with a steel blade. Remove the escape wheel, fourth wheel, and third wheel in order, noting overlap height.",
@@ -8949,7 +8971,7 @@
       },
       {
         "id": "v7750-s7",
-        "order": 7,
+        "order": 8,
         "title": "Remove Mainspring Barrel & Ratchet Assembly",
         "subAssembly": "geartrain",
         "instruction": "Remove the crown wheel screw (note: some calibers use a reverse-threaded left-hand crown wheel screw!) and ratchet wheel screw. Lift the barrel bridge off evenly and remove the complete mainspring barrel.",
@@ -8970,7 +8992,7 @@
       },
       {
         "id": "v7750-s8",
-        "order": 8,
+        "order": 9,
         "title": "Strip Dial-Side Calendar & Indicator Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Flip the movement carefully into a dial-side movement holder. Remove the date guard/cover screws evenly, lift the steel cover plate while keeping steady pressure over the jumper spring, then remove the date ring and day star wheel.",
@@ -8992,7 +9014,7 @@
       },
       {
         "id": "v7750-s9",
-        "order": 9,
+        "order": 10,
         "title": "Disassemble Keyless Works",
         "subAssembly": "keylessCalendar",
         "instruction": "Remove the minute wheel bridge and cannon pinion (using a cannon pinion remover or gentle protected lift), then systematically remove the setting lever, yoke, yoke spring, clutch wheel, sliding pinion, and winding stem.",
@@ -9014,7 +9036,7 @@
       },
       {
         "id": "v7750-s10",
-        "order": 10,
+        "order": 11,
         "title": "Inspect Bare Mainplate & Jewel Bearings",
         "subAssembly": "mainplate",
         "instruction": "With the mainplate stripped bare, inspect every jewel hole, steady pin, and threaded bridge post under 10x–20x magnification. Use sharpened pegwood to lift stubborn dried oil from jewel countersinks prior to cleaning.",
@@ -9032,28 +9054,6 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
-      },
-      {
-        "id": "valjoux-7750-extra-11",
-        "order": 11,
-        "title": "Remove Hands (Seconds, Minute, Hour)",
-        "subAssembly": "keylessCalendar",
-        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
-        "hints": [
-          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
-          "Never pry against bare dial lacquer—always use protective dial film."
-        ],
-        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
-        "tools": [
-          "Dual Hand Levers",
-          "Protective Dial Film",
-          "Rodico",
-          "Hand Press Set"
-        ],
-        "recommendedTray": "Tray C2",
-        "recommendedBasket": "Hand-Clean Only",
-        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
-        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
       },
       {
         "id": "valjoux-7750-extra-12",
