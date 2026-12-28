@@ -224,8 +224,34 @@ struct IndividualPart3DView: UIViewRepresentable {
             g.addChildNode(groove)
             return g
         }
-        // Default curved beveled bridge / lever / spring
-        let mat = n.contains("spring") ? HorologyMaterials.bluedSteel : (n.contains("lever") || n.contains("yoke") ? HorologyMaterials.gunmetal : HorologyMaterials.rhodiumGeneva)
-        return HorologyShapes.makeCurvedBridge(length: 1.65, width: n.contains("spring") ? 0.18 : 0.62, thickness: n.contains("spring") ? 0.05 : 0.14, mat: mat)
+        // True curved tapered leaf spring with mounting eyelet (NO solid rectangular bar!)
+        if n.contains("spring") {
+            let g = SCNNode()
+            let segs = 18
+            var prev = SCNVector3(-0.78, 0, 0.22)
+            for i in 1...segs {
+                let t = Float(i) / Float(segs)
+                let x = -0.78 + t * 1.56
+                let z = 0.22 - sin(t * Float.pi) * 0.42
+                let cur = SCNVector3(x, 0, z)
+                let dx = cur.x - prev.x; let dz = cur.z - prev.z
+                let len = sqrt(dx * dx + dz * dz)
+                let w = CGFloat(0.09 * (1.0 - t * 0.62)) // tapered blade profile!
+                let seg = SCNNode(geometry: SCNBox(width: CGFloat(len * 1.15), height: 0.045, length: w, chamferRadius: 0.008))
+                seg.geometry?.materials = [HorologyMaterials.bluedSteel]
+                seg.position = SCNVector3((cur.x + prev.x) / 2, 0, (cur.z + prev.z) / 2)
+                seg.eulerAngles = SCNVector3(0, -atan2(dz, dx), 0)
+                g.addChildNode(seg)
+                prev = cur
+            }
+            let eye = SCNNode(geometry: SCNTube(innerRadius: 0.06, outerRadius: 0.13, height: 0.055))
+            eye.geometry?.materials = [HorologyMaterials.polishedSteel]
+            eye.position = SCNVector3(-0.78, 0, 0.22)
+            g.addChildNode(eye)
+            return g
+        }
+        // Default curved beveled bridge / lever
+        let mat = (n.contains("lever") || n.contains("yoke")) ? HorologyMaterials.gunmetal : HorologyMaterials.rhodiumGeneva
+        return HorologyShapes.makeCurvedBridge(length: 1.65, width: 0.62, thickness: 0.14, mat: mat)
     }
 }

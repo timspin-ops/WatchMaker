@@ -106,7 +106,12 @@ struct PieceByPiece3DView: UIViewRepresentable {
                         let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.65)
                         lift.timingMode = .easeInEaseOut
                         let fade = SCNAction.fadeOut(duration: 0.35)
-                        if id.isScrew || id == .caseBackPlate {
+                        if id == .windingStem {
+                            // Winding stem pulls straight OUT sideways (+X) from the case flank — NOT up!
+                            let pullOut = SCNAction.moveBy(x: 2.8, y: 0, z: 0, duration: 0.65)
+                            pullOut.timingMode = .easeInEaseOut
+                            node.runAction(.sequence([pullOut, fade]))
+                        } else if id.isScrew || id == .caseBackPlate {
                             let unscrew = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 0.55)
                             unscrew.timingMode = .easeInEaseOut
                             node.runAction(.sequence([.group([unscrew, lift]), fade]))
