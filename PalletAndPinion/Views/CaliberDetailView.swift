@@ -34,8 +34,8 @@ struct CaliberDetailView: View {
                     // Top floating hint & isolate reset
                     VStack {
                         HStack {
-                            Text("DRAG TO ORBIT · PINCH TO EXPLODE")
-                                .font(BenchTheme.monoSpec(10, weight: .semibold))
+                            Text("ORBIT · PINCH TO ZOOM · SLIDER TO EXPLODE")
+                                .font(BenchTheme.monoSpec(9.5, weight: .semibold))
                                 .foregroundStyle(BenchTheme.pearl.opacity(0.85))
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)

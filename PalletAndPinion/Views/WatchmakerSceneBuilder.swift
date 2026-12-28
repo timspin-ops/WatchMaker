@@ -49,6 +49,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     // Dial Side & Hands
     case handsStack = "handsStack"
+    case watchDial = "watchDial"
     case dateRing = "dateRing"
     case settingLeverScrew = "settingLeverScrew"
     case windingStem = "windingStem"
@@ -92,6 +93,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .barrelBridge: return "Barrel Bridge"
         case .mainspringBarrel: return "Mainspring Barrel"
         case .handsStack: return "Hour / Minute / Seconds Hands"
+        case .watchDial: return "Watch Dial Face"
         case .dateRing: return "Date Indicator Ring (1–31)"
         case .settingLeverScrew: return "Setting Lever Screw"
         case .windingStem: return "Winding Stem & Crown"
@@ -105,7 +107,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     var basket: CleaningBasket {
         switch self {
-        case .balanceComplete, .palletFork, .dateRing, .handsStack:
+        case .balanceComplete, .palletFork, .dateRing, .watchDial, .handsStack:
             return .handCleanOnly
         case .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .mainspringBarrel, .ratchetWheel, .crownWheel, .clickPawl, .windingStem:
             return .wheelsPinions
@@ -132,6 +134,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .settingLeverScrew: return "1.00 mm flat blade · Loosen 1–1.5 turns only"
         case .balanceComplete, .palletFork: return "Anti-magnetic #5 tweezers (NEVER magnetized steel!)"
         case .handsStack: return "Hand levers + protective dial film"
+        case .watchDial: return "Dry Rodico / air bulb only (NEVER touch with fingers!)"
         case .dateRing: return "Pegwood + Rodico (NO ultrasonic!)"
         case .windingStem: return "Pull gently after releasing detent"
         default: return "Brass #3 tweezers + sharpened pegwood"
@@ -201,7 +204,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .mainspringBarrel: return [.barrelBridge]
 
         case .handsStack: return []
-        case .dateRing: return hasCalendar ? [.handsStack] : []
+        case .watchDial: return [.handsStack]
+        case .dateRing: return hasCalendar ? [.watchDial] : []
         case .settingLeverScrew: return []
         case .windingStem: return [.settingLeverScrew]
 

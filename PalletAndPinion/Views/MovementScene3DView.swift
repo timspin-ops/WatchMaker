@@ -32,10 +32,6 @@ struct MovementScene3DView: UIViewRepresentable {
         tap.cancelsTouchesInView = false
         v.addGestureRecognizer(tap)
 
-        let spread = UIPinchGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleExplodePinch(_:)))
-        spread.delegate = context.coordinator
-        v.addGestureRecognizer(spread)
-
         context.coordinator.scnView = v
         context.coordinator.applyExplode(explodeAmount, animated: false)
         return v
@@ -62,7 +58,7 @@ struct MovementScene3DView: UIViewRepresentable {
         case .balanceCockScrew, .balanceComplete: return .balance
         case .palletBridgeScrew1, .palletBridgeScrew2, .palletBridge, .palletFork: return .pallet
         case .trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3, .trainBridge, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel, .ratchetScrew, .ratchetWheel, .crownScrew, .crownWheel, .clickScrew, .clickPawl, .barrelBridgeScrew1, .barrelBridgeScrew2, .barrelBridge, .mainspringBarrel: return .geartrain
-        case .handsStack, .dateRing, .settingLeverScrew, .windingStem: return .keylessCalendar
+        case .handsStack, .watchDial, .dateRing, .settingLeverScrew, .windingStem: return .keylessCalendar
         case .mainplate: return .mainplate
         }
     }
@@ -75,14 +71,11 @@ struct MovementScene3DView: UIViewRepresentable {
         var baseY: [MovementPieceID: Float] = [:]
         var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
         private var lastDetentBucket = 0
-        private var pinchStartExplode = 0.0
 
         init(_ parent: MovementScene3DView) {
             self.parent = parent
             self.currentCaliberID = parent.caliber.id
         }
-
-        func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith o: UIGestureRecognizer) -> Bool { true }
 
         func applyExplode(_ amount: Double, animated: Bool) {
             let bucket = Int((amount * 5.0).rounded())
@@ -112,7 +105,8 @@ struct MovementScene3DView: UIViewRepresentable {
                 .mainplate: -0.65,
                 .settingLeverScrew: -1.05, .windingStem: -0.95,
                 .dateRing: -1.25,
-                .handsStack: -1.60
+                .watchDial: -1.55,
+                .handsStack: -1.95
             ]
 
             SCNTransaction.begin()
@@ -129,7 +123,7 @@ struct MovementScene3DView: UIViewRepresentable {
             SCNTransaction.animationDuration = 0.25
             for (id, node) in pieceNodes {
                 let sub = MovementScene3DView.subAssembly(for: id)
-                node.opacity = (selected == nil || sub == selected) ? 1.0 : 0.20
+                node.opacity = (selected == nil || sub == selected) ? 1.0 : 0.38
             }
             SCNTransaction.commit()
         }
@@ -152,18 +146,6 @@ struct MovementScene3DView: UIViewRepresentable {
                     return
                 }
                 cursor = node.parent
-            }
-        }
-
-        @objc func handleExplodePinch(_ gesture: UIPinchGestureRecognizer) {
-            switch gesture.state {
-            case .began:
-                pinchStartExplode = parent.explodeAmount
-            case .changed:
-                let next = min(max(pinchStartExplode + Double(gesture.scale - 1.0) * 0.85, 0.0), 1.0)
-                DispatchQueue.main.async { self.parent.explodeAmount = next }
-            default:
-                break
             }
         }
     }

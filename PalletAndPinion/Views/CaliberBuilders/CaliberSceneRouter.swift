@@ -105,6 +105,29 @@ enum CaliberSceneRouter {
         orderedPieces.insert(.caseBackPlate, at: 0)
         tag(backNode, .caseBackPlate)
 
+        // Authentic Sunburst Watch Dial (Face) mounted on the dial side with central arbor hole!
+        let dialNode = SCNNode()
+        let dialDisc = SCNNode(geometry: SCNTube(innerRadius: 0.12, outerRadius: CGFloat(1.94 * rf), height: 0.03))
+        let dialMat = SCNMaterial()
+        dialMat.lightingModel = .physicallyBased
+        dialMat.diffuse.contents = HorologyTextures.watchDialTexture(
+            isChrono: is7750,
+            isSmallSeconds: is6497,
+            hasDate: caliber.layer3D.hasCalendar
+        )
+        dialMat.metalness.contents = 0.25
+        dialMat.roughness.contents = 0.42
+        dialDisc.geometry?.materials = [dialMat]
+        dialNode.addChildNode(dialDisc)
+
+        let dialY: Float = is7750 ? -0.22 : (is6497 ? -0.20 : -0.19)
+        dialNode.position.y = dialY
+        base.scene.rootNode.addChildNode(dialNode)
+        pieceNodes[.watchDial] = dialNode
+        baseY[.watchDial] = dialY
+        orderedPieces.append(.watchDial)
+        tag(dialNode, .watchDial)
+
         return WatchmakerSceneBuilder.BuiltWatch(
             scene: base.scene,
             pieceNodes: pieceNodes,
