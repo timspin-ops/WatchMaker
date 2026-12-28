@@ -26,6 +26,13 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Capture on-device macro photos of watch sub-assemblies so you can drop screw pins and align parts during rebuild.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connect your iPad and a second iPhone directly over local Wi-Fi or Bluetooth for hands-free overhead macro camera guidance. Nothing leaves your local devices.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_watchbench-cam._tcp</string>
+		<string>_watchbench-cam._udp</string>
+	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Listen to your mechanical watch’s tick acoustically on-device to measure rate (s/d), beat error (ms), and before/after regulation.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

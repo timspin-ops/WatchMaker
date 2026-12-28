@@ -39,6 +39,7 @@ struct CaliberLibraryView: View {
     @State private var difficultyFilter: DifficultyLevel?
     @State private var showTeardownPicker = false
     @State private var showMovementID = false
+    @State private var showCameraController = false
 
     private var filteredCalibers: [Caliber] {
         store.calibers.filter { cal in
@@ -136,6 +137,38 @@ struct CaliberLibraryView: View {
                     }
                     .buttonStyle(.plain)
 
+                    // Prominent Dual-Device Camera Controller Card (iPad Split Bench + AR Overlay)
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.45)
+                        showCameraController = true
+                    } label: {
+                        HStack(spacing: 14) {
+                            ZStack {
+                                Circle()
+                                    .fill(BenchTheme.bluedSteel.opacity(0.22))
+                                    .frame(width: 46, height: 46)
+                                Image(systemName: "video.badge.waveform.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(BenchTheme.bluedSteel)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Dual-Device Camera Bench")
+                                    .font(.headline)
+                                    .foregroundStyle(BenchTheme.pearl)
+                                Text("iPad split screen + overhead iPhone cam + adjustable AR overlay")
+                                    .font(.caption)
+                                    .foregroundStyle(BenchTheme.pewter)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(BenchTheme.bluedSteel)
+                        }
+                        .padding(14)
+                        .benchCard(cornerRadius: 18, border: BenchTheme.bluedSteel.opacity(0.42))
+                        .padding(.horizontal, 16)
+                    }
+                    .buttonStyle(.plain)
+
                     // Prominent Emergency HELP Rescue Button
                     Button {
                         HapticsManager.shared.warning()
@@ -207,6 +240,9 @@ struct CaliberLibraryView: View {
             .searchable(text: $searchText, prompt: "Search calibers, GMT, chronograph...")
             .benchBackdrop()
             .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showCameraController) {
+                CameraControllerView()
+            }
             .sheet(isPresented: $showMovementID) {
                 MovementIdentifierView()
             }
