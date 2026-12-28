@@ -9,10 +9,11 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 
 ---
 
-## Completed Foundation (Wave 0 + Wave 1 — 15 Calibers Live!)
+## Completed Foundation (Wave 0 + Wave 1 + Wave 2 — 20 Calibers Live!)
 - **Wave 0 (10):** `eta-6497-1` · `tmi-nh35a` · `tmi-nh36a` · `tmi-nh34a` · `miyota-8215` · `miyota-9015` · `eta-2824-sw200` · `seiko-7s26` · `seiko-4r36` · `valjoux-7750`
 - **Wave 1 (5):** `eta-2892-a2` · `eta-2836-2` · `seiko-6r15` · `miyota-9039` · `eta-6498-1`
-- **Totals:** `1,319` part entries · `1,722` physical pieces · `331` screws · `290` sequential steps.
+- **Wave 2 (5):** `miyota-9075` · `eta-2893-2` · `eta-7001` · `miyota-8205` · `seiko-7s36`
+- **Totals:** `1,738` part entries · `2,269` physical pieces · `448` screws · `410` sequential steps.
 
 ---
 
@@ -23,7 +24,7 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 4. **`miyota-9039`** — Miyota 9039 / 9019 (slim no-date hi-beat, 24J, 3.90 mm)
 5. **`eta-6498-1`** — Unitas / ETA 6498-1 (6 o'clock small-seconds twin to 6497-1, 17J)
 
-## Wave 2 — GMT, Dress & Popular Value Movements (5 Calibers)
+## Wave 2 — COMPLETED ✅ (All 5 Merged & Validated)
 6. **`miyota-9075`** — Miyota 9075 (accessible flyer/true GMT, 24J, 28,800 vph)
 7. **`eta-2893-2`** — ETA 2893-2 / Sellita SW330-2 (Swiss caller GMT, 21J/25J)
 8. **`eta-7001`** — ETA / Peseux 7001 (ultra-thin 2.50 mm dress manual-wind, 17J)
