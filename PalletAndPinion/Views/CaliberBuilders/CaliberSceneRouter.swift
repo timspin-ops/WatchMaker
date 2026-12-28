@@ -1,22 +1,116 @@
-import Foundation
+import UIKit
+import SceneKit
 
-/// Routes EVERY caliber strictly to its own dedicated mechanical 3D architectural builder.
-/// Zero generic fallback shortcuts — each movement family renders its real architecture!
+/// Routes EVERY caliber strictly to its own dedicated mechanical 3D architectural builder,
+/// and encloses every movement inside a solid Case Spacer Ring & Screw-Down Exhibition Backplate
+/// so NOTHING ever appears to hang in mid-air!
 enum CaliberSceneRouter {
     static func build(for caliber: Caliber, animated: Bool = true) -> WatchmakerSceneBuilder.BuiltWatch {
-        switch caliber.id {
-        case "valjoux-7750":
-            return Valjoux7750Builder.build(animated: animated)
-        case "eta-6497-1":
-            return Unitas6497Builder.build(animated: animated)
-        case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-7s26", "seiko-4r36":
-            return NHFamilyBuilder.build(caliber: caliber, animated: animated)
-        case "miyota-8215", "miyota-9015":
-            return MiyotaBuilder.build(caliber: caliber, animated: animated)
-        case "eta-2824-sw200":
-            return ETA2824Builder.build(animated: animated)
-        default:
-            return WatchmakerSceneBuilder.build(for: caliber, animated: animated)
+        let base: WatchmakerSceneBuilder.BuiltWatch = {
+            switch caliber.id {
+            case "valjoux-7750":
+                return Valjoux7750Builder.build(animated: animated)
+            case "eta-6497-1":
+                return Unitas6497Builder.build(animated: animated)
+            case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-7s26", "seiko-4r36":
+                return NHFamilyBuilder.build(caliber: caliber, animated: animated)
+            case "miyota-8215", "miyota-9015":
+                return MiyotaBuilder.build(caliber: caliber, animated: animated)
+            case "eta-2824-sw200":
+                return ETA2824Builder.build(animated: animated)
+            default:
+                return WatchmakerSceneBuilder.build(for: caliber, animated: animated)
+            }
+        }()
+
+        var pieceNodes = base.pieceNodes
+        var baseY = base.baseY
+        var nodePieceMap = base.nodePieceMap
+        var orderedPieces = base.orderedPieces
+
+        let rf = caliber.layer3D.radiusScale
+        let caseR = CGFloat(2.08 * rf)
+        let is6497 = (caliber.id == "eta-6497-1")
+        let is7750 = (caliber.id == "valjoux-7750")
+        let topY: Float = is7750 ? 1.04 : (is6497 ? 0.68 : 0.92)
+        let midH: CGFloat = CGFloat(topY + 0.24)
+
+        func tag(_ n: SCNNode, _ id: MovementPieceID) {
+            nodePieceMap[ObjectIdentifier(n)] = id
+            for c in n.childNodes { tag(c, id) }
         }
+
+        // Solid Case Spacer / Movement Holder Ring encircling the entire watch movement!
+        let ringNode = SCNNode()
+        let wall = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.10, outerRadius: caseR + 0.14, height: midH))
+        wall.geometry?.materials = [HorologyMaterials.gunmetal]
+        ringNode.addChildNode(wall)
+
+        let topBevel = SCNNode(geometry: SCNTorus(ringRadius: caseR + 0.02, pipeRadius: 0.055))
+        topBevel.geometry?.materials = [HorologyMaterials.polishedSteel]
+        topBevel.position = SCNVector3(0, Float(midH / 2), 0)
+        ringNode.addChildNode(topBevel)
+
+        let botBevel = topBevel.clone()
+        botBevel.position = SCNVector3(0, Float(-midH / 2), 0)
+        ringNode.addChildNode(botBevel)
+
+        // Two case-clamp tabs seated on the ring rim
+        for a in [1.1, 4.2] {
+            let tab = SCNNode(geometry: SCNBox(width: 0.28, height: 0.06, length: 0.18, chamferRadius: 0.02))
+            tab.geometry?.materials = [HorologyMaterials.polishedSteel]
+            tab.position = SCNVector3(Float(cos(a)) * Float(caseR - 0.12), Float(midH / 2 - 0.08), Float(sin(a)) * Float(caseR - 0.12))
+            tab.eulerAngles = SCNVector3(0, -Float(a), 0)
+            ringNode.addChildNode(tab)
+        }
+
+        let ringY = (topY - 0.24) * 0.5
+        ringNode.position.y = ringY
+        base.scene.rootNode.addChildNode(ringNode)
+        pieceNodes[.movementHolderRing] = ringNode
+        baseY[.movementHolderRing] = ringY
+        orderedPieces.insert(.movementHolderRing, at: 0)
+        tag(ringNode, .movementHolderRing)
+
+        // Solid Screw-Down Exhibition Caseback Plate (notched steel rim + clear sapphire ring so you see the movement inside!)
+        let backNode = SCNNode()
+        let backRim = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.34, outerRadius: caseR + 0.14, height: 0.14))
+        backRim.geometry?.materials = [HorologyMaterials.polishedSteel]
+        backNode.addChildNode(backRim)
+
+        // 6 authentic caseback wrench notches around perimeter
+        for i in 0..<6 {
+            let a = (Float(i) / 6.0) * Float.pi * 2
+            let notch = SCNNode(geometry: SCNBox(width: 0.16, height: 0.155, length: 0.08, chamferRadius: 0.01))
+            notch.geometry?.materials = [HorologyMaterials.gunmetal]
+            notch.position = SCNVector3(cos(a) * Float(caseR - 0.05), 0.005, sin(a) * Float(caseR - 0.05))
+            notch.eulerAngles = SCNVector3(0, -a, 0)
+            backNode.addChildNode(notch)
+        }
+
+        // Subtle tinted sapphire exhibition crystal pane so the movement gleams beneath until unscrewed!
+        let glass = SCNNode(geometry: SCNCylinder(radius: caseR - 0.34, height: 0.025))
+        let glassMat = SCNMaterial()
+        glassMat.lightingModel = .physicallyBased
+        glassMat.diffuse.contents = UIColor(red: 0.78, green: 0.86, blue: 0.96, alpha: 0.16)
+        glassMat.metalness.contents = 0.08
+        glassMat.roughness.contents = 0.04
+        glass.geometry?.materials = [glassMat]
+        backNode.addChildNode(glass)
+
+        backNode.position.y = topY + 0.08
+        base.scene.rootNode.addChildNode(backNode)
+        pieceNodes[.caseBackPlate] = backNode
+        baseY[.caseBackPlate] = topY + 0.08
+        orderedPieces.insert(.caseBackPlate, at: 0)
+        tag(backNode, .caseBackPlate)
+
+        return WatchmakerSceneBuilder.BuiltWatch(
+            scene: base.scene,
+            pieceNodes: pieceNodes,
+            baseY: baseY,
+            nodePieceMap: nodePieceMap,
+            orderedPieces: orderedPieces
+        )
     }
 }

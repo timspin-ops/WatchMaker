@@ -129,6 +129,15 @@ struct GuidedServiceView: View {
                     // Rebuild-specific Lubrication & Motion Check
                     if mode == .rebuild {
                         VStack(alignment: .leading, spacing: 10) {
+                            Label("SCREW TORQUE / TIGHTNESS", systemImage: "dial.medium.fill")
+                                .font(BenchTheme.monoSpec(10, weight: .bold))
+                                .foregroundStyle(BenchTheme.bluedSteel)
+                            Text("Seat bridge flat on locating pins first, then tighten opposing screws alternately to finger-snug (~0.5–0.8 N·cm; pallet bridge screws VERY light ~0.3 N·cm). Stop immediately at resistance.")
+                                .font(.subheadline)
+                                .foregroundStyle(BenchTheme.pearl)
+
+                            Divider().overlay(BenchTheme.slateBorder)
+
                             Label("OILING CUE", systemImage: "drop.fill")
                                 .font(BenchTheme.monoSpec(10, weight: .bold))
                                 .foregroundStyle(BenchTheme.brassBright)

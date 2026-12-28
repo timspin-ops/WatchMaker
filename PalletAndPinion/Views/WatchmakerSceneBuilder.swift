@@ -4,6 +4,10 @@ import SceneKit
 // MARK: - Piece-by-Piece Dependency Graph Node IDs (Screw-by-Screw & Part-by-Part!)
 
 enum MovementPieceID: String, CaseIterable, Identifiable {
+    // Case & Enclosure (backplate + case ring so NOTHING ever looks like it's hanging in space!)
+    case caseBackPlate = "caseBackPlate"
+    case movementHolderRing = "movementHolderRing"
+
     // Winding & Auto
     case rotorScrew = "rotorScrew"
     case rotor = "rotor"
@@ -56,6 +60,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
+        case .caseBackPlate: return "Screw-Down Caseback Plate"
+        case .movementHolderRing: return "Case Spacer / Movement Ring"
         case .rotorScrew: return "Rotor Retaining Screw"
         case .rotor: return "Automatic Crescent Rotor"
         case .autoBridgeScrew1: return "Auto Bridge Screw #1"
@@ -112,6 +118,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     var toolSpec: String {
         switch self {
+        case .caseBackPlate: return "Caseback opener / rubber ball (CCW to unscrew)"
+        case .movementHolderRing: return "Brass tweezers — lifts straight up around stem slot"
         case .rotorScrew: return "1.60 mm flat blade (dressed) · M1.20 × 2.10 mm"
         case .autoBridgeScrew1, .autoBridgeScrew2: return "1.20 mm flat blade · M0.90 × 1.85 mm"
         case .balanceCockScrew: return "1.00 mm flat blade · M0.80 × 1.60 mm"
@@ -127,6 +135,22 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .dateRing: return "Pegwood + Rodico (NO ultrasonic!)"
         case .windingStem: return "Pull gently after releasing detent"
         default: return "Brass #3 tweezers + sharpened pegwood"
+        }
+    }
+
+    var torqueCue: String {
+        switch self {
+        case .caseBackPlate: return "Hand-snug + 1/4 turn with case wrench; silicone gasket lightly lubricated."
+        case .rotorScrew: return "Firm snug (~1.0 N·cm) — rotor must spin silently with zero wobble."
+        case .ratchetScrew, .crownScrew: return "Snug + 1/8 turn (~0.8 N·cm) — verify wheel turns freely without binding."
+        case .palletBridgeScrew1, .palletBridgeScrew2: return "VERY LIGHT (~0.3 N·cm) — finger-tip twist only; tiny M0.60 threads strip easily!"
+        case .balanceCockScrew: return "Snug (~0.6 N·cm) — stop immediately at contact; check lively balance oscillation."
+        case .trainBridgeScrew1, .trainBridgeScrew2, .trainBridgeScrew3: return "Alternating half-turns (~0.5 N·cm) until seated flat; verify free gear spin!"
+        case .barrelBridgeScrew1, .barrelBridgeScrew2: return "Alternating snug (~0.7 N·cm) — confirm flat bridge seating before ratchet."
+        case .settingLeverScrew: return "Snug (~0.5 N·cm) — test winding, quick-set, and time-set clicks."
+        case .autoBridgeScrew1, .autoBridgeScrew2: return "Alternating snug (~0.6 N·cm) — check free rotor glide."
+        case .clickScrew: return "Snug (~0.5 N·cm) — verify crisp click spring snap-back."
+        default: return "Seat squarely on locating pins; zero forcing."
         }
     }
 
@@ -147,7 +171,9 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     /// Physical blocking pieces that MUST be removed BEFORE this piece can be lifted!
     func blockers(hasRotor: Bool, hasCalendar: Bool) -> [MovementPieceID] {
         switch self {
-        case .rotorScrew: return []
+        case .caseBackPlate: return []
+        case .movementHolderRing: return [.caseBackPlate]
+        case .rotorScrew: return [.caseBackPlate]
         case .rotor: return [.rotorScrew]
         case .autoBridgeScrew1, .autoBridgeScrew2: return hasRotor ? [.rotor] : []
         case .autoBridge: return [.autoBridgeScrew1, .autoBridgeScrew2]

@@ -233,42 +233,44 @@ func addHorologyStudioLights(to scene: SCNScene) {
 // MARK: - Curved Horological Geometry Primitives
 
 enum HorologyShapes {
-    /// True semi-circular crescent automatic oscillating weight with beveled outer heavy rim & bearing balls!
+    /// GUARANTEED 100% curved semi-circular crescent automatic oscillating weight (built from wedge segments — NEVER rectangular on any iOS version!)
     static func makeRealisticRotor(outerRadius: CGFloat, hubMat: SCNMaterial, bladeMat: SCNMaterial, rimMat: SCNMaterial, steelMat: SCNMaterial, screwMat: SCNMaterial) -> SCNNode {
         let g = SCNNode()
+        let segs = 22
+        let rIn = Float(outerRadius * 0.25)
+        let rMid = Float(outerRadius * 0.78)
+        let rOut = Float(outerRadius)
 
-        // Main semi-circular fan blade (extruded UIBezierPath arc — NOT a rectangle!)
-        let bladePath = UIBezierPath()
-        let innerR = outerRadius * 0.24
-        let midR = outerRadius * 0.86
-        bladePath.addArc(withCenter: .zero, radius: midR, startAngle: 0.08, endAngle: CGFloat.pi - 0.08, clockwise: true)
-        bladePath.addArc(withCenter: .zero, radius: innerR, startAngle: CGFloat.pi - 0.14, endAngle: 0.14, clockwise: false)
-        bladePath.close()
+        // Fan blade curved crescent segments (0° → 180°)
+        for i in 0..<segs {
+            let a0 = (Float(i) / Float(segs)) * Float.pi
+            let a1 = (Float(i + 1) / Float(segs)) * Float.pi
+            let aMid = (a0 + a1) * 0.5
+            let dA = a1 - a0
 
-        let bladeShape = SCNShape(path: bladePath, extrusionDepth: 0.075)
-        bladeShape.chamferRadius = 0.015
-        bladeShape.materials = [bladeMat]
-        let bladeNode = SCNNode(geometry: bladeShape)
-        bladeNode.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
-        bladeNode.position = SCNVector3(0, 0.02, 0)
-        g.addChildNode(bladeNode)
+            // Inner lighter Geneva-striped fan wedge
+            let bladeLen = CGFloat(rMid - rIn)
+            let bladeArc = CGFloat(rMid * dA * 1.12)
+            let bladeSeg = SCNNode(geometry: SCNBox(width: bladeLen, height: 0.065, length: bladeArc, chamferRadius: 0.008))
+            bladeSeg.geometry?.materials = [bladeMat]
+            let bR = (rIn + rMid) * 0.5
+            bladeSeg.position = SCNVector3(cos(aMid) * bR, 0.03, sin(aMid) * bR)
+            bladeSeg.eulerAngles = SCNVector3(0, -aMid, 0)
+            g.addChildNode(bladeSeg)
 
-        // Heavy curved outer crescent rim (authentic brass/tungsten semi-circular weight!)
-        let rimPath = UIBezierPath()
-        rimPath.addArc(withCenter: .zero, radius: outerRadius, startAngle: 0.06, endAngle: CGFloat.pi - 0.06, clockwise: true)
-        rimPath.addArc(withCenter: .zero, radius: outerRadius * 0.78, startAngle: CGFloat.pi - 0.06, endAngle: 0.06, clockwise: false)
-        rimPath.close()
+            // Outer heavy stepped tungsten/gunmetal crescent mass (unmistakable semi-circle!)
+            let rimLen = CGFloat(rOut - rMid * 0.96)
+            let rimArc = CGFloat(rOut * dA * 1.14)
+            let rimSeg = SCNNode(geometry: SCNBox(width: rimLen, height: 0.145, length: rimArc, chamferRadius: 0.014))
+            rimSeg.geometry?.materials = [rimMat]
+            let mR = (rMid * 0.96 + rOut) * 0.5
+            rimSeg.position = SCNVector3(cos(aMid) * mR, 0.055, sin(aMid) * mR)
+            rimSeg.eulerAngles = SCNVector3(0, -aMid, 0)
+            g.addChildNode(rimSeg)
+        }
 
-        let rimShape = SCNShape(path: rimPath, extrusionDepth: 0.15)
-        rimShape.chamferRadius = 0.025
-        rimShape.materials = [rimMat]
-        let rimNode = SCNNode(geometry: rimShape)
-        rimNode.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
-        rimNode.position = SCNVector3(0, 0.06, 0)
-        g.addChildNode(rimNode)
-
-        // Central ball-bearing housing with 7 visible steel bearing balls
-        let race = SCNNode(geometry: SCNTube(innerRadius: outerRadius * 0.12, outerRadius: outerRadius * 0.25, height: 0.13))
+        // Central ball-bearing race with 7 visible steel bearing balls
+        let race = SCNNode(geometry: SCNTube(innerRadius: outerRadius * 0.13, outerRadius: outerRadius * 0.27, height: 0.13))
         race.geometry?.materials = [hubMat]
         g.addChildNode(race)
 
@@ -276,13 +278,11 @@ enum HorologyShapes {
             let a = (Float(i) / 7.0) * Float.pi * 2
             let ball = SCNNode(geometry: SCNSphere(radius: outerRadius * 0.032))
             ball.geometry?.materials = [steelMat]
-            let br = Float(outerRadius * 0.185)
+            let br = Float(outerRadius * 0.20)
             ball.position = SCNVector3(cos(a) * br, 0.05, sin(a) * br)
             g.addChildNode(ball)
         }
 
-        // Slotted central rotor retaining screw
-        g.addChildNode(makeSlottedScrew(radius: 0.095, shaftLen: 0.16, mat: screwMat))
         return g
     }
 

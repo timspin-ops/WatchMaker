@@ -57,6 +57,7 @@ struct MovementScene3DView: UIViewRepresentable {
 
     static func subAssembly(for piece: MovementPieceID) -> SubAssemblyID {
         switch piece {
+        case .caseBackPlate, .movementHolderRing: return .mainplate
         case .rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge: return .rotor
         case .balanceCockScrew, .balanceComplete: return .balance
         case .palletBridgeScrew1, .palletBridgeScrew2, .palletBridge, .palletFork: return .pallet
@@ -91,6 +92,8 @@ struct MovementScene3DView: UIViewRepresentable {
             }
 
             let explodeOffsets: [MovementPieceID: Float] = [
+                .caseBackPlate: 3.75,
+                .movementHolderRing: -0.35,
                 .rotorScrew: 3.10,
                 .rotor: 2.55,
                 .autoBridgeScrew1: 2.15, .autoBridgeScrew2: 2.15,
