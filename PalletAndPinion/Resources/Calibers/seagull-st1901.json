@@ -1,0 +1,1720 @@
+{
+  "id": "seagull-st1901",
+  "name": "Seagull ST1901",
+  "compatibilityNote": "Compatible with Seagull ST1901 / TY2901 (Venus 175 lineage) architecture (independent reference).",
+  "summary": "Manual-wind 31.30 mm column-wheel, lateral-clutch bi-compax chronograph descended from the Swiss Venus 175. Beats at 21,600 vph (3 Hz) with a 7-pillar column wheel, 30-minute counter at 3 o'clock, small seconds at 9 o'clock, no rotor, and no date. Modern production is typically 21 jewels with optional swan-neck micrometer regulation.",
+  "windingType": "Chronograph",
+  "complications": [
+    "Chronograph",
+    "Small Seconds",
+    "Manual Wind"
+  ],
+  "difficulty": "Advanced",
+  "specs": {
+    "diameterMM": "31.30 mm",
+    "heightMM": "6.25 mm",
+    "jewels": 21,
+    "vph": 21600,
+    "frequencyHz": "3 Hz",
+    "powerReserveHours": "45–50 h",
+    "liftAngleDeg": 52,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 37,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": true,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.04,
+    "thicknessScale": 1.24,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "st1901-column-wheel",
+      "name": "Column Wheel (7 Pillars, 14 Ratchet Teeth)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8070 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (trace on ratchet teeth & pillar cam faces)",
+      "benchTip": "ST1901 retains the Venus 175 7-pillar, 14-tooth column wheel (not 8 or 9 pillars). Inspect pillar faces for burrs or wear before reassembly."
+    },
+    {
+      "id": "st1901-column-wheel-screw",
+      "name": "Column Wheel Center Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 58070 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (trace on shoulder pivot surface; dry threads)",
+      "benchTip": "Standard right-hand thread; acts as the pivot axis for the column wheel. Check free rotation after tightening snug."
+    },
+    {
+      "id": "st1901-column-wheel-jumper",
+      "name": "Column Wheel Jumper (Block Spring)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8355 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (tiny dab at tooth-contact beak)",
+      "benchTip": "Indexes the 14 ratchet teeth so the 7 pillars stop crisply on each Start/Stop pusher press. Pin down with pegwood when removing."
+    },
+    {
+      "id": "st1901-column-wheel-jumper-screw",
+      "name": "Column Wheel Jumper Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Store mapped with the jumper so it does not get mixed with shorter dial or bridge screws."
+    },
+    {
+      "id": "st1901-operating-lever",
+      "name": "Operating Lever (Start/Stop Pusher Lever)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8140 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (pivot shoulder & pusher tip)",
+      "benchTip": "Actuated by the 2 o'clock Start/Stop pusher to advance the column wheel by one ratchet tooth per press."
+    },
+    {
+      "id": "st1901-operating-lever-spring",
+      "name": "Operating Lever Return Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8335 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (light trace of 9504 at sliding tip)",
+      "benchTip": "Unhook under pegwood control before backing out the operating lever pivot screw."
+    },
+    {
+      "id": "st1901-operating-lever-screw",
+      "name": "Operating Lever Pivot Shoulder Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Test gently before torquing: vintage Venus 175 operating/flyback screws sometimes used left-hand threads, though modern ST1901 batches can differ."
+    },
+    {
+      "id": "st1901-coupling-yoke",
+      "name": "Lateral Coupling Clutch (Yoke)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8080 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (column-wheel nose & pivot bearing)",
+      "benchTip": "Pivoting horizontal-clutch arm carrying the coupling wheel; swings inward to mesh with the central chronograph runner when started."
+    },
+    {
+      "id": "st1901-coupling-wheel",
+      "name": "Coupling Wheel (Intermediate Chronograph Wheel)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Mounted on Venus 8080",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny trace on pivot arbor)",
+      "benchTip": "Remains permanently meshed with the driving wheel at 9h. Verify zero radial wobble and flat axial shake."
+    },
+    {
+      "id": "st1901-coupling-clutch-spring",
+      "name": "Coupling Clutch Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8320 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Holds the coupling clutch biased against the column wheel pillars so it snaps cleanly into engagement."
+    },
+    {
+      "id": "st1901-coupling-clutch-spring-screw",
+      "name": "Coupling Clutch Spring Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Relieve spring load before removing this screw to prevent stripping threads or launching the spring."
+    },
+    {
+      "id": "st1901-eccentric-clutch-pivot",
+      "name": "Eccentric Screw — Coupling Clutch Pivot",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8400 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Sets pivot geometry for the coupling clutch arm. Mark its original slot angle with a photo before turning; verify exact presence on your ST1901 batch."
+    },
+    {
+      "id": "st1901-eccentric-clutch-banking",
+      "name": "Eccentric Screw — Coupling Clutch Banking / Depth",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8401 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Controls inward meshing depth of the coupling wheel against the central chrono seconds runner. Adjust in <5° increments to stop flutter without amplitude drop."
+    },
+    {
+      "id": "st1901-eccentric-finger-depth",
+      "name": "Eccentric Screw — Minute-Driving Finger Depth",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8406 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Tunes engagement depth between the central chrono runner's driving finger and the minute-recording intermediate wheel."
+    },
+    {
+      "id": "st1901-eccentric-minute-jumper",
+      "name": "Eccentric Screw — Minute-Recording Jumper",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8407 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Fine-tunes resting tension and alignment of the minute-recording jumper against the 30-minute counter wheel teeth."
+    },
+    {
+      "id": "st1901-blocking-lever",
+      "name": "Blocking Lever (Chronograph Brake Lever)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8200 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (pivot & column-wheel camming tail; brake tip DRY)",
+      "benchTip": "Locks the central chronograph seconds runner when stopped to prevent hand drift. Lifted clear by the column wheel during run and reset."
+    },
+    {
+      "id": "st1901-blocking-lever-spring",
+      "name": "Blocking Lever Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8345 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Keeps the blocking lever pressed against its column-wheel camming surface; handle with fine brass tweezers."
+    },
+    {
+      "id": "st1901-blocking-lever-screw",
+      "name": "Blocking Lever Pivot Shoulder Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verify the lever swings effortlessly with zero vertical binding after snugging this shoulder screw."
+    },
+    {
+      "id": "st1901-reset-hammer",
+      "name": "Reset Hammer (Dual-Arm Y-Profile)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8220 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (pivot post); flat heart-cam striking faces strictly DRY",
+      "benchTip": "Single integrated dual-arm hammer striking both the central seconds heart cam and the 30-min counter heart cam simultaneously."
+    },
+    {
+      "id": "st1901-reset-hammer-screw",
+      "name": "Reset Hammer Pivot Shoulder Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Keep hammer spring tension unhooked before unscrewing so the hammer cannot snap into surrounding pivots."
+    },
+    {
+      "id": "st1901-flyback-lever",
+      "name": "Fly-Back / Zero-Action Release Lever",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8180 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (sliding contacts & pivot)",
+      "benchTip": "Connects the 4 o'clock reset pusher to the reset hammer and column wheel safety block. Standard ST1901 is non-flyback: never press reset while running."
+    },
+    {
+      "id": "st1901-flyback-lever-spring",
+      "name": "Fly-Back Lever Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8340 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Tiny tension spring returning the zero-action release lever after reset."
+    },
+    {
+      "id": "st1901-hammer-return-spring",
+      "name": "Hammer Return Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8350 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (light trace of 9504 on hammer contact hook)",
+      "benchTip": "Provides the crisp return snap driving both hammer arms onto the heart cams. Always unhook FIRST during teardown."
+    },
+    {
+      "id": "st1901-flyback-lever-screw",
+      "name": "Fly-Back / Release Lever Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Check thread resistance gently before turning; vintage Venus 175 analogs occasionally used reverse-threaded lever screws."
+    },
+    {
+      "id": "st1901-driving-wheel",
+      "name": "Chronograph Driving Wheel (9h Extended 4th Wheel)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8060 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry teeth (base power transfer to coupling wheel)",
+      "benchTip": "Friction-fitted onto the extended fourth-wheel pivot coaxial with the 9 o'clock small seconds. Pull straight up with proper levers if servicing."
+    },
+    {
+      "id": "st1901-central-chrono-runner",
+      "name": "Central Chronograph Seconds Runner (with Heart Cam & Finger)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8000 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny trace on upper/lower pivots; heart cam strictly DRY)",
+      "benchTip": "Carries both the seconds heart cam and the minute-recording driving finger. Keep heart cam spotless and dry for crisp zeroing."
+    },
+    {
+      "id": "st1901-chrono-friction-spring",
+      "name": "Chronograph Wheel Friction / Tension Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8290 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (light Moebius 9010 trace at runner contact only if specified)",
+      "benchTip": "Hair-fine spring applying slight drag to the central chrono runner to damp out horizontal-clutch sweep-hand stutter/flutter."
+    },
+    {
+      "id": "st1901-chrono-friction-spring-screw",
+      "name": "Chronograph Friction Spring Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Very small screw; photograph exact spring angle before loosening."
+    },
+    {
+      "id": "st1901-minute-intermediate-wheel",
+      "name": "Minute-Recording Intermediate (Sliding) Wheel",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8100 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (trace on pivot)",
+      "benchTip": "Transfers one-tooth impulses from the central chrono runner's driving finger to the 30-minute counter wheel once every 60 seconds."
+    },
+    {
+      "id": "st1901-minute-counter-runner",
+      "name": "30-Minute Recording Runner (3h, with Heart Cam)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8020 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot only; heart cam & teeth DRY)",
+      "benchTip": "Located at 3 o'clock. Check that its heart cam is flat and un-gouged from accidental running resets."
+    },
+    {
+      "id": "st1901-minute-jumper-spring",
+      "name": "Minute-Recording Jumper Spring",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8270 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (microscopic dab on tooth-resting beak)",
+      "benchTip": "Keeps the 30-minute hand centered on each minute marker and snaps it home on reset. Over-tension causes stalling; under-tension causes double-jumps."
+    },
+    {
+      "id": "st1901-minute-jumper-screw",
+      "name": "Minute-Recording Jumper Screw",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Keep mapped alongside eccentric 8407 so minute-jumper adjustment stays quick during rebuild."
+    },
+    {
+      "id": "st1901-chrono-bridge",
+      "name": "Upper Chronograph Bridge (Swept Y-Bridge)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Venus 8500 / 8505 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (upper jewel/bushing holes after cleaning)",
+      "benchTip": "Spans the central chrono runner, coupling/intermediate upper pivots, and 30-min train. Lift straight off its locating pins without prying."
+    },
+    {
+      "id": "st1901-chrono-bridge-screws",
+      "name": "Chronograph Bridge Screws",
+      "subAssembly": "chronograph",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Often thermally blued on exhibition-back ST1901 grades. Map lengths/head heights individually before removing."
+    },
+    {
+      "id": "st1901-chrono-bridge-pins",
+      "name": "Chronograph Bridge Locating Pins",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Pressed steady pins aligning the upper chrono bridge accurately to the mainplate and train pivots."
+    },
+    {
+      "id": "st1901-pusher-heads",
+      "name": "Chronograph Pusher Heads (2h Start/Stop, 4h Reset)",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (faint wipe on O-ring gasket)",
+      "benchTip": "External case parts that vary by watch brand. Clean gently and replace flattened rubber seals during full service."
+    },
+    {
+      "id": "st1901-pusher-tubes",
+      "name": "Chronograph Pusher Tubes / Pipes",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry interior bore (silicone on O-ring only)",
+      "benchTip": "Inspect case tubes for corrosion or grit that causes sticky chronograph pushers."
+    },
+    {
+      "id": "st1901-pusher-springs",
+      "name": "Chronograph Pusher Return Springs",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify crisp springback before re-casing the ST1901 movement."
+    },
+    {
+      "id": "st1901-pusher-c-clips",
+      "name": "Chronograph Pusher Retaining C-Clips",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Always cover with Rodico or plastic film when popping internal C-clips off to prevent launching."
+    },
+    {
+      "id": "st1901-pusher-gaskets",
+      "name": "Chronograph Pusher O-Ring Gaskets",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (very thin film)",
+      "benchTip": "Never soak rubber O-rings in ultrasonic cleaning solvents; inspect and replace if brittle or swollen."
+    },
+    {
+      "id": "st1901-balance-cock",
+      "name": "Balance Cock (Standard or Swan-Neck Regulator Variant)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil shock jewel separately)",
+      "benchTip": "Remove balance wheel/hairspring assembly before ultrasonic cleaning the bare cock. Swan-neck option adds zero jewels."
+    },
+    {
+      "id": "st1901-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Ensure the balance cock sits completely flat on its locating pin/mainplate seat before tightening."
+    },
+    {
+      "id": "st1901-swan-neck-spring",
+      "name": "Swan-Neck Fine-Regulator Spring (Optional Variant)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Swan-neck variant only",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Present only on swan-neck ST1901 grades. Avoid snagging tweezers or baskets on the curved micrometer spring arm."
+    },
+    {
+      "id": "st1901-swan-neck-micro-screw",
+      "name": "Swan-Neck Micrometer Adjusting Screw (Optional Variant)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Swan-neck variant only",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Allows fine rate tuning against the swan-neck spring without nudging the index arm directly."
+    },
+    {
+      "id": "st1901-regulator-index",
+      "name": "Regulator Index Arm & Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Inspect that the hairspring outer coil passes centered between the regulator pins with even breathing clearance."
+    },
+    {
+      "id": "st1901-balance-complete",
+      "name": "Balance Wheel Complete (Rim, Staff, Roller, Hairspring, Collet, Stud)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (never oil hairspring or impulse jewel)",
+      "benchTip": "Dip gently in pure heptane/naphtha only. Never immerse in alcohol or heavy ultrasonic baths that risk softening roller-jewel shellac."
+    },
+    {
+      "id": "st1901-stud-screw",
+      "name": "Hairspring Stud Retaining Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Tiny screw locking the hairspring stud in the balance cock. Leave clamped unless removing the balance wheel separately."
+    },
+    {
+      "id": "st1901-shock-upper-set",
+      "name": "Cock-Side Shock Absorber Setting (Lyre Spring, Cap Jewel, Hole Jewel, Chaton)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Chinese Incabloc-style (factory code unverified)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (tiny centered droplet on cap jewel only)",
+      "benchTip": "Unlatch the lyre spring carefully, clean cap and hole jewels in pure hydrocarbon solvent, and oil ~50–60% diameter centered droplet before seating."
+    },
+    {
+      "id": "st1901-shock-lower-set",
+      "name": "Dial-Side Shock Absorber Setting (Lyre Spring, Cap Jewel, Hole Jewel, Chaton)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Chinese Incabloc-style (factory code unverified)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (tiny centered droplet on cap jewel only)",
+      "benchTip": "Accessible from the dial side of the bare mainplate after motion works removal. Always service both upper and lower shocks."
+    },
+    {
+      "id": "st1901-pallet-cock",
+      "name": "Pallet Fork Bridge / Cock",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (pallet pivots remain dry)",
+      "benchTip": "Verify clean ruby pivot holes and crisp steady-pin seating when dropping back over the pallet arbor."
+    },
+    {
+      "id": "st1901-pallet-cock-screws",
+      "name": "Pallet Bridge Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Snug lightly first, verify free fork flick across banking pins, then torque down."
+    },
+    {
+      "id": "st1901-pallet-cock-pins",
+      "name": "Pallet Bridge Locating Pins",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Keeps exact escapement lock and drop geometry between pallet stones and escape wheel."
+    },
+    {
+      "id": "st1901-pallet-fork",
+      "name": "Pallet Fork (with Entry & Exit Ruby Stones)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (tiny amount on exit/entry stone impulse planes)",
+      "benchTip": "CRITICAL: Never soak in alcohol or heated ultrasonic baths — shellac secures the pallet stones! Clean by hand with naphtha/heptane and pithwood."
+    },
+    {
+      "id": "st1901-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 / D5 (barrel arbor bushing)",
+      "benchTip": "Supports the barrel arbor, ratchet wheel, crown wheel, and click assembly."
+    },
+    {
+      "id": "st1901-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Back out evenly after confirming mainspring tension is completely let down."
+    },
+    {
+      "id": "st1901-barrel-bridge-pins",
+      "name": "Barrel Bridge Locating Pins",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Aligns the barrel bridge squarely so the ratchet and crown wheels mesh evenly."
+    },
+    {
+      "id": "st1901-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 (very light wipe on inner wall if reusing cleaned steel spring; NO 8217 braking grease)",
+      "benchTip": "Manual-wind fixed-hook barrel — do NOT apply automatic braking grease."
+    },
+    {
+      "id": "st1901-barrel-lid",
+      "name": "Mainspring Barrel Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 / D5 (arbor hole)",
+      "benchTip": "Pop open at the rim notch carefully; verify it snaps back completely flush with zero tilt."
+    },
+    {
+      "id": "st1901-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 / D5 (bearing journals & hook shoulder)",
+      "benchTip": "Inspect the hook catching the mainspring eye and the left-hand internal threads for the ratchet wheel screw."
+    },
+    {
+      "id": "st1901-mainspring",
+      "name": "Mainspring (Manual-Wind Fixed-Hook)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Venus 175 ref ~1.60 × 0.130 × 420–430 mm (ST1901 factory tolerance unverified)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 (light coat on cleaned steel spring; pre-lubed new springs stay dry)",
+      "benchTip": "Measure your physical ST1901 barrel and old spring before ordering a replacement. Always wear finger cots when winding out/in."
+    },
+    {
+      "id": "st1901-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry teeth",
+      "benchTip": "Driven directly by the crown wheel; sits squarely on the barrel arbor square."
+    },
+    {
+      "id": "st1901-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw (LEFT-HAND Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CRITICAL: LEFT-HAND (reverse) thread — turn CLOCKWISE to loosen, counter-clockwise to tighten! Forcing CCW will snap the screw head off inside the arbor."
+    },
+    {
+      "id": "st1901-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (faint trace on inner bearing ring / teeth)",
+      "benchTip": "Transfers winding pinion rotation to the ratchet wheel."
+    },
+    {
+      "id": "st1901-crown-wheel-screw",
+      "name": "Crown Wheel Screw (RIGHT-HAND Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-HAND thread — turn counter-clockwise to loosen. Double-check you are on the crown wheel, not the ratchet wheel!"
+    },
+    {
+      "id": "st1901-click",
+      "name": "Click (Ratchet Pawl)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (tiny trace on pivot post)",
+      "benchTip": "Prevents mainspring unwinding. Check tooth tip for rounding or burr before rebuild."
+    },
+    {
+      "id": "st1901-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Pin down with pegwood while lifting the click so the thin spring does not fly off the barrel bridge."
+    },
+    {
+      "id": "st1901-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Shoulder screw allowing the click to pivot smoothly against the click spring."
+    },
+    {
+      "id": "st1901-train-bridge",
+      "name": "Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (escape/4th jewels) & HP-1300/D5 (center/3rd jewels)",
+      "benchTip": "Inspect every ruby jewel from both sides with a 10× loupe for hairline cracks before fitting."
+    },
+    {
+      "id": "st1901-train-bridge-screws",
+      "name": "Train Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Snug gently only after confirming all train wheel pivots sit cleanly in their jewel holes."
+    },
+    {
+      "id": "st1901-train-bridge-pins",
+      "name": "Train Bridge Locating Pins",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Ensures true concentric alignment of the going train pivots."
+    },
+    {
+      "id": "st1901-center-wheel",
+      "name": "Center Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 / D5 (pivots & cannon pinion seat)",
+      "benchTip": "Drives the cannon pinion on the dial side and receives torque from the mainspring barrel."
+    },
+    {
+      "id": "st1901-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 / D5 (tiny trace on pivots)",
+      "benchTip": "Check pinion leaves with pegwood for hardened oil residue."
+    },
+    {
+      "id": "st1901-fourth-wheel",
+      "name": "Fourth Wheel (Extended Pivot for Small Seconds at 9h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Venus 225 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny trace on pivots)",
+      "benchTip": "Drives both the 9 o'clock small seconds hand on the dial side and the friction-fit chronograph driving wheel (8060) on the bridge side."
+    },
+    {
+      "id": "st1901-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (minimal oil on pivots; club teeth get 9415 via pallet stones)",
+      "benchTip": "Do not flex the slender escape wheel pivots during cleaning or train bridge seating."
+    },
+    {
+      "id": "st1901-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Venus 401 (lineage ref)",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 / 8200 (thin film on sliding square & pilot tip)",
+      "benchTip": "ST19-specific stem profile. Insert only in the pushed-in winding position to prevent knocking the sliding pinion off the yoke."
+    },
+    {
+      "id": "st1901-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Venus 410 (lineage ref)",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 / 8200 (inner bore & Breguet clutch teeth)",
+      "benchTip": "Ensure angled ratchet teeth face toward the sliding pinion."
+    },
+    {
+      "id": "st1901-sliding-pinion",
+      "name": "Sliding Pinion (Clutch)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 / 8200 (square bore & yoke groove)",
+      "benchTip": "Beveled clutch teeth mate with the winding pinion; straight teeth engage the setting wheel."
+    },
+    {
+      "id": "st1901-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 / 8200 (pivot & sliding-pinion fork)",
+      "benchTip": "Check crisp fork engagement inside the sliding pinion groove before installing the cover bridge."
+    },
+    {
+      "id": "st1901-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (trace of 9504 at yoke heel)",
+      "benchTip": "Cover with pegwood or plastic film while unseating — one of the easiest parts to launch across the workshop."
+    },
+    {
+      "id": "st1901-setting-lever",
+      "name": "Setting Lever (Push-Detent Plunger Release)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 / 8200 (pivot pin & stem slot)",
+      "benchTip": "ST1901 uses a dimpled push-detent plunger button for stem release — NOT a threaded setting-lever screw release. Press gently with crown fully IN."
+    },
+    {
+      "id": "st1901-setting-lever-screw",
+      "name": "Setting Lever Pivot / Retaining Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Retains the setting lever on the dial side; leave untouched during routine uncasing and stem removal."
+    },
+    {
+      "id": "st1901-setting-lever-jumper",
+      "name": "Setting Lever Jumper / Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (tiny trace on detent beak)",
+      "benchTip": "Creates the tactile click between winding and time-setting positions."
+    },
+    {
+      "id": "st1901-setting-lever-jumper-screw",
+      "name": "Setting Lever Jumper Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Pin down the jumper before backing out this screw."
+    },
+    {
+      "id": "st1901-setting-bridge",
+      "name": "Setting Lever / Yoke Cover Bridge",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (light 9504 on sliding contact faces)",
+      "benchTip": "Keeps the keyless levers and springs captured flat against the dial side of the mainplate."
+    },
+    {
+      "id": "st1901-setting-bridge-screws",
+      "name": "Setting Lever / Yoke Cover Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verify smooth switching between winding and setting positions after tightening."
+    },
+    {
+      "id": "st1901-intermediate-setting-wheels",
+      "name": "Intermediate / Setting Wheels",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 / HP-1300 (tiny trace on mounting posts)",
+      "benchTip": "Transfers setting torque from the sliding pinion to the minute wheel."
+    },
+    {
+      "id": "st1901-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 / D5 (inner pipe seat on center wheel arbor)",
+      "benchTip": "Lift straight up with parallel levers or a cannon-pinion puller to protect the center wheel arbor. Test hand-setting friction on rebuild."
+    },
+    {
+      "id": "st1901-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 / D5 (tiny trace on post)",
+      "benchTip": "Reduces cannon pinion rotation 12:1 to drive the hour wheel."
+    },
+    {
+      "id": "st1901-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 / D5 (light film on cannon pinion outer pipe)",
+      "benchTip": "Check whether a thin dial washer sits above the hour wheel before installing the dial."
+    },
+    {
+      "id": "st1901-dial",
+      "name": "Dial (with 2 Integrated Dial Feet)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Case-specific (bicompax 9h/3h, no date)",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (never oil)",
+      "benchTip": "Protect printed indices and subdials with a clean dust cover; use only a dry air blower bulb and ultra-light Rodico if needed."
+    },
+    {
+      "id": "st1901-dial-foot-screws",
+      "name": "Dial Foot Retaining Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Located along the outer edge of the mainplate. Loosen just enough to release the dial feet without backing completely out."
+    },
+    {
+      "id": "st1901-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 mm hole (verify physically; rare sheets note 2.00 mm)",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Last hand removed during teardown, first hand pressed on during rebuild. Ensure full clearance over the dial indices."
+    },
+    {
+      "id": "st1901-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.90 mm hole (verify physically; rare sheets note 1.20 mm)",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press flat and parallel to the hour hand so the two never drag across each other at 12:00."
+    },
+    {
+      "id": "st1901-hand-small-seconds",
+      "name": "Small Seconds Subdial Hand (9 o'clock)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.18–0.20 mm hole (verify physically)",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Mounted on the extended fourth-wheel pivot at 9h; runs continuously while time-setting (non-hacking)."
+    },
+    {
+      "id": "st1901-hand-chrono-seconds",
+      "name": "Central Chronograph Seconds Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.25 mm hole (verify physically)",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "First hand removed, last hand installed. Reset chrono to zero before pressing firmly onto the slender central runner post — check straightness in 360°."
+    },
+    {
+      "id": "st1901-hand-chrono-minutes",
+      "name": "30-Minute Subdial Counter Hand (3 o'clock)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.18–0.20 mm hole (verify physically)",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify the chronograph has been reset to zero before pressing onto the 3h runner post so it aligns dead center at 30."
+    },
+    {
+      "id": "st1901-mainplate",
+      "name": "Mainplate (Bare Movement Plate)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "31.30 mm OD (13¾ lignes)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil individual pressed-in jewels after cleaning)",
+      "benchTip": "Inspect dial-side shock recess, all threaded lever holes, and steady pins under magnification before reassembly."
+    },
+    {
+      "id": "st1901-ruby-hole-jewels",
+      "name": "Pressed-In Ruby Hole Jewels (Train, Pallet & Chrono Support)",
+      "subAssembly": "mainplate",
+      "quantity": 17,
+      "referenceCode": "21J total minus 4 shock jewels (cap/hole × 2 sides)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (fast pivots) / HP-1300 (slow pivots)",
+      "benchTip": "Standard modern ST1901 carries 21 jewels total (historical 1963 Project 304 carried 19J; ST1902/ST1903 variants add jewels for extra registers). Peg every hole jewel clean before re-oiling."
+    },
+    {
+      "id": "st1901-case-middle-bezel",
+      "name": "Case Middle & Bezel Assembly",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Strip gaskets, pushers, crystal, and movement before ultrasonically cleaning bare metal case bodies."
+    },
+    {
+      "id": "st1901-crystal",
+      "name": "Front Crystal (Domed Acrylic or Sapphire) & Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify ample clearance under the dome for the tall central chronograph seconds hand tip."
+    },
+    {
+      "id": "st1901-caseback",
+      "name": "Caseback (Exhibition or Solid)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Many ST1901 watches feature exhibition backs displaying the 7-pillar column wheel; clean interior glass spotless before sealing."
+    },
+    {
+      "id": "st1901-caseback-gasket",
+      "name": "Caseback O-Ring Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (very thin film)",
+      "benchTip": "Clean channel carefully and lightly dress the O-ring before tightening the caseback."
+    },
+    {
+      "id": "st1901-crown-assembly",
+      "name": "Winding Crown (with Crown Tube & Gasket)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (tiny film on tube O-ring)",
+      "benchTip": "Thread lightly onto the stem; use minimal removable threadlocker only if crown backing off is a persistent issue."
+    },
+    {
+      "id": "st1901-movement-spacer",
+      "name": "Movement Holder / Spacer Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Align stem cutout precisely with the case tube before pressing the spacer home."
+    },
+    {
+      "id": "st1901-case-clamps",
+      "name": "Case Clamps (Movement Retaining Tabs)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Anchor the movement flange cleanly to the case inner rim without bending the mainplate."
+    },
+    {
+      "id": "st1901-case-clamp-screws",
+      "name": "Case Clamp Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Case-specific BOM",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verify clamps do not interfere with the 2h or 4h chronograph pusher levers."
+    }
+  ],
+  "steps": [
+    {
+      "id": "st1901-step-01",
+      "order": 1,
+      "title": "Pre-Service Functional Check & Mainspring Let-Down",
+      "subAssembly": "geartrain",
+      "instruction": "Before opening the case, test winding feel, time-setting, and chronograph Start → Stop → Reset (note any stutter, drag, or failure to zero). Always stop and reset the chronograph first. Once uncased or accessible, firmly grip the crown between thumb and forefinger, apply slight clockwise winding pressure to unload the click, push the click clear of the ratchet wheel with pegwood, and let the crown unwind slowly under thumb control until completely dead.",
+      "hints": [
+        "Listen for abnormal ticking or stutter in the sweep seconds hand before teardown.",
+        "Never let the crown slip free while unwinding — uncontrolled spin shears barrel or click teeth."
+      ],
+      "caution": "NEVER press the 4 o'clock reset pusher while the chronograph is running; striking spinning heart cams chips cams and bends levers.",
+      "tools": [
+        "Pegwood",
+        "10× Loupe",
+        "Timegrapher (lift angle 48°–52° est.; official factory value unverified)"
+      ],
+      "recommendedTray": "Main Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Before finalizing service, wind 15–20 turns and verify Start → Stop → Reset 10+ times.",
+      "rebuildCheck": "Zero tension remains on the barrel before loosening any train or chronograph bridge screws."
+    },
+    {
+      "id": "st1901-step-02",
+      "order": 2,
+      "title": "Open Caseback & Release Winding Stem (Push-Detent)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Remove the exhibition or solid caseback and inspect the gasket. Push the crown fully IN to the neutral winding position. Locate the small dimpled push-detent plunger button on the movement bridge near the stem entry point. Depress the plunger gently with a fine-tipped tool while pulling softly straight outward on the crown to slide the winding stem free.",
+      "hints": [
+        "Store the caseback gasket separately so it never enters ultrasonic cleaner.",
+        "Keep the stem straight when pulling so the pilot tip clears the keyless works cleanly."
+      ],
+      "caution": "ST1901 uses a push-detent plunger button, NOT a screw release. Pressing too hard or removing/reinserting in the time-setting position knocks the sliding pinion/yoke out of alignment.",
+      "tools": [
+        "Caseback Wrench / Rubber Ball",
+        "Fine-Tipped Detent Pin or 0.80 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Case & Dial Tray",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Thin silicone grease on caseback gasket; Moebius 9504/8200 on stem pilot and square.",
+      "rebuildCheck": "Stem clicks smoothly home in winding position and switches crisply to time-setting."
+    },
+    {
+      "id": "st1901-step-03",
+      "order": 3,
+      "title": "Uncase Movement & Service Case Pushers",
+      "subAssembly": "mainplate",
+      "instruction": "Loosen the two case clamp screws, remove the clamps and movement spacer ring, and lift the movement straight out of the case onto a clean movement holder. If servicing the case, cover the internal pusher C-clips with plastic film or Rodico, pop them off, and remove the 2h and 4h pusher heads, return springs, tubes, and O-rings.",
+      "hints": [
+        "Verify the spacer ring cutout orientation by taking a quick reference photo.",
+        "Keep 2h and 4h pusher sets grouped cleanly even if identical."
+      ],
+      "caution": "Do not let case clamps rotate into the chronograph operating lever or fly-back lever.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Movement Holder",
+        "Rodico / Plastic Film"
+      ],
+      "recommendedTray": "Case & Dial Tray",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dress pusher O-ring gaskets with a faint wipe of silicone grease; dry tubes and springs.",
+      "rebuildCheck": "Both pushers return crisply without sticking or rubbing the case tubes."
+    },
+    {
+      "id": "st1901-step-04",
+      "order": 4,
+      "title": "Remove All 5 Hands (Top-Down Order)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Confirm the chronograph is reset to 12:00 and protect the dial with thin plastic dial film. Lift the hands straight vertically in order: (1) central chronograph seconds hand, (2) 30-minute subdial hand at 3h and small seconds hand at 9h, (3) minute hand, and (4) hour hand last.",
+      "hints": [
+        "Use parallel hand levers positioned symmetrically beneath the central boss.",
+        "Store hands in a padded box so luminous paint and thin sweep shafts cannot bend."
+      ],
+      "caution": "The central chronograph runner post and subdial posts are extremely slender — lift strictly straight up with zero sideways rocking.",
+      "tools": [
+        "Protective Dial Film",
+        "Parallel Hand Levers / Presto Puller",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Case & Dial Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry — never oil hand pipes or posts.",
+      "rebuildCheck": "Install in exact reverse order (Hour → Minute → Subdials → Central Chrono Seconds) with full 360° clearance."
+    },
+    {
+      "id": "st1901-step-05",
+      "order": 5,
+      "title": "Loosen Dial Foot Screws & Remove Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Locate the two dial foot retaining screws on the outer rim of the mainplate. Back each screw out just enough to disengage the dial feet (do not unscrew completely out of the plate). Lift the dial straight up off the mainplate and store it face-up under a dust cover.",
+      "hints": [
+        "Check for a thin dial washer resting on top of the hour wheel."
+      ],
+      "caution": "Never touch the matte or printed dial face with bare fingers or ultrasonic cleaner.",
+      "tools": [
+        "0.80–1.00 mm Screwdriver",
+        "Air Blower Bulb",
+        "Dust Cover"
+      ],
+      "recommendedTray": "Case & Dial Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry — zero oil near dial or dial feet.",
+      "rebuildCheck": "Dial sits flat with zero tilt and both dial feet clamp firmly."
+    },
+    {
+      "id": "st1901-step-06",
+      "order": 6,
+      "title": "Remove Dial-Side Motion Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "With the movement dial-side up in a holder, lift off the hour wheel and note any foil dial washer. Pull the cannon pinion straight off the center wheel arbor using parallel levers or a cannon-pinion puller. Lift the minute wheel off its mounting post.",
+      "hints": [
+        "Inspect the cannon pinion pinch indentation for smooth, even hand-setting friction."
+      ],
+      "caution": "Do not pry one side of the cannon pinion alone — uneven force can bend or snap the center wheel arbor.",
+      "tools": [
+        "Cannon Pinion Puller / Parallel Levers",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Dial-Side Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 / D5 on center wheel arbor seat, minute wheel post, and outer cannon pinion pipe.",
+      "rebuildCheck": "Hands turn smoothly when setting time without slipping or binding the going train."
+    },
+    {
+      "id": "st1901-step-07",
+      "order": 7,
+      "title": "Disassemble Keyless Works (Dial Side)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Cover the yoke spring and setting lever jumper with pegwood before releasing tension, then remove the setting lever jumper screw and jumper. Unscrew and lift the setting lever / yoke cover bridge. Remove the setting lever retaining screw and setting lever, followed by the yoke, yoke spring, sliding pinion, winding pinion, and intermediate setting wheels.",
+      "hints": [
+        "Snap a macro photo of the keyless lever and clutch tooth orientation before lifting.",
+        "Keep the bevel orientation of the sliding pinion and winding pinion noted."
+      ],
+      "caution": "The yoke spring will launch across the bench if lifted uncovered.",
+      "tools": [
+        "0.80–1.00 mm Screwdriver",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Dial-Side Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 or 8200 on sliding pinion square/groove, yoke pivot, setting lever pin, and setting wheel posts.",
+      "rebuildCheck": "Crown switches crisply between winding (IN) and time-setting (OUT) with positive detent feel."
+    },
+    {
+      "id": "st1901-step-08",
+      "order": 8,
+      "title": "Unhook Chronograph Tension Springs FIRST",
+      "subAssembly": "chronograph",
+      "instruction": "Flip the movement bridge-side up and confirm the chronograph is stopped and reset. Pin down each spring under constant load with pegwood before unhooking or unscrewing: (1) the hair-fine central chrono friction/tension spring (8290), (2) the hammer return spring (8350), (3) the coupling clutch spring (8320), and (4) the minute-recording jumper spring (8270).",
+      "hints": [
+        "Photograph every eccentric slot angle (8400, 8401, 8406, 8407) and spring hook position before loosening a single screw."
+      ],
+      "caution": "Never unbolt a lever or bridge while its return spring is still under tension — flying springs can deform delicate hairsprings or vanish permanently.",
+      "tools": [
+        "Pegwood",
+        "0.60–0.80 mm Screwdrivers",
+        "Fine Brass Tweezers",
+        "10× Loupe"
+      ],
+      "recommendedTray": "Chronograph Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Keep friction/return springs mostly dry; microscopic Moebius 9504 on tooth-resting jumper beaks only.",
+      "rebuildCheck": "All springs hook cleanly in their slots and hold crisp tension without scraping neighboring wheels."
+    },
+    {
+      "id": "st1901-step-09",
+      "order": 9,
+      "title": "Remove Upper Chronograph Bridge & Runners",
+      "subAssembly": "chronograph",
+      "instruction": "Unscrew the three upper chronograph bridge screws (map lengths/head heights individually). Lift the swept Y-bridge (8500/8505) straight off its two locating pins. Remove the central chronograph seconds runner (8000, with heart cam & driving finger), the minute-recording intermediate/sliding wheel (8100), and the 30-minute counter runner (8020, with heart cam).",
+      "hints": [
+        "Inspect both heart cams for flat, unscored faces and check that the driving finger is tight and straight."
+      ],
+      "caution": "Keep bridge screws mapped strictly to their original holes; mixing a longer screw can bind a lever or crack a jewel.",
+      "tools": [
+        "0.80–1.20 mm Screwdrivers",
+        "Brass Tweezers",
+        "Movement Mat"
+      ],
+      "recommendedTray": "Chronograph Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 9010 on runner pivots and upper bridge jewels. Keep heart cams and hammer striking faces strictly DRY.",
+      "rebuildCheck": "Central runner and 30-minute runner spin freely with minimal axial endshake when the bridge is snugged."
+    },
+    {
+      "id": "st1901-step-10",
+      "order": 10,
+      "title": "Remove Reset Hammer, Blocking Lever & Fly-Back Lever",
+      "subAssembly": "chronograph",
+      "instruction": "With all springs unhooked, unscrew the reset hammer pivot shoulder screw and lift out the dual-arm Y-profile reset hammer (8220). Unscrew and remove the blocking/brake lever (8200) and its spring (8345). Unscrew and remove the fly-back / zero-action release lever (8180) and its spring (8340).",
+      "hints": [
+        "Test screw resistance gently before turning — vintage Venus 175 analogs occasionally used reverse-threaded lever screws."
+      ],
+      "caution": "Do not flex the slender blocking lever tail that rides against the column wheel pillars.",
+      "tools": [
+        "0.80–1.20 mm Screwdrivers",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Chronograph Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 9504 on pivot shoulders and camming tails; keep hammer flat faces and brake tip DRY.",
+      "rebuildCheck": "Hammer arms strike both heart cams squarely and simultaneously on reset, snapping both hands cleanly to zero."
+    },
+    {
+      "id": "st1901-step-11",
+      "order": 11,
+      "title": "Remove Coupling Clutch, Operating Lever & Column Wheel",
+      "subAssembly": "chronograph",
+      "instruction": "Lift out the lateral coupling clutch yoke (8080) carrying the coupling wheel. Note the positions of eccentrics 8400, 8401, 8406, and 8407 (remove only if deep cleaning/replacing). Unscrew and lift the operating lever (8140) and its return spring (8335). Pin down the column wheel jumper (8355), remove its screw and jumper, then unscrew the center screw (58070) and lift the 7-pillar column wheel (8070).",
+      "hints": [
+        "Pull the driving wheel (8060) off the extended 4th wheel pivot only if servicing the 4th wheel or cleaning deeply."
+      ],
+      "caution": "Verify gentle screw torque on the operating lever; avoid disturbing well-adjusted factory eccentrics unless calibration is needed.",
+      "tools": [
+        "0.80–1.20 mm Screwdrivers",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Chronograph Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 9504 on column wheel ratchet teeth, jumper beak, operating lever pivot, and clutch nose; Moebius 9010 on coupling wheel pivot.",
+      "rebuildCheck": "Column wheel clicks crisply through all 14 ratchet steps; coupling wheel meshes smoothly with zero binding."
+    },
+    {
+      "id": "st1901-step-12",
+      "order": 12,
+      "title": "Remove Balance Cock & Balance Complete",
+      "subAssembly": "balance",
+      "instruction": "Unscrew the balance cock screw, gently lift the balance cock together with the attached balance wheel and hairspring straight up as one unit, and lay it inverted on a clean balance cushion under a dust dome. On swan-neck variants, keep tools clear of the protruding micrometer spring arm.",
+      "hints": [
+        "Only detach the hairspring stud from the cock if replacing the balance or cleaning thoroughly."
+      ],
+      "caution": "NEVER immerse the complete balance wheel in aggressive ultrasonic baths or alcohol — hand-clean gently in pure heptane/naphtha to protect roller-jewel shellac and hairspring coils.",
+      "tools": [
+        "1.00–1.20 mm Screwdriver",
+        "Brass Tweezers",
+        "Balance Cushion & Dust Dome"
+      ],
+      "recommendedTray": "Escapement Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry — never oil hairspring coils, impulse jewel, or regulator pins.",
+      "rebuildCheck": "Balance swings briskly with crisp amplitude and concentric, flat hairspring breathing."
+    },
+    {
+      "id": "st1901-step-13",
+      "order": 13,
+      "title": "Service Cock-Side & Dial-Side Shock Absorber Settings",
+      "subAssembly": "balance",
+      "instruction": "Unlatch the lyre-shaped shock spring on the balance cock, lift out the cap jewel and hole jewel setting, and clean them in pure hydrocarbon solvent. Repeat on the dial side of the bare mainplate once cleared. Apply a centered ~50–60% diameter droplet of light synthetic oil directly onto each cap jewel flat face before re-seating.",
+      "hints": [
+        "Use a clean piece of pegwood or pithwood to hold the jewel flat during cleaning."
+      ],
+      "caution": "Over-oiling causes oil to migrate onto the balance staff cone or hairspring, wrecking amplitude.",
+      "tools": [
+        "Fine Oiler (Red/Black)",
+        "Fine Tweezers",
+        "10× Loupe"
+      ],
+      "recommendedTray": "Escapement Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9010 — single tiny centered droplet on inner face of both cap jewels.",
+      "rebuildCheck": "Lyre springs click squarely back into their retention notches with centered cap jewels."
+    },
+    {
+      "id": "st1901-step-14",
+      "order": 14,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew the two pallet bridge screws, lift the bridge straight off its locating pins, and lift out the pallet fork carefully without flexing its pivots. Store the pallet fork in a dedicated clean compartment for hand-cleaning only.",
+      "hints": [
+        "Inspect both entry and exit ruby stones under magnification for chipped edges or dried shellac."
+      ],
+      "caution": "CRITICAL: NEVER soak the pallet fork in alcohol (IPA/ethanol) or heated ultrasonic solutions — alcohol softens the shellac holding the ruby stones!",
+      "tools": [
+        "0.80–1.00 mm Screwdriver",
+        "Brass Tweezers",
+        "Pithwood / Naphtha"
+      ],
+      "recommendedTray": "Escapement Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9415 applied sparingly to exit/entry stone impulse planes (or every 3rd–4th escape tooth). Keep pallet pivots DRY.",
+      "rebuildCheck": "Fork flicks crisply and stays banked cleanly against either banking wall with no sluggishness."
+    },
+    {
+      "id": "st1901-step-15",
+      "order": 15,
+      "title": "Remove Ratchet Wheel (LH!), Crown Wheel (RH!) & Click",
+      "subAssembly": "geartrain",
+      "instruction": "Confirm zero mainspring tension. Unscrew the RATCHET wheel screw by turning CLOCKWISE (LEFT-HAND reverse thread!), then lift the ratchet wheel. Unscrew the CROWN wheel screw by turning COUNTER-CLOCKWISE (RIGHT-HAND standard thread!), then lift the crown wheel. Pin down the click spring, unscrew the click screw, and lift the click and click spring.",
+      "hints": [
+        "Verify wheel identity visually before applying any torque to either screw."
+      ],
+      "caution": "Double-check thread direction: turning the left-hand ratchet screw counter-clockwise will snap the screw head off inside the barrel arbor!",
+      "tools": [
+        "1.20–1.60 mm Hollow-Ground Screwdrivers",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Train Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 faintly on crown wheel bearing ring and click pivot; dry ratchet teeth and screw threads.",
+      "rebuildCheck": "Winding rotates smoothly in one direction with crisp click engagement and zero slipping."
+    },
+    {
+      "id": "st1901-step-16",
+      "order": 16,
+      "title": "Remove Train Bridge & Going Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Loosen the two train bridge screws evenly and lift the train bridge straight off its locating pins. Lift out the escape wheel, fourth wheel (with extended 9h small-seconds pivot), third wheel, and center wheel.",
+      "hints": [
+        "Check every jewel hole on the bridge and mainplate for cracks; peg clean with sharpened pegwood before cleaning."
+      ],
+      "caution": "Do not rock the train bridge while lifting — rocking snaps the slender escape wheel pivot.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Train Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on escape and fourth wheel pivots; Moebius HP-1300 / D5 on center and third wheel pivots.",
+      "rebuildCheck": "With pallet out, a tiny push on the barrel turns the train smoothly with brisk recoil backspin."
+    },
+    {
+      "id": "st1901-step-17",
+      "order": 17,
+      "title": "Remove Barrel Bridge & Mainspring Barrel",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the three barrel bridge screws evenly, lift the barrel bridge off its locating pins, and lift the complete mainspring barrel drum out of the mainplate recess.",
+      "hints": [
+        "Check barrel drum radial play against the barrel bridge and mainplate bushings."
+      ],
+      "caution": "Verify the barrel drum teeth are free of burrs or bent tips before cleaning.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Train Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius HP-1300 / D5 on barrel arbor upper and lower bearing journals.",
+      "rebuildCheck": "Barrel rotates cleanly under its bridge with minimal vertical shake and zero rubbing."
+    },
+    {
+      "id": "st1901-step-18",
+      "order": 18,
+      "title": "Open Barrel, Service Mainspring & Inspect Bare Mainplate",
+      "subAssembly": "mainplate",
+      "instruction": "Wearing finger cots, pop the barrel lid at its rim notch, lift out the barrel arbor, and carefully wind the mainspring out coil by coil without distorting its shape. Wipe the old spring gently through lint-free paper with pure heptane/naphtha (replace if kinked or set). Inspect the bare mainplate under 10× magnification, peg every ruby jewel hole, and clean all ultrasonic-safe metal parts.",
+      "hints": [
+        "Record the exact winding direction of the mainspring before pulling it free."
+      ],
+      "caution": "Manual-wind movement: do NOT use automatic braking grease (e.g., 8217). Re-lubricate a cleaned reused spring lightly with Moebius 8200; leave pre-lubed factory springs dry.",
+      "tools": [
+        "Finger Cots",
+        "Bench Knife",
+        "Lint-Free Paper & Heptane",
+        "Sharpened Pegwood"
+      ],
+      "recommendedTray": "Main Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Light coat of Moebius 8200 on cleaned steel mainspring; HP-1300/D5 on arbor journals; oil bare plate jewels during rebuild.",
+      "rebuildCheck": "Barrel lid snaps completely flush; every mainplate jewel and threaded hole is spotless before reverse rebuild."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "st1901-ts-01",
+      "symptom": "Central chronograph seconds hand stutters or flutters while running",
+      "causeAndFix": "Improper meshing depth between the lateral coupling wheel (8080) and the central chronograph seconds runner (8000), or weak friction spring (8290) tension. Adjust eccentric 8401 in tiny <5° turns until backlash disappears without dragging balance amplitude; inspect friction spring seating.",
+      "relatedSubAssembly": "chronograph"
+    },
+    {
+      "id": "st1901-ts-02",
+      "symptom": "Reset hammer fails to zero hands or triggers accidental reset on stop",
+      "causeAndFix": "If reset falls short of zero, hammer return spring (8350) is weak/unseated, heart cams have oil contamination, or dual-arm hammer faces do not strike both heart cams simultaneously. If stopping triggers reset, verify column wheel pillar indexing and holding beak clearance.",
+      "relatedSubAssembly": "chronograph"
+    },
+    {
+      "id": "st1901-ts-03",
+      "symptom": "30-minute counter double-jumps, lags, or fails to advance at 60 seconds",
+      "causeAndFix": "Driving finger engagement depth or minute-recording jumper spring (8270) tension is off. Fine-tune finger-depth eccentric (8406) and minute-jumper eccentric (8407) one at a time, testing multiple full revolutions under magnification.",
+      "relatedSubAssembly": "chronograph"
+    },
+    {
+      "id": "st1901-ts-04",
+      "symptom": "Winding stem will not lock back in, or crown stays stuck in winding/setting",
+      "causeAndFix": "The push-detent release button was pressed too hard or the stem was inserted while in the time-setting position, allowing the sliding pinion/yoke to slip out of alignment. Remove hands, dial, and motion works to reseat the keyless levers cleanly.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "st1901-ts-05",
+      "symptom": "Ratchet wheel screw head snaps off inside barrel arbor",
+      "causeAndFix": "The ratchet wheel screw uses a LEFT-HAND (reverse) thread (turn clockwise to loosen), whereas the crown wheel screw is standard right-hand thread. Always identify the wheel before applying torque and extract broken studs cleanly before rebuild.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "st1901-ts-06",
+      "symptom": "Low amplitude or erratic rate on swan-neck ST1901 variants",
+      "causeAndFix": "Inspect swan-neck spring and micrometer screw clearance against the balance cock and regulator pins, verify centered hairspring breathing between pins, and confirm both cock-side and dial-side shock cap jewels received a clean centered droplet of Moebius 9010.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "st1901-ts-07",
+      "symptom": "Chronograph suddenly jams or resets unevenly after pressing 4h pusher while running",
+      "causeAndFix": "Standard ST1901 is non-flyback. Pressing reset while running drives the dual-arm hammer straight into spinning heart cams, chipping cams or bending levers. Teardown the chrono layer, inspect both heart cams (8000/8020), hammer (8220), and fly-back lever (8180) for burrs or bends.",
+      "relatedSubAssembly": "chronograph"
+    }
+  ]
+}

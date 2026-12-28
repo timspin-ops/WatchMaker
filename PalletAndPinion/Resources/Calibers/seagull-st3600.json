@@ -1,0 +1,1269 @@
+{
+  "id": "seagull-st3600",
+  "name": "Seagull ST3600 (TY3600)",
+  "compatibilityNote": "Compatible with Unitas / ETA 6497-1 architecture (independent reference, no manufacturer affiliation).",
+  "summary": "Large 16½-ligne manual-wind Lépine pocket and pilot caliber with small seconds at 9 o'clock, widely favored as an accessible beginner bench practice movement. Standard ST3600 / TY3600 production runs at 21,600 vph (3.0 Hz) — unlike genuine Swiss ETA 6497-1 (18,000 vph / 2.5 Hz) — and shares the generous 36.60 mm diameter, 4.50 mm height, zero automatic rotor, and zero calendar stack. Practical bench differences include inconsistent factory lubrication, occasional machining burrs, softer screw steel, and optional swan-neck regulator variants that may be purely decorative on budget batches.",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "36.60 mm",
+    "heightMM": "4.50 mm",
+    "jewels": 17,
+    "vph": 21600,
+    "frequencyHz": "3.0 Hz",
+    "powerReserveHours": "45–46 h",
+    "liftAngleDeg": 44,
+    "stemTap": "Tap 7 (1.20 mm)*",
+    "screwCountApprox": 17,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.12,
+    "thicknessScale": 0.9,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "seagull-st3600-case-middle",
+      "name": "Watch Case Middle (Body)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case — Middle",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (no oil on case walls)",
+      "benchTip": "Dimensions vary by watch case. Only clean bare metal case body after removing movement, dial, crystal, gaskets, and crown seals."
+    },
+    {
+      "id": "seagull-st3600-caseback",
+      "name": "Caseback (Display or Solid)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Caseback",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (silicone grease on gasket only)",
+      "benchTip": "Use a properly sized caseback wrench or rubber friction ball to avoid slipping across polished lugs or exhibition glass."
+    },
+    {
+      "id": "seagull-st3600-caseback-gasket",
+      "name": "Caseback O-Ring Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Gasket — Caseback",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease (Fomblin / Dow Corning)",
+      "benchTip": "Never soak rubber gaskets in solvent baths. Inspect for cracks or flattening and wipe with a thin silicone sheen before re-seating."
+    },
+    {
+      "id": "seagull-st3600-front-crystal",
+      "name": "Front Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Crystal",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (clean lint-free only)",
+      "benchTip": "Handle at the edges wearing finger cots; verify crystal clearance above the minute hand and small-seconds post before final casing."
+    },
+    {
+      "id": "seagull-st3600-movement-spacer",
+      "name": "Movement Spacer Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Spacer Ring",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Case-specific ring centering the 36.60 mm movement inside the case middle. Verify stem tube notch lines up squarely before lowering case clamps."
+    },
+    {
+      "id": "seagull-st3600-casing-clamp",
+      "name": "Casing Clamp (Movement Tab)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "ETA-ref #101 (clamp)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Secures the movement flange inside the case rim; check both tabs sit flush under the case groove without flexing the mainplate."
+    },
+    {
+      "id": "seagull-st3600-casing-clamp-screw",
+      "name": "Casing Clamp Screw",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "ETA-ref #5101",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Right-hand thread. Clone screw slots are softer than genuine Swiss steel; use an exact-fitting hollow-ground screwdriver blade."
+    },
+    {
+      "id": "seagull-st3600-crown",
+      "name": "Winding Crown",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Crown",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Tiny silicone grease on internal O-ring only",
+      "benchTip": "Verify crown tap before ordering! Aftermarket conversion cases often ship Tap 10 (0.90 mm) while ST3600 stems are Tap 7 (1.20 mm) or Tap 9 (1.00 mm)."
+    },
+    {
+      "id": "seagull-st3600-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #401",
+      "dimensions": "Stem height 1.85 mm; Tap 7 (1.20 mm) / Tap 9 (1.00 mm)*",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 grease (square/guide land only)",
+      "benchTip": "Public sources conflict on OEM ST3600 stem tap (1.20 mm Tap 7 vs 1.00 mm Tap 9 across batches). Always measure your physical stem with a caliper before cutting or fitting a crown."
+    },
+    {
+      "id": "seagull-st3600-dial",
+      "name": "Watch Dial (Small Seconds at 9h)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Dial — Lépine 9h",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (never touch with bare fingers)",
+      "benchTip": "Clean with gentle air blower or light Rodico dabbing only. Solvents and ultrasonic baths strip lacquer, indices, and printed minute tracks."
+    },
+    {
+      "id": "seagull-st3600-dial-foot",
+      "name": "Dial Foot (Locating Pin)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Dial Foot",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify both feet drop straight into the mainplate holes with zero prying; never twist the dial while lateral clamping screws are pinched."
+    },
+    {
+      "id": "seagull-st3600-dial-foot-screw",
+      "name": "Dial Foot Side Screw",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "ETA-ref #5750",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Two horizontal screws recessed along the mainplate rim. Back off 1–2 turns ONLY to free dial feet — removing completely risks losing tiny screws or stripping soft brass threads."
+    },
+    {
+      "id": "seagull-st3600-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hand — Hour",
+      "dimensions": "Tube Ø 2.00 mm (200)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press down straight using a nylon-tipped hand presser over a dial protector. Check parallel clearance above the dial indices."
+    },
+    {
+      "id": "seagull-st3600-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hand — Minute",
+      "dimensions": "Tube Ø 1.15 mm (115)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Align cleanly at 12:00 and confirm clearance above the hour hand and beneath the front crystal across a full 12-hour rotation."
+    },
+    {
+      "id": "seagull-st3600-small-seconds-hand",
+      "name": "Small Seconds Hand (9 o'clock)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hand — Small Sec (9h)",
+      "dimensions": "Tube Ø 0.27 mm (27)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Aftermarket hands occasionally measure 0.28–0.30 mm and may require careful tightening. Lift straight up on teardown so you never bend the fragile 4th-wheel pivot."
+    },
+    {
+      "id": "seagull-st3600-dial-washer",
+      "name": "Dial Washer (Foil Tension Washer)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Dial Washer",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Curved spring foil placed between the hour wheel and the dial back to prevent vertical wobble. Keep flat profile intact; never bend sharply."
+    },
+    {
+      "id": "seagull-st3600-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #255",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry teeth; light Moebius 9010 on center tube if tight",
+      "benchTip": "Check tooth tips for factory burrs under magnification before meshing with the minute wheel pinion."
+    },
+    {
+      "id": "seagull-st3600-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #243",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (tiny trace on center wheel friction post)",
+      "benchTip": "Friction-fit onto the center wheel arbor. Lift straight up evenly with cannon pinion tweezers or a Presto puller so the center arbor stays dead true."
+    },
+    {
+      "id": "seagull-st3600-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #260",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny Moebius 9010 / HP-1300 on post (dry teeth)",
+      "benchTip": "Verify the minute wheel rotates freely on its mainplate post and drives the hour wheel smoothly with no stiff spot."
+    },
+    {
+      "id": "seagull-st3600-setting-wheel",
+      "name": "Setting (Intermediate) Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "ETA-ref #450",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny Moebius HP-1300 on stud posts (dry teeth)",
+      "benchTip": "Bridges motion between the sliding pinion in Pos. 2 (time-setting) and the minute wheel. Inspect for metallic shavings stuck to factory grease."
+    },
+    {
+      "id": "seagull-st3600-sliding-pinion",
+      "name": "Sliding Pinion (Clutch Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #407",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 grease inside square bore and groove",
+      "benchTip": "Engages winding pinion via saw-tooth ratchet teeth in Pos. 0 and setting wheels via spur teeth in Pos. 2. Check yoke groove for wear or burrs."
+    },
+    {
+      "id": "seagull-st3600-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #410",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on stem shoulder",
+      "benchTip": "Check direction of saw-tooth ratchet engagement when reinstalling over the stem shaft; clean factory excess grease from teeth."
+    },
+    {
+      "id": "seagull-st3600-setting-lever",
+      "name": "Setting Lever (Detent)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #443",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 grease on pivot & jumper tip",
+      "benchTip": "Held captive by setting lever screw #5443 from the bridge side. Never drop it out of the stem groove during routine casing."
+    },
+    {
+      "id": "seagull-st3600-setting-lever-screw",
+      "name": "Setting Lever Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #5443",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread. Loosen 1 to 1.5 turns CCW MAXIMUM in Pos. 0 (winding position) to release stem. Backing it out further drops the setting lever and forces dial-side reassembly."
+    },
+    {
+      "id": "seagull-st3600-setting-lever-jumper",
+      "name": "Setting Lever Jumper (Spring)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #445",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 grease on detent nose",
+      "benchTip": "Under spring tension — place pegwood or Rodico lightly over the spring tail before loosening screw #5445 so it cannot launch."
+    },
+    {
+      "id": "seagull-st3600-setting-lever-jumper-screw",
+      "name": "Setting Lever Jumper Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #5445",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Verify jumper sits squarely against its locating recess before snugging down."
+    },
+    {
+      "id": "seagull-st3600-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #435",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on sliding pinion fingers & pivot",
+      "benchTip": "Check that the forked tip rides smoothly inside the sliding pinion groove without pinching when shifting between Pos. 0 and Pos. 2."
+    },
+    {
+      "id": "seagull-st3600-yoke-post",
+      "name": "Yoke Pivot Post / Pin",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Post — Yoke",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Tiny Moebius 9504 grease",
+      "benchTip": "Pressed into mainplate (note: some ETA/ST3600 revisions use a yoke screw #5435; verify your movement revision during teardown)."
+    },
+    {
+      "id": "seagull-st3600-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #440",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Tiny Moebius 9504 at contact tail",
+      "benchTip": "High launch risk! Guard firmly with pegwood or work inside a clear zip bag whenever removing or seating this spring."
+    },
+    {
+      "id": "seagull-st3600-mainplate",
+      "name": "Mainplate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #100",
+      "dimensions": "36.60 mm casing Ø / 37.20 mm flange Ø × 4.50 mm movement H",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil only jewel holes & designated keyless posts)",
+      "benchTip": "ST3600 mainplates commonly harbor factory machining burrs or excess grease. Pegwood every jewel bore, screw hole, and barrel recess before ultrasonic cleaning."
+    },
+    {
+      "id": "seagull-st3600-steady-pins",
+      "name": "Bridge Steady / Locating Pins",
+      "subAssembly": "mainplate",
+      "quantity": 6,
+      "referenceCode": "Steady Pins",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Pressed-in alignment pins for barrel bridge, train wheel bridge, pallet bridge, and balance cock. Inspect straightness before re-seating bridges."
+    },
+    {
+      "id": "seagull-st3600-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #105",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on upper barrel arbor bore",
+      "benchTip": "Covers the mainspring barrel, click spring recess, crown wheel, and ratchet wheel. Lower dead-flat over steady pins so the recessed click spring stays trapped."
+    },
+    {
+      "id": "seagull-st3600-barrel-bridge-screw",
+      "name": "Barrel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "ETA-ref #5105",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread — 3 identical bridge screws per ETA 6497-1 architecture. Verify each screw position in a compartment tray."
+    },
+    {
+      "id": "seagull-st3600-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #415",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry teeth; thin HP-1300 film beneath contact face only if needed",
+      "benchTip": "Mounts over the squared end of the barrel arbor. Check teeth for burrs that could hang up the click."
+    },
+    {
+      "id": "seagull-st3600-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #5415",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread (turn CCW to loosen, CW to tighten). Do not confuse with the neighboring left-hand crown wheel screw!"
+    },
+    {
+      "id": "seagull-st3600-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #420",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light Moebius HP-1300 on underside ring bearing surface",
+      "benchTip": "Meshes at right angles between winding pinion and ratchet wheel. Inspect beveled gear teeth for sharp factory burrs."
+    },
+    {
+      "id": "seagull-st3600-crown-wheel-ring",
+      "name": "Crown Wheel Core / Ring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #422",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light Moebius HP-1300 on bearing shoulder",
+      "benchTip": "Stepped bushing allowing the crown wheel to rotate freely without binding against the barrel bridge when the screw is torqued."
+    },
+    {
+      "id": "seagull-st3600-crown-wheel-screw",
+      "name": "Crown Wheel Screw (LEFT-HAND THREAD)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #5420",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CRITICAL: LEFT-HAND (reverse) thread! Turn CLOCKWISE to loosen and COUNTER-CLOCKWISE to tighten. Turning CCW to loosen will shear the screw head off inside the barrel bridge."
+    },
+    {
+      "id": "seagull-st3600-click",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #425",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry tooth tip; microscopic HP-1300 on pivot shoulder",
+      "benchTip": "Locks the ratchet wheel against unwinding. Confirm crisp return action with zero hang-up after reassembly."
+    },
+    {
+      "id": "seagull-st3600-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #5425",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread. Guard the recess-seated click spring with a finger or Rodico while backing this screw out."
+    },
+    {
+      "id": "seagull-st3600-click-spring",
+      "name": "Click Spring (Recess-Seated)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #430",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (tiny trace HP-1300 at click contact optional)",
+      "benchTip": "NO separate screw — curved flat/wire spring seated inside a machined bridge/plate recess. Notorious for launching across the room; always guard with pegwood or work inside a bag."
+    },
+    {
+      "id": "seagull-st3600-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #180 (drum)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 grease inside wall (dry outer teeth)",
+      "benchTip": "Barrel bores are unjeweled (0 jewels; steel arbor runs directly in brass). Inspect drum wall for micro-shavings before installing mainspring."
+    },
+    {
+      "id": "seagull-st3600-barrel-lid",
+      "name": "Mainspring Barrel Lid (Cover)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #180 (lid)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry outer surface; trace Moebius 8200 on inner rim",
+      "benchTip": "Pry gently at the relief notch using a brass blade or boxwood wedge; press back evenly until completely flush all around."
+    },
+    {
+      "id": "seagull-st3600-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #195",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on lower/upper bearing shoulders",
+      "benchTip": "Check inner hook engagement with the mainspring eye and verify smooth, wobble-free rotation inside the drum."
+    },
+    {
+      "id": "seagull-st3600-mainspring",
+      "name": "Mainspring (Manual-Wind, Hooked / T-End)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #770",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light Moebius 8200 mainspring grease on coils",
+      "benchTip": "Manual-wind hooked/T-end spring (NOT a slipping automatic bridle). Wipe gently through benzine-soaked pith wood; inspect for permanent set, kinks, or cracked outer hook."
+    },
+    {
+      "id": "seagull-st3600-train-bridge",
+      "name": "Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #110",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate (oil jewels after seating wheels)",
+      "benchTip": "Single large bridge carrying upper pivot jewels for center, 3rd, 4th, and escape wheels. Never twist sideways when lifting or you will snap the 4th-wheel seconds pivot."
+    },
+    {
+      "id": "seagull-st3600-train-bridge-screw",
+      "name": "Train Wheel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "ETA-ref #5110",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread — 2 screws securing the single train bridge. Check endshake immediately after snugging both screws evenly."
+    },
+    {
+      "id": "seagull-st3600-center-wheel",
+      "name": "Center Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #200",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 on upper & lower pivots (dry teeth)",
+      "benchTip": "High-torque wheel rotating once per hour; inspect cannon-pinion post and pinion leaves for burrs."
+    },
+    {
+      "id": "seagull-st3600-center-wheel-jewel",
+      "name": "Center Wheel Hole Jewel (Pressed-In)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — Center (Upper/Lower)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300",
+      "benchTip": "Accounted in 17-jewel total (1 in mainplate + 1 in train wheel bridge). Pegwood cleanly before oiling."
+    },
+    {
+      "id": "seagull-st3600-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #210",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on upper & lower pivots (dry teeth)",
+      "benchTip": "Intermediary wheel linking center pinion to fourth wheel; check axial flatness and clean pinion leaves with pith wood."
+    },
+    {
+      "id": "seagull-st3600-third-wheel-jewel",
+      "name": "Third Wheel Hole Jewel (Pressed-In)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — 3rd Wheel (Upper/Lower)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010",
+      "benchTip": "Accounted in 17-jewel total (1 in mainplate + 1 in train wheel bridge)."
+    },
+    {
+      "id": "seagull-st3600-fourth-wheel",
+      "name": "Fourth Wheel (Small Seconds at 9h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #220",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on upper & lower pivots (dry teeth)",
+      "benchTip": "Completes one revolution every 60 seconds; its extended dial-side pivot protrudes at 9 o'clock to carry the 0.27 mm small seconds hand. Handle with extreme care."
+    },
+    {
+      "id": "seagull-st3600-fourth-wheel-jewel",
+      "name": "Fourth Wheel Hole Jewel (Pressed-In)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — 4th Wheel (Upper/Lower)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010",
+      "benchTip": "Accounted in 17-jewel total (1 in mainplate + 1 in train wheel bridge)."
+    },
+    {
+      "id": "seagull-st3600-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #705",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots (Moebius 9415 applied to pallet stones)",
+      "benchTip": "Inspect every club tooth tip for chipping or dried factory grease. Avoid touching with bare fingers."
+    },
+    {
+      "id": "seagull-st3600-escape-wheel-jewel",
+      "name": "Escape Wheel Hole Jewel (Pressed-In)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — Escape (Upper/Lower)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010",
+      "benchTip": "Accounted in 17-jewel total (1 in mainplate + 1 in train wheel bridge)."
+    },
+    {
+      "id": "seagull-st3600-pallet-bridge",
+      "name": "Pallet Bridge (Fork Cock)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #125",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (standard ETA rule leaves pallet pivots dry)",
+      "benchTip": "Small bridge seated over steady pins; lift straight up so the pallet arbor pivots never flex."
+    },
+    {
+      "id": "seagull-st3600-pallet-bridge-screw",
+      "name": "Pallet Bridge Screw",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "ETA-ref #5125",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread — 2 tiny screws. Confirm snug seating before checking pallet lock and drop."
+    },
+    {
+      "id": "seagull-st3600-pallet-fork",
+      "name": "Pallet Fork Body & Arbor",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #710",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pivots, horns, and guard pin",
+      "benchTip": "NEVER ultrasonic-clean! Solvents and heat soften the shellac bonding the pallet stones. Clean gently on pith wood with clean heptane/benzine and quick air dry."
+    },
+    {
+      "id": "seagull-st3600-pallet-stones",
+      "name": "Pallet Stones (Entry & Exit Rubies)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Jewel — Pallet Stones",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 escapement grease (sparingly on impulse faces)",
+      "benchTip": "Accounted in 17-jewel total (entry + exit stones). Check shellac integrity under high magnification before oiling."
+    },
+    {
+      "id": "seagull-st3600-pallet-arbor-jewel",
+      "name": "Pallet Fork Arbor Hole Jewel (Pressed-In)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Jewel — Pallet Arbor (Upper/Lower)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (standard ETA rule)",
+      "benchTip": "Accounted in 17-jewel total (1 in mainplate + 1 in pallet bridge). Pegwood cleanly to clear dried factory debris."
+    },
+    {
+      "id": "seagull-st3600-balance-cock",
+      "name": "Balance Cock",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #121",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil shock cap jewel separately)",
+      "benchTip": "Remove cock screw and lift balance cock WITH balance complete straight off the movement; separate balance wheel before servicing shock jewels."
+    },
+    {
+      "id": "seagull-st3600-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #5121",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-hand thread. Always torque lightly and squarely so the balance endshake stays true."
+    },
+    {
+      "id": "seagull-st3600-regulator-index",
+      "name": "Regulator Index Arm & Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #305 / Regulator",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Standard ST3600 uses a flat index regulator. Variant note: ST3600 swan-neck models add a spring & fine-adjustment screw, which is occasionally decorative/non-functional on budget batches — verify it moves the index arm before adjusting."
+    },
+    {
+      "id": "seagull-st3600-hairspring-stud",
+      "name": "Hairspring Stud & Carrier",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Stud Carrier",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Clamps the outer coil of the hairspring. Inspect stud screw tightness when diagnosing high beat error."
+    },
+    {
+      "id": "seagull-st3600-balance-wheel",
+      "name": "Balance Wheel (21,600 vph)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA-ref #721 (ST3600 3 Hz)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry rim and staff",
+      "benchTip": "ST3600 beats at 21,600 vph (3.0 Hz), faster than genuine ETA 6497-1 (18,000 vph / 2.5 Hz). Do not assume balance wheels interchange without matching hairspring/rate."
+    },
+    {
+      "id": "seagull-st3600-hairspring",
+      "name": "Hairspring (Balance Spring)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Hairspring",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "STRICTLY DRY (never oil!)",
+      "benchTip": "Even microscopic oil creep sticks coils together and sends rate wildly fast. Clean by gentle dip/swirl in clean solvent and quick warm air dry."
+    },
+    {
+      "id": "seagull-st3600-balance-staff-collet",
+      "name": "Balance Staff & Hairspring Collet",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Balance Staff / Collet",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (pivots ride in oiled shock jewels)",
+      "benchTip": "Inspect both conical pivots under 10×–20× magnification for bending or mushroomed tips before re-installing."
+    },
+    {
+      "id": "seagull-st3600-roller-table-jewel",
+      "name": "Roller Table & Impulse Pin (Roller Jewel)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Jewel — Roller / Impulse Pin",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "STRICTLY DRY (shellac-mounted)",
+      "benchTip": "Accounted in 17-jewel total (1 ruby impulse pin). Never ultrasonic-clean so shellac bond stays intact; verify pin sits vertically inside the fork horns."
+    },
+    {
+      "id": "seagull-st3600-shock-setting-chaton",
+      "name": "Shock Absorber Outer Setting (Incabloc-Style)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Shock Setting (Cock + Dial)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry outer block",
+      "benchTip": "One on balance cock, one on dial-side mainplate. Do NOT press outer blocks out during routine service — only open lyre springs to lift jewel pairs."
+    },
+    {
+      "id": "seagull-st3600-shock-lyre-spring",
+      "name": "Shock Absorber Lyre Spring (Incabloc-Style)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Shock Spring (Cock + Dial)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Generic Chinese lyre springs can be slightly more brittle than genuine Swiss Incabloc springs — unlatch gently with a fine oiler or pegwood and never force open past its stop."
+    },
+    {
+      "id": "seagull-st3600-balance-hole-jewel",
+      "name": "Balance Shock Hole Jewel (Chaton Jewel)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Jewel — Balance Hole (Cock + Dial)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (oiled via cap jewel contact)",
+      "benchTip": "Accounted in 17-jewel total (1 cock-side + 1 dial-side). Clean separately in a fine mesh basket or pegwood gently."
+    },
+    {
+      "id": "seagull-st3600-balance-cap-jewel",
+      "name": "Balance Shock Cap Jewel (Endstone)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Jewel — Balance Cap (Cock + Dial)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny centered droplet on flat inner face)",
+      "benchTip": "Accounted in 17-jewel total (1 cock-side + 1 dial-side). Oil droplet should span ~1/2 to 2/3 of the flat face diameter when mated against the hole jewel."
+    }
+  ],
+  "steps": [
+    {
+      "id": "st3600-step-01",
+      "order": 1,
+      "title": "Baseline Inspection & Mainspring Let-Down",
+      "subAssembly": "geartrain",
+      "instruction": "Measure baseline rate, amplitude, and beat error on a timegrapher using lift angle 44°. Then safely let down all mainspring tension BEFORE removing any bridge: grip the crown firmly between thumb and forefinger, nudge slightly clockwise to unload the click, deflect the click tail off the ratchet wheel with pegwood, and let the crown unwind slowly under thumb control until zero torque remains.",
+      "hints": [
+        "Confirm ST3600 beat rate reads 21,600 vph (3.0 Hz) rather than ETA 6497-1's 18,000 vph.",
+        "Keep a finger or Rodico near the click spring while deflecting the click."
+      ],
+      "caution": "Never let the crown snap free under tension — rapid unwinding strips ratchet/crown wheel teeth, bends pivots, and snaps pallet fork horns or the impulse pin.",
+      "tools": [
+        "Timegrapher",
+        "Pegwood",
+        "Loupe 10×"
+      ],
+      "recommendedTray": "Inspection Bench",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Before final regulation, wind fully and check baseline stability.",
+      "rebuildCheck": "Zero spring tension remains; ratchet wheel does not kick when click is nudged."
+    },
+    {
+      "id": "st3600-step-02",
+      "order": 2,
+      "title": "Open Caseback & Inspect Gasket",
+      "subAssembly": "mainplate",
+      "instruction": "Open the caseback using a fitted wrench or rubber friction ball. Lift out the caseback O-ring gasket and inspect for flattening, cracking, or trapped grit. Set both aside away from solvents.",
+      "hints": [
+        "Place a soft plastic protector under wrench jaws to protect polished lugs."
+      ],
+      "caution": "Do not drop rubber gaskets into ultrasonic cleaning baths; petroleum solvents swell and degrade elastomers.",
+      "tools": [
+        "Caseback wrench or rubber ball",
+        "Plastic tweezers"
+      ],
+      "recommendedTray": "Compartment A — Case",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply an ultra-thin sheen of silicone grease (Fomblin / Dow Corning) to the clean gasket before seating.",
+      "rebuildCheck": "Gasket lies flat in groove without twisting or pinching; caseback closes smoothly."
+    },
+    {
+      "id": "st3600-step-03",
+      "order": 3,
+      "title": "Release Winding Stem (#5443 Setting Lever Screw)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Push the crown fully IN to Pos. 0 (winding position). Locate the small threaded setting lever screw (#5443) adjacent to the stem channel. Turn it counter-clockwise (CCW) ONLY 1 to 1.5 turns while gently pulling the crown straight out.",
+      "hints": [
+        "If the stem resists due to clone tolerances, gently cycle between Pos. 0 and Pos. 2 without forcing the screw past 1.5 turns.",
+        "Measure stem tap with a caliper if fitting a new crown (Tap 7 / 1.20 mm vs Tap 9 / 1.00 mm batches)."
+      ],
+      "caution": "Do NOT unscrew #5443 completely! Over-loosening drops the internal setting lever out of alignment and forces a full dial-side keyless teardown.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Rodico"
+      ],
+      "recommendedTray": "Compartment B — External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry screw threads; tiny Moebius 9504 grease on stem square land only.",
+      "rebuildCheck": "Stem locks positively; crisp click transition between Pos. 0 (wind) and Pos. 2 (time-set) with no pull-out."
+    },
+    {
+      "id": "st3600-step-04",
+      "order": 4,
+      "title": "Uncase Movement & Remove Spacer Ring",
+      "subAssembly": "mainplate",
+      "instruction": "Loosen the two casing clamp screws (#5101), rotate/remove both casing clamps, and lift out the movement spacer ring. Invert the case carefully onto a soft movement cushion so the movement/dial drops out evenly. Remove front crystal only if servicing casework.",
+      "hints": [
+        "Support the dial edges — never press on the hands or center post."
+      ],
+      "caution": "Clone casing screws are softer than Swiss steel; ensure your screwdriver tip fits the slot snugly to avoid chewing the head.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Movement cushion",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Compartment A — Case",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry case walls, clamps, and spacer ring.",
+      "rebuildCheck": "Movement sits centered and dead-flat with stem tube aligned to the case pipe."
+    },
+    {
+      "id": "st3600-step-05",
+      "order": 5,
+      "title": "Remove Hands (Small Seconds 9h, Minute, Hour)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Slide a clean dial protector under the hands. Lift straight up evenly using hand levers or a Presto puller in order: small seconds hand at 9 o'clock, minute hand, then hour hand. Place each hand tube-up in a lined box.",
+      "hints": [
+        "Grip close to the central cannon/tube so thin hands never bend or crease."
+      ],
+      "caution": "Never twist or pry against bare dial lacquer. Lifting the 9h small seconds hand at an angle easily bends the fragile extended 4th-wheel pivot.",
+      "tools": [
+        "Dial protector",
+        "Hand levers or Presto puller",
+        "Finger cots"
+      ],
+      "recommendedTray": "Lined Hand Box",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Strictly dry — zero oil on hand tubes or dial.",
+      "rebuildCheck": "Hands sit parallel through a full 12-hour rotation with safe clearance above indices, each other, and crystal."
+    },
+    {
+      "id": "st3600-step-06",
+      "order": 6,
+      "title": "Remove Dial & Dial Washer",
+      "subAssembly": "mainplate",
+      "instruction": "Locate the two horizontal lateral dial foot screws (#5750) recessed along the movement rim. Back each screw out ONLY 1 to 2 turns until the dial feet slide free. Lift the dial straight up and recover the thin curved foil dial washer from the center post.",
+      "hints": [
+        "Store the dial face-up inside a covered dust dome or tray immediately."
+      ],
+      "caution": "Never pry a dial up while a foot screw is still pinched — you will shear the dial foot off inside the plate. Never ultrasonic-clean the dial.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Plastic tweezers",
+        "Dust cover"
+      ],
+      "recommendedTray": "Covered Dial Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry dial and foil washer.",
+      "rebuildCheck": "Dial sits flush against mainplate shoulder; gently snug both side screws without stripping brass threads."
+    },
+    {
+      "id": "st3600-step-07",
+      "order": 7,
+      "title": "Strip Motion Works (Hour, Cannon Pinion, Minute & Setting Wheels)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift off the hour wheel straight up. Pull the friction-fit cannon pinion straight off the center wheel arbor using cannon pinion tweezers or a Presto puller. Remove the minute wheel and both intermediate setting wheels from their posts.",
+      "hints": [
+        "Inspect wheel teeth under a loupe for metallic shavings trapped in factory grease."
+      ],
+      "caution": "Pull the cannon pinion dead straight — levering sideways bends the center wheel arbor or chips teeth.",
+      "tools": [
+        "Cannon pinion puller / tweezers",
+        "Loupe 10×"
+      ],
+      "recommendedTray": "Compartment C — Motion Works",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Trace Moebius 9504 on center arbor friction post; tiny HP-1300 on minute/setting wheel posts; keep teeth dry.",
+      "rebuildCheck": "Smooth time-setting torque when turning crown in Pos. 2; zero gritty spots or jumping."
+    },
+    {
+      "id": "st3600-step-08",
+      "order": 8,
+      "title": "Disassemble Keyless Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Guard the setting lever jumper (#445) with pegwood or Rodico, unscrew #5445, and remove jumper. Guard and lift the high-tension yoke spring (#440). Lift the yoke (#435), unscrew #5443 to free setting lever (#443), then slide out the sliding pinion (#407) and winding pinion (#410).",
+      "hints": [
+        "Photograph spring seating geometry before lifting — helps enormously on reverse rebuild."
+      ],
+      "caution": "Both the yoke spring and setting lever jumper are under load and love to fly off the bench. Work inside a clear zip bag if unfamiliar.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Pegwood",
+        "Rodico",
+        "Fine tweezers"
+      ],
+      "recommendedTray": "Compartment D — Keyless",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 9504 grease on setting lever pin, jumper nose, yoke fingers, and sliding pinion groove; HP-1300 on winding pinion shaft.",
+      "rebuildCheck": "Crisp Pos. 0 ↔ Pos. 2 detent click with smooth sliding pinion mesh in both positions."
+    },
+    {
+      "id": "st3600-step-09",
+      "order": 9,
+      "title": "Remove Balance Cock & Balance Complete",
+      "subAssembly": "balance",
+      "instruction": "Flip movement bridge-side up inside a movement holder. Remove the single balance cock screw (#5121). Carefully lift the balance cock together with the suspended balance wheel straight up and clear of the pallet fork horns.",
+      "hints": [
+        "Rotate slightly as you clear the fork so the impulse pin never snags."
+      ],
+      "caution": "NEVER leave the balance dangling loosely off the cock while moving between trays — one jerk stretches or creases the hairspring.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Fine non-magnetic tweezers",
+        "Movement holder"
+      ],
+      "recommendedTray": "Dedicated Balance Dome",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Zero oil on hairspring, roller jewel, or balance staff; only shock cap jewels receive oil.",
+      "rebuildCheck": "Balance starts immediately with 1–2 crown turns or gentle air puff; healthy amplitude (~260°–310°) and beat error ≤ 0.5–0.8 ms."
+    },
+    {
+      "id": "st3600-step-10",
+      "order": 10,
+      "title": "Service Both Shock Absorber Jewel Settings",
+      "subAssembly": "balance",
+      "instruction": "With the balance wheel safely separated from the balance cock, open the cock-side Incabloc-style lyre spring gently and lift out the cap jewel and hole jewel pair. Flip to the dial-side mainplate and repeat for the lower shock setting.",
+      "hints": [
+        "Clean cap and hole jewels separately using clean solvent and pith wood; keep each matched pair together."
+      ],
+      "caution": "Leave the outer metal shock blocks pressed into the cock/plate! Only open the lyre springs. Generic Chinese lyre springs can be brittle — do not bend past their open stop.",
+      "tools": [
+        "Fine oiler / pegwood",
+        "Fine tweezers",
+        "Pith wood"
+      ],
+      "recommendedTray": "Lined Jewel Dish",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Tiny centered Moebius 9010 droplet on the flat inner face of each cap jewel (~1/2 to 2/3 diameter).",
+      "rebuildCheck": "Both lyre springs latch evenly under both ears; oil pool looks crisp, round, and centered under 10× loupe."
+    },
+    {
+      "id": "st3600-step-11",
+      "order": 11,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew the two pallet bridge screws (#5125) and lift the pallet bridge straight up off its steady pins. Lift the pallet fork out by its central body stem — never grab the ruby pallet stones or fork horns.",
+      "hints": [
+        "Inspect entry and exit stone shellac fillets under high magnification for cracks or softened resin."
+      ],
+      "caution": "Hand clean pallet fork ONLY! Ultrasonic baths and heated alcohol dissolve shellac and shift or drop the pallet stones.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Fine tweezers",
+        "Pith wood"
+      ],
+      "recommendedTray": "Compartment E — Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Leave pallet pivots, horns, and guard pin dry. Apply Moebius 9415 sparingly on pallet stone impulse faces only.",
+      "rebuildCheck": "With 1–2 partial crown winds, gently nudge fork — verify crisp lock, clean drop, audible flick, and guard-pin clearance."
+    },
+    {
+      "id": "st3600-step-12",
+      "order": 12,
+      "title": "Remove Train Wheel Bridge & Going Train",
+      "subAssembly": "geartrain",
+      "instruction": "Remove the two train wheel bridge screws (#5110) and lift the single train bridge dead straight off its steady pins. Lift out the going train wheels from top/freest first: escape wheel, 4th wheel (extended 9h seconds pivot), 3rd wheel, then center wheel.",
+      "hints": [
+        "Inspect every pinion leaf and pivot tip for ST3600 factory burrs or dried black oil."
+      ],
+      "caution": "Do NOT twist the train bridge sideways while lifting — sideways leverage easily snaps the long 4th-wheel small seconds pivot.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Brass tweezers",
+        "Loupe 10×"
+      ],
+      "recommendedTray": "Compartment F — Going Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 on center wheel pivots; Moebius 9010 on 3rd, 4th, and escape wheel pivots. Keep teeth dry.",
+      "rebuildCheck": "Before fitting pallet fork, nudge center wheel — train spins freely with smooth recoil/backlash and visible slight endshake on every wheel."
+    },
+    {
+      "id": "st3600-step-13",
+      "order": 13,
+      "title": "Remove Ratchet Wheel, Left-Hand Crown Wheel & Click",
+      "subAssembly": "geartrain",
+      "instruction": "Loosen ratchet wheel screw #5415 COUNTER-CLOCKWISE (standard right-hand thread) and lift ratchet wheel. Next loosen crown wheel screw #5420 CLOCKWISE (LEFT-HAND reverse thread!) and lift crown wheel plus core/ring. Finally, guard the recess-seated click spring with pegwood/Rodico, unscrew click screw #5425, and lift click and spring.",
+      "hints": [
+        "Mark crown wheel screw in its own labeled slot so you remember to turn CCW to tighten it on rebuild!"
+      ],
+      "caution": "Crown wheel screw #5420 is LEFT-HAND THREADED! Turning counter-clockwise to loosen will shear the screw head off inside the barrel bridge. Also guard the click spring against launching.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Pegwood",
+        "Rodico",
+        "Tweezers"
+      ],
+      "recommendedTray": "Compartment G — Winding",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Light Moebius HP-1300 on crown wheel core/ring bearing shoulder; dry screw threads; verify crisp click snap.",
+      "rebuildCheck": "Crown wheel rotates smoothly with zero binding; click engages ratchet teeth positively and snaps right back after deflection."
+    },
+    {
+      "id": "st3600-step-14",
+      "order": 14,
+      "title": "Remove Barrel Bridge & Mainspring Barrel",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the three barrel bridge screws (#5105). Lift the barrel bridge dead straight off its steady pins and confirm the click spring is safely recovered from its machined recess. Lift the complete mainspring barrel straight out of the mainplate.",
+      "hints": [
+        "Verify all 3 barrel bridge screw lengths/locations match in your compartment tray."
+      ],
+      "caution": "Double-check no hidden machining burr remains inside the barrel recess; ST3600 clones frequently trap loose brass/steel flakes underneath the barrel.",
+      "tools": [
+        "Hollow-ground screwdriver",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Compartment H — Barrel",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius HP-1300 in upper and lower barrel arbor bores (unjeweled brass).",
+      "rebuildCheck": "Barrel rotates freely inside bridge recess with zero rubbing or wobble before installing ratchet/crown wheels."
+    },
+    {
+      "id": "st3600-step-15",
+      "order": 15,
+      "title": "Disassemble Barrel & Inspect Manual-Wind Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Gently pry the barrel lid off at its relief notch using a brass blade or boxwood wedge. Lift out the barrel arbor. Wearing finger cots, carefully ease the hooked/T-end manual-wind mainspring out coil by coil. Inspect for permanent set, kinks, rust, or cracked outer hook before hand cleaning.",
+      "hints": [
+        "Replace any mainspring showing severe cupping or permanent spiral collapse for full 45–46 h power reserve."
+      ],
+      "caution": "A 16½-ligne mainspring stores substantial energy even relaxed — control coils continuously and wear eye protection.",
+      "tools": [
+        "Brass blade / boxwood wedge",
+        "Finger cots",
+        "Pith wood",
+        "Benzine/heptane"
+      ],
+      "recommendedTray": "Compartment H — Barrel",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Thin coat of Moebius 8200 grease inside barrel wall and along coils; keep outer barrel teeth strictly dry.",
+      "rebuildCheck": "Barrel lid snaps completely flush; arbor turns smoothly with slight greased resistance and zero axial wobble."
+    },
+    {
+      "id": "st3600-step-16",
+      "order": 16,
+      "title": "Pegwood Mainplate, Clean Parts & Begin Reverse Rebuild",
+      "subAssembly": "mainplate",
+      "instruction": "Inspect the bare mainplate and all steady pins under 10× magnification. Pegwood every pressed-in ruby hole jewel, barrel arbor bore, and screw hole to clear factory shavings and dried oil. Route Ultrasonic-Safe parts into the main basket, delicate wheels into Fine Mesh, and hand-clean pallet fork, balance complete, mainspring, dial, hands, and gaskets separately. Once dry, rebuild in exact reverse order (Step 15 → Step 1).",
+      "hints": [
+        "Run a quick ultrasonic cycle only on metal plates, bridges, steel keyless parts, and screws."
+      ],
+      "caution": "Never mix hand-clean-only parts (pallet fork, balance/hairspring, mainspring, dial, hands, rubber gaskets) into ultrasonic solvents.",
+      "tools": [
+        "Pegwood",
+        "Loupe 10×",
+        "Ultrasonic cleaner & fine mesh baskets",
+        "Air blower"
+      ],
+      "recommendedTray": "Clean Rebuild Mat",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Follow each step's exact rebuildOilCue in reverse order; keep oil quantities microscopic and centered.",
+      "rebuildCheck": "Full reverse assembly checks pass: free train backlash, crisp pallet lock/drop, strong balance amplitude (260°–310°), clean keyless clicks, and safe hand clearance."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "st3600-tr-01",
+      "symptom": "Stem will not re-insert fully or gets stuck in time-setting (Pos. 2) only",
+      "causeAndFix": "Setting lever screw #5443 was loosened too far during removal, allowing the setting lever (#443) to drop off the stem groove or shift the yoke. Remove dial and hands, re-seat the sliding pinion, yoke, and setting lever on the stem groove, snug #5443 lightly, and test Pos. 0 ↔ Pos. 2 clicks before reinstalling dial.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "st3600-tr-02",
+      "symptom": "Crown wheel screw (#5420) feels locked or head shears off",
+      "causeAndFix": "Part #5420 has a LEFT-HAND (reverse) thread! Turning counter-clockwise tightens it until the head snaps inside the barrel bridge. Always turn CLOCKWISE to loosen and COUNTER-CLOCKWISE to tighten.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "st3600-tr-03",
+      "symptom": "Low amplitude (<240°) or erratic rate straight out of the box",
+      "causeAndFix": "Common on new ST3600/TY3600 movements due to bone-dry pivots, excess factory grease creeping onto the hairspring/pallet stones, or machining burrs inside the barrel or train. Perform a full strip, pegwood every jewel hole, clean properly (hand-clean balance/pallet), and re-oil with Moebius 9010 / 9415 / HP-1300 / 8200.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "st3600-tr-04",
+      "symptom": "Timegrapher reads artificially high amplitude (>320°) or wrong beat rate",
+      "causeAndFix": "Confirm timegrapher is set to 21,600 vph (3.0 Hz) — NOT ETA 6497-1's 18,000 vph — and lift angle 44°. Note that some budget third-party ST3600 batches test slightly higher empirically (46°–50°), so compare across dial-up/dial-down positions.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "st3600-tr-05",
+      "symptom": "Swan-neck regulator screw turns without changing watch rate",
+      "causeAndFix": "On lower-cost ST3600 swan-neck variants, the swan-neck spring and screw can be purely decorative or insufficiently tensioned. Verify visually under a loupe whether the index arm moves; if not, adjust regulation directly at the index arm (and never over-torque the decorative screw).",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "st3600-tr-06",
+      "symptom": "New aftermarket crown does not screw onto ST3600 stem",
+      "causeAndFix": "Batch discrepancy between ST3600 stems (Tap 7 / 1.20 mm or Tap 9 / 1.00 mm) and conversion case crowns (frequently Tap 10 / 0.90 mm). Measure physical stem thread with a micrometer/caliper before cutting and order a matching crown or stem extender/adapter.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "st3600-tr-07",
+      "symptom": "Small seconds hand stops or drags on dial sub-track at 9 o'clock",
+      "causeAndFix": "Check that the 0.27 mm seconds hand tube is seated squarely on the extended 4th-wheel pivot without excessive downward force, and inspect that the pivot was not bent during removal or train bridge re-seating. Verify clearance to the hour/minute hands and dial.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

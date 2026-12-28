@@ -9,11 +9,12 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 
 ---
 
-## Completed Foundation (Wave 0 + Wave 1 + Wave 2 — 20 Calibers Live!)
+## Completed Foundation (Waves 0–3 — 25 Calibers Live!)
 - **Wave 0 (10):** `eta-6497-1` · `tmi-nh35a` · `tmi-nh36a` · `tmi-nh34a` · `miyota-8215` · `miyota-9015` · `eta-2824-sw200` · `seiko-7s26` · `seiko-4r36` · `valjoux-7750`
 - **Wave 1 (5):** `eta-2892-a2` · `eta-2836-2` · `seiko-6r15` · `miyota-9039` · `eta-6498-1`
 - **Wave 2 (5):** `miyota-9075` · `eta-2893-2` · `eta-7001` · `miyota-8205` · `seiko-7s36`
-- **Totals:** `1,738` part entries · `2,269` physical pieces · `448` screws · `410` sequential steps.
+- **Wave 3 (5):** `seagull-st1901` · `orient-f6922` · `pt5000` · `seagull-st3600` · `vostok-2416b`
+- **Totals:** `2,152` part entries · `2,832` physical pieces · `571` screws · `509` sequential steps.
 
 ---
 
@@ -31,7 +32,7 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 9. **`miyota-8205`** — Miyota 8205 / 820A (classic day-date workhorse, 21J)
 10. **`seiko-7s36`** — Seiko 7S36 (23J sibling to 7S26)
 
-## Wave 3 — High-Volume Budget, Clones & In-House Staples (5 Calibers)
+## Wave 3 — COMPLETED ✅ (All 5 Merged & Validated)
 11. **`seagull-st1901`** — Seagull ST1901 (classic column-wheel manual chronograph, 21J — Venus 175 lineage)
 12. **`orient-f6922`** — Orient F6922 (hacking/hand-winding day-date in-house auto, 22J)
 13. **`pt5000`** — HKPT PT5000 (2824-2 architecture clone, 25J — differences & interchangeability)

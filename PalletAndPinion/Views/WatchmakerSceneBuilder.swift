@@ -77,9 +77,13 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     func isPushDetent(for caliber: Caliber) -> Bool {
-        // Verified by all 20 caliber audits: ONLY ETA/Unitas 6497-1, 6498-1 & Peseux 7001 use threaded setting lever screw (#5443).
+        // Verified by all 25 caliber audits: ONLY ETA/Unitas 6497-1, 6498-1, Peseux 7001 & Seagull ST3600 use threaded setting lever screw (#5443).
         // All others use push-button stem release detents!
-        self == .settingLeverScrew && caliber.id != "eta-6497-1" && caliber.id != "eta-6498-1" && caliber.id != "eta-7001"
+        self == .settingLeverScrew
+            && caliber.id != "eta-6497-1"
+            && caliber.id != "eta-6498-1"
+            && caliber.id != "eta-7001"
+            && caliber.id != "seagull-st3600"
     }
 
     /// Per-caliber stem release label & tool cue (push-detent button vs. threaded setting lever screw!)
@@ -95,8 +99,14 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
             if caliber.id == "eta-6497-1" || caliber.id == "eta-6498-1" || caliber.id == "eta-7001" {
                 return "1.00 mm flat blade · Pull crown to Position 2, loosen #5443 screw 1–1.5 turns CCW ONLY (never remove fully!)"
             }
-            if caliber.id == "eta-2824-sw200" || caliber.id == "eta-2892-a2" || caliber.id == "eta-2836-2" || caliber.id == "eta-2893-2" {
-                return "0.80 mm blade / pegwood · Pull crown to Position 2 (time-setting), press recessed push-detent gently!"
+            if caliber.id == "seagull-st3600" {
+                return "1.00 mm flat blade · Start in Position 0, loosen #5443 screw 1–1.5 turns CCW ONLY (never remove fully!)"
+            }
+            if caliber.id == "eta-2824-sw200" || caliber.id == "eta-2892-a2" || caliber.id == "eta-2836-2" || caliber.id == "eta-2893-2" || caliber.id == "pt5000" {
+                return "0.80–1.00 mm blade / pegwood · Pull crown to Position 2 (time-setting), press recessed push-detent very lightly!"
+            }
+            if caliber.id == "vostok-2416b" {
+                return "Pegwood / #3 tweezers · Pull crown to Position 3 (time-setting), press recessed push-detent gently!"
             }
             return "Pegwood / #3 tweezers · Crown PUSHED IN (Position 0), press recessed push-detent gently (do NOT unscrew!)"
         }

@@ -1,0 +1,1394 @@
+{
+  "id": "vostok-2416b",
+  "name": "Vostok 2416B",
+  "compatibilityNote": "Compatible with Vostok (Chistopol) 2416B 31-jewel automatic architecture (independent reference).",
+  "summary": "Iconic Russian 24.00 mm, 31-jewel bi-directional automatic movement (19,800 vph / 2.75 Hz, ~31 h reserve) with hand-winding, non-hacking flat-hairspring balance, semi-quickset date (8→12→8), indirect-drive sweep seconds with friction leaf spring, and two caged-roller reversing wheels housing 10 ruby rollers—NO Swiss Magic Lever.",
+  "windingType": "Automatic",
+  "complications": [
+    "Date",
+    "Hand Wind",
+    "Indirect Center Seconds",
+    "Semi-Quickset Date"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "24.00 mm",
+    "heightMM": "6.30 mm",
+    "jewels": 31,
+    "vph": 19800,
+    "frequencyHz": "2.75 Hz",
+    "powerReserveHours": "31 h",
+    "liftAngleDeg": 42,
+    "stemTap": "0.90 mm (Tap 10, proprietary Soviet pitch — verify)",
+    "screwCountApprox": 26,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": true,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.9,
+    "thicknessScale": 1.16,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "vostok-2416b-caseback-locking-ring",
+      "name": "Outer Threaded Caseback Locking Ring (Two-Piece System)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads; minimal silicone grease on O-ring seal area",
+      "benchTip": "Amphibia/Komandirskie two-piece caseback: turn ONLY this outer threaded locking ring with the case wrench. Keeping the inner stamped disc stationary prevents twisting or tearing the large flat gasket."
+    },
+    {
+      "id": "vostok-2416b-caseback-plate",
+      "name": "Inner Stamped Bayonet Caseback Plate (Keyed Tab)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Has a locating tab that keys into a notch on the case wall so the plate compresses straight down without spinning."
+    },
+    {
+      "id": "vostok-2416b-caseback-gasket",
+      "name": "Flat Rubber Caseback Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Thin film of silicone grease",
+      "benchTip": "Inspect for cracks, flattening, or twisting marks. Replace if hard or compressed; never soak rubber gaskets in cleaning solvent."
+    },
+    {
+      "id": "vostok-2416b-crystal-acrylic",
+      "name": "High-Dome Acrylic Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Designed to flex subtly under hydrostatic pressure to improve Amphibia sealing. Avoid aggressive solvents that craze acrylic."
+    },
+    {
+      "id": "vostok-2416b-crystal-tension-ring",
+      "name": "Internal Crystal Tension / Retaining Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Preloads the acrylic crystal against the case flange on armored-crystal variants. Keep clean and round."
+    },
+    {
+      "id": "vostok-2416b-crown-clutch",
+      "name": "Decoupled ('Wobbly') Screw-Down Crown & Clutch Assembly",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Tiny film of silicone grease on crown tube gasket",
+      "benchTip": "Signature Vostok decoupled clutch lets the crown wobble freely when unscrewed, shielding the winding stem and keyless works from lateral shock. Usually sold pre-assembled with the stem per case reference."
+    },
+    {
+      "id": "vostok-2416b-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Ø 0.90 mm thread (Tap 10)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film synthetic grease on sliding square and detent groove",
+      "benchTip": "Release with stem pulled out to time-setting position (Position 3) while gently pressing the detent push-button."
+    },
+    {
+      "id": "vostok-2416b-movement-spacer",
+      "name": "Movement Spacer / Casing Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Centers the 24.00 mm movement inside Amphibia/Komandirskie cases (up to ~28 mm OD with ring). Plastic spacers must stay out of harsh solvents."
+    },
+    {
+      "id": "vostok-2416b-case-fixing-screws",
+      "name": "Movement Case Fixing Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "50k-14a",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Secures the movement to the casing ring on applicable Vostok case setups. Store in dedicated tray cell so they are not mixed with bridge screws."
+    },
+    {
+      "id": "vostok-2416b-dial",
+      "name": "Dial with Dial Feet",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — dust with blower only",
+      "benchTip": "Vintage and modern Vostok lacquer dials craze or scuff easily. Always use a thin plastic dial protector before pulling hands."
+    },
+    {
+      "id": "vostok-2416b-dial-foot-screws",
+      "name": "Dial Fixation Screws (Perimeter)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "512m-55",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Located along the outer edge of the mainplate. Loosen just enough to release dial feet—do not back them completely out unless cleaning the plate."
+    },
+    {
+      "id": "vostok-2416b-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Hole Ø 1.40 mm",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify Ø 1.40 mm tube fit and horizontal alignment with the dial across a full 24-hour sweep."
+    },
+    {
+      "id": "vostok-2416b-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Hole Ø 0.88 mm",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press straight down using a matching Ø 0.90 mm hollow pusher. Check parallel clearance above the hour hand."
+    },
+    {
+      "id": "vostok-2416b-hand-seconds",
+      "name": "Center Sweep Seconds Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Hole Ø 0.17 mm",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Very fine Ø 0.17 mm tube mounts on the indirect sweep seconds pinion. Pull straight up with smooth balanced levers to avoid bending the pivot."
+    },
+    {
+      "id": "vostok-2416b-rotor-weight",
+      "name": "Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior; minimal Moebius 9010 on bearing/axle if serviced",
+      "benchTip": "Bi-directional rotor feeds two caged-roller reversing wheels (no Swiss Magic Lever). Keep fingerprints off the mass edge."
+    },
+    {
+      "id": "vostok-2416b-rotor-screw",
+      "name": "Rotor Fixing Screw (Central)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "514m-33/01",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Standard central rotor screw (nickel or gilt finish depending on batch). Use a dressed screwdriver blade filling the slot squarely."
+    },
+    {
+      "id": "vostok-2416b-auto-bridge",
+      "name": "Automatic Winding Module Bridge",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate; Moebius 9010 on pivot jewels only",
+      "benchTip": "Houses the 14-jewel modern automatic module (10 ruby rollers inside the two reversing wheels + 4 remaining auto-module jewels). Ensure all wheel pivots are seated before tightening screws."
+    },
+    {
+      "id": "vostok-2416b-auto-bridge-screws",
+      "name": "Automatic Winding Bridge Screws",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Modeled count: verify exact screw quantity and length on your specific production batch—never force mismatched screws into the plate."
+    },
+    {
+      "id": "vostok-2416b-reversing-wheels",
+      "name": "Reversing Wheels (Caged Ruby Roller Clutches, 5 Jewels Each = 10 Jewels Total)",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "514m-u11",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Keep nearly dry — or ultra-micro-film Moebius 9010; NEVER heavy oil/grease",
+      "benchTip": "Signature 31-jewel feature (modern 2416B vs 21-jewel early 2416): each reversing wheel contains 5 tiny ruby rollers. Harsh ultrasonic agitation can eject loose rollers, and over-oiling causes rotor 'helicoptering' during hand-winding."
+    },
+    {
+      "id": "vostok-2416b-reversing-fixation-spring",
+      "name": "Reversing Wheel Fixation / Tension Spring",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "514m-38",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Controls retention/engagement on the reversing assembly. Control with pegwood when removing screw so it cannot ping away."
+    },
+    {
+      "id": "vostok-2416b-reversing-spring-screw",
+      "name": "Reversing Wheel Fixation Spring Screw",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "512m-60",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Very small screw retaining spring 514m-38. Store in a compartmentalized tray cell."
+    },
+    {
+      "id": "vostok-2416b-auto-reduction-wheel",
+      "name": "Automatic Reduction / Transmission Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Sparingly — micro-film Moebius HP-1300 on arbor/pivot",
+      "benchTip": "Steps down rotor torque from the reversing wheels toward the barrel ratchet wheel."
+    },
+    {
+      "id": "vostok-2416b-auto-intermediate-wheel",
+      "name": "Automatic Intermediate Winding Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Sparingly — micro-film Moebius HP-1300 on pivot",
+      "benchTip": "Transmits unidirectional torque cleanly into the mainspring ratchet gear."
+    },
+    {
+      "id": "vostok-2416b-auto-module-jewels",
+      "name": "Automatic Module Bearing Jewels (Remaining Auto-Bridge Jewels)",
+      "subAssembly": "rotor",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Micro-drop Moebius 9010 per pivot hole",
+      "benchTip": "Together with the 10 ruby rollers in the two reversing wheels (5 each) and 17 base-movement jewels, these bring the total jewel count to 31 (17 + 10 + 4 = 31). Exact per-pivot blueprint positions inside the auto bridge are factory-only/unverified."
+    },
+    {
+      "id": "vostok-2416b-balance-wheel",
+      "name": "Balance Wheel Complete (Staff, Flat Hairspring, Collet, Stud & Roller w/ Impulse Jewel)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "512m-u17/1",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry hairspring & roller; do NOT oil impulse jewel",
+      "benchTip": "Uses a FLAT hairspring (not Breguet overcoil) running at 19,800 vph (2.75 Hz). Always rest inverted on a clean balance dome so hairspring coils never kink."
+    },
+    {
+      "id": "vostok-2416b-balance-cock",
+      "name": "Balance Cock with Regulator & Stud Holder",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "512m-u6/3",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (clean regulator pins thoroughly)",
+      "benchTip": "Keep hairspring centered between regulator pins without pinching. Timegrapher lift angle for Vostok 2416B is 42°."
+    },
+    {
+      "id": "vostok-2416b-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Snug evenly after confirming free balance oscillation and proper endshake."
+    },
+    {
+      "id": "vostok-2416b-shock-upper-assembly",
+      "name": "Balance Cock Shock Absorber (Spring, Cap Jewel, Hole Jewel & Chaton Setting)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny centered drop Moebius 9010 (~1/2–2/3 cap jewel diameter)",
+      "benchTip": "Soviet spring-loaded shock absorber (functionally comparable to Incabloc/Etachoc). Trap the retaining spring with Rodico or pegwood before unlatching—it pings away easily."
+    },
+    {
+      "id": "vostok-2416b-shock-lower-assembly",
+      "name": "Mainplate (Dial-Side) Shock Absorber (Spring, Cap Jewel, Hole Jewel & Chaton Setting)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny centered drop Moebius 9010 (~1/2–2/3 cap jewel diameter)",
+      "benchTip": "Never neglect the dial-side shock setting during service. Clean cap and hole jewels in separate mild solvent rinse, inspect under loupe, and oil only the inner concave cap face."
+    },
+    {
+      "id": "vostok-2416b-pallet-fork",
+      "name": "Pallet Fork with Entry & Exit Ruby Stones",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "512m-u21",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Minimal Moebius 9415 on pallet stone exit/entry impulse faces only; pivots dry",
+      "benchTip": "Never immerse shellac-set pallet stones in heated aggressive solvent or prolonged ultrasonic bath."
+    },
+    {
+      "id": "vostok-2416b-pallet-cock",
+      "name": "Pallet Bridge / Cock",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Keep pallet pivot jewel holes DRY",
+      "benchTip": "Ensure both pallet arbor pivots are cleanly inside jewel holes before tightening—forcing the screw breaks a pivot instantaneously."
+    },
+    {
+      "id": "vostok-2416b-pallet-cock-screws",
+      "name": "Pallet Cock Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Modeled count: confirm screw count/lengths on your specific caliber batch prior to assembly."
+    },
+    {
+      "id": "vostok-2416b-train-bridge",
+      "name": "Gear Train Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 on escape/4th/3rd jewels; HP-1300 on higher-torque center bearing",
+      "benchTip": "Lift straight up evenly so escape, 4th, 3rd, and center wheel pivots never shear."
+    },
+    {
+      "id": "vostok-2416b-train-bridge-screws",
+      "name": "Gear Train Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Keep grouped separately from barrel bridge screws in case lengths differ slightly."
+    },
+    {
+      "id": "vostok-2416b-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "512m-u12",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots (very sparingly)",
+      "benchTip": "Check every club tooth tip for burrs or dried pallet oil before rebuilding."
+    },
+    {
+      "id": "vostok-2416b-fourth-wheel",
+      "name": "Fourth Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots",
+      "benchTip": "Verify pivot straightness under 10x loupe; drives the indirect sweep seconds arrangement."
+    },
+    {
+      "id": "vostok-2416b-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 / HP-1300 on lower/upper pivots",
+      "benchTip": "Meshes cleanly with center wheel and fourth pinion—check backlash test after train bridge install."
+    },
+    {
+      "id": "vostok-2416b-center-wheel",
+      "name": "Center Wheel (Second Wheel) & Hollow Post",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "512mu-11",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Sparingly — Moebius HP-1300 on main pivot bearing; bore nearly dry",
+      "benchTip": "Hollow post accommodates the indirect sweep seconds spindle running up through the dial side."
+    },
+    {
+      "id": "vostok-2416b-indirect-seconds-pinion",
+      "name": "Indirect-Drive Sweep Seconds Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Minimal Moebius 9010 on bearing contact; dry tip for hand tube",
+      "benchTip": "Signature Vostok indirect seconds layout. Pull straight vertically out of the hollow center wheel post to avoid bending the ultra-fine seconds pivot."
+    },
+    {
+      "id": "vostok-2416b-seconds-friction-spring",
+      "name": "Indirect Seconds Friction (Tension) Leaf Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "512m-51",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film Moebius 9010 at contact tip only",
+      "benchTip": "Applies gentle braking tension against the indirect seconds pinion to eliminate backlash/stuttering. Too little tension causes stutter; too much drags amplitude down!"
+    },
+    {
+      "id": "vostok-2416b-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on barrel arbor bearing hole",
+      "benchTip": "Supports the barrel arbor, ratchet wheel, crown wheel, and click assembly."
+    },
+    {
+      "id": "vostok-2416b-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Snug evenly while checking smooth barrel endshake."
+    },
+    {
+      "id": "vostok-2416b-barrel-drum-lid",
+      "name": "Mainspring Barrel Drum & Snap Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "514m-u18",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light braking grease on internal slipping-bridle wall",
+      "benchTip": "Pop the lid cleanly at the notch without levering unevenly (prevents lid warpage). Remember automatic barrels use a slipping bridle wall—apply braking grease appropriately."
+    },
+    {
+      "id": "vostok-2416b-barrel-arbor",
+      "name": "Mainspring Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on arbor journals and hook",
+      "benchTip": "Confirm clean hook engagement with the mainspring eye and smooth rotation in both drum and lid bores."
+    },
+    {
+      "id": "vostok-2416b-mainspring",
+      "name": "Automatic Mainspring (with Slipping Bridle)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Thin film Moebius 8200 / synthetic barrel grease",
+      "benchTip": "Handle with finger cots and install with a mainspring winder so coils stay flat (no coning). Exact factory length/height/thickness are unverified publicly."
+    },
+    {
+      "id": "vostok-2416b-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry teeth",
+      "benchTip": "Engages both the click and the automatic module transmission. Check tooth tips for rounding."
+    },
+    {
+      "id": "vostok-2416b-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw (Standard Right-Hand Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Standard RIGHT-HAND thread on Vostok 2416B (counter-clockwise to loosen, clockwise to tighten). Always stop immediately if you feel abnormal resistance."
+    },
+    {
+      "id": "vostok-2416b-crown-wheel",
+      "name": "Crown Wheel & Core / Ring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Micro-film Moebius HP-1300 on core bearing face",
+      "benchTip": "Check mating core height carefully so the wheel spins smoothly without dragging on the barrel bridge."
+    },
+    {
+      "id": "vostok-2416b-crown-wheel-screw",
+      "name": "Crown Wheel Screw (Verify Thread — Typically Left-Hand)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "CAUTION: Standard Vostok 24xx references list the crown wheel screw as LEFT-HAND (reverse) thread — turn CLOCKWISE to loosen, CCW to tighten. Some community notes disagree; always inspect the screw head for reverse-thread indicator grooves and apply a no-force test first!"
+    },
+    {
+      "id": "vostok-2416b-click",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film Moebius HP-1300 on pivot face; keep nose nearly dry",
+      "benchTip": "Confirm crisp return snap against the ratchet teeth after reassembly."
+    },
+    {
+      "id": "vostok-2416b-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Keep seated cleanly in its bridge recess. Hold down lightly with pegwood when adjusting click."
+    },
+    {
+      "id": "vostok-2416b-date-ring",
+      "name": "Date Indicator Ring (31 Teeth)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry numerals; whisper of HP-1300 on outer tracking guide if needed",
+      "benchTip": "Printed numerals smudge easily in cleaning fluid. Lift straight up cleanly without scraping the dial side."
+    },
+    {
+      "id": "vostok-2416b-date-retaining-plate",
+      "name": "Date Ring Retaining Plate (Calendar Bridge)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Holds the date ring flat against the mainplate ledge. Ensure the ring turns freely before final tightening."
+    },
+    {
+      "id": "vostok-2416b-date-retaining-screws",
+      "name": "Date Ring Retaining Plate Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Modeled count: verify exact plate screw count on your movement before removing."
+    },
+    {
+      "id": "vostok-2416b-date-driving-wheel",
+      "name": "Date Driving Wheel (Calendar Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "513m-16",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film Moebius HP-1300 on post",
+      "benchTip": "Carries the finger that advances the 31-tooth date ring around midnight and enables the 8→12→8 semi-quickset swing."
+    },
+    {
+      "id": "vostok-2416b-date-jumper",
+      "name": "Date Jumper",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film Moebius HP-1300 on nose tip contact",
+      "benchTip": "Indexes the date ring squarely in the dial window. Inspect tip for wear before refitting."
+    },
+    {
+      "id": "vostok-2416b-date-jumper-spring",
+      "name": "Date Jumper Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "FLYING SPRING TRAP! Always hold down with pegwood or Rodico before lifting. Aggressive semi-quickset cycling stresses and can snap this thin spring."
+    },
+    {
+      "id": "vostok-2416b-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Tiny touch Moebius HP-1300 on center post bore",
+      "benchTip": "Lift straight up vertically—never lever unevenly against the hollow center post."
+    },
+    {
+      "id": "vostok-2416b-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Sparingly — Moebius HP-1300 on cannon pinion skirt",
+      "benchTip": "Drives both the hour hand (Ø 1.40 mm) and the date driving wheel."
+    },
+    {
+      "id": "vostok-2416b-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film Moebius HP-1300 on post",
+      "benchTip": "Check tooth meshing cleanly with both cannon pinion and hour wheel during rebuild."
+    },
+    {
+      "id": "vostok-2416b-keyless-cover-plate",
+      "name": "Keyless Works / Setting Lever Cover Plate (Setting Bridge)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior; light grease on sliding surfaces",
+      "benchTip": "Secures the setting lever, yoke, and yoke spring cleanly on the dial side."
+    },
+    {
+      "id": "vostok-2416b-keyless-cover-screws",
+      "name": "Keyless Cover Plate Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Verify exact screw length on your movement; keep separate from calendar plate screws."
+    },
+    {
+      "id": "vostok-2416b-setting-lever",
+      "name": "Setting Lever (with Push-Button Release Detent)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 / synthetic grease on pivot and sliding notch",
+      "benchTip": "Pushing the detent button too hard or in the wrong stem position can unseat the setting lever/yoke, requiring dial removal to reset."
+    },
+    {
+      "id": "vostok-2416b-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 / synthetic grease at pivot and sliding pinion fork",
+      "benchTip": "Shifts the sliding pinion smoothly between winding and time-setting detents."
+    },
+    {
+      "id": "vostok-2416b-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "FLYING SPRING TRAP! Always cover with pegwood or Rodico when releasing tension or reinstalling."
+    },
+    {
+      "id": "vostok-2416b-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light synthetic grease on stem bore and clutch teeth",
+      "benchTip": "Note Wolf/ratchet tooth orientation before removing from the stem channel."
+    },
+    {
+      "id": "vostok-2416b-sliding-pinion",
+      "name": "Sliding Pinion (Clutch Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light synthetic grease inside stem square and yoke groove",
+      "benchTip": "Check Breguet/angled clutch teeth for chipping from forced crown turns."
+    },
+    {
+      "id": "vostok-2416b-setting-wheels",
+      "name": "Intermediate Setting Wheel(s)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-film Moebius HP-1300 on posts",
+      "benchTip": "Couples the sliding pinion to the minute wheel during time setting."
+    },
+    {
+      "id": "vostok-2416b-mainplate",
+      "name": "Bare Mainplate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "24.00 mm Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate; oil only specified jewel holes and keyless posts after wash",
+      "benchTip": "Inspect every pressed-in ruby jewel for cracks and peg out pivot holes with fresh pegwood before final cleaning cycle."
+    },
+    {
+      "id": "vostok-2416b-locating-pins",
+      "name": "Bridge Steady / Locating Pins",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Pressed into bridges/mainplate to register bridge alignment precisely before screws are snugged."
+    },
+    {
+      "id": "vostok-2416b-base-jewels",
+      "name": "Base Movement Ruby Hole Jewels (Train, Escapement & Pallet — part of 17 base jewels)",
+      "subAssembly": "mainplate",
+      "quantity": 10,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 on fast train/escape jewels; HP-1300 on center; pallet jewels DRY",
+      "benchTip": "Combined with 4 balance shock jewels (2 cap + 2 hole), 2 pallet stones, and 1 roller impulse jewel (10 + 4 + 2 + 1 = 17 base jewels) plus 14 automatic-module jewels (10 reversing rollers + 4 bridge jewels) = 31 jewels total."
+    },
+    {
+      "id": "vostok-2416b-setting-lever-screw",
+      "name": "Setting Lever / Stem Detent Screw (if fitted)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Verify fastener style on your specific production batch (push-button pin vs screw-retained detent)."
+    },
+    {
+      "id": "vostok-2416b-click-screw",
+      "name": "Click Pivot Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Snug cleanly without binding click movement."
+    },
+    {
+      "id": "vostok-2416b-bridge-plate-extra-screw",
+      "name": "Movement Plate / Miscellaneous Bridge Fillister Screw",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Placeholder allowance for batch-specific secondary retainer screw. Exact grand total screw count on factory Chistopol blueprints is unverified publicly."
+    }
+  ],
+  "steps": [
+    {
+      "id": "vostok-2416b-step-01",
+      "order": 1,
+      "title": "Unscrew Outer Caseback Locking Ring (Two-Piece System)",
+      "subAssembly": "mainplate",
+      "instruction": "Mount the case securely in a movement/case vise. Engage your case wrench in the notches of the OUTER threaded locking ring only and turn counter-clockwise while keeping the inner stamped bayonet plate stationary. Lift off the ring, inner plate, and thick flat rubber gasket.",
+      "hints": [
+        "Vostok Amphibia/Komandirskie two-piece casebacks key the inner disc with a locating tab so the gasket experiences straight vertical compression with zero twisting."
+      ],
+      "caution": "Do NOT try to rotate the inner stamped disc—you will shear or tear the large flat rubber gasket.",
+      "tools": [
+        "Case wrench (two-pin / notched)",
+        "Case vise",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Case / External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply a thin, even film of silicone grease to the clean flat rubber gasket; keep locking ring threads clean and dry.",
+      "rebuildCheck": "Inner disc tab seats flush in the case notch; outer locking ring tightens smoothly without spinning the disc."
+    },
+    {
+      "id": "vostok-2416b-step-02",
+      "order": 2,
+      "title": "Unscrew Decoupled Crown & Release Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew the wobbly decoupled crown fully from the case tube. Pull the crown gently out to the outermost time-setting position (Position 3). Locate the small stem release push-button (dimple) next to the stem channel, press it lightly with fine tweezers or pegwood, and slide the crown + stem straight out.",
+      "hints": [
+        "The signature Vostok crown feels deliberately wobbly when unscrewed—that is the decoupled clutch protecting the stem from side shocks."
+      ],
+      "caution": "Do NOT jam the release button down hard or press it in the wrong position—over-pressing can unseat the setting lever/yoke inside the keyless works.",
+      "tools": [
+        "Fine tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Case / External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Light silicone film on crown tube gasket; micro-film synthetic grease on stem square and detent groove.",
+      "rebuildCheck": "Stem clicks smoothly into winding and time-setting positions without pulling out accidentally."
+    },
+    {
+      "id": "vostok-2416b-step-03",
+      "order": 3,
+      "title": "Uncase Movement & Remove Spacer Ring",
+      "subAssembly": "mainplate",
+      "instruction": "If fitted with movement case fixing screws (50k-14a), loosen them first. Invert the case carefully over a soft movement cushion/pad so the dial, movement, and spacer ring slide out cleanly. Remove the spacer ring and mount the movement in a 24 mm movement holder.",
+      "hints": [
+        "Inspect the high-dome acrylic crystal and tension ring for crazing while the case is open."
+      ],
+      "caution": "Do not let the movement drop onto a hard bench surface—keep close to your cushioned pad.",
+      "tools": [
+        "Movement cushion",
+        "24 mm movement holder",
+        "Screwdriver"
+      ],
+      "recommendedTray": "Case / External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Keep spacer ring and crystal clean and dry.",
+      "rebuildCheck": "Movement sits level and centered inside the case with crown stem axis aligned to the tube."
+    },
+    {
+      "id": "vostok-2416b-step-04",
+      "order": 4,
+      "title": "Remove Hands (Seconds → Minute → Hour)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Place a thin plastic dial protector around the hand stack. Stack the hands straight at 12:00 and lift vertically with smooth, balanced hand levers in order: sweep seconds (Ø 0.17 mm), minute (Ø 0.88 mm), and hour (Ø 1.40 mm).",
+      "hints": [
+        "Vostok dials scuff and craze easily; always double-layer protection if using steel levers."
+      ],
+      "caution": "Pull strictly straight up—side pressure can bend the thin Ø 0.17 mm indirect seconds pivot.",
+      "tools": [
+        "Dial protector",
+        "Hand levers / hand puller",
+        "Rodico"
+      ],
+      "recommendedTray": "Hands & Dial",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry—zero oil on hand tubes.",
+      "rebuildCheck": "Press hour → minute → sweep seconds sequentially; verify parallel clearance across full 24h sweep and midnight date change."
+    },
+    {
+      "id": "vostok-2416b-step-05",
+      "order": 5,
+      "title": "Loosen Dial Fixation Screws & Remove Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Turn the movement edgewise to locate the two dial fixation screws (512m-55) around the mainplate perimeter. Back each screw out slightly (do not remove fully), slide the dial feet straight out, and lift the dial face-up into a dust-free covered box.",
+      "hints": [
+        "Never blow harsh compressed air across vintage painted/lume dials—use a gentle hand blower only."
+      ],
+      "caution": "Avoid touching the dial face with bare fingers or metal tweezers.",
+      "tools": [
+        "Flat-blade screwdriver",
+        "Hand blower",
+        "Covered dial box"
+      ],
+      "recommendedTray": "Hands & Dial",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Dial sits flat with zero edge tilt and centered date window alignment before snugging perimeter screws."
+    },
+    {
+      "id": "vostok-2416b-step-06",
+      "order": 6,
+      "title": "Let Down Mainspring Power Safely",
+      "subAssembly": "geartrain",
+      "instruction": "Flip the movement bridge-side up. Temporarily re-insert the winding stem in the winding position. Holding the crown securely between thumb and forefinger, gently ease the click off the ratchet wheel teeth with pegwood or a fine screwdriver, letting the crown unwind slowly until zero tension remains. Remove the stem.",
+      "hints": [
+        "Always check that the balance has completely stopped oscillating before touching any bridge screws."
+      ],
+      "caution": "Never remove the barrel or train bridge while the mainspring carries stored tension—the train will spin violently and shear pivots.",
+      "tools": [
+        "Winding stem/crown",
+        "Pegwood"
+      ],
+      "recommendedTray": "Barrel & Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Not applicable during let-down.",
+      "rebuildCheck": "When rebuilding, wind a few turns only after escapement and balance are seated and verified free."
+    },
+    {
+      "id": "vostok-2416b-step-07",
+      "order": 7,
+      "title": "Remove Calendar Retaining Plate & Date Ring",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Flip to the dial side. Remove the small screws securing the date ring retaining plate, lift the retaining plate straight off, and carefully lift the 31-tooth date indicator ring away from the mainplate ledge.",
+      "hints": [
+        "Keep the printed date ring completely out of ultrasonic cleaning solutions."
+      ],
+      "caution": "Printed numerals smudge immediately on contact with solvent.",
+      "tools": [
+        "Small screwdriver",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Dial Side / Calendar",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry numerals; optional whisper of HP-1300 only on outer tracking lip if sticky.",
+      "rebuildCheck": "Date ring rotates freely with crisp detent indexing at every numeral 1 through 31."
+    },
+    {
+      "id": "vostok-2416b-step-08",
+      "order": 8,
+      "title": "Remove Date Jumper, Jumper Spring & Date Driving Wheel",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Control the thin date jumper spring with a sharpened pegwood stick or tiny bead of Rodico BEFORE lifting it out. Remove the date jumper and lift the date driving wheel (513m-16) off its post.",
+      "hints": [
+        "Inspect the driving finger and jumper nose for burrs that can cause semi-quickset binding."
+      ],
+      "caution": "FLYING SPRING TRAP: The date jumper spring is under light tension and will launch across the bench if uncovered.",
+      "tools": [
+        "Pegwood",
+        "Rodico",
+        "Non-magnetic tweezers"
+      ],
+      "recommendedTray": "Dial Side / Calendar",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Micro-film Moebius HP-1300 on date driving wheel post and jumper nose; keep spring dry.",
+      "rebuildCheck": "Test 8→12→8 semi-quickset cycle gently once hands/minute wheel are aligned: crisp snap forward past 12:00 and clean click back past 8:00."
+    },
+    {
+      "id": "vostok-2416b-step-09",
+      "order": 9,
+      "title": "Remove Hour Wheel, Cannon Pinion & Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift the hour wheel off the cannon pinion, pull the cannon pinion straight up vertically using a proper cannon pinion remover or balanced levers, and lift the minute wheel off its post.",
+      "hints": [
+        "Check cannon pinion friction feel—if too loose, hands will stop turning while the movement ticks."
+      ],
+      "caution": "Never twist or pry obliquely against the hollow center wheel post.",
+      "tools": [
+        "Cannon pinion remover / tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Dial Side / Calendar",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Tiny touch Moebius HP-1300 inside cannon pinion bore, minute wheel post, and cannon skirt.",
+      "rebuildCheck": "Smooth, even hand-setting resistance with zero binding."
+    },
+    {
+      "id": "vostok-2416b-step-10",
+      "order": 10,
+      "title": "Teardown Keyless Works (Cover Plate, Yoke Spring, Yoke, Pinions & Setting Lever)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew and lift the keyless cover plate. Cover the yoke spring with pegwood/Rodico before releasing and removing it. Remove the yoke, setting lever (with push-button release detent), winding pinion, sliding pinion, and intermediate setting wheels.",
+      "hints": [
+        "Photograph the exact orientation of angled clutch teeth on the winding and sliding pinions before lifting."
+      ],
+      "caution": "FLYING SPRING TRAP: Always shield the yoke spring before disturbing it.",
+      "tools": [
+        "Screwdriver",
+        "Pegwood",
+        "Rodico",
+        "Fine tweezers"
+      ],
+      "recommendedTray": "Keyless Works",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 / synthetic grease on sliding surfaces, stem square, setting lever pivot, and yoke tip; keep springs dry.",
+      "rebuildCheck": "Crisp detent snap between winding and time-setting positions; winding pinion engages cleanly with zero slip."
+    },
+    {
+      "id": "vostok-2416b-step-11",
+      "order": 11,
+      "title": "Remove Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "instruction": "Flip to the movement/bridge side. Fit a well-dressed screwdriver blade tightly into the central rotor fixing screw (514m-33/01), unscrew counter-clockwise, and lift the rotor straight off the automatic module axle.",
+      "hints": [
+        "Inspect the underside edge of the rotor for rub marks indicating bent axle or loose screw."
+      ],
+      "caution": "Support the rotor lightly as the screw clears so it does not drop onto the balance hairspring.",
+      "tools": [
+        "Wide flat-blade screwdriver",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Automatic Module",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Minimal Moebius 9010 on bearing/axle if serviced; keep rotor body dry.",
+      "rebuildCheck": "Rotor spins smoothly 360° with zero scraping on bridges or caseback."
+    },
+    {
+      "id": "vostok-2416b-step-12",
+      "order": 12,
+      "title": "Disassemble Automatic Winding Bridge & 31-Jewel Reversing Wheels",
+      "subAssembly": "rotor",
+      "instruction": "Remove the automatic bridge screws and lift the bridge straight up. Carefully lift out the two caged-roller reversing wheels (514m-u11, containing 5 tiny ruby rollers each = 10 jewels), the reversing wheel fixation spring (514m-38) and screw (512m-60), plus the reduction and intermediate transmission wheels.",
+      "hints": [
+        "Notice this module has NO Swiss Magic Lever—bi-directional winding uses twin roller freewheel clutches."
+      ],
+      "caution": "CRITICAL: Never throw caged-roller reversing wheels blindly into harsh ultrasonic agitation—tiny ruby rollers can eject! Over-oiling them causes rotor 'helicoptering' when hand-winding.",
+      "tools": [
+        "Screwdriver",
+        "Non-magnetic tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Automatic Module",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Leave reversing wheels clean & nearly dry (or ultra-micro Moebius 9010); sparingly HP-1300 on reduction/intermediate arbors.",
+      "rebuildCheck": "After rebuild, wind manually with crown—the rotor must NOT spin rapidly ('helicopter')."
+    },
+    {
+      "id": "vostok-2416b-step-13",
+      "order": 13,
+      "title": "Remove Balance Cock & Balance Assembly",
+      "subAssembly": "balance",
+      "instruction": "Loosen the balance cock screw completely. Gently lift the balance cock straight up—clearing the dial-side/cock-side locating pin—and invert the cock + balance wheel assembly together onto a clean dome or tray cell.",
+      "hints": [
+        "The Vostok 2416B uses a flat hairspring (19,800 vph / 2.75 Hz). Inspect coils for concentricity and regulator pin alignment."
+      ],
+      "caution": "Never drag or twist the balance sideways—bending the hairspring or snapping a balance staff pivot ruins the assembly.",
+      "tools": [
+        "Screwdriver",
+        "Fine tweezers",
+        "Dust dome"
+      ],
+      "recommendedTray": "Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep hairspring and impulse jewel completely DRY.",
+      "rebuildCheck": "Instant crisp oscillation upon lowering cock; verify amplitude on timegrapher set to 42° lift angle."
+    },
+    {
+      "id": "vostok-2416b-step-14",
+      "order": 14,
+      "title": "Service Balance Shock Absorbers (Both Cock-Side & Dial-Side)",
+      "subAssembly": "balance",
+      "instruction": "Working under 10x–20x magnification, secure a tiny bead of Rodico or pegwood over the Soviet shock retaining spring before unlatching it. Lift out the cap jewel and hole jewel setting on the balance cock, then repeat carefully on the dial-side mainplate shock setting.",
+      "hints": [
+        "Clean cap and hole jewels in separate mild solvent rinses and peg dry cleanly before re-oiling."
+      ],
+      "caution": "Uncontrolled shock springs launch effortlessly across a room.",
+      "tools": [
+        "Loupe (10x–20x)",
+        "Pegwood",
+        "Rodico",
+        "Fine tweezers",
+        "Oil pin (red/black)"
+      ],
+      "recommendedTray": "Balance & Escapement",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Centered micro-drop of Moebius 9010 on the inner concave face of each cap jewel (~1/2–2/3 diameter).",
+      "rebuildCheck": "Uniform centered oil meniscus visible through loupe; retaining spring snaps cleanly back into both slots."
+    },
+    {
+      "id": "vostok-2416b-step-15",
+      "order": 15,
+      "title": "Remove Pallet Cock & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew the pallet cock screw(s), lift the pallet cock straight up off its locating pin, and lift the pallet fork (512m-u21) gently out by its waist.",
+      "hints": [
+        "Inspect entry and exit ruby stones for chipped edges or dried shellac residue."
+      ],
+      "caution": "Never immerse shellac-mounted pallet stones in prolonged ultrasonic baths or hot aggressive solvents.",
+      "tools": [
+        "Screwdriver",
+        "Fine non-magnetic tweezers"
+      ],
+      "recommendedTray": "Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep pallet pivot jewel holes DRY; apply minimal Moebius 9415 to pallet stone impulse faces only.",
+      "rebuildCheck": "Gentle nudge snaps pallet fork cleanly back and forth between banking stops."
+    },
+    {
+      "id": "vostok-2416b-step-16",
+      "order": 16,
+      "title": "Remove Crown Wheel, Ratchet Wheel & Click Assembly",
+      "subAssembly": "geartrain",
+      "instruction": "Inspect the crown wheel screw head first for reverse-thread indicator grooves. On standard Vostok 24xx references, turn the crown wheel screw CLOCKWISE to loosen (LEFT-HAND thread) and lift the crown wheel and core. Next, turn the ratchet wheel screw counter-clockwise to loosen (standard RIGHT-HAND thread) and lift the ratchet wheel. Remove the click, click screw, and click spring.",
+      "hints": [
+        "Always check screw resistance with light wrist torque—stop immediately rather than snapping a head."
+      ],
+      "caution": "THREAD TRAP: Do not force the crown wheel screw CCW—check for left-hand thread first! (Some community reports vary by batch; verify physically with zero force.)",
+      "tools": [
+        "Dressed flat-blade screwdriver",
+        "Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Barrel & Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Micro-film HP-1300 on crown core bearing face and click pivot; ratchet teeth dry.",
+      "rebuildCheck": "Ratchet turns smoothly one way with crisp click return snap and zero wobble on the crown wheel."
+    },
+    {
+      "id": "vostok-2416b-step-17",
+      "order": 17,
+      "title": "Remove Train Bridge & Gear Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Remove the train bridge screws and lift the train bridge straight up evenly. Lift out the escape wheel (512m-u12), fourth wheel, third wheel, and center wheel (512mu-11) one by one.",
+      "hints": [
+        "Lay each wheel in its exact removal cell and inspect all pivots under 10x loupe."
+      ],
+      "caution": "Wiggling the bridge sideways shears delicate escape and fourth wheel pivots.",
+      "tools": [
+        "Screwdriver",
+        "Fine tweezers",
+        "10x loupe"
+      ],
+      "recommendedTray": "Barrel & Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on escape/4th/3rd pivots; sparingly HP-1300 on center wheel bearing.",
+      "rebuildCheck": "Train spins smoothly and coasts backward slightly before installing the pallet fork."
+    },
+    {
+      "id": "vostok-2416b-step-18",
+      "order": 18,
+      "title": "Remove Indirect Sweep Seconds Friction Spring & Pinion",
+      "subAssembly": "geartrain",
+      "instruction": "Carefully note the exact curvature and seating of the seconds friction leaf spring (512m-51). Lift the friction spring clear and draw the indirect-drive sweep seconds pinion straight up out of the hollow center wheel post.",
+      "hints": [
+        "This leaf spring prevents backlash/stuttering of the sweep seconds hand."
+      ],
+      "caution": "Never bend or kink the friction spring—over-tension drags down amplitude, while too little tension causes erratic seconds stutter.",
+      "tools": [
+        "Fine tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Barrel & Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Micro-film Moebius 9010 at spring contact tip and pinion bearing; keep hand-tube tip dry.",
+      "rebuildCheck": "Pinion turns smoothly with just enough silky damping to eliminate backlash."
+    },
+    {
+      "id": "vostok-2416b-step-19",
+      "order": 19,
+      "title": "Remove Barrel Bridge & Mainspring Barrel Complete",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the barrel bridge screws, lift the barrel bridge cleanly off its locating pin, and lift the mainspring barrel complete (514m-u18) out of the mainplate recess.",
+      "hints": [
+        "Inspect barrel drum teeth for wear or burrs around the full circumference."
+      ],
+      "caution": "Ensure the barrel sits completely dead with zero power before opening the lid.",
+      "tools": [
+        "Screwdriver",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Barrel & Train",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius HP-1300 on barrel arbor bearings upper and lower.",
+      "rebuildCheck": "Barrel has free, crisp endshake and spins evenly when nudged with pegwood."
+    },
+    {
+      "id": "vostok-2416b-step-20",
+      "order": 20,
+      "title": "Disassemble Barrel (Lid, Arbor & Mainspring)",
+      "subAssembly": "geartrain",
+      "instruction": "Support the barrel evenly on a bench block notch and pop the lid straight up without prying unevenly. Remove the barrel arbor and carefully uncoil the automatic mainspring out of the drum while wearing finger cots.",
+      "hints": [
+        "Check the slipping bridle against the inner barrel wall for smooth tension and clean grease."
+      ],
+      "caution": "Use a mainspring winder during reassembly—hand-winding coils cones the spring and ruins power reserve.",
+      "tools": [
+        "Finger cots",
+        "Barrel/bench block",
+        "Mainspring winder (rebuild)"
+      ],
+      "recommendedTray": "Barrel & Train",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Thin film Moebius 8200 / synthetic barrel grease on mainspring and braking grease on slipping bridle wall.",
+      "rebuildCheck": "Barrel lid snaps flush around full 360° perimeter with zero bulge."
+    },
+    {
+      "id": "vostok-2416b-step-21",
+      "order": 21,
+      "title": "Inspect & Clean Bare Mainplate",
+      "subAssembly": "mainplate",
+      "instruction": "With all springs, levers, jewels, and plates separated into fine-mesh baskets, peg out every pressed-in ruby hole jewel and bearing seat with fresh pegwood. Run the ultrasonic-safe baskets through a proper horological cleaning and drying cycle.",
+      "hints": [
+        "Keep ALL hand-clean items (balance, pallet fork, reversing wheels, dial, hands, date ring, mainspring, acrylic crystal, rubber gasket, spacer ring) strictly out of the ultrasonic tank."
+      ],
+      "caution": "Never mix brass/nickel plates with delicate loose screws without lidded fine-mesh baskets.",
+      "tools": [
+        "Pegwood",
+        "Fine-mesh cleaning baskets",
+        "10x loupe"
+      ],
+      "recommendedTray": "Mainplate",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Oil individual jewel holes only during reverse rebuild (Steps 20 → 1).",
+      "rebuildCheck": "Every ruby jewel hole sparkles clean and clear under transmitted light before starting reverse assembly."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "vostok-2416b-ts-01",
+      "symptom": "Rotor spins wildly ('helicopters') when hand-winding with the crown",
+      "causeAndFix": "Dried, gummed, or over-oiled reversing wheels (514m-u11) fail to decouple. Clean the reversing wheels gently (avoid aggressive ultrasonic ejection of the 5 ruby rollers per wheel) and leave nearly dry or replace the reversing wheels.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "vostok-2416b-ts-02",
+      "symptom": "Poor automatic winding / watch stops overnight even with daily wear",
+      "causeAndFix": "Worn or slipped ruby rollers inside reversing wheels (514m-u11), loose rotor screw (514m-33/01), or overly dry/worn slipping mainspring bridle. Check automatic train freedom and confirm rotor does not rub the caseback.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "vostok-2416b-ts-03",
+      "symptom": "Date fails to advance, hangs between numbers, or semi-quickset jams",
+      "causeAndFix": "Misaligned date driving wheel (513m-16), damaged/bent date jumper spring, or cycling semi-quickset aggressively outside the ~8:00→12:00→8:00 window. Inspect jumper tip and spring tension; clean date ring ledge dry.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "vostok-2416b-ts-04",
+      "symptom": "Sweep seconds hand stutters erratically OR movement amplitude drops sharply",
+      "causeAndFix": "Missing, bent, or over-tensioned indirect seconds friction leaf spring (512m-51). Adjust curvature for the minimum silky drag that eliminates backlash without stealing balance amplitude.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "vostok-2416b-ts-05",
+      "symptom": "Stem will not lock back in or crown loses winding/setting engagement",
+      "causeAndFix": "Pressing the stem release push-button too hard or outside the time-setting position collapsed the setting lever/yoke. Remove hands and dial to reset keyless works cleanly; inspect decoupled crown clutch if play feels abnormal.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "vostok-2416b-ts-06",
+      "symptom": "Snapped crown wheel screw head during teardown",
+      "causeAndFix": "Turning counter-clockwise on a left-hand-threaded crown wheel screw. On standard Vostok 24xx references, check screw head grooves first and apply gentle CW loosening torque (no-force test).",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "vostok-2416b-ts-07",
+      "symptom": "Twisted, creased, or leaking Amphibia caseback rubber gasket",
+      "causeAndFix": "Attempting to rotate the stamped inner bayonet disc rather than turning ONLY the outer threaded locking ring. Replace flat rubber gasket, lubricate thinly with silicone grease, and seat inner plate locating tab squarely.",
+      "relatedSubAssembly": "mainplate"
+    },
+    {
+      "id": "vostok-2416b-ts-08",
+      "symptom": "Erratic timegrapher amplitude reading (too high/low vs visual inspection)",
+      "causeAndFix": "Timegrapher left at default 52° lift angle instead of Vostok 2416B's 42° lift angle. Set tester to 42° and 19,800 vph before judging mainspring health.",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}

@@ -1,0 +1,1616 @@
+{
+  "id": "pt5000",
+  "name": "HKPT PT5000",
+  "compatibilityNote": "Compatible with HKPT PT5000 / ETA 2824-2 drop-in architecture (independent reference).",
+  "summary": "High-beat 11½-ligne (25.60 × 4.60 mm) automatic date movement produced by H.K. Precision Technology (HKPT) as a drop-in clone of the Swiss ETA 2824-2 architecture. Features a modular bi-directional automatic winding unit with 2 reversing wheels (NO Magic Lever), 25 synthetic ruby jewels, Etachron-style regulator, Novodiac-style shock absorbers, stop-seconds hacking lever (#9433), left-hand crown wheel screw (#5420), and Pos. 2 push-button stem detent.",
+  "windingType": "Automatic",
+  "complications": [
+    "Hi-Beat 4 Hz",
+    "Date",
+    "Hacking",
+    "Hand Wind"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "25.60 mm",
+    "heightMM": "4.60 mm",
+    "jewels": 25,
+    "vph": 28800,
+    "frequencyHz": "4 Hz",
+    "powerReserveHours": "~38 h",
+    "liftAngleDeg": 50,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 26,
+    "hacking": true,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": true,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.93,
+    "thicknessScale": 0.92,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "pt5000-rotor-weight",
+      "name": "Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1143",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (bearing lubricated separately)",
+      "benchTip": "Lift straight up after unscrewing the central rotor screw; avoid twisting the heavy outer rim."
+    },
+    {
+      "id": "pt5000-rotor-bearing",
+      "name": "Rotor Ball Bearing Assembly (Steel Balls)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Rotor Bearing",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry or trace Moebius 9010 (tiny drop)",
+      "benchTip": "Uses miniature steel balls, NOT ruby jewels. Spin-test after cleaning; replace if gritty or loose."
+    },
+    {
+      "id": "pt5000-rotor-screw",
+      "name": "Rotor Bearing Retaining Screw",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1144",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "PT5000 screw slot finish can be slightly rougher than Swiss ETA — dress a wide screwdriver blade to fit tightly."
+    },
+    {
+      "id": "pt5000-auto-bridge-upper",
+      "name": "Automatic Device Upper Framework Bridge",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1480 (Upper)",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (pivot sinks only)",
+      "benchTip": "Forms half of the modular automatic winding unit — removable together with the lower plate. NO Magic Lever."
+    },
+    {
+      "id": "pt5000-auto-bridge-lower",
+      "name": "Automatic Device Lower Framework Plate",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1480 (Lower)",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (pivot sinks only)",
+      "benchTip": "Check seating recesses for the dual reversing wheels and any early-batch machining burrs."
+    },
+    {
+      "id": "pt5000-auto-module-screws",
+      "name": "Automatic Module Mounting Screws",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "ETA Ref #51134",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Secures the modular automatic unit to the barrel bridge / mainplate. Check slot sharpness before turning."
+    },
+    {
+      "id": "pt5000-auto-framework-screws",
+      "name": "Automatic Framework Assembly Screws",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "Screw — Auto Framework",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Holds upper and lower automatic framework plates together. Keep strictly separated from train screws."
+    },
+    {
+      "id": "pt5000-reversing-wheel-1",
+      "name": "Reversing Wheel #1 (Dual-Pawl Clutch)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1488",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame + Lubeta V105 (NO heavy oil!)",
+      "benchTip": "PT5000 bench issue: dry or over-oiled factory reversing wheels seize internally, causing the rotor to spin when hand-winding ('helicoptering')."
+    },
+    {
+      "id": "pt5000-reversing-wheel-2",
+      "name": "Reversing Wheel #2 (Auxiliary Reverser)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1530",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame + Lubeta V105 (NO heavy oil!)",
+      "benchTip": "Works opposite #1488 for bi-directional winding. Never apply HP-1300 or heavy grease or internal pawls will stick."
+    },
+    {
+      "id": "pt5000-auto-reduction-wheel",
+      "name": "Automatic Reduction Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1481",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny drop on pivots)",
+      "benchTip": "High-ratio wheel vulnerable to tooth wear if hand-wound aggressively from dead stop on dry factory lube."
+    },
+    {
+      "id": "pt5000-ratchet-driving-wheel",
+      "name": "Ratchet Wheel Driving Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #1482",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Transfers automatic torque directly to the mainspring ratchet wheel. Inspect teeth carefully under 10x loupe."
+    },
+    {
+      "id": "pt5000-auto-intermediate-wheel",
+      "name": "Automatic Intermediate Transmission Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Auto Transmission Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Confirm free rotation and crisp tooth meshing inside the modular auto framework before closing the plates."
+    },
+    {
+      "id": "pt5000-auto-module-jewels",
+      "name": "Automatic Module Pressed-In Ruby Jewels",
+      "subAssembly": "rotor",
+      "quantity": 8,
+      "referenceCode": "Auto Module Jewels",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 / HP-1300 per pivot speed",
+      "benchTip": "Accounts for the 8 automatic-side ruby jewels (17 base + 8 auto = 25 total). Inspect for oil haze or cracks."
+    },
+    {
+      "id": "pt5000-auto-locating-pins",
+      "name": "Automatic Module Steady / Locating Pins",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "Locating Pin — Auto",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Aligns the auto bridge halves and mainplate seat. Never bend or force the module sideways over pins."
+    },
+    {
+      "id": "pt5000-balance-cock",
+      "name": "Balance Cock (with Etachron Carrier)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Balance Cock",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (cap jewel oiled separately)",
+      "benchTip": "Always lift straight up vertically to avoid distorting the hairspring stud or outer coil."
+    },
+    {
+      "id": "pt5000-balance-cock-screw",
+      "name": "Balance Cock Retaining Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Screw — Balance Cock",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Seat balance cock flat on its locating pin before tightening; check screw slot burrs on PT5000."
+    },
+    {
+      "id": "pt5000-balance-wheel",
+      "name": "Balance Wheel Complete (Rim, Staff & Roller)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #721",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (pivots oiled via cap jewels)",
+      "benchTip": "Handle gently by the balance cock or rim. Confirm impulse roller jewel (1 jewel) is straight and intact."
+    },
+    {
+      "id": "pt5000-balance-impulse-jewel",
+      "name": "Impulse Roller Jewel (Roller Pin)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Roller Jewel (part of #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — NEVER oil!",
+      "benchTip": "Counts as 1 of the 25 ruby jewels. Confirm clean vertical seating in the roller table with shellac intact."
+    },
+    {
+      "id": "pt5000-hairspring-assembly",
+      "name": "Hairspring with Collet & Stud",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Hairspring (part of #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — NEVER oil!",
+      "benchTip": "Inspect for oil contamination, magnetization, or pinched outer coils inside the Etachron regulator pins."
+    },
+    {
+      "id": "pt5000-etachron-regulator",
+      "name": "Etachron-Style Fine Regulator Assembly",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Etachron Regulator",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Allows both rate regulation and stud-carrier beat-error adjustment. Avoid twisting the boot pin."
+    },
+    {
+      "id": "pt5000-shock-cock-setting",
+      "name": "Cock-Side Shock Setting (Chaton)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Setting",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry exterior",
+      "benchTip": "PT5000 standardizes on Novodiac-style shock settings (triangular spring clip) rather than Incabloc lyre springs."
+    },
+    {
+      "id": "pt5000-shock-cock-hole-jewel",
+      "name": "Cock-Side Shock Hole Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Hole Jewel",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (via cap jewel)",
+      "benchTip": "Clean in One-Dip solvent and peg lightly. Counts toward the 4 shock-system jewels."
+    },
+    {
+      "id": "pt5000-shock-cock-cap-jewel",
+      "name": "Cock-Side Shock Cap Jewel (Endstone)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Endstone",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (centered micro-drop)",
+      "benchTip": "Apply a centered dome covering ~60% of the cap jewel diameter after Epilame or thorough solvent cleaning."
+    },
+    {
+      "id": "pt5000-shock-cock-spring",
+      "name": "Cock-Side Shock Absorber Spring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Clip Spring",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Trapezoidal/triangular spring clip. Block with pegwood while rotating tabs so it cannot launch across the bench."
+    },
+    {
+      "id": "pt5000-shock-dial-setting",
+      "name": "Dial-Side Shock Setting (Chaton)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Setting",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry exterior",
+      "benchTip": "Service dial-side shock jewel EVERY overhaul — often neglected and dries out first."
+    },
+    {
+      "id": "pt5000-shock-dial-hole-jewel",
+      "name": "Dial-Side Shock Hole Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Hole Jewel",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (via cap jewel)",
+      "benchTip": "Verify zero cracks or chips around the balance pivot bore under 20x loupe."
+    },
+    {
+      "id": "pt5000-shock-dial-cap-jewel",
+      "name": "Dial-Side Shock Cap Jewel (Endstone)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Endstone",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (centered micro-drop)",
+      "benchTip": "Inspect through the closed endstone for a crisp centered oil ring touching the hole jewel."
+    },
+    {
+      "id": "pt5000-shock-dial-spring",
+      "name": "Dial-Side Shock Absorber Spring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Novodiac-Style Clip Spring",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep covered with pegwood during removal and seating; never over-bend the spring legs."
+    },
+    {
+      "id": "pt5000-pallet-cock",
+      "name": "Pallet Fork Bridge (Pallet Cock)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #125",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (pallet pivots lubricated dry/minimal)",
+      "benchTip": "Check flatness and locating pin alignment before tightening screws so the pallet fork retains crisp endshake."
+    },
+    {
+      "id": "pt5000-pallet-cock-screws",
+      "name": "Pallet Cock Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Screw — Pallet Cock",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Tighten evenly after confirming the upper pallet pivot sits squarely in its ruby jewel hole."
+    },
+    {
+      "id": "pt5000-pallet-fork",
+      "name": "Pallet Fork Body & Staff",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #710",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pivots (clean well)",
+      "benchTip": "Ultrasonic vibration can dissolve shellac holding the pallet stones. Clean gently in One-Dip / pith wood."
+    },
+    {
+      "id": "pt5000-pallet-stones",
+      "name": "Pallet Entry & Exit Ruby Stones",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Pallet Stones (part of #710)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (Epilame-treated impulse faces)",
+      "benchTip": "Counts as 2 of the 25 ruby jewels. Lubricate sparingly every 3–5 escape teeth with Moebius 9415 only."
+    },
+    {
+      "id": "pt5000-pallet-hole-jewels",
+      "name": "Pallet Staff Pivot Hole Jewels",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Pallet Hole Jewels",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (standard ETA/PT5000 practice)",
+      "benchTip": "Counts as 2 of the 25 ruby jewels. Peg out thoroughly with sharpened pegwood before reassembly."
+    },
+    {
+      "id": "pt5000-hacking-lever",
+      "name": "Balance Stop Lever (Hacking Lever)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #9433",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Dial-side tail engages sliding pinion (#407) groove; movement-side tip halts the balance rim in Pos. 2."
+    },
+    {
+      "id": "pt5000-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #105",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (barrel arbor bushing)",
+      "benchTip": "PT5000 / ETA 2824-2 uses a brass/nickel bushing (0 jewels) in the barrel bridge, unlike SW200-1's 26th jewel."
+    },
+    {
+      "id": "pt5000-barrel-bridge-screw",
+      "name": "Barrel Bridge Retaining Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #5105",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Confirm the barrel bridge seats flush on its locating pins and does not pinch the hacking lever (#9433)."
+    },
+    {
+      "id": "pt5000-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #182 (Drum)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 / 8217 braking grease (inner wall)",
+      "benchTip": "Clean inner wall of old grease completely; apply an even thin film of braking grease for the slipping bridle."
+    },
+    {
+      "id": "pt5000-barrel-lid",
+      "name": "Mainspring Barrel Cover / Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #182 (Cover)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior",
+      "benchTip": "Pry evenly around perimeter using brass tweezers or plastic lever — never deform the flat lid or snap lip."
+    },
+    {
+      "id": "pt5000-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #195",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (arbor shoulders)",
+      "benchTip": "Verify the winding hook engages the inner mainspring eye cleanly with zero sharp burrs."
+    },
+    {
+      "id": "pt5000-mainspring",
+      "name": "Mainspring with Slipping Bridle",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #770",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 (thin coil film)",
+      "benchTip": "PT5000 OEM dimensions unverified publicly (ETA 2824-2 ref ~1.23–1.25 × 0.125–0.135 × 400–420 mm). Wind in with a proper winder."
+    },
+    {
+      "id": "pt5000-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #415",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry teeth",
+      "benchTip": "Check every tooth for rounding or shearing — common result of heavy hand-winding on dry PT5000 units."
+    },
+    {
+      "id": "pt5000-ratchet-screw",
+      "name": "Ratchet Wheel Screw (RIGHT-HAND Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #5415",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Normal RIGHT-HAND thread: turn counter-clockwise to loosen, clockwise to tighten. Do NOT confuse with crown screw #5420!"
+    },
+    {
+      "id": "pt5000-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #420",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (core/seating ring, tiny film)",
+      "benchTip": "Sits over its shoulder/core ring; inspect underside and teeth for metal shavings from factory break-in."
+    },
+    {
+      "id": "pt5000-crown-screw",
+      "name": "Crown Wheel Screw (LEFT-HAND Thread!)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #5420",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CRITICAL: LEFT-HAND (reverse) thread! Turn CLOCKWISE to loosen and counter-clockwise to tighten."
+    },
+    {
+      "id": "pt5000-click",
+      "name": "Click (Pawl)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #425",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry or trace Moebius 9010 on pivot",
+      "benchTip": "Always verify the click catches the ratchet teeth positively before winding mainspring power."
+    },
+    {
+      "id": "pt5000-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #430",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood during removal and seating so this tiny spring does not fly off the plate."
+    },
+    {
+      "id": "pt5000-click-screw",
+      "name": "Click Retaining Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Screw — Click",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Ensure click swings smoothly once tightened; zero binding under the screw head."
+    },
+    {
+      "id": "pt5000-train-bridge",
+      "name": "Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #110",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (jewels oiled after seating)",
+      "benchTip": "Verify all 3 wheel pivots (escape, 4th, 3rd) align visually in their jewels BEFORE applying any screw torque."
+    },
+    {
+      "id": "pt5000-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "ETA Ref #5110",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Snug down evenly in alternation and confirm free effortless train spin (backlash test)."
+    },
+    {
+      "id": "pt5000-center-wheel",
+      "name": "Center Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #201",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Check cannon pinion post straightness; friction-fit cannon pinion seats on the dial side of this post."
+    },
+    {
+      "id": "pt5000-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #210",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (lower) / 9010 (upper)",
+      "benchTip": "Inspect pinion leaves under loupe for dried grease or stray fibers before dropping into the mainplate."
+    },
+    {
+      "id": "pt5000-fourth-wheel",
+      "name": "Fourth (Sweep-Seconds) Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #227",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Long center sweep-seconds pivot (0.25 mm hand fit). Handle with extreme care to prevent bending."
+    },
+    {
+      "id": "pt5000-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #705",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots only — teeth dry!)",
+      "benchTip": "Verify all club teeth are clean and razor-straight; oil pivots only after pallet fork is out."
+    },
+    {
+      "id": "pt5000-train-hole-jewels",
+      "name": "Going Train Pressed-In Ruby Hole Jewels",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Train Hole Jewels (4 pairs)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 / HP-1300 per wheel",
+      "benchTip": "Counts as 8 of the 25 ruby jewels (center 2, third 2, fourth 2, escape 2). Peg gently with pegwood."
+    },
+    {
+      "id": "pt5000-plate-locating-pins",
+      "name": "Mainplate & Bridge Steady / Locating Pins",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Locating Pins — Train/Barrel",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify all pins are upright and burr-free so barrel and train bridges snap cleanly into alignment."
+    },
+    {
+      "id": "pt5000-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #401",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 / grease (pilot & square lightly)",
+      "benchTip": "Release ONLY in Pos. 2 (time-setting / hacking) using a 1.0 mm flat-blade pressed lightly — never tweezers!"
+    },
+    {
+      "id": "pt5000-sliding-pinion",
+      "name": "Sliding Pinion (Clutch Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #407",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 / heavy grease (groove)",
+      "benchTip": "Hacking lever (#9433) dial-side tail rides inside this groove — verify engagement during rebuild."
+    },
+    {
+      "id": "pt5000-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #410",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 (light film)",
+      "benchTip": "Inspect bevel teeth closely — PT5000 units occasionally show rougher milling or dry wear here."
+    },
+    {
+      "id": "pt5000-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #450",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post)",
+      "benchTip": "Bridges sliding pinion and minute wheel during Pos. 2 time-setting."
+    },
+    {
+      "id": "pt5000-yoke",
+      "name": "Clutch Lever (Yoke)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #435",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 (contact tips)",
+      "benchTip": "Slides the sliding pinion between winding and setting. Avoid over-pressing stem detent or yoke slips off."
+    },
+    {
+      "id": "pt5000-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Yoke Spring",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry / trace grease at contact tip",
+      "benchTip": "Keep controlled with pegwood during removal and seating so it cannot spring away."
+    },
+    {
+      "id": "pt5000-setting-lever",
+      "name": "Setting Lever Assembly",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #443",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 (pivot & detent notches)",
+      "benchTip": "Push-button pin releases stem in Pos. 2. Light 1.0 mm blade pressure prevents dropping it out of detent."
+    },
+    {
+      "id": "pt5000-setting-lever-jumper",
+      "name": "Combined Setting Lever Jumper / Cover Plate",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #445",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 (detent spring tip)",
+      "benchTip": "Holds down the yoke and provides crisp click feel across Pos. 0 (wind), Pos. 1 (date), Pos. 2 (time/hack)."
+    },
+    {
+      "id": "pt5000-setting-jumper-screws",
+      "name": "Setting Lever Jumper Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Screw — Setting Jumper",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Hold gentle downward pressure on the jumper plate while loosening and tightening both screws."
+    },
+    {
+      "id": "pt5000-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #242",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (center post inside)",
+      "benchTip": "Pull straight off with Presto/cannon pinion puller. Check clutch friction — neither too tight nor slipping."
+    },
+    {
+      "id": "pt5000-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #255",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry / trace 9010 around cannon pinion seat",
+      "benchTip": "Sits directly under the dial washer; lifts off easily with tweezers."
+    },
+    {
+      "id": "pt5000-dial-washer",
+      "name": "Dial Washer (Curved Tension Washer)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Dial Washer",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Easy to lose — sticks to the underside of the dial! Keeps hour wheel engaged firmly with minute wheel."
+    },
+    {
+      "id": "pt5000-minute-wheel",
+      "name": "Minute Wheel (Intermediate)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #260",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post)",
+      "benchTip": "Mesh evenly with cannon pinion and hour wheel before installing the dial washer."
+    },
+    {
+      "id": "pt5000-intermediate-date-wheel",
+      "name": "Intermediate Date Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #2543",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post)",
+      "benchTip": "Transfers motion from the hour wheel to the date indicator driving wheel."
+    },
+    {
+      "id": "pt5000-date-driving-wheel",
+      "name": "Date Indicator Driving Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #2556",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post)",
+      "benchTip": "Carries the spring-loaded date finger that snaps the date ring near midnight."
+    },
+    {
+      "id": "pt5000-date-ring",
+      "name": "Date Indicator (Date Ring)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #2557",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (trace grease on inner track only)",
+      "benchTip": "Never ultrasonic-clean printed calendar discs or numerals can lift, smear, or fade."
+    },
+    {
+      "id": "pt5000-date-corrector",
+      "name": "Quick-Set Date Corrector Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #2566",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post)",
+      "benchTip": "Engages in Pos. 1. Never quick-set between ~9 PM and ~3 AM while the date finger is engaged."
+    },
+    {
+      "id": "pt5000-date-jumper",
+      "name": "Date Jumper",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #2576",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Trace Moebius 8200 on nose",
+      "benchTip": "Maintains centered numeral alignment in the dial date window."
+    },
+    {
+      "id": "pt5000-date-jumper-spring",
+      "name": "Date Jumper Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Date Jumper Spring",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood while lifting maintaining plate so the jumper spring stays put."
+    },
+    {
+      "id": "pt5000-date-maintaining-plate",
+      "name": "Date Jumper Maintaining Plate",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #2595",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Retains the date jumper and intermediate gear. Do not over-tighten or the date ring can bind."
+    },
+    {
+      "id": "pt5000-date-maintaining-screw",
+      "name": "Date Jumper Maintaining Plate Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA Ref #52595",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Single factory screw on standard #2595/1 jumper plate. Note: perimeter date-ring retaining variants may add micro-screws."
+    },
+    {
+      "id": "pt5000-date-ring-micro-screws",
+      "name": "Date Ring Retaining Plate Micro-Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Micro-Screw (variant-dependent)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Exact ETA/HKPT micro-screw SKU unverified; verify exact count on your physical PT5000 batch before stripping."
+    },
+    {
+      "id": "pt5000-dial",
+      "name": "Watch Dial",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Dial (Case/Model-Specific)",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Store face-up under a dust dome. Never touch gloss lacquer or indices with bare metal tweezers."
+    },
+    {
+      "id": "pt5000-dial-feet",
+      "name": "Dial Feet",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Dial Feet (2824 Pattern)",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Standard ETA 2824-2 perimeter positions — insert straight before tightening side-facing clamp screws."
+    },
+    {
+      "id": "pt5000-dial-foot-clamp-screws",
+      "name": "Side-Facing Dial Foot Clamp Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Eccentric Clamp Screw (Perimeter)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "PT5000 uses side-facing eccentric/gib clamping screws on the mainplate edge — NOT top-down vertical NH35 pins."
+    },
+    {
+      "id": "pt5000-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hour Hand",
+      "dimensions": "1.50 mm Ø",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Align cleanly at 12:00 immediately after the date snaps over before pressing firmly and level."
+    },
+    {
+      "id": "pt5000-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Minute Hand",
+      "dimensions": "0.90 mm Ø",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check clearance over hour hand and indices around full 360° sweep."
+    },
+    {
+      "id": "pt5000-hand-seconds",
+      "name": "Center Sweep Seconds Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Seconds Hand",
+      "dimensions": "0.25 mm Ø",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press straight onto the slender fourth-wheel post with a 0.25 mm nylon-tip pusher."
+    },
+    {
+      "id": "pt5000-crown",
+      "name": "Winding Crown",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Crown (Case-Specific)",
+      "dimensions": "Tap 10 thread",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Case gasket grease on tube seals only",
+      "benchTip": "Confirm crown threads cleanly onto Tap 10 / 0.90 mm stem with proper tube engagement."
+    },
+    {
+      "id": "pt5000-mainplate",
+      "name": "Bare Mainplate (Nickel-Plated Brass)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Mainplate 11½‴",
+      "dimensions": "25.60 mm Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry base plate",
+      "benchTip": "Inspect every jewel bore, locating pin, lateral dial-foot screw thread, and bridge seat at 10x–20x."
+    },
+    {
+      "id": "pt5000-front-crystal",
+      "name": "Front Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Crystal (Case-Specific)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep inside case shell if not replacing; blow free of lint before re-casing."
+    },
+    {
+      "id": "pt5000-caseback",
+      "name": "Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Caseback (Case-Specific)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect caseback threads carefully and torque down evenly."
+    },
+    {
+      "id": "pt5000-caseback-gasket",
+      "name": "Caseback Sealing Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "O-Ring Gasket (Case-Specific)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (thin film)",
+      "benchTip": "Replace if flattened, cracked, or stretched; inspect after seating in groove."
+    },
+    {
+      "id": "pt5000-movement-spacer",
+      "name": "Movement Spacer Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Spacer Ring (Case-Specific)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Centers the 25.60 mm movement securely inside the watch case."
+    },
+    {
+      "id": "pt5000-casing-clamps",
+      "name": "Movement Casing Clamps",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Casing Clamp (2824 Pattern)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Seat squarely under the case lip without distorting the movement spacer."
+    },
+    {
+      "id": "pt5000-casing-clamp-screws",
+      "name": "Movement Casing Clamp Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Screw — Casing Clamp",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Exact screw SKU is case-dependent; snug gently without stripping caseback ledges."
+    }
+  ],
+  "steps": [
+    {
+      "id": "pt5000-s1",
+      "order": 1,
+      "title": "Pre-Service Timing & Function Check",
+      "subAssembly": "mainplate",
+      "instruction": "Log starting rate, amplitude (50° lift angle), beat error, date snap timing, and hacking stop before opening the case. Test manual hand-winding gently for any gritty resistance or 'helicopter rotor' spin.",
+      "hints": [
+        "Set timegrapher lift angle to 50°.",
+        "Note whether the rotor spins backward during slow hand-winding — classic PT5000 reversing-wheel sign."
+      ],
+      "caution": "Do not force quick-set date if hands are near 9 PM–3 AM.",
+      "tools": [
+        "Timegrapher",
+        "Case Cushion",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "No oil — diagnostic baseline only.",
+      "rebuildCheck": "Record baseline rate, amplitude, beat error, and hand-winding feel for post-service comparison."
+    },
+    {
+      "id": "pt5000-s2",
+      "order": 2,
+      "title": "Open Caseback & Remove Gasket",
+      "subAssembly": "mainplate",
+      "instruction": "Mount the watch face-down on a padded case cushion, unscrew or pry open the caseback, and lift the caseback gasket carefully into its own clean compartment.",
+      "hints": [
+        "Check caseback threads for grit before wiping.",
+        "Inspect gasket elasticity for cracking or flattening."
+      ],
+      "caution": "Do not ultrasonic-clean rubber O-rings; they swell and degrade.",
+      "tools": [
+        "Caseback Wrench / Ball Opener",
+        "Plastic Tweezers"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Apply a thin uniform silicone grease film to the gasket on rebuild.",
+      "rebuildCheck": "Verify the gasket sits flat in its channel with zero pinching before closing."
+    },
+    {
+      "id": "pt5000-s3",
+      "order": 3,
+      "title": "Pull Crown to Pos. 2 & Release Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Pull the crown out to Time-Setting / Hacking (Position 2 in 0/1/2 numbering). Insert a 1.0 mm flat-blade screwdriver straight into the push-button stem detent recess, press very lightly while pulling the stem smoothly out, then immediately release pressure.",
+      "hints": [
+        "Always release the stem in Pos. 2 (time-setting), NOT Pos. 0 (winding).",
+        "Use a 1.0 mm flat-blade screwdriver — never sharp tweezers."
+      ],
+      "caution": "Pressing too deep drops the setting lever off the yoke and jams the keyless works, requiring dial-side teardown to reset.",
+      "tools": [
+        "1.0 mm Flat-Blade Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light film of Moebius 8200 on stem pilot and square on rebuild.",
+      "rebuildCheck": "Confirm smooth click across Pos. 0 (wind), Pos. 1 (date), and Pos. 2 (time/hack) with clean stem retention."
+    },
+    {
+      "id": "pt5000-s4",
+      "order": 4,
+      "title": "Uncase Movement & Remove Clamps / Spacer",
+      "subAssembly": "mainplate",
+      "instruction": "Loosen and remove the 2 casing clamp screws and casing clamps, lift out the movement spacer ring, and gently invert the movement into a dedicated ETA 2824-2 / PT5000 movement holder.",
+      "hints": [
+        "Confirm the movement holder clears the dial-side feet and perimeter clamp screws."
+      ],
+      "caution": "Watch that the rotor does not catch on the case lip during uncasing.",
+      "tools": [
+        "1.0–1.2 mm Screwdriver",
+        "Brass Tweezers",
+        "Movement Holder"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Keep casing clamps, spacer, and screws clean and dry.",
+      "rebuildCheck": "Verify movement sits centered and vibration-free inside the case before closing."
+    },
+    {
+      "id": "pt5000-s5",
+      "order": 5,
+      "title": "Remove Hands (1.50 / 0.90 / 0.25 mm) & Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Align hands at 12:00 away from date changeover, place protective dial film under the hands, and lift seconds (0.25 mm), minute (0.90 mm), and hour (1.50 mm) hands straight up with hand levers. Loosen the 2 side-facing eccentric dial foot clamp screws around the mainplate edge and lift the dial straight off.",
+      "hints": [
+        "Verify the dial washer did not stick to the underside of the dial."
+      ],
+      "caution": "Do not pry against the dial lacquer or push down on the delicate fourth-wheel post.",
+      "tools": [
+        "Dial Protection Film",
+        "Hand Levers",
+        "1.0 mm Screwdriver",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Hands and dial stay 100% dry.",
+      "rebuildCheck": "On rebuild, align hands precisely at midnight snap, check 360° clearance between hands and crystal."
+    },
+    {
+      "id": "pt5000-s6",
+      "order": 6,
+      "title": "Remove Hour Wheel, Dial Washer, Cannon Pinion & Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift the hour wheel and curved dial washer off center. Pull the cannon pinion (#242) straight off the center-wheel post using Presto-style pliers or hand levers, then lift the minute wheel (#260).",
+      "hints": [
+        "Keep cannon pinion straight as it lifts — twisting bends the center-wheel post."
+      ],
+      "caution": "Check that the cannon pinion clutch tension is firm enough to carry hands without slipping, yet smooth to set.",
+      "tools": [
+        "Brass Tweezers",
+        "Cannon Pinion Puller"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 inside cannon pinion bore and on minute wheel post.",
+      "rebuildCheck": "Confirm smooth hand-setting drag and positive hour/minute wheel meshing."
+    },
+    {
+      "id": "pt5000-s7",
+      "order": 7,
+      "title": "Remove Date Jumper Maintaining Plate & Spring",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Hold a sharpened pegwood stick gently over the date jumper area to block any spring tension. Remove the date jumper maintaining plate screw (#52595) — plus any outer retaining micro-screws if present on your variant — and lift off the maintaining plate (#2595).",
+      "hints": [
+        "Block the date jumper spring before lifting the plate clear."
+      ],
+      "caution": "Do not over-tighten maintaining plate screws on rebuild or the date ring will drag.",
+      "tools": [
+        "0.8–1.0 mm Screwdriver",
+        "Pegwood",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray B3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Plate stays dry; trace Moebius 8200 on jumper nose tip.",
+      "rebuildCheck": "Verify free date-ring travel with zero pinching beneath the maintaining plate."
+    },
+    {
+      "id": "pt5000-s8",
+      "order": 8,
+      "title": "Lift Date Ring, Driving Wheel, Corrector & Jumper",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift out the printed date indicator ring (#2557) to a safe dry tray. Remove the date jumper (#2576), jumper spring, intermediate date wheel (#2543), date indicator driving wheel (#2556), and quick-set date corrector (#2566).",
+      "hints": [
+        "Inspect the date ring teeth and printed numerals under 10x loupe."
+      ],
+      "caution": "NEVER ultrasonic-clean the printed date ring — numerals will smear or flake off.",
+      "tools": [
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray B3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius HP-1300 on wheel posts; trace 8200 on jumper nose.",
+      "rebuildCheck": "Test slow hand advancement past 12:00 — confirm crisp centered date snap and smooth Pos. 1 quick-set."
+    },
+    {
+      "id": "pt5000-s9",
+      "order": 9,
+      "title": "Disassemble Keyless Works & Inspect Hacking Lever Tail",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Maintain downward pressure with pegwood on the combined setting lever jumper (#445) while loosening its 2 screws. Lift off the jumper, then remove the yoke (#435), yoke spring, sliding pinion (#407), winding pinion (#410), setting wheel (#450), and setting lever (#443).",
+      "hints": [
+        "Inspect the dial-side tail of the balance stop lever (#9433) where it tracks the sliding pinion groove."
+      ],
+      "caution": "Keyless springs launch easily — shield with pegwood or Rodico while unloading.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Pegwood",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray B4",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 8200 on sliding friction surfaces, yoke tips, jumper detent, and sliding pinion groove.",
+      "rebuildCheck": "Re-seat hacking lever tail inside sliding pinion groove and verify crisp Pos. 0/1/2 shifting."
+    },
+    {
+      "id": "pt5000-s10",
+      "order": 10,
+      "title": "Remove Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "instruction": "Flip the movement over in the holder. Using a wide, properly dressed screwdriver matching the rotor retaining screw (#1144), loosen and lift the rotor (#1143) straight off its bearing hub.",
+      "hints": [
+        "Hold the rotor gently with finger cots so it cannot spin and scuff the slot."
+      ],
+      "caution": "Never twist or pry against the rotor edge.",
+      "tools": [
+        "Wide Flat-Blade Screwdriver",
+        "Finger Cots",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry rotor body; dry or trace Moebius 9010 on steel ball bearing.",
+      "rebuildCheck": "Spin-test rotor after cleaning — verify quiet, free bi-directional rotation with zero radial play."
+    },
+    {
+      "id": "pt5000-s11",
+      "order": 11,
+      "title": "Remove Modular Automatic Winding Unit",
+      "subAssembly": "rotor",
+      "instruction": "Unscrew the 2 automatic module mounting screws (#51134) and lift the complete modular bi-directional automatic unit straight off the mainplate / barrel bridge as one assembly.",
+      "hints": [
+        "Remember: NO Magic Lever here — PT5000 / ETA 2824-2 uses dual reversing wheels (#1488 & #1530)."
+      ],
+      "caution": "Keep the unit level so it does not snag on its locating pins.",
+      "tools": [
+        "1.2 mm Screwdriver",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "HP-1300 on lower/upper framework wheel pivot sinks only.",
+      "rebuildCheck": "Confirm unit snaps squarely onto locating pins and meshes cleanly with the ratchet wheel."
+    },
+    {
+      "id": "pt5000-s12",
+      "order": 12,
+      "title": "Disassemble & Inspect Dual Reversing Wheels",
+      "subAssembly": "rotor",
+      "instruction": "Remove the 3 automatic framework assembly screws, separate upper and lower plates (#1480), and lift out reversing wheels (#1488, #1530), reduction wheel (#1481), ratchet driving wheel (#1482), and intermediate transmission wheel.",
+      "hints": [
+        "Check reversing wheel internal pawls closely — dry or gummed factory lube causes PT5000 'helicopter rotor' spinning."
+      ],
+      "caution": "NEVER apply HP-1300 or heavy grease to reversing wheels; internal clutches will seize.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Brass Tweezers",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Epilame + Lubeta V105 dip-lubrication (or dry after Epilame) on reversing wheels; 9010/HP-1300 on reduction pivots.",
+      "rebuildCheck": "Verify smooth one-way locking on each reversing wheel before closing the auto framework."
+    },
+    {
+      "id": "pt5000-s13",
+      "order": 13,
+      "title": "Let Down Mainspring Power Completely",
+      "subAssembly": "geartrain",
+      "instruction": "With the automatic module removed for unobstructed access, temporarily fit the winding stem (or hold gently with a pin vise), apply slight tension, hold back the click (#425) with pegwood, and slowly let down all mainspring tension until fully unwound.",
+      "hints": [
+        "Release tension smoothly — never let the crown spin loose out of your fingers."
+      ],
+      "caution": "Removing the train bridge or pallet fork under tension will shear gear teeth or snap pivots.",
+      "tools": [
+        "Winding Stem / Pin Vise",
+        "Sharpened Pegwood"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Power release step — no lubricant.",
+      "rebuildCheck": "Confirm zero torque remains on the ratchet wheel before touching the escapement or train."
+    },
+    {
+      "id": "pt5000-s14",
+      "order": 14,
+      "title": "Remove Ratchet Wheel (RH), Crown Wheel (LH) & Click",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the ratchet wheel screw (#5415 — NORMAL RIGHT-HAND thread, counter-clockwise to loosen) and lift the ratchet wheel (#415). Next, unscrew the crown wheel screw (#5420 — LEFT-HAND reverse thread, CLOCKWISE to loosen!) and lift the crown wheel (#420). Shield the click spring (#430) with pegwood, unscrew the click screw, and remove the click (#425).",
+      "hints": [
+        "Double-check thread direction BEFORE turning: #5415 = RH, #5420 = LH!"
+      ],
+      "caution": "Forcing the LEFT-HAND crown wheel screw counter-clockwise will snap the screw head clean off.",
+      "tools": [
+        "1.2–1.4 mm Screwdriver",
+        "Pegwood",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP-1300 thin film on crown wheel core ring; trace 9010 on click pivot; teeth dry.",
+      "rebuildCheck": "Verify ratchet catches click positively and crown wheel turns freely with zero wobble."
+    },
+    {
+      "id": "pt5000-s15",
+      "order": 15,
+      "title": "Remove Balance Cock & Complete Balance Assembly",
+      "subAssembly": "balance",
+      "instruction": "Loosen the balance cock screw, lift the balance cock straight upward together with the complete balance wheel (#721) and hairspring, and set it safely inverted onto a balance tray under a dust dome.",
+      "hints": [
+        "Avoid lateral drag so the delicate lower pivot clears the dial-side shock setting cleanly."
+      ],
+      "caution": "NEVER put the balance/hairspring assembly through an ultrasonic bath.",
+      "tools": [
+        "1.2 mm Screwdriver",
+        "Brass Tweezers",
+        "Dust Dome"
+      ],
+      "recommendedTray": "Tray D1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Balance wheel, hairspring, and impulse jewel stay 100% dry.",
+      "rebuildCheck": "Reinstall dry (after cap jewels are oiled), verify immediate lively oscillation and check beat error/amplitude."
+    },
+    {
+      "id": "pt5000-s16",
+      "order": 16,
+      "title": "Service Both Novodiac-Style Shock Absorbers",
+      "subAssembly": "balance",
+      "instruction": "On both the balance cock and the dial side of the mainplate, block the triangular/trapezoidal shock spring clip with pegwood, gently unhook and open it, remove the cap jewel (endstone) and hole jewel, clean in One-Dip solvent, and peg gently.",
+      "hints": [
+        "Always service BOTH cock-side and dial-side shock settings — never skip the dial side."
+      ],
+      "caution": "Shock clips launch easily; keep them shielded under pegwood at all times.",
+      "tools": [
+        "Fine Tweezers",
+        "Pegwood",
+        "One-Dip Solvent",
+        "Automatic Oiler"
+      ],
+      "recommendedTray": "Tray D1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Centered micro-drop of Moebius 9010 covering ~60% of each flat cap jewel.",
+      "rebuildCheck": "Inspect closed endstones under 20x loupe for a crisp, centered oil ring with zero spillover."
+    },
+    {
+      "id": "pt5000-s17",
+      "order": 17,
+      "title": "Remove Pallet Cock, Pallet Fork & Hacking Lever",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew both pallet cock screws, lift off the pallet bridge (#125), then carefully lift out the jeweled pallet fork (#710) and the balance stop/hacking lever (#9433).",
+      "hints": [
+        "Inspect pallet stones under 20x loupe for chipped edges or dried gum."
+      ],
+      "caution": "Never ultrasonic-clean the pallet fork — ultrasonic energy can soften shellac holding the ruby stones.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Fine Tweezers",
+        "20x Loupe"
+      ],
+      "recommendedTray": "Tray D2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Epilame-treat pallet stones; tiny dab of Moebius 9415 every 3–5 escape teeth. Pallet pivots stay dry.",
+      "rebuildCheck": "Check crisp lock, draw, and hacking lever contact against the balance rim in Pos. 2."
+    },
+    {
+      "id": "pt5000-s18",
+      "order": 18,
+      "title": "Remove Train Wheel Bridge & Going Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the 3 train wheel bridge screws (#5110) evenly, lift the train wheel bridge (#110) straight up off its locating pins, and remove the escape wheel (#705), fourth/sweep-seconds wheel (#227), third wheel (#210), and center wheel (#201).",
+      "hints": [
+        "Check the slender fourth-wheel pivot for straightness before placing in the mesh basket."
+      ],
+      "caution": "Do not force the bridge sideways or bend the delicate escape wheel pivots.",
+      "tools": [
+        "1.2 mm Screwdriver",
+        "Brass Tweezers",
+        "Fine Mesh Basket"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on escape/fourth pivots; HP-1300 on center/third pivots (after bridge seats).",
+      "rebuildCheck": "Test free backlash spin before installing pallet fork — wheels should glide smoothly and recoil gently."
+    },
+    {
+      "id": "pt5000-s19",
+      "order": 19,
+      "title": "Remove Barrel Bridge & Mainspring Barrel Complete",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the barrel bridge screw (#5105), lift the barrel bridge (#105) straight off its locating pins, and lift out the mainspring barrel complete (#180).",
+      "hints": [
+        "Inspect the barrel bridge brass/nickel bushing for wear or dark dry residue."
+      ],
+      "caution": "Confirm the barrel does not tilt against the center wheel post while lifting.",
+      "tools": [
+        "1.2 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius HP-1300 inside barrel arbor bushings (bridge and mainplate).",
+      "rebuildCheck": "Verify crisp minimal barrel endshake and effortless free rotation."
+    },
+    {
+      "id": "pt5000-s20",
+      "order": 20,
+      "title": "Open Barrel, Remove Arbor & Inspect Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Pop open the barrel cover (#182) evenly, withdraw the barrel arbor (#195), and carefully unwind the slipping-bridle mainspring (#770) out of the drum while checking for kinks or flat coils. Clean barrel inner wall thoroughly.",
+      "hints": [
+        "Note inner bridle orientation before uncoiling so it goes back in the same direction."
+      ],
+      "caution": "Never pull the mainspring sharply with steel tweezers — wear finger cots to avoid kinks or snapping.",
+      "tools": [
+        "Finger Cots",
+        "Brass Tweezers",
+        "Mainspring Winder"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Even film of Moebius 8200 / 8217 braking grease on inner barrel wall; light 8200 film on spring coils; HP-1300 on arbor shoulders.",
+      "rebuildCheck": "Close lid flush around full perimeter; confirm smooth slipping-bridle action at full wind."
+    },
+    {
+      "id": "pt5000-s21",
+      "order": 21,
+      "title": "Inspect Bare Mainplate, Jewels & Locating Pins",
+      "subAssembly": "mainplate",
+      "instruction": "With the mainplate stripped completely bare, inspect all pressed-in ruby hole jewels, locating pins, side-facing dial-foot screw threads, and bridge seats under 10x–20x magnification. Gently peg every jewel hole with sharpened pegwood prior to ultrasonic cleaning.",
+      "hints": [
+        "Use sharpened pegwood only — never insert metal needles or broaches into ruby jewels."
+      ],
+      "caution": "Confirm zero cracked jewels, bent pins, or stray metal shavings (common check on early PT5000 batches).",
+      "tools": [
+        "10x–20x Loupe",
+        "Sharpened Pegwood",
+        "Cleaning Basket"
+      ],
+      "recommendedTray": "Tray C4",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Base mainplate remains dry; lubricate specified jewel sinks during reverse rebuild.",
+      "rebuildCheck": "Every jewel countersink should sparkle clean prior to beginning reverse assembly."
+    },
+    {
+      "id": "pt5000-s22",
+      "order": 22,
+      "title": "Reverse Rebuild, Regulation & Hand-Wind / Helicopter Test",
+      "subAssembly": "balance",
+      "instruction": "Reassemble in strict reverse order (barrel → train → ratchet RH / crown LH → pallet & hacking lever → balance & oiled shock jewels → dial-side keyless & calendar → dial/hands → auto module with treated reversing wheels → rotor → case). Regulate on timegrapher at 50° lift angle across multiple positions, and test gentle hand-winding plus wrist-swing automatic winding.",
+      "hints": [
+        "If hand-winding spins the rotor ('helicoptering'), re-inspect the dual reversing wheels (#1488 / #1530) for sticking pawls.",
+        "Advise owners to hand-wind sparingly (just a few turns to start) and let the rotor build full reserve."
+      ],
+      "caution": "Do not force the quick-set date between 9 PM and 3 AM during final functional checks.",
+      "tools": [
+        "Timegrapher (50° LA)",
+        "Etachron Adjusting Key",
+        "Case Press / Wrench"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Confirm every jewel/pivot oil point matches the Moebius/Lubeta map with zero spillover.",
+      "rebuildCheck": "Verify healthy amplitude, low beat error, clean midnight date snap, solid hacking stop, and smooth hand-winding with zero rotor spin."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "pt5000-t1",
+      "symptom": "Rotor spins rapidly ('helicopter rotor') when hand-winding",
+      "causeAndFix": "Classic PT5000 issue: internal micro-pawls inside one or both dual reversing wheels (#1488 / #1530) are sticking from dry, gummed, or over-applied factory oil. Clean both reversing wheels thoroughly and treat with Epilame + Lubeta V105 (or swap for verified clean ETA-spec reversers).",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "pt5000-t2",
+      "symptom": "Gritty, stiff, or 'sandy' hand-winding feel / stripped ratchet or reduction teeth",
+      "causeAndFix": "PT5000 units frequently ship under-lubricated or with tighter clone tolerances in the high-ratio winding train. Heavy daily hand-winding from dead stop overstresses the ratchet (#415) and reduction wheel (#1481) teeth. Service/relube cleanly, inspect teeth for shearing, and advise gentle wrist-winding with minimal manual jumps.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "pt5000-t3",
+      "symptom": "Keyless works jammed or dropped out of detent after stem removal",
+      "causeAndFix": "Triggered by depressing the stem release button in Pos. 0 (winding) instead of Pos. 2 (time-setting), or pressing too hard with sharp tweezers instead of lightly with a 1.0 mm flat-blade. Remove dial, date maintaining plate, and setting lever jumper (#445) to re-seat the yoke (#435) and setting lever (#443).",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "pt5000-t4",
+      "symptom": "Crown wheel screw refuses to loosen or feels seized",
+      "causeAndFix": "The crown wheel screw (#5420) has a LEFT-HAND (reverse) thread! Turn CLOCKWISE to loosen and counter-clockwise to tighten. Note: the ratchet wheel screw (#5415) is a normal RIGHT-HAND thread.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "pt5000-t5",
+      "symptom": "Hacking fails — seconds hand keeps running in Pos. 2",
+      "causeAndFix": "The dial-side tail of the balance stop lever (#9433) missed the groove of the sliding pinion (#407) during rebuild. Lift the setting lever jumper plate (#445) and re-seat the lever tail squarely inside the groove.",
+      "relatedSubAssembly": "pallet"
+    },
+    {
+      "id": "pt5000-t6",
+      "symptom": "Date drags, hangs halfway, or fails to snap cleanly near midnight",
+      "causeAndFix": "Verify the date jumper maintaining plate (#2595) is not pinching the date ring (#2557), check date jumper spring tension, and inspect the date driving wheel (#2556) finger. Confirm quick-set was not forced between 9 PM and 3 AM.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "pt5000-t7",
+      "symptom": "Screw heads strip easily during teardown",
+      "causeAndFix": "PT5000 factory screw slots can be slightly rougher or softer than genuine Swiss ETA 2824-2 screws. Always select a tightly fitting, freshly dressed flat-blade screwdriver that fills the slot width and keep firm vertical pressure.",
+      "relatedSubAssembly": "mainplate"
+    }
+  ]
+}
