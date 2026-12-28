@@ -67,6 +67,9 @@ struct PieceByPiece3DView: UIViewRepresentable {
         var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
         private var lastRemovedSet: Set<MovementPieceID> = []
         private var beaconNode: SCNNode?
+        private var hoverGuideNode: SCNNode?
+        private var lastShowingDialSide: Bool?
+        private var highlightedNodes: [SCNNode] = []
 
         private static let dialSidePieces: Set<MovementPieceID> = [
             .handsStack, .dialFootScrews, .watchDial, .dialWasher,
@@ -84,28 +87,51 @@ struct PieceByPiece3DView: UIViewRepresentable {
             true
         }
 
+        private func setEmission(_ node: SCNNode, color: UIColor) {
+            if let mats = node.geometry?.materials {
+                for m in mats {
+                    m.emission.contents = color
+                }
+            }
+            for child in node.childNodes {
+                setEmission(child, color: color)
+            }
+        }
+
         func sync(removed: Set<MovementPieceID>, hovering: MovementPieceID?, highlight: MovementPieceID?, blocked: MovementPieceID?, animated: Bool) {
             let newlyRemoved = removed.subtracting(lastRemovedSet)
             let newlyAdded = lastRemovedSet.subtracting(removed)
             lastRemovedSet = removed
 
+            // Clear previous emission highlights cleanly
+            for prev in highlightedNodes {
+                setEmission(prev, color: .black)
+            }
+            highlightedNodes.removeAll()
+
             for (id, node) in pieceNodes {
                 let by = baseY[id] ?? 0
+                let isDialSide = Self.dialSidePieces.contains(id)
                 if hovering == id {
-                    // HOLD STEADILY in 3D space right above its seat (zero zooming off screen!) until next piece is removed or dropped!
+                    // HOLD CLEARLY in air right next to its exact seat with a soft gold glow until next piece is removed!
                     node.removeAction(forKey: "pulse")
-                    let isDialSide = Self.dialSidePieces.contains(id)
-                    let hoverY = by + (isDialSide ? -0.95 : 1.05)
+                    let hoverY = by + (isDialSide ? -0.92 : 0.92)
                     SCNTransaction.begin()
                     SCNTransaction.animationDuration = 0.45
                     SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-                    node.position.y = hoverY
+                    if id == .windingStem {
+                        node.position.x = 1.65
+                        node.position.y = by
+                    } else {
+                        node.position.y = hoverY
+                    }
                     node.opacity = 1.0
                     SCNTransaction.commit()
+                    setEmission(node, color: UIColor(red: 0.42, green: 0.31, blue: 0.06, alpha: 1.0))
+                    highlightedNodes.append(node)
                     continue
                 }
                 if removed.contains(id) {
-                    let isDialSide = Self.dialSidePieces.contains(id)
                     let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
                     if animated && newlyRemoved.contains(id) {
                         node.removeAction(forKey: "pulse")
@@ -114,7 +140,6 @@ struct PieceByPiece3DView: UIViewRepresentable {
                         lift.timingMode = .easeInEaseOut
                         let fade = SCNAction.fadeOut(duration: 0.35)
                         if id == .windingStem {
-                            // Winding stem pulls straight OUT sideways (+X) from the case flank — NOT up!
                             let pullOut = SCNAction.moveBy(x: 2.8, y: 0, z: 0, duration: 0.65)
                             pullOut.timingMode = .easeInEaseOut
                             node.runAction(.sequence([pullOut, fade]))
@@ -132,8 +157,6 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 } else {
                     node.removeAction(forKey: "pulse")
                     if animated && newlyAdded.contains(id) {
-                        // Animate piece dropping back in (CW tighten for threaded screws/caseback!)
-                        let isDialSide = Self.dialSidePieces.contains(id)
                         let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
                         node.position.y = by + (isDialSide ? -1.8 : 2.0)
                         node.opacity = 0.0
@@ -156,27 +179,62 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 }
             }
 
-            // UNMISTAKABLE glowing champagne-gold halo beacon ring around the next active piece / target seat!
+            // Highlight active target with glowing gold emission + bold pulsing halo beacon ring!
             beaconNode?.removeFromParentNode()
             if let focus = highlight, let target = pieceNodes[focus], let scene = scnView?.scene {
-                let halo = SCNNode(geometry: SCNTorus(ringRadius: focus.isScrew ? 0.20 : 0.52, pipeRadius: 0.025))
+                if !removed.contains(focus) {
+                    setEmission(target, color: UIColor(red: 0.55, green: 0.40, blue: 0.06, alpha: 1.0))
+                    highlightedNodes.append(target)
+                }
+                let halo = SCNNode(geometry: SCNTorus(ringRadius: focus.isScrew ? 0.24 : 0.60, pipeRadius: 0.038))
                 let hMat = SCNMaterial()
                 hMat.lightingModel = .constant
-                hMat.diffuse.contents = UIColor(red: 1.0, green: 0.84, blue: 0.34, alpha: 0.95)
+                hMat.diffuse.contents = UIColor(red: 1.0, green: 0.86, blue: 0.30, alpha: 0.98)
                 halo.geometry?.materials = [hMat]
                 let wp = target.worldPosition
                 halo.position = SCNVector3(wp.x, baseY[focus] ?? wp.y, wp.z)
-                let pUp = SCNAction.scale(to: 1.24, duration: 0.52); pUp.timingMode = .easeInEaseOut
-                let pDn = SCNAction.scale(to: 0.90, duration: 0.52); pDn.timingMode = .easeInEaseOut
+                let pUp = SCNAction.scale(to: 1.24, duration: 0.50); pUp.timingMode = .easeInEaseOut
+                let pDn = SCNAction.scale(to: 0.92, duration: 0.50); pDn.timingMode = .easeInEaseOut
                 halo.runAction(.repeatForever(.sequence([pUp, pDn])))
                 scene.rootNode.addChildNode(halo)
                 beaconNode = halo
             }
 
-            // Calm, steady overhead watchmaker bench view — ZERO jarring camera jumps when removing pieces!
-            if !animated, let cam = scnView?.pointOfView {
-                cam.position = SCNVector3(0, 5.4, 1.45)
-                cam.look(at: SCNVector3(0, 0.15, 0))
+            // Glowing vertical alignment tether connecting hovering removed part directly back to its seat!
+            hoverGuideNode?.removeFromParentNode()
+            if let hov = hovering, let target = pieceNodes[hov], let scene = scnView?.scene, hov != .windingStem {
+                let by = baseY[hov] ?? 0
+                let isDial = Self.dialSidePieces.contains(hov)
+                let guide = SCNNode(geometry: SCNCylinder(radius: 0.022, height: 0.92))
+                let gMat = SCNMaterial()
+                gMat.lightingModel = .constant
+                gMat.diffuse.contents = UIColor(red: 0.25, green: 0.92, blue: 0.68, alpha: 0.85)
+                guide.geometry?.materials = [gMat]
+                let wp = target.worldPosition
+                guide.position = SCNVector3(wp.x, by + (isDial ? -0.46 : 0.46), wp.z)
+                scene.rootNode.addChildNode(guide)
+                hoverGuideNode = guide
+            }
+
+            // Auto-flip camera smoothly between Movement Side (back) and Dial / Face Side (front)!
+            // Also zoomed OUT further (7.6 / -7.8) so the entire watch + lugs + hovering part sit clearly in view.
+            let activeForSide = highlight ?? hovering
+            let showDialSide = activeForSide.map { Self.dialSidePieces.contains($0) } ?? false
+            if let cam = scnView?.pointOfView, (!animated || lastShowingDialSide != showDialSide) {
+                lastShowingDialSide = showDialSide
+                let targetPos = showDialSide ? SCNVector3(0, -7.8, 2.2) : SCNVector3(0, 7.6, 2.2)
+                let lookTarget = showDialSide ? SCNVector3(0, -0.1, 0) : SCNVector3(0, 0.15, 0)
+                if animated {
+                    SCNTransaction.begin()
+                    SCNTransaction.animationDuration = 0.72
+                    SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                    cam.position = targetPos
+                    cam.look(at: lookTarget)
+                    SCNTransaction.commit()
+                } else {
+                    cam.position = targetPos
+                    cam.look(at: lookTarget)
+                }
             }
         }
 
@@ -219,6 +277,8 @@ struct PieceByPieceBenchView: View {
     @State private var removedHistory: [MovementPieceID] = []
     @State private var inspectingPiece: MovementPieceID?
     @State private var selectedBasketTab: CleaningBasket = .platesBridges
+    @State private var showFullBOMSheet = false
+    @State private var checkedBOMIDs: Set<String> = []
 
     private var activePieces: [MovementPieceID] {
         MovementPieceID.allCases.filter { p in
@@ -311,7 +371,7 @@ struct PieceByPieceBenchView: View {
                         PieceByPiece3DView(
                             caliber: caliber,
                             removedPieces: removed,
-                            hoveringPiece: nil,
+                            hoveringPiece: mode == .teardown ? lastActionPiece : nil,
                             activeHighlight: currentActiveTarget,
                             blockedFlash: blockedFlash,
                             onTapPiece: { piece in
@@ -332,9 +392,9 @@ struct PieceByPieceBenchView: View {
                                 hintLevel = min(hintLevel + 1, 2)
                                 if let nxt = nextRebuildPiece {
                                     if hintLevel == 1 {
-                                        message = "HINT 1: Pick up \(nxt.displayName(for: caliber)) from the \(nxt.basket.rawValue) basket."
+                                        message = "HINT 1: Pick up \(nxt.displayName(for: caliber)) from the \(nxt.basket.rawValue) basket.\nOIL POINT: \(nxt.oilCue)"
                                     } else {
-                                        message = "HINT 2: Look at the pulsing gold ring on the 3D watch — place \(nxt.displayName(for: caliber)) right there!"
+                                        message = "HINT 2: Look at the glowing gold halo on the 3D watch — place \(nxt.displayName(for: caliber)) right there!\nOIL POINT: \(nxt.oilCue)"
                                     }
                                     messageColor = BenchTheme.brassBright
                                 }
@@ -400,6 +460,31 @@ struct PieceByPieceBenchView: View {
                             }
                         }
                     }
+
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.4)
+                            showFullBOMSheet = true
+                        } label: {
+                            HStack {
+                                Image(systemName: "checklist")
+                                    .foregroundStyle(BenchTheme.brass)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Full Audited BOM Checklist (\(checkedBOMIDs.count)/\(caliber.parts.count))")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                    Text("All \(caliber.parts.reduce(0) { $0 + $1.quantity }) individual pieces · oil points & 3D inspect")
+                                        .font(.caption2)
+                                        .foregroundStyle(BenchTheme.pewter)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BenchTheme.brass)
+                            }
+                            .padding(12)
+                            .benchCard(cornerRadius: 14, border: BenchTheme.brass.opacity(0.35))
+                        }
+                        .buttonStyle(.plain)
 
                     // Bench Cue HUD (Exact Tool, Blade Grade, Torque & Oil!)
                     VStack(alignment: .leading, spacing: 6) {
@@ -551,6 +636,9 @@ struct PieceByPieceBenchView: View {
         .sheet(item: $inspectingPiece) { piece in
             InspectMovementPieceSheet(piece: piece, caliber: caliber)
         }
+        .sheet(isPresented: $showFullBOMSheet) {
+            FullBOMChecklistSheet(caliber: caliber, checkedIDs: $checkedBOMIDs)
+        }
     }
 
     private func setupMode() {
@@ -620,7 +708,7 @@ struct PieceByPieceBenchView: View {
         if nextRebuildPiece == nil {
             message = "Complete! \(caliber.name) fully rebuilt with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"
         } else {
-            message = "Installed \(piece.displayName(for: caliber))! Torque: \(piece.torqueCue)"
+            message = "Installed \(piece.displayName(for: caliber))!\nOIL POINT: \(piece.oilCue)\nTORQUE: \(piece.torqueCue)"
         }
     }
 
@@ -784,6 +872,156 @@ struct InspectMovementPieceSheet: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                         .foregroundStyle(BenchTheme.brass)
+                }
+            }
+        }
+    }
+}
+
+/// Interactive checklist backed 1:1 by the full audited BOM (`caliber.parts`) — check off every single screw, pin, clip, jewel, spring, and lever, see its oiling point, and tap to inspect its 3D silhouette!
+struct FullBOMChecklistSheet: View {
+    let caliber: Caliber
+    @Binding var checkedIDs: Set<String>
+    @Environment(\.dismiss) private var dismiss
+    @State private var searchText = ""
+    @State private var selectedPart: PartItem?
+
+    private var filteredParts: [PartItem] {
+        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !q.isEmpty else { return caliber.parts }
+        return caliber.parts.filter {
+            $0.name.lowercased().contains(q) ||
+            $0.referenceCode.lowercased().contains(q) ||
+            $0.oilType.lowercased().contains(q)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(checkedIDs.count) of \(caliber.parts.count) entries checked")
+                                .font(.subheadline.weight(.bold))
+                                .foregroundStyle(BenchTheme.pearl)
+                            Text("Total physical qty: \(caliber.parts.reduce(0) { $0 + $1.quantity }) pcs · Tap cube icon for 3D")
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.pewter)
+                        }
+                        Spacer()
+                        if !checkedIDs.isEmpty {
+                            Button("Clear") { checkedIDs.removeAll() }
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(BenchTheme.ruby)
+                        }
+                    }
+                    .listRowBackground(BenchTheme.slateSurface)
+                }
+
+                ForEach(SubAssemblyID.allCases.sorted(by: { $0.defaultOrderIndex < $1.defaultOrderIndex })) { sub in
+                    let items = filteredParts.filter { $0.subAssembly == sub }
+                    if !items.isEmpty {
+                        Section(header: Text(sub.displayName).foregroundStyle(BenchTheme.brass)) {
+                            ForEach(items) { part in
+                                let isChecked = checkedIDs.contains(part.id)
+                                HStack(spacing: 10) {
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.35)
+                                        if isChecked { checkedIDs.remove(part.id) } else { checkedIDs.insert(part.id) }
+                                    } label: {
+                                        Image(systemName: isChecked ? "checkmark.circle.fill" : "circle")
+                                            .font(.title3)
+                                            .foregroundStyle(isChecked ? BenchTheme.emerald : BenchTheme.pewter)
+                                    }
+                                    .buttonStyle(.plain)
+
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text("\(part.name) (×\(part.quantity))")
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(isChecked ? BenchTheme.pewter : BenchTheme.pearl)
+                                            .strikethrough(isChecked)
+                                        Text("OIL: \(part.oilType)")
+                                            .font(.caption2.weight(.semibold))
+                                            .foregroundStyle(BenchTheme.bluedSteel)
+                                        Text(part.cleaningRule.shortLabel)
+                                            .font(.caption2)
+                                            .foregroundStyle(part.cleaningRule.color)
+                                    }
+
+                                    Spacer()
+
+                                    Button {
+                                        selectedPart = part
+                                    } label: {
+                                        Image(systemName: "cube.transparent")
+                                            .font(.body)
+                                            .foregroundStyle(BenchTheme.brass)
+                                            .padding(6)
+                                            .background(BenchTheme.obsidian.opacity(0.6), in: Circle())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                                .listRowBackground(BenchTheme.slateDeep)
+                            }
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .benchBackdrop()
+            .searchable(text: $searchText, prompt: "Search part, ref code, or oil...")
+            .navigationTitle("\(caliber.name) Full BOM")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                        .foregroundStyle(BenchTheme.brass)
+                }
+            }
+            .sheet(item: $selectedPart) { part in
+                NavigationStack {
+                    VStack(spacing: 16) {
+                        IndividualPart3DView(part: part, interactive: true)
+                            .frame(height: 320)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(part.name)
+                                .font(BenchTheme.displayTitle(22))
+                                .foregroundStyle(BenchTheme.pearl)
+                            Text("Qty: \(part.quantity) · Ref: \(part.referenceCode)")
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.pewter)
+                            if let dims = part.dimensions {
+                                Text("Dims: \(dims)")
+                                    .font(.caption)
+                                    .foregroundStyle(BenchTheme.brass)
+                            }
+                            Text("OIL: \(part.oilType)")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(BenchTheme.bluedSteel)
+                            Text("CLEANING: \(part.cleaningRule.rawValue)")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(part.cleaningRule.color)
+                            Text(part.benchTip)
+                                .font(.subheadline)
+                                .foregroundStyle(BenchTheme.pearl)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .benchCard()
+                        Spacer()
+                    }
+                    .padding(16)
+                    .benchBackdrop()
+                    .navigationTitle("3D Part View")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Close") { selectedPart = nil }
+                                .foregroundStyle(BenchTheme.brass)
+                        }
+                    }
                 }
             }
         }

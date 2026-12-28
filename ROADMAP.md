@@ -1,6 +1,7 @@
 # WatchBench — Post-v1.0 Roadmap
 
 ## v1.1 — iPad Bench Controller + iPhone Overhead Macro Camera (Peer-to-Peer)
+See [CAMERA_CONTROLLER_PLAN.md](CAMERA_CONTROLLER_PLAN.md) for the full architecture, iPad landscape & 2nd iPhone wireframes, `MultipeerConnectivity` control protocol, Ghost Overlay workflow, and 4-phase implementation plan.
 - **Transport:** 100% offline peer-to-peer via Apple `MultipeerConnectivity` (no backend, no accounts).
 - **iPhone role:** Suspended over the watch on a gooseneck arm, streaming live macro camera frames (`AVCaptureSession`).
 - **iPad role:** Big-screen bench guide displaying:
