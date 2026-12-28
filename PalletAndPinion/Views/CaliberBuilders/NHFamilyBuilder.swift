@@ -65,7 +65,7 @@ enum NHFamilyBuilder {
         mn.geometry?.materials = [HorologyMaterials.polishedSteel]; mn.pivot = SCNMatrix4MakeTranslation(0, 0, -0.58); mn.position = SCNVector3(0, -0.14, 0); mn.eulerAngles = SCNVector3(0, 0.7, 0)
         let sec = SCNNode(geometry: SCNBox(width: 0.026, height: 0.018, length: 1.56, chamferRadius: 0.006))
         sec.geometry?.materials = [HorologyMaterials.ruby]; sec.pivot = SCNMatrix4MakeTranslation(0, 0, -0.66); sec.position = SCNVector3(0, -0.18, 0)
-        if animated { sec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 12))) }
+        if animated { sec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 60))) }
         hands.addChildNode(hr); hands.addChildNode(mn); hands.addChildNode(sec)
         if hasGMT {
             let gmtHand = SCNNode(geometry: SCNBox(width: 0.045, height: 0.02, length: 1.48, chamferRadius: 0.006))

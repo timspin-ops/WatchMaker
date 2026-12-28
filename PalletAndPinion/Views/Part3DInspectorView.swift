@@ -101,6 +101,25 @@ struct IndividualPart3DView: UIViewRepresentable {
             o.geometry?.materials = [HorologyMaterials.gunmetal]
             return o
         }
+        if n.contains("pusher") {
+            let g = SCNNode()
+            for xOff in [-0.45, 0.45] {
+                let p = SCNNode()
+                let tube = SCNNode(geometry: SCNCylinder(radius: 0.16, height: 0.85))
+                tube.geometry?.materials = [HorologyMaterials.gunmetal]
+                p.addChildNode(tube)
+                let cap = SCNNode(geometry: SCNCylinder(radius: 0.24, height: 0.22))
+                cap.geometry?.materials = [HorologyMaterials.polishedSteel]
+                cap.position = SCNVector3(0, 0.46, 0)
+                p.addChildNode(cap)
+                let clip = CaliberPrimitives.makeCClip(radius: 0.20, thickness: 0.04, mat: HorologyMaterials.bluedSteel)
+                clip.position = SCNVector3(0, -0.34, 0)
+                p.addChildNode(clip)
+                p.position = SCNVector3(Float(xOff), 0, 0)
+                g.addChildNode(p)
+            }
+            return g
+        }
         if n.contains("c-clip") || n.contains("clip") {
             return CaliberPrimitives.makeCClip(radius: 0.72, thickness: 0.06, mat: HorologyMaterials.polishedSteel)
         }

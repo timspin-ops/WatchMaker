@@ -38,7 +38,7 @@ enum ETA2824Builder {
         mn.geometry?.materials = [HorologyMaterials.polishedSteel]; mn.pivot = SCNMatrix4MakeTranslation(0, 0, -0.55); mn.position = SCNVector3(0, -0.13, 0); mn.eulerAngles = SCNVector3(0, 0.72, 0)
         let sec = SCNNode(geometry: SCNBox(width: 0.024, height: 0.018, length: 1.48, chamferRadius: 0.005))
         sec.geometry?.materials = [HorologyMaterials.bluedSteel]; sec.pivot = SCNMatrix4MakeTranslation(0, 0, -0.62); sec.position = SCNVector3(0, -0.17, 0)
-        if animated { sec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 9))) }
+        if animated { sec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 60))) }
         hands.addChildNode(hr); hands.addChildNode(mn); hands.addChildNode(sec)
         register(.handsStack, hands, y: plateBot - 0.01)
 

@@ -263,7 +263,7 @@ enum Valjoux7750Builder {
         mn.geometry?.materials = [HorologyMaterials.polishedSteel]; mn.pivot = SCNMatrix4MakeTranslation(0, 0, -0.60); mn.position = SCNVector3(0, -0.145, 0); mn.eulerAngles = SCNVector3(0, 0.72, 0)
         let chSec = SCNNode(geometry: SCNBox(width: 0.026, height: 0.018, length: 1.72, chamferRadius: 0.005))
         chSec.geometry?.materials = [HorologyMaterials.ruby]; chSec.pivot = SCNMatrix4MakeTranslation(0, 0, -0.72); chSec.position = SCNVector3(0, -0.185, 0)
-        if animated { chSec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 10))) }
+        if animated { chSec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 60))) }
         hands.addChildNode(hr); hands.addChildNode(mn); hands.addChildNode(chSec)
         register(.handsStack, hands, y: plateBot - 0.02)
 

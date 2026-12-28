@@ -151,6 +151,46 @@ enum CaliberSceneRouter {
         orderedPieces.append(.frontCrystal)
         tag(crystalNode, .frontCrystal)
 
+        // Caseback O-Ring Gasket seated inside the caseback channel!
+        let gasketNode = SCNNode(geometry: SCNTorus(ringRadius: caseR + 0.01, pipeRadius: 0.026))
+        gasketNode.geometry?.materials = [HorologyMaterials.gunmetal]
+        let gasketY = topY + 0.012
+        gasketNode.position.y = gasketY
+        base.scene.rootNode.addChildNode(gasketNode)
+        pieceNodes[.casebackGasket] = gasketNode
+        baseY[.casebackGasket] = gasketY
+        orderedPieces.append(.casebackGasket)
+        tag(gasketNode, .casebackGasket)
+
+        // REAL Chronograph Side Pushers (2 o'clock Start/Stop & 4 o'clock Reset!) on Valjoux 7750!
+        if is7750 {
+            let pushersNode = SCNNode()
+            for angleDeg in [32.0, -32.0] {
+                let rad = Float(angleDeg * Double.pi / 180.0)
+                let pGroup = SCNNode()
+                let tube = SCNNode(geometry: SCNCylinder(radius: 0.11, height: 0.34))
+                tube.geometry?.materials = [HorologyMaterials.gunmetal]
+                tube.eulerAngles = SCNVector3(0, 0, Float.pi / 2)
+                pGroup.addChildNode(tube)
+
+                let cap = SCNNode(geometry: SCNCylinder(radius: 0.15, height: 0.14))
+                cap.geometry?.materials = [HorologyMaterials.polishedSteel]
+                cap.eulerAngles = SCNVector3(0, 0, Float.pi / 2)
+                cap.position = SCNVector3(0.20, 0, 0)
+                pGroup.addChildNode(cap)
+
+                let dist = Float(caseR + 0.18)
+                pGroup.position = SCNVector3(cos(rad) * dist, 0.04, sin(rad) * dist)
+                pGroup.eulerAngles = SCNVector3(0, -rad, 0)
+                pushersNode.addChildNode(pGroup)
+            }
+            base.scene.rootNode.addChildNode(pushersNode)
+            pieceNodes[.chronoPushers] = pushersNode
+            baseY[.chronoPushers] = 0.0
+            orderedPieces.append(.chronoPushers)
+            tag(pushersNode, .chronoPushers)
+        }
+
         return WatchmakerSceneBuilder.BuiltWatch(
             scene: base.scene,
             pieceNodes: pieceNodes,

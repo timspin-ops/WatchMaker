@@ -64,7 +64,7 @@ enum Unitas6497Builder {
         mn.geometry?.materials = [HorologyMaterials.bluedSteel]; mn.pivot = SCNMatrix4MakeTranslation(0, 0, -0.64); mn.position = SCNVector3(0, -0.14, 0); mn.eulerAngles = SCNVector3(0, 0.65, 0)
         let subSec = SCNNode(geometry: SCNBox(width: 0.032, height: 0.02, length: 0.46, chamferRadius: 0.006))
         subSec.geometry?.materials = [HorologyMaterials.ruby]; subSec.pivot = SCNMatrix4MakeTranslation(0, 0, -0.18); subSec.position = SCNVector3(-1.10, -0.12, 0.68)
-        if animated { subSec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 10))) }
+        if animated { subSec.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 60))) }
         hands.addChildNode(hr); hands.addChildNode(mn); hands.addChildNode(subSec)
         register(.handsStack, hands, y: plateBot - 0.01)
 

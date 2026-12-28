@@ -205,7 +205,6 @@ struct PieceByPieceBenchView: View {
     @State private var lastActionPiece: MovementPieceID?
     @State private var hoveringPiece: MovementPieceID?
     @State private var inspectingPiece: MovementPieceID?
-    @State private var includeCrystal: Bool = false
     @State private var selectedBasketTab: CleaningBasket = .platesBridges
 
     private var activePieces: [MovementPieceID] {
@@ -216,7 +215,7 @@ struct PieceByPieceBenchView: View {
             if !caliber.layer3D.hasCalendar && p == .dateRing {
                 return false
             }
-            if !includeCrystal && p == .frontCrystal {
+            if !caliber.layer3D.hasChronograph && p == .chronoPushers {
                 return false
             }
             return true
@@ -258,14 +257,6 @@ struct PieceByPieceBenchView: View {
                 }
                 .pickerStyle(.segmented)
                 .onChange(of: mode) { _, _ in setupMode() }
-
-                Toggle(isOn: $includeCrystal) {
-                    Text("Include Front Sapphire Crystal (optional)")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(BenchTheme.pewter)
-                }
-                .tint(BenchTheme.brass)
-                .onChange(of: includeCrystal) { _, _ in setupMode() }
 
                 // Live Progress
                 HStack(spacing: 10) {

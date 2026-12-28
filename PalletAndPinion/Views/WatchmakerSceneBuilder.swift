@@ -4,12 +4,14 @@ import SceneKit
 // MARK: - Piece-by-Piece Dependency Graph Node IDs (Screw-by-Screw & Part-by-Part!)
 
 enum MovementPieceID: String, CaseIterable, Identifiable {
-    // 1. CASEBACK, STEM RELEASE & UNCASING (Real Watchmaker Order!)
+    // 1. CASEBACK, GASKET, PUSHERS, STEM RELEASE & UNCASING (Real Watchmaker Order!)
     case caseBackPlate = "caseBackPlate"
+    case casebackGasket = "casebackGasket"
     case settingLeverScrew = "settingLeverScrew"
     case windingStem = "windingStem"
+    case chronoPushers = "chronoPushers"
     case movementHolderRing = "movementHolderRing"
-    case frontCrystal = "frontCrystal" // Optional crystal removal!
+    case frontCrystal = "frontCrystal"
 
     // 2. DIAL SIDE FIRST (Hands → Dial → Date Ring come off BEFORE stripping the movement!)
     case handsStack = "handsStack"
@@ -63,8 +65,10 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .caseBackPlate: return "Screw-Down Caseback Plate"
+        case .casebackGasket: return "Caseback O-Ring Gasket"
+        case .chronoPushers: return "Chronograph Pushers (2 & 4 o’clock)"
         case .movementHolderRing: return "Case Spacer / Movement Ring"
-        case .frontCrystal: return "Front Sapphire Crystal (Optional)"
+        case .frontCrystal: return "Front Sapphire Crystal"
         case .rotorScrew: return "Rotor Retaining Screw"
         case .rotor: return "Automatic Crescent Rotor"
         case .autoBridgeScrew1: return "Auto Bridge Screw #1"
@@ -115,7 +119,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
             return .wheelsPinions
         case .rotor:
             return .caseRotor
-        case .frontCrystal:
+        case .frontCrystal, .casebackGasket, .chronoPushers:
             return .caseRotor
         default:
             return .platesBridges
@@ -125,8 +129,10 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     var toolSpec: String {
         switch self {
         case .caseBackPlate: return "Caseback opener / rubber ball (CCW to unscrew)"
+        case .casebackGasket: return "Plastic/brass tweezers — inspect for cracks, silicone grease on rebuild"
+        case .chronoPushers: return "Release inner C-clips before withdrawing Start/Stop (2h) & Reset (4h) pushers"
         case .movementHolderRing: return "Brass tweezers — lifts straight up around stem slot"
-        case .frontCrystal: return "Crystal press (optional — leave fitted unless scratched)"
+        case .frontCrystal: return "Crystal press (nylon dies — lift straight up cleanly)"
         case .rotorScrew: return "1.60 mm flat blade (dressed) · M1.20 × 2.10 mm"
         case .autoBridgeScrew1, .autoBridgeScrew2: return "1.20 mm flat blade · M0.90 × 1.85 mm"
         case .balanceCockScrew: return "1.00 mm flat blade · M0.80 × 1.60 mm"
@@ -181,8 +187,10 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     func blockers(hasRotor: Bool, hasCalendar: Bool) -> [MovementPieceID] {
         switch self {
         case .caseBackPlate: return []
-        case .settingLeverScrew: return [.caseBackPlate]
+        case .casebackGasket: return [.caseBackPlate]
+        case .settingLeverScrew: return [.casebackGasket]
         case .windingStem: return [.settingLeverScrew]
+        case .chronoPushers: return [.windingStem]
         case .movementHolderRing: return [.windingStem]
         case .frontCrystal: return [.movementHolderRing]
 
