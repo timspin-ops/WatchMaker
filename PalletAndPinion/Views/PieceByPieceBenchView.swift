@@ -137,27 +137,14 @@ struct PieceByPieceBenchView: View {
                 }
 
                 // Interactive Full Sandwiched 3D Movement
-                ZStack(alignment: .topLeading) {
-                    PieceByPiece3DView(
-                        caliber: caliber,
-                        removedPieces: removed,
-                        blockedFlash: blockedFlash,
-                        onTapPiece: attemptRemove
-                    )
-                    .frame(height: 340)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
-                    )
-
+                VStack(spacing: 8) {
                     HStack {
                         Text("ORBIT 360° · FLIP FOR HANDS & DIAL SIDE")
                             .font(BenchTheme.monoSpec(9.5, weight: .bold))
                             .foregroundStyle(BenchTheme.pearl)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 5)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .background(BenchTheme.slateSurface, in: Capsule())
 
                         Spacer()
 
@@ -176,7 +163,19 @@ struct PieceByPieceBenchView: View {
                                 .background(BenchTheme.brass, in: Capsule())
                         }
                     }
-                    .padding(12)
+
+                    PieceByPiece3DView(
+                        caliber: caliber,
+                        removedPieces: removed,
+                        blockedFlash: blockedFlash,
+                        onTapPiece: attemptRemove
+                    )
+                    .frame(height: 340)
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
+                    )
                 }
 
                 // Coaching / Dependency-Block HUD (Exact Screwdriver Grade & Oil Cue!)

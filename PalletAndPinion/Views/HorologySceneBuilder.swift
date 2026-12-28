@@ -10,7 +10,7 @@ enum HorologyTextures {
     private static var cachedBrushed: UIImage?
     private static var cachedDateRing: UIImage?
 
-    /// Full-sphere bright studio reflection map (BRIGHT top AND bottom so underside never looks dark!)
+    /// High-contrast dark studio reflection map (DEEP charcoal gaps + razor-sharp softbox strips = REAL metal gleams, zero blown-out white!)
     static func studioEnvironment() -> UIImage {
         if let cachedEnv { return cachedEnv }
         let size = CGSize(width: 512, height: 256)
@@ -18,26 +18,26 @@ enum HorologyTextures {
         let img = renderer.image { ctx in
             let cg = ctx.cgContext
             let colors = [
-                UIColor(red: 1.00, green: 0.96, blue: 0.88, alpha: 1).cgColor,
-                UIColor(red: 0.56, green: 0.60, blue: 0.66, alpha: 1).cgColor,
-                UIColor(red: 0.24, green: 0.27, blue: 0.32, alpha: 1).cgColor,
-                UIColor(red: 0.52, green: 0.55, blue: 0.60, alpha: 1).cgColor,
-                UIColor(red: 0.88, green: 0.84, blue: 0.76, alpha: 1).cgColor
+                UIColor(red: 0.24, green: 0.25, blue: 0.28, alpha: 1).cgColor,
+                UIColor(red: 0.08, green: 0.09, blue: 0.11, alpha: 1).cgColor,
+                UIColor(red: 0.03, green: 0.03, blue: 0.04, alpha: 1).cgColor,
+                UIColor(red: 0.09, green: 0.10, blue: 0.12, alpha: 1).cgColor,
+                UIColor(red: 0.22, green: 0.21, blue: 0.19, alpha: 1).cgColor
             ] as CFArray
-            let locs: [CGFloat] = [0.0, 0.24, 0.50, 0.76, 1.0]
+            let locs: [CGFloat] = [0.0, 0.24, 0.50, 0.78, 1.0]
             if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: locs) {
                 cg.drawLinearGradient(grad, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
             }
-            // Top AND bottom softbox bounce strips
+            // Crisp narrow softbox strips (gives luxury watch photography specular streaks!)
             let boxes: [(CGRect, UIColor)] = [
-                (CGRect(x: 32, y: 16, width: 155, height: 48), UIColor(red: 1.0, green: 0.98, blue: 0.92, alpha: 0.98)),
-                (CGRect(x: 260, y: 20, width: 175, height: 42), UIColor(red: 0.90, green: 0.94, blue: 1.0, alpha: 0.95)),
-                (CGRect(x: 80, y: 186, width: 180, height: 44), UIColor(red: 0.96, green: 0.92, blue: 0.82, alpha: 0.88)),
-                (CGRect(x: 310, y: 182, width: 160, height: 40), UIColor(red: 0.82, green: 0.88, blue: 0.98, alpha: 0.85))
+                (CGRect(x: 42, y: 24, width: 130, height: 20), UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 0.95)),
+                (CGRect(x: 278, y: 28, width: 145, height: 16), UIColor(red: 0.84, green: 0.90, blue: 1.0, alpha: 0.88)),
+                (CGRect(x: 110, y: 196, width: 140, height: 18), UIColor(red: 0.94, green: 0.88, blue: 0.76, alpha: 0.78)),
+                (CGRect(x: 320, y: 192, width: 130, height: 16), UIColor(red: 0.76, green: 0.84, blue: 0.96, alpha: 0.72))
             ]
             for (rect, color) in boxes {
                 cg.setFillColor(color.cgColor)
-                cg.addPath(UIBezierPath(roundedRect: rect, cornerRadius: 10).cgPath)
+                cg.addPath(UIBezierPath(roundedRect: rect, cornerRadius: 6).cgPath)
                 cg.fillPath()
             }
         }
@@ -45,24 +45,25 @@ enum HorologyTextures {
         return img
     }
 
+    /// Subtle micro-perlage (fine overlapping engine-turning — NOT giant yellow honeycomb dots!)
     static func perlageNormal() -> UIImage {
         if let cachedPerlage { return cachedPerlage }
         let size = CGSize(width: 512, height: 512)
         let img = UIGraphicsImageRenderer(size: size).image { ctx in
             let cg = ctx.cgContext
-            cg.setFillColor(UIColor(white: 0.72, alpha: 1).cgColor)
+            cg.setFillColor(UIColor(white: 0.50, alpha: 1).cgColor)
             cg.fill(CGRect(origin: .zero, size: size))
-            let step: CGFloat = 34
-            for row in 0...16 {
-                for col in 0...16 {
+            let step: CGFloat = 18
+            for row in 0...32 {
+                for col in 0...32 {
                     let ox = (row % 2 == 0) ? 0 : step * 0.5
                     let cx = CGFloat(col) * step + ox
                     let cy = CGFloat(row) * step * 0.85
-                    for r in stride(from: CGFloat(19), through: CGFloat(4), by: -3.5) {
-                        cg.setStrokeColor(UIColor(white: (Int(r) % 2 == 0) ? 0.95 : 0.42, alpha: 0.55).cgColor)
-                        cg.setLineWidth(1.5)
-                        cg.strokeEllipse(in: CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2))
-                    }
+                    cg.setStrokeColor(UIColor(white: 0.62, alpha: 0.30).cgColor)
+                    cg.setLineWidth(1.0)
+                    cg.strokeEllipse(in: CGRect(x: cx - 7, y: cy - 7, width: 14, height: 14))
+                    cg.setStrokeColor(UIColor(white: 0.38, alpha: 0.25).cgColor)
+                    cg.strokeEllipse(in: CGRect(x: cx - 4, y: cy - 4, width: 8, height: 8))
                 }
             }
         }
@@ -171,16 +172,16 @@ enum HorologyMaterials {
         return m
     }
 
-    static var nickelPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.66, green: 0.69, blue: 0.74, alpha: 1), metal: 0.88, roughness: 0.28, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.34) }
-    static var brassPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.82, green: 0.66, blue: 0.37, alpha: 1), metal: 0.90, roughness: 0.26, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.32) }
-    static var slatePerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.34, green: 0.38, blue: 0.44, alpha: 1), metal: 0.84, roughness: 0.32, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.30) }
-    static var rhodiumGeneva: SCNMaterial { pbr(diffuse: UIColor(red: 0.86, green: 0.89, blue: 0.93, alpha: 1), metal: 0.94, roughness: 0.18, bump: HorologyTextures.genevaStripes(), bumpIntensity: 0.30) }
-    static var gunmetal: SCNMaterial { pbr(diffuse: UIColor(red: 0.24, green: 0.27, blue: 0.32, alpha: 1), metal: 0.86, roughness: 0.24, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.22) }
-    static var goldWheel: SCNMaterial { pbr(diffuse: UIColor(red: 0.96, green: 0.79, blue: 0.35, alpha: 1), metal: 0.95, roughness: 0.15, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.10) }
-    static var roseCopper: SCNMaterial { pbr(diffuse: UIColor(red: 0.89, green: 0.55, blue: 0.34, alpha: 1), metal: 0.93, roughness: 0.21, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.18) }
-    static var polishedSteel: SCNMaterial { pbr(diffuse: UIColor(red: 0.92, green: 0.94, blue: 0.97, alpha: 1), metal: 0.97, roughness: 0.10) }
-    static var bluedSteel: SCNMaterial { pbr(diffuse: UIColor(red: 0.14, green: 0.40, blue: 0.92, alpha: 1), metal: 0.94, roughness: 0.13, emit: UIColor(red: 0.04, green: 0.12, blue: 0.34, alpha: 1)) }
-    static var ruby: SCNMaterial { pbr(diffuse: UIColor(red: 0.90, green: 0.08, blue: 0.24, alpha: 0.93), metal: 0.12, roughness: 0.05, emit: UIColor(red: 0.45, green: 0.03, blue: 0.10, alpha: 1)) }
+    static var nickelPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.36, green: 0.39, blue: 0.43, alpha: 1), metal: 0.86, roughness: 0.32, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.14) }
+    static var brassPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.52, green: 0.40, blue: 0.21, alpha: 1), metal: 0.88, roughness: 0.30, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.14) }
+    static var slatePerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.18, green: 0.20, blue: 0.24, alpha: 1), metal: 0.85, roughness: 0.34, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.14) }
+    static var rhodiumGeneva: SCNMaterial { pbr(diffuse: UIColor(red: 0.58, green: 0.61, blue: 0.66, alpha: 1), metal: 0.92, roughness: 0.22, bump: HorologyTextures.genevaStripes(), bumpIntensity: 0.16) }
+    static var gunmetal: SCNMaterial { pbr(diffuse: UIColor(red: 0.14, green: 0.16, blue: 0.19, alpha: 1), metal: 0.88, roughness: 0.26, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.18) }
+    static var goldWheel: SCNMaterial { pbr(diffuse: UIColor(red: 0.84, green: 0.64, blue: 0.24, alpha: 1), metal: 0.95, roughness: 0.18, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.08) }
+    static var roseCopper: SCNMaterial { pbr(diffuse: UIColor(red: 0.72, green: 0.40, blue: 0.22, alpha: 1), metal: 0.92, roughness: 0.24, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.14) }
+    static var polishedSteel: SCNMaterial { pbr(diffuse: UIColor(red: 0.70, green: 0.73, blue: 0.77, alpha: 1), metal: 0.96, roughness: 0.14) }
+    static var bluedSteel: SCNMaterial { pbr(diffuse: UIColor(red: 0.12, green: 0.36, blue: 0.86, alpha: 1), metal: 0.94, roughness: 0.14, emit: UIColor(red: 0.02, green: 0.08, blue: 0.24, alpha: 1)) }
+    static var ruby: SCNMaterial { pbr(diffuse: UIColor(red: 0.82, green: 0.06, blue: 0.18, alpha: 0.94), metal: 0.15, roughness: 0.06, emit: UIColor(red: 0.32, green: 0.01, blue: 0.06, alpha: 1)) }
     static var dateRing: SCNMaterial {
         let m = SCNMaterial()
         m.lightingModel = .physicallyBased
@@ -195,38 +196,40 @@ enum HorologyMaterials {
 
 func addHorologyStudioLights(to scene: SCNScene) {
     scene.lightingEnvironment.contents = HorologyTextures.studioEnvironment()
-    scene.lightingEnvironment.intensity = 1.85
+    scene.lightingEnvironment.intensity = 1.05
 
-    // Key Top-Front Warm
+    // Key Top-Front Warm WITH REAL CONTACT SHADOWS (eliminates "floating in mid-air" look!)
     let key = SCNNode()
-    key.light = SCNLight(); key.light?.type = .directional; key.light?.intensity = 1350
-    key.light?.color = UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 1)
-    key.eulerAngles = SCNVector3(-Float.pi / 2.9, Float.pi / 4.2, 0)
+    key.light = SCNLight()
+    key.light?.type = .directional
+    key.light?.intensity = 1150
+    key.light?.color = UIColor(red: 1.0, green: 0.94, blue: 0.84, alpha: 1)
+    key.light?.castsShadow = true
+    key.light?.shadowMode = .deferred
+    key.light?.shadowRadius = 4.5
+    key.light?.shadowSampleCount = 16
+    key.light?.shadowColor = UIColor(white: 0.0, alpha: 0.62)
+    key.light?.shadowBias = 0.02
+    key.eulerAngles = SCNVector3(-Float.pi / 2.7, Float.pi / 4.2, 0)
     scene.rootNode.addChildNode(key)
 
-    // Cool Side Rim
+    // Cool Side Rim (carves crisp metallic chamfers)
     let rim = SCNNode()
-    rim.light = SCNLight(); rim.light?.type = .directional; rim.light?.intensity = 900
-    rim.light?.color = UIColor(red: 0.74, green: 0.86, blue: 1.0, alpha: 1)
-    rim.eulerAngles = SCNVector3(Float.pi / 6.0, -Float.pi * 0.78, 0)
+    rim.light = SCNLight(); rim.light?.type = .directional; rim.light?.intensity = 620
+    rim.light?.color = UIColor(red: 0.66, green: 0.80, blue: 1.0, alpha: 1)
+    rim.eulerAngles = SCNVector3(Float.pi / 5.5, -Float.pi * 0.78, 0)
     scene.rootNode.addChildNode(rim)
 
-    // BRIGHT UNDERSIDE BOUNCE (so flipping underneath to inspect keyless & calendar is crystal clear!)
+    // Controlled Underside Studio Fill (clear dial side without blowing out top!)
     let bottom = SCNNode()
-    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 1150
-    bottom.light?.color = UIColor(red: 0.95, green: 0.93, blue: 0.88, alpha: 1)
+    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 520
+    bottom.light?.color = UIColor(red: 0.88, green: 0.90, blue: 0.95, alpha: 1)
     bottom.eulerAngles = SCNVector3(Float.pi / 2.2, Float.pi / 3.5, 0)
     scene.rootNode.addChildNode(bottom)
 
-    let bottomFill = SCNNode()
-    bottomFill.light = SCNLight(); bottomFill.light?.type = .omni; bottomFill.light?.intensity = 600
-    bottomFill.light?.color = UIColor(red: 0.82, green: 0.88, blue: 0.98, alpha: 1)
-    bottomFill.position = SCNVector3(0, -4.2, 2.2)
-    scene.rootNode.addChildNode(bottomFill)
-
     let ambient = SCNNode()
-    ambient.light = SCNLight(); ambient.light?.type = .ambient; ambient.light?.intensity = 340
-    ambient.light?.color = UIColor(red: 0.56, green: 0.59, blue: 0.65, alpha: 1)
+    ambient.light = SCNLight(); ambient.light?.type = .ambient; ambient.light?.intensity = 115
+    ambient.light?.color = UIColor(red: 0.34, green: 0.37, blue: 0.42, alpha: 1)
     scene.rootNode.addChildNode(ambient)
 }
 

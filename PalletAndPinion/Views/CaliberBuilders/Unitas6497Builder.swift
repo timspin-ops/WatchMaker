@@ -108,15 +108,15 @@ enum Unitas6497Builder {
         if animated { ew.runAction(.repeatForever(.rotateBy(x: 0, y: -CGFloat.pi * 2, z: 0, duration: 6.5))) }
         register(.escapeWheel, ew, y: wy)
 
-        // Iconic broad Geneva-striped Barrel Bridge & Sweeping Train Bridge
+        // Iconic broad Geneva-striped Barrel Bridge & Sweeping Train Bridge (solid coverage, NOT skinny strips!)
         let bBot: Float = 0.265; let bTop: Float = 0.355
         let bb = SCNNode()
-        let bbShape = HorologyShapes.makeCurvedBridge(length: 1.88, width: 1.24, thickness: 0.09, mat: HorologyMaterials.rhodiumGeneva)
+        let bbShape = HorologyShapes.makeCurvedBridge(length: 2.38, width: 1.56, thickness: 0.095, mat: HorologyMaterials.rhodiumGeneva)
         bbShape.position = SCNVector3(bx + 0.18, 0, bz); bb.addChildNode(bbShape)
         CaliberPrimitives.addPillar(to: bb, x: bx - 0.66, z: bz + 0.32, bottomY: plateTop - bBot, topY: 0)
         CaliberPrimitives.addPillar(to: bb, x: bx + 0.78, z: bz - 0.32, bottomY: plateTop - bBot, topY: 0)
         let bbJ = HorologyShapes.makeJewel(radius: 0.11, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
-        bbJ.position = SCNVector3(bx, 0.085, bz); bb.addChildNode(bbJ)
+        bbJ.position = SCNVector3(bx, 0.09, bz); bb.addChildNode(bbJ)
         register(.barrelBridge, bb, y: bBot)
 
         let bbs1 = HorologyShapes.makeSlottedScrew(radius: 0.084, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel); bbs1.position = SCNVector3(bx - 0.66, 0, bz + 0.32)
@@ -141,9 +141,9 @@ enum Unitas6497Builder {
         let clSc = HorologyShapes.makeSlottedScrew(radius: 0.072, shaftLen: 0.14, mat: HorologyMaterials.bluedSteel); clSc.position = SCNVector3(bx - 0.58, 0, bz - 0.42)
         register(.clickScrew, clSc, y: bTop + 0.08)
 
-        // Sweeping Train Bridge covering Center, Third, Small-Seconds & Escape
+        // Sweeping WIDE Train Bridge covering Center, Third, Small-Seconds & Escape
         let tb = SCNNode()
-        let tbShape = HorologyShapes.makeCurvedBridge(length: 2.04, width: 0.84, thickness: 0.09, mat: HorologyMaterials.rhodiumGeneva)
+        let tbShape = HorologyShapes.makeCurvedBridge(length: 2.52, width: 1.18, thickness: 0.095, mat: HorologyMaterials.rhodiumGeneva)
         tbShape.position = SCNVector3(-0.18, 0, 0.38); tbShape.eulerAngles = SCNVector3(-Float.pi / 2, -0.22, 0); tb.addChildNode(tbShape)
         for (px, pz) in [(-0.88, 0.58), (0.64, 0.24), (0.04, 0.68)] { CaliberPrimitives.addPillar(to: tb, x: Float(px), z: Float(pz), bottomY: plateTop - bBot, topY: 0) }
         for (jx, jz) in [(0.0, 0.0), (0.62, 0.44), (-1.10, 0.68)] {

@@ -72,28 +72,28 @@ enum CaliberSceneRouter {
         orderedPieces.insert(.movementHolderRing, at: 0)
         tag(ringNode, .movementHolderRing)
 
-        // Solid Screw-Down Exhibition Caseback Plate (notched steel rim + clear sapphire ring so you see the movement inside!)
+        // Solid Screw-Down Exhibition Caseback Plate (sleek chamfered steel rim + clear sapphire viewing crystal!)
         let backNode = SCNNode()
-        let backRim = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.34, outerRadius: caseR + 0.14, height: 0.14))
-        backRim.geometry?.materials = [HorologyMaterials.polishedSteel]
+        let backRim = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.16, outerRadius: caseR + 0.14, height: 0.10))
+        backRim.geometry?.materials = [HorologyMaterials.gunmetal]
         backNode.addChildNode(backRim)
 
-        // 6 authentic caseback wrench notches around perimeter
+        // 6 crisp caseback wrench notches around slim bezel perimeter
         for i in 0..<6 {
             let a = (Float(i) / 6.0) * Float.pi * 2
-            let notch = SCNNode(geometry: SCNBox(width: 0.16, height: 0.155, length: 0.08, chamferRadius: 0.01))
-            notch.geometry?.materials = [HorologyMaterials.gunmetal]
-            notch.position = SCNVector3(cos(a) * Float(caseR - 0.05), 0.005, sin(a) * Float(caseR - 0.05))
+            let notch = SCNNode(geometry: SCNBox(width: 0.12, height: 0.115, length: 0.065, chamferRadius: 0.01))
+            notch.geometry?.materials = [HorologyMaterials.polishedSteel]
+            notch.position = SCNVector3(cos(a) * Float(caseR - 0.01), 0.004, sin(a) * Float(caseR - 0.01))
             notch.eulerAngles = SCNVector3(0, -a, 0)
             backNode.addChildNode(notch)
         }
 
-        // Subtle tinted sapphire exhibition crystal pane so the movement gleams beneath until unscrewed!
-        let glass = SCNNode(geometry: SCNCylinder(radius: caseR - 0.34, height: 0.025))
+        // Subtle sapphire exhibition crystal pane so the movement gleams beneath until unscrewed!
+        let glass = SCNNode(geometry: SCNCylinder(radius: caseR - 0.16, height: 0.02))
         let glassMat = SCNMaterial()
         glassMat.lightingModel = .physicallyBased
-        glassMat.diffuse.contents = UIColor(red: 0.78, green: 0.86, blue: 0.96, alpha: 0.16)
-        glassMat.metalness.contents = 0.08
+        glassMat.diffuse.contents = UIColor(red: 0.65, green: 0.74, blue: 0.86, alpha: 0.10)
+        glassMat.metalness.contents = 0.05
         glassMat.roughness.contents = 0.04
         glass.geometry?.materials = [glassMat]
         backNode.addChildNode(glass)
