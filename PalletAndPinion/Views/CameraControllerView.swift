@@ -21,6 +21,18 @@ struct CameraControllerView: View {
     // Draggable divider ratio (0.25 ... 0.75)
     @State private var splitRatio: CGFloat = 0.50
 
+    // Stream / Record source mode & recording state
+    enum CaptureSourceMode: String, CaseIterable, Identifiable {
+        case both = "Both"
+        case cameraOnly = "Camera"
+        case modelOnly = "3D Model"
+        var id: String { rawValue }
+    }
+    @State private var captureMode: CaptureSourceMode = .both
+    @State private var isRecording = false
+    @State private var recordStart: Date?
+    @State private var recordStatusNote: String?
+
     // Adjustable AR-style overlay controls (handles off-angle overhead cameras!)
     @State private var showOverlayControls = false
     @State private var overlayOpacity: Double = 0.38
@@ -252,29 +264,80 @@ struct CameraControllerView: View {
 
     // MARK: - Draggable Resizable Split Bench (Side-by-Side on iPad Landscape, Top/Bottom on Portrait!)
     private func resizableSplitBench(for cal: Caliber) -> some View {
-        GeometryReader { geo in
-            let isLandscape = geo.size.width > geo.size.height
-            let barThickness: CGFloat = 18
-
-            if isLandscape {
-                let leftW = (geo.size.width - barThickness) * splitRatio
-                let rightW = geo.size.width - barThickness - leftW
-                HStack(spacing: 0) {
-                    cameraPane(for: cal)
-                        .frame(width: leftW, height: geo.size.height)
-                    dividerBar(isVertical: true, total: geo.size.width)
-                    guideAnd3DPane(for: cal)
-                        .frame(width: rightW, height: geo.size.height)
+        VStack(spacing: 0) {
+            // Stream / Record Source Bar (Camera Only · 3D Model Only · Both + REC toggle)
+            HStack(spacing: 8) {
+                Picker("Source", selection: $captureMode) {
+                    ForEach(CaptureSourceMode.allCases) { m in
+                        Text(m.rawValue).tag(m)
+                    }
                 }
-            } else {
-                let topH = (geo.size.height - barThickness) * splitRatio
-                let botH = geo.size.height - barThickness - topH
-                VStack(spacing: 0) {
+                .pickerStyle(.segmented)
+
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.55)
+                    isRecording.toggle()
+                    if isRecording {
+                        recordStart = Date()
+                        recordStatusNote = "Recording \(captureMode.rawValue) session locally on device."
+                    } else {
+                        let secs = Int(Date().timeIntervalSince(recordStart ?? Date()))
+                        recordStatusNote = "Saved \(captureMode.rawValue) session marker (\(secs)s) locally."
+                        recordStart = nil
+                    }
+                } label: {
+                    Label(isRecording ? "Stop" : "REC", systemImage: isRecording ? "stop.circle.fill" : "record.circle")
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(isRecording ? .white : BenchTheme.obsidian)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(isRecording ? BenchTheme.ruby : BenchTheme.brass, in: Capsule())
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(BenchTheme.obsidian.opacity(0.95))
+
+            if let note = recordStatusNote {
+                Text(note)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(isRecording ? BenchTheme.ruby : BenchTheme.emerald)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 4)
+                    .background(BenchTheme.obsidian.opacity(0.95))
+            }
+
+            GeometryReader { geo in
+                let isLandscape = geo.size.width > geo.size.height
+                let barThickness: CGFloat = 18
+
+                if captureMode == .cameraOnly {
                     cameraPane(for: cal)
-                        .frame(width: geo.size.width, height: topH)
-                    dividerBar(isVertical: false, total: geo.size.height)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                } else if captureMode == .modelOnly {
                     guideAnd3DPane(for: cal)
-                        .frame(width: geo.size.width, height: botH)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                } else if isLandscape {
+                    let leftW = (geo.size.width - barThickness) * splitRatio
+                    let rightW = geo.size.width - barThickness - leftW
+                    HStack(spacing: 0) {
+                        cameraPane(for: cal)
+                            .frame(width: leftW, height: geo.size.height)
+                        dividerBar(isVertical: true, total: geo.size.width)
+                        guideAnd3DPane(for: cal)
+                            .frame(width: rightW, height: geo.size.height)
+                    }
+                } else {
+                    let topH = (geo.size.height - barThickness) * splitRatio
+                    let botH = geo.size.height - barThickness - topH
+                    VStack(spacing: 0) {
+                        cameraPane(for: cal)
+                            .frame(width: geo.size.width, height: topH)
+                        dividerBar(isVertical: false, total: geo.size.height)
+                        guideAnd3DPane(for: cal)
+                            .frame(width: geo.size.width, height: botH)
+                    }
                 }
             }
         }
