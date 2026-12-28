@@ -22,7 +22,7 @@ struct MovementScene3DView: UIViewRepresentable {
         v.defaultCameraController.minimumVerticalAngle = -85
         v.defaultCameraController.maximumVerticalAngle = 85
 
-        let built = WatchmakerSceneBuilder.build(for: caliber, animated: true)
+        let built = CaliberSceneRouter.build(for: caliber, animated: true)
         v.scene = built.scene
         context.coordinator.pieceNodes = built.pieceNodes
         context.coordinator.baseY = built.baseY
@@ -44,7 +44,7 @@ struct MovementScene3DView: UIViewRepresentable {
     func updateUIView(_ uiView: SCNView, context: Context) {
         context.coordinator.parent = self
         if context.coordinator.currentCaliberID != caliber.id {
-            let built = WatchmakerSceneBuilder.build(for: caliber, animated: true)
+            let built = CaliberSceneRouter.build(for: caliber, animated: true)
             uiView.scene = built.scene
             context.coordinator.pieceNodes = built.pieceNodes
             context.coordinator.baseY = built.baseY
