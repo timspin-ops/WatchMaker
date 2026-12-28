@@ -5,6 +5,7 @@ import UIKit
 struct PieceByPiece3DView: UIViewRepresentable {
     let caliber: Caliber
     let removedPieces: Set<MovementPieceID>
+    let activeHighlight: MovementPieceID?
     let blockedFlash: MovementPieceID?
     let onTapPiece: (MovementPieceID) -> Void
 
@@ -29,7 +30,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
         tap.cancelsTouchesInView = false
         v.addGestureRecognizer(tap)
         context.coordinator.scnView = v
-        context.coordinator.sync(removed: removedPieces, blocked: blockedFlash, animated: false)
+        context.coordinator.sync(removed: removedPieces, highlight: activeHighlight, blocked: blockedFlash, animated: false)
         return v
     }
 
@@ -43,7 +44,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
             context.coordinator.nodePieceMap = built.nodePieceMap
             context.coordinator.currentCaliberID = caliber.id
         }
-        context.coordinator.sync(removed: removedPieces, blocked: blockedFlash, animated: true)
+        context.coordinator.sync(removed: removedPieces, highlight: activeHighlight, blocked: blockedFlash, animated: true)
     }
 
     final class Coordinator: NSObject {
@@ -53,27 +54,78 @@ struct PieceByPiece3DView: UIViewRepresentable {
         var pieceNodes: [MovementPieceID: SCNNode] = [:]
         var baseY: [MovementPieceID: Float] = [:]
         var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
+        private var lastRemovedSet: Set<MovementPieceID> = []
+        private var lastFocusedPiece: MovementPieceID?
 
         init(_ parent: PieceByPiece3DView) {
             self.parent = parent
             self.currentCaliberID = parent.caliber.id
         }
 
-        func sync(removed: Set<MovementPieceID>, blocked: MovementPieceID?, animated: Bool) {
-            SCNTransaction.begin()
-            SCNTransaction.animationDuration = animated ? 0.36 : 0.0
-            SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        func sync(removed: Set<MovementPieceID>, highlight: MovementPieceID?, blocked: MovementPieceID?, animated: Bool) {
+            let newlyRemoved = removed.subtracting(lastRemovedSet)
+            lastRemovedSet = removed
+
             for (id, node) in pieceNodes {
                 let by = baseY[id] ?? 0
                 if removed.contains(id) {
-                    node.position.y = by + (id == .handsStack || id == .dateRing ? -2.6 : 2.8)
-                    node.opacity = 0.0
+                    if animated && newlyRemoved.contains(id) {
+                        // REAL watchmaker action animation!
+                        // Screws & screw-down caseback spin 360° CCW as they lift off!
+                        node.removeAction(forKey: "pulse")
+                        let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing)
+                        let liftDelta: CGFloat = isDialSide ? -2.2 : 2.5
+                        let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.72)
+                        lift.timingMode = .easeInEaseOut
+                        let fade = SCNAction.fadeOut(duration: 0.42)
+                        if id.isScrew || id == .caseBackPlate {
+                            let unscrew = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 0.55)
+                            unscrew.timingMode = .easeInEaseOut
+                            node.runAction(.sequence([.group([unscrew, lift]), fade]))
+                        } else {
+                            node.runAction(.sequence([lift, fade]))
+                        }
+                    } else if !animated {
+                        node.position.y = by + (id == .handsStack || id == .watchDial || id == .dateRing ? -2.2 : 2.5)
+                        node.opacity = 0.0
+                    }
                 } else {
+                    node.removeAction(forKey: "pulse")
+                    SCNTransaction.begin()
+                    SCNTransaction.animationDuration = animated ? 0.35 : 0.0
                     node.position.y = by
+                    node.eulerAngles.y = 0
                     node.opacity = (blocked == id) ? 0.45 : 1.0
+                    SCNTransaction.commit()
+
+                    // Gentle brass pulsing highlight on the NEXT piece to remove!
+                    if highlight == id {
+                        let up = SCNAction.fadeOpacity(to: 0.62, duration: 0.55)
+                        let dn = SCNAction.fadeOpacity(to: 1.0, duration: 0.55)
+                        node.runAction(.repeatForever(.sequence([up, dn])), forKey: "pulse")
+                    }
                 }
             }
-            SCNTransaction.commit()
+
+            // Smoothly auto-orbit camera for the best view of the active piece!
+            if animated, let focus = highlight, focus != lastFocusedPiece, let cam = scnView?.pointOfView {
+                lastFocusedPiece = focus
+                let targetPos: SCNVector3 = {
+                    if focus == .handsStack || focus == .watchDial || focus == .dateRing || focus == .settingLeverScrew {
+                        return SCNVector3(0, -4.4, 5.4) // Flip cleanly to Dial Side!
+                    }
+                    if focus == .windingStem {
+                        return SCNVector3(5.6, 1.4, 2.2) // Side angle on crown/stem!
+                    }
+                    return SCNVector3(0, 4.3, 6.2) // Crisp top watchmaker bench view!
+                }()
+                SCNTransaction.begin()
+                SCNTransaction.animationDuration = 0.65
+                SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                cam.position = targetPos
+                cam.look(at: SCNVector3(0, 0.15, 0))
+                SCNTransaction.commit()
+            }
         }
 
         @objc func handleTap(_ gesture: UITapGestureRecognizer) {
@@ -167,6 +219,7 @@ struct PieceByPieceBenchView: View {
                     PieceByPiece3DView(
                         caliber: caliber,
                         removedPieces: removed,
+                        activeHighlight: nextUnlockable.first,
                         blockedFlash: blockedFlash,
                         onTapPiece: attemptRemove
                     )
@@ -176,6 +229,19 @@ struct PieceByPieceBenchView: View {
                         RoundedRectangle(cornerRadius: 22, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
+
+                    if let nextPiece = nextUnlockable.first {
+                        Button {
+                            attemptRemove(nextPiece)
+                        } label: {
+                            Label("Animate Next: \(nextPiece.displayName)", systemImage: "play.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(BenchTheme.obsidian)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 44)
+                                .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
                 }
 
                 // Coaching / Dependency-Block HUD (Exact Screwdriver Grade & Oil Cue!)

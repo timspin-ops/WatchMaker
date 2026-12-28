@@ -32,21 +32,23 @@ enum CaliberSceneRouter {
         let caseR = CGFloat(2.08 * rf)
         let is6497 = (caliber.id == "eta-6497-1")
         let is7750 = (caliber.id == "valjoux-7750")
-        let topY: Float = is7750 ? 1.04 : (is6497 ? 0.68 : 0.92)
-        let midH: CGFloat = CGFloat(topY + 0.24)
+        let is9015 = (caliber.id == "miyota-9015")
+        let topY: Float = is7750 ? 0.96 : (is6497 ? 0.60 : (is9015 ? 0.72 : 0.84))
+        // Slimmer real-watch case thickness hugging the actual movement height!
+        let midH: CGFloat = CGFloat(topY + 0.14)
 
         func tag(_ n: SCNNode, _ id: MovementPieceID) {
             nodePieceMap[ObjectIdentifier(n)] = id
             for c in n.childNodes { tag(c, id) }
         }
 
-        // Solid Case Spacer / Movement Holder Ring encircling the entire watch movement!
+        // Slim Case Spacer / Movement Holder Ring encircling the movement
         let ringNode = SCNNode()
-        let wall = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.10, outerRadius: caseR + 0.14, height: midH))
+        let wall = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.08, outerRadius: caseR + 0.09, height: midH))
         wall.geometry?.materials = [HorologyMaterials.gunmetal]
         ringNode.addChildNode(wall)
 
-        let topBevel = SCNNode(geometry: SCNTorus(ringRadius: caseR + 0.02, pipeRadius: 0.055))
+        let topBevel = SCNNode(geometry: SCNTorus(ringRadius: caseR + 0.01, pipeRadius: 0.04))
         topBevel.geometry?.materials = [HorologyMaterials.polishedSteel]
         topBevel.position = SCNVector3(0, Float(midH / 2), 0)
         ringNode.addChildNode(topBevel)
@@ -57,14 +59,14 @@ enum CaliberSceneRouter {
 
         // Two case-clamp tabs seated on the ring rim
         for a in [1.1, 4.2] {
-            let tab = SCNNode(geometry: SCNBox(width: 0.28, height: 0.06, length: 0.18, chamferRadius: 0.02))
+            let tab = SCNNode(geometry: SCNBox(width: 0.24, height: 0.048, length: 0.15, chamferRadius: 0.015))
             tab.geometry?.materials = [HorologyMaterials.polishedSteel]
-            tab.position = SCNVector3(Float(cos(a)) * Float(caseR - 0.12), Float(midH / 2 - 0.08), Float(sin(a)) * Float(caseR - 0.12))
+            tab.position = SCNVector3(Float(cos(a)) * Float(caseR - 0.11), Float(midH / 2 - 0.06), Float(sin(a)) * Float(caseR - 0.11))
             tab.eulerAngles = SCNVector3(0, -Float(a), 0)
             ringNode.addChildNode(tab)
         }
 
-        let ringY = (topY - 0.24) * 0.5
+        let ringY = (topY - 0.16) * 0.5
         ringNode.position.y = ringY
         base.scene.rootNode.addChildNode(ringNode)
         pieceNodes[.movementHolderRing] = ringNode
@@ -72,36 +74,36 @@ enum CaliberSceneRouter {
         orderedPieces.insert(.movementHolderRing, at: 0)
         tag(ringNode, .movementHolderRing)
 
-        // Solid Screw-Down Exhibition Caseback Plate (sleek chamfered steel rim + clear sapphire viewing crystal!)
+        // Slim Screw-Down Exhibition Caseback (unscrews as ONE piece CCW!)
         let backNode = SCNNode()
-        let backRim = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.16, outerRadius: caseR + 0.14, height: 0.10))
+        let backRim = SCNNode(geometry: SCNTube(innerRadius: caseR - 0.14, outerRadius: caseR + 0.09, height: 0.065))
         backRim.geometry?.materials = [HorologyMaterials.gunmetal]
         backNode.addChildNode(backRim)
 
         // 6 crisp caseback wrench notches around slim bezel perimeter
         for i in 0..<6 {
             let a = (Float(i) / 6.0) * Float.pi * 2
-            let notch = SCNNode(geometry: SCNBox(width: 0.12, height: 0.115, length: 0.065, chamferRadius: 0.01))
+            let notch = SCNNode(geometry: SCNBox(width: 0.11, height: 0.08, length: 0.06, chamferRadius: 0.008))
             notch.geometry?.materials = [HorologyMaterials.polishedSteel]
-            notch.position = SCNVector3(cos(a) * Float(caseR - 0.01), 0.004, sin(a) * Float(caseR - 0.01))
+            notch.position = SCNVector3(cos(a) * Float(caseR - 0.01), 0.003, sin(a) * Float(caseR - 0.01))
             notch.eulerAngles = SCNVector3(0, -a, 0)
             backNode.addChildNode(notch)
         }
 
         // Subtle sapphire exhibition crystal pane so the movement gleams beneath until unscrewed!
-        let glass = SCNNode(geometry: SCNCylinder(radius: caseR - 0.16, height: 0.02))
+        let glass = SCNNode(geometry: SCNCylinder(radius: caseR - 0.14, height: 0.016))
         let glassMat = SCNMaterial()
         glassMat.lightingModel = .physicallyBased
-        glassMat.diffuse.contents = UIColor(red: 0.65, green: 0.74, blue: 0.86, alpha: 0.10)
+        glassMat.diffuse.contents = UIColor(red: 0.65, green: 0.74, blue: 0.86, alpha: 0.09)
         glassMat.metalness.contents = 0.05
         glassMat.roughness.contents = 0.04
         glass.geometry?.materials = [glassMat]
         backNode.addChildNode(glass)
 
-        backNode.position.y = topY + 0.08
+        backNode.position.y = topY + 0.045
         base.scene.rootNode.addChildNode(backNode)
         pieceNodes[.caseBackPlate] = backNode
-        baseY[.caseBackPlate] = topY + 0.08
+        baseY[.caseBackPlate] = topY + 0.045
         orderedPieces.insert(.caseBackPlate, at: 0)
         tag(backNode, .caseBackPlate)
 
