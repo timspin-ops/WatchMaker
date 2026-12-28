@@ -1,0 +1,1361 @@
+{
+  "id": "eta-6497-1",
+  "name": "ETA / Unitas 6497-1",
+  "compatibilityNote": "Compatible with Unitas / ETA 6497-1 architecture (independent reference, no manufacturer affiliation).",
+  "summary": "Large 16½-ligne manual-wind Lépine pocket and pilot caliber with small seconds at 9 o'clock. Generous proportions, zero automatic winding module, and zero calendar stack make it the classic beginner mechanical watch teardown.",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "36.60 mm",
+    "heightMM": "4.50 mm",
+    "jewels": 17,
+    "vph": 18000,
+    "frequencyHz": "2.5 Hz",
+    "powerReserveHours": "46–52 h",
+    "liftAngleDeg": 44,
+    "stemTap": "Tap 7 (1.20 mm)",
+    "screwCountApprox": 17,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.12,
+    "thicknessScale": 0.9,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "eta-6497-1-case-middle",
+      "name": "Watch Case Middle (Body)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case — Middle",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (no oil on case walls)",
+      "benchTip": "Dimensions vary by watch case. Only clean bare metal case body after removing movement, dial, crystal gaskets, and crown seals."
+    },
+    {
+      "id": "eta-6497-1-caseback",
+      "name": "Caseback (Display or Solid)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Caseback",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (silicone grease on gasket only)",
+      "benchTip": "Use a fitted caseback wrench or rubber friction ball to avoid slipping across polished case lugs."
+    },
+    {
+      "id": "eta-6497-1-caseback-gasket",
+      "name": "Caseback O-Ring Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Gasket — Caseback",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+      "benchTip": "Inspect for flattening or cracks; seat evenly in the groove without stretching before closing the caseback."
+    },
+    {
+      "id": "eta-6497-1-front-crystal",
+      "name": "Front Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Crystal",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Leave pressed in place unless scratched, cracked, or replacing the bezel crystal gasket."
+    },
+    {
+      "id": "eta-6497-1-crystal-gasket",
+      "name": "Crystal Gasket (Case-Dependent)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Gasket — Crystal",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check seal integrity around the crystal seat whenever the crystal is removed."
+    },
+    {
+      "id": "eta-6497-1-movement-spacer",
+      "name": "Movement Spacer Ring (Case-Dependent)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Casing Ring",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Present when a 36.6 mm movement is housed inside a larger pilot or dress case."
+    },
+    {
+      "id": "eta-6497-1-casing-clamp",
+      "name": "Movement Casing Clamp (Tab)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Casing Clamp",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Keep each clamp paired with its casing screw so tabs are never mixed with bridge hardware."
+    },
+    {
+      "id": "eta-6497-1-casing-clamp-screw",
+      "name": "Casing Clamp Screw",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "ETA 5101 (5101/354)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Remove after releasing the winding stem so the movement cannot twist inside the case."
+    },
+    {
+      "id": "eta-6497-1-crown",
+      "name": "Winding Crown",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Crown — Tap 7 (1.20 mm)",
+      "dimensions": "Tap 7 (1.20 mm internal thread)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease on crown tube gasket",
+      "benchTip": "Confirm internal rubber gasket is clean and supple; do not soak crown seals in hot ultrasonic baths."
+    },
+    {
+      "id": "eta-6497-1-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 401",
+      "dimensions": "Tap 7 (1.20 mm thread)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (light film on winding square & pilot)",
+      "benchTip": "Pull crown to Position 2 (time-setting) and loosen setting lever screw 5443 only 1 to 1.5 turns before withdrawing the stem."
+    },
+    {
+      "id": "eta-6497-1-dial",
+      "name": "Dial Plate (Small Seconds at 9h)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Dial",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — zero oil or solvent",
+      "benchTip": "Store face-up under a dust dome. Never touch lacquered or printed dial surfaces with bare fingers."
+    },
+    {
+      "id": "eta-6497-1-dial-foot",
+      "name": "Dial Foot (Brazed to Dial Back)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Dial Foot",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check both feet are straight before lowering the dial onto the mainplate recesses (approx. 1:30 & 8:30 positions)."
+    },
+    {
+      "id": "eta-6497-1-dial-foot-screw",
+      "name": "Dial Foot Locking Screw",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "ETA 5750 (5750/638)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand eccentric/edge locking screw. Turn just enough to free the dial feet so the tiny screws stay seated in the plate."
+    },
+    {
+      "id": "eta-6497-1-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hand — Hour",
+      "dimensions": "2.00 mm tube hole Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (clean tube bore)",
+      "benchTip": "Press level with a nylon-tipped hand press so the hand clears the dial indices and minute hand across 360°."
+    },
+    {
+      "id": "eta-6497-1-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hand — Minute",
+      "dimensions": "1.15 mm tube hole Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (clean tube bore)",
+      "benchTip": "Set hour hand precisely at an exact hour mark first, then press minute hand squarely onto 12:00."
+    },
+    {
+      "id": "eta-6497-1-small-seconds-hand",
+      "name": "Small Seconds Hand (9 o'clock)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hand — Small Seconds",
+      "dimensions": "0.27 mm tube hole Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (clean tube bore)",
+      "benchTip": "Lift straight upward with fine levers over protective dial film; sideways twist easily snaps the extended fourth-wheel pivot."
+    },
+    {
+      "id": "eta-6497-1-dial-washer",
+      "name": "Dial Washer (Hour Wheel Foil Spring)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Dial Washer",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Curved ultra-thin spring washer seated over the hour wheel tube under the dial. Keeps the hour wheel meshed downward with the minute wheel."
+    },
+    {
+      "id": "eta-6497-1-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 250",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (light film in bore)",
+      "benchTip": "Verify smooth tooth engagement with the minute wheel pinion before installing the dial washer and dial."
+    },
+    {
+      "id": "eta-6497-1-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 242",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 / HP-1300 (center wheel post)",
+      "benchTip": "Always pull and press the cannon pinion while train wheel bridge #110 is installed on the reverse side to support the center wheel arbor."
+    },
+    {
+      "id": "eta-6497-1-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 260",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 / 9010 (minimal on post)",
+      "benchTip": "Inspect both wheel teeth and pinion leaves for wear or dried grease before refitting onto its dial-side post."
+    },
+    {
+      "id": "eta-6497-1-minute-wheel-post",
+      "name": "Minute Wheel Stud (Pressed Post)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Minute Wheel Post",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (trace film)",
+      "benchTip": "Part of the mainplate chassis during routine service; peg clean and inspect straightness before fitting the minute wheel."
+    },
+    {
+      "id": "eta-6497-1-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 450",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (very light on pivot/post)",
+      "benchTip": "Transfers hand-setting rotation from the sliding pinion through the intermediate wheel to the minute wheel."
+    },
+    {
+      "id": "eta-6497-1-intermediate-setting-wheel",
+      "name": "Intermediate Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 453",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (very light on post)",
+      "benchTip": "Note exact position and tooth mesh before lifting off the dial-side keyless post."
+    },
+    {
+      "id": "eta-6497-1-setting-lever-jumper",
+      "name": "Setting Lever Jumper (Set Bridge)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 445",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9504 (contact beak only)",
+      "benchTip": "Provides the positive click feel between winding and time-setting. Control with pegwood when unscrewing #5445."
+    },
+    {
+      "id": "eta-6497-1-setting-lever-jumper-screw",
+      "name": "Setting Lever Jumper Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 5445",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Keep light downward pressure on jumper #445 while backing this screw out."
+    },
+    {
+      "id": "eta-6497-1-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 435",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (pivot & sliding-pinion nose)",
+      "benchTip": "Confirm the curved yoke beak seats cleanly inside the groove of the sliding pinion during reassembly."
+    },
+    {
+      "id": "eta-6497-1-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 440",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (micro-trace of 9504 at contact face)",
+      "benchTip": "Cover loosely with clear film or Rodico before lifting—stored tension can launch this spring across the workbench."
+    },
+    {
+      "id": "eta-6497-1-sliding-pinion",
+      "name": "Sliding Pinion (Clutch Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 407",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (yoke groove, bore & teeth)",
+      "benchTip": "Note which face carries the angled Breguet teeth toward the winding pinion before removing."
+    },
+    {
+      "id": "eta-6497-1-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 410",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (bore & teeth)",
+      "benchTip": "Inspect Breguet ratchet teeth under 10x loupe for burrs or chipped tips."
+    },
+    {
+      "id": "eta-6497-1-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 443",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (post & detent tip)",
+      "benchTip": "Matches stem neck groove. Re-engage into screw #5443 gently before locking the dial side down."
+    },
+    {
+      "id": "eta-6497-1-setting-lever-screw",
+      "name": "Setting Lever Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA 5443",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread, accessible from the bridge side. Loosen ONLY 1 to 1.5 turns (max 2) when releasing the winding stem."
+    },
+    {
+      "id": "eta-6497-1-balance-cock",
+      "name": "Balance Cock Bridge",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA 121",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry bridge (remove shock jewels first or service after)",
+      "benchTip": "Lift straight vertically with anti-magnetic tweezers to keep the lower balance pivot safe."
+    },
+    {
+      "id": "eta-6497-1-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA 5121",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Keep isolated from bridge screws during cleaning."
+    },
+    {
+      "id": "eta-6497-1-balance-cock-steady-pin",
+      "name": "Balance Cock Steady Pin",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Steady Pin — Balance Cock",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Pressed into the underside of balance cock #121; verify straightness so the cock seats flat."
+    },
+    {
+      "id": "eta-6497-1-etachron-regulator",
+      "name": "ETACHRON Regulator & Stud Carrier Assembly",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETACHRON Index & Stud Holder",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Modern 6497-1 uses friction-fit rotatable cylindrical stud holder + eccentric rate adjuster (no separate stud clamping screw)."
+    },
+    {
+      "id": "eta-6497-1-balance-wheel",
+      "name": "Balance Wheel Rim",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Balance Wheel",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — strictly NO oil",
+      "benchTip": "Handle hairspring-up as a complete unit whenever possible; never press on the rim with hard steel tools."
+    },
+    {
+      "id": "eta-6497-1-balance-staff",
+      "name": "Balance Staff",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Balance Staff",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (receives shock cap jewel oil)",
+      "benchTip": "Inspect both conical pivots under 20x loupe for burrs, bends, or flat spots."
+    },
+    {
+      "id": "eta-6497-1-hairspring",
+      "name": "Spiral Hairspring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Hairspring",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — strictly NO oil",
+      "benchTip": "Zero magnetism allowed. Keep coils flat, concentric, and free of oil haze."
+    },
+    {
+      "id": "eta-6497-1-hairspring-collet",
+      "name": "Hairspring Collet",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Collet",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Friction-fit onto the balance staff hub; check radial alignment when inspecting beat error."
+    },
+    {
+      "id": "eta-6497-1-double-roller",
+      "name": "Balance Double Roller",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Roller Table",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Confirm the safety roller crescent aligns cleanly with the pallet fork guard pin."
+    },
+    {
+      "id": "eta-6497-1-impulse-jewel",
+      "name": "Balance Impulse (Roller) Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Jewel — Impulse (1 of 17)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (receives pallet impulse film indirectly)",
+      "benchTip": "Shellac-set ruby pin (#1 of 17 jewels). Inspect tightness and angle under 20x magnification."
+    },
+    {
+      "id": "eta-6497-1-incabloc-block",
+      "name": "Incabloc Shock Setting Block",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Incabloc Block (Cock + Dial)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry housing",
+      "benchTip": "Pressed into both balance cock #121 and dial-side mainplate #100. Inspect rim for damage before re-latching lyre springs."
+    },
+    {
+      "id": "eta-6497-1-incabloc-spring",
+      "name": "Incabloc Lyre Shock Spring",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Shock Spring (Cock + Dial)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Hinge open gently with fine pegwood or brass needle without unclipping the pivot end."
+    },
+    {
+      "id": "eta-6497-1-incabloc-cap-jewel",
+      "name": "Balance Cap Jewel / Endstone",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Jewel — Endstone (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (1 micro-dome drop on flat center)",
+      "benchTip": "Clean flat side with pithwood before placing an oil drop filling ~1/3 to 1/2 of the jewel diameter."
+    },
+    {
+      "id": "eta-6497-1-incabloc-hole-jewel",
+      "name": "Balance Hole Jewel & Chaton",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Jewel — Balance Hole (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (draws cap jewel oil by capillary)",
+      "benchTip": "Service both cock-side and dial-side chatons as mated pairs with their cap jewels."
+    },
+    {
+      "id": "eta-6497-1-pallet-bridge",
+      "name": "Pallet Fork Bridge (Cock)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA 125",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (do NOT flood pallet pivot)",
+      "benchTip": "Verify locating pins drop straight into the mainplate before tightening screws."
+    },
+    {
+      "id": "eta-6497-1-pallet-bridge-screw",
+      "name": "Pallet Bridge Screw",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "ETA 5125 (5125/429)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Among the smallest movement screws—keep segregated from train bridge screws."
+    },
+    {
+      "id": "eta-6497-1-pallet-bridge-steady-pin",
+      "name": "Pallet Bridge Steady Pin",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Steady Pin — Pallet Bridge",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Check straightness so the pallet bridge sits perfectly parallel to the mainplate."
+    },
+    {
+      "id": "eta-6497-1-pallet-fork",
+      "name": "Swiss Lever Pallet Fork & Arbor",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA 710",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pivots; Moebius 9415 on stone impulse faces",
+      "benchTip": "Lift straight up by the central body. Never soak in alcohol or hot ultrasonic baths—shellac secures the ruby stones."
+    },
+    {
+      "id": "eta-6497-1-pallet-stones",
+      "name": "Pallet Fork Entry & Exit Ruby Stones",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Jewel — Pallet Stones (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (impulse faces via escape teeth)",
+      "benchTip": "Both stones are shellac-set. Inspect locking/impulse faces under 15x–20x loupe for chips or shellac looseness."
+    },
+    {
+      "id": "eta-6497-1-pallet-pivot-jewel",
+      "name": "Pallet Fork Pivot Hole Jewel",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Jewel — Pallet Pivots (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (modern ETA spec)",
+      "benchTip": "One pressed in pallet bridge #125 (upper) and one in mainplate #100 (lower). Peg clean carefully before assembly."
+    },
+    {
+      "id": "eta-6497-1-crown-wheel-screw",
+      "name": "Crown Wheel Screw (LEFT-HAND THREAD!)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 5420",
+      "dimensions": "Left-hand (reverse) thread",
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CONFIRMED LEFT-HAND (reverse) thread on ETA 6497-1: turn CLOCKWISE to loosen, COUNTER-CLOCKWISE to tighten!"
+    },
+    {
+      "id": "eta-6497-1-crown-wheel",
+      "name": "Crown Winding Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 420",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (core interface)",
+      "benchTip": "Inspect bevel teeth for chipping caused by heavy manual winding or dry sliding surfaces."
+    },
+    {
+      "id": "eta-6497-1-crown-wheel-core",
+      "name": "Crown Wheel Ring / Core",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 422",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (thin film)",
+      "benchTip": "Separate spacer ring seated under/inside crown wheel #420. Easy to lose during cleaning if dropped in a loose basket."
+    },
+    {
+      "id": "eta-6497-1-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 5415",
+      "dimensions": "Right-hand (standard) thread",
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread—turn counter-clockwise to loosen. Seat screwdriver blade flat to preserve polished slot."
+    },
+    {
+      "id": "eta-6497-1-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 415",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (light film at square shoulder)",
+      "benchTip": "Inspect every ratchet tooth tip for rounding before reassembly."
+    },
+    {
+      "id": "eta-6497-1-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 5425",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Shield click spring #430 with pegwood or film while loosening."
+    },
+    {
+      "id": "eta-6497-1-click",
+      "name": "Click Pawl",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 425",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Trace Moebius HP-1300 on pivot",
+      "benchTip": "Confirm snappy engagement against ratchet teeth after every half-turn of winding."
+    },
+    {
+      "id": "eta-6497-1-click-spring",
+      "name": "Click Return Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 430",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Recess-seated flat curved spring with NO separate screw. Notorious flying part—always cover with pegwood/film during removal."
+    },
+    {
+      "id": "eta-6497-1-train-bridge",
+      "name": "Gear Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 110",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate (oil jewels from outside after seating)",
+      "benchTip": "Covers ALL four going-train wheels on the 6497-1: Center (#201), Third, Fourth (9h small seconds), and Escape wheel."
+    },
+    {
+      "id": "eta-6497-1-train-bridge-screw",
+      "name": "Gear Train Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "ETA 5110",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Back out and tighten alternately while verifying all 4 train pivots drop freely into jewels."
+    },
+    {
+      "id": "eta-6497-1-train-bridge-steady-pin",
+      "name": "Train Bridge Steady Pin",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Steady Pin — Train Bridge",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect pins before seating train bridge #110 so it aligns vertically without rocking."
+    },
+    {
+      "id": "eta-6497-1-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Escape Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); 9415 (every 3rd–5th tooth tip)",
+      "benchTip": "Handle gently around club teeth; check straightness of both pivots under 15x magnification."
+    },
+    {
+      "id": "eta-6497-1-escape-jewel",
+      "name": "Escape Wheel Pivot Hole Jewel",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — Escape Pivots (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (from outside)",
+      "benchTip": "One pressed in train bridge #110 (upper) and one in mainplate #100 (lower)."
+    },
+    {
+      "id": "eta-6497-1-fourth-wheel",
+      "name": "Fourth (Small Seconds) Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Fourth Wheel (9h)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Features an extended lower pivot passing through the mainplate at 9 o'clock for the small seconds hand."
+    },
+    {
+      "id": "eta-6497-1-fourth-jewel",
+      "name": "Fourth Wheel Pivot Hole Jewel",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — Fourth Pivots (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (from outside)",
+      "benchTip": "One in train bridge #110 (upper) and one in mainplate #100 (lower). Peg clean thoroughly."
+    },
+    {
+      "id": "eta-6497-1-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Third Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Check pinion leaves under loupe for dried oil paste before re-assembling the going train."
+    },
+    {
+      "id": "eta-6497-1-third-jewel",
+      "name": "Third Wheel Pivot Hole Jewel",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — Third Pivots (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (from outside)",
+      "benchTip": "One in train bridge #110 (upper) and one in mainplate #100 (lower)."
+    },
+    {
+      "id": "eta-6497-1-center-wheel",
+      "name": "Center Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 201",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots / center post)",
+      "benchTip": "Lifts out cleanly from the bridge side only AFTER cannon pinion #242 has been removed from the dial side."
+    },
+    {
+      "id": "eta-6497-1-center-jewel",
+      "name": "Center Wheel Pivot Hole Jewel",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Jewel — Center Pivots (2 of 17)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (from outside)",
+      "benchTip": "One in train bridge #110 (upper) and one in mainplate #100 (lower). Brings the ETA 6497-1 from 15 jewels to 17 jewels."
+    },
+    {
+      "id": "eta-6497-1-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 105",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate (HP-1300 on arbor jewel/bearing)",
+      "benchTip": "Carries the mainspring barrel, ratchet wheel, crown wheel, click, and click spring. Secured by THREE screws (#5105)."
+    },
+    {
+      "id": "eta-6497-1-barrel-bridge-screw",
+      "name": "Barrel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "ETA 5105",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Right-hand thread. Keep all three barrel bridge screws grouped together separately from train bridge screws (#5110)."
+    },
+    {
+      "id": "eta-6497-1-barrel-bridge-steady-pin",
+      "name": "Barrel Bridge Steady Pin",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Steady Pin — Barrel Bridge",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Ease barrel bridge straight off its two locating pins—never pry hard with a steel screwdriver blade."
+    },
+    {
+      "id": "eta-6497-1-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 180 / 182 (Barrel Complete)",
+      "dimensions": "~15.0 mm Ø (public reference)",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8200 (thin film inside barrel wall)",
+      "benchTip": "Only open after letting down all mainspring tension. Inspect drum teeth for burrs."
+    },
+    {
+      "id": "eta-6497-1-barrel-lid",
+      "name": "Mainspring Barrel Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Barrel Cover",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (arbor hole bearing)",
+      "benchTip": "Press evenly around the rim with finger cots or a flat die when closing so the drum never warps."
+    },
+    {
+      "id": "eta-6497-1-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 195",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (bearing shoulders & pivot)",
+      "benchTip": "Inspect inner hook for wear before re-winding the mainspring onto it."
+    },
+    {
+      "id": "eta-6497-1-mainspring",
+      "name": "Mainspring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA 770",
+      "dimensions": "~1.50 mm H × 0.175–0.180 mm T × 440–450 mm L",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 (light film on coils)",
+      "benchTip": "Use a mainspring winder for installation—never thumb-wind a mainspring directly into the drum."
+    },
+    {
+      "id": "eta-6497-1-mainplate",
+      "name": "Mainplate Chassis",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "ETA 100",
+      "dimensions": "36.60 mm Ø (16½ lignes)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry base plate (oil specified jewel holes only)",
+      "benchTip": "Peg out every jewel countersink and inspect all steady-pin bores and threaded holes under 10x–20x loupe before cleaning."
+    }
+  ],
+  "steps": [
+    {
+      "id": "6497-s01",
+      "order": 1,
+      "title": "Open Caseback & Remove Caseback Gasket",
+      "subAssembly": "mainplate",
+      "instruction": "Clean dust from around the caseback seam first. Using a properly fitted caseback wrench (or rubber friction ball), unscrew or pop open the caseback. Lift out the caseback O-ring gasket and inspect the movement visually for loose screws, rust, or migrated oil before touching any component.",
+      "hints": [
+        "Set the caseback and gasket in a clean covered tray compartment immediately.",
+        "Take a quick reference photo of the movement before teardown begins."
+      ],
+      "caution": "Verify tool fit firmly before applying torque so the wrench never slips across polished lugs or caseback notches.",
+      "tools": [
+        "Caseback Wrench / Rubber Ball",
+        "Brass Tweezers",
+        "Finger Cots",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply a thin uniform film of silicone grease (Fomblin / Bergeon 7055) to the clean caseback gasket only.",
+      "rebuildCheck": "Confirm gasket sits completely flat inside the groove with zero twist or pinch before tightening the caseback."
+    },
+    {
+      "id": "6497-s02",
+      "order": 2,
+      "title": "Release Winding Stem (Position 2 Detent)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Pull the crown out to Position 2 (time-setting position), which is ETA's documented release position for the 6497-1. On the bridge side, locate setting lever screw #5443 and loosen it counter-clockwise ONLY 1 to 1.5 turns (maximum 2 turns). Slide the crown and Tap 7 (1.20 mm) winding stem straight out.",
+      "hints": [
+        "If the stem resists gently, turn screw #5443 another quarter-turn—never force the stem.",
+        "Place crown and stem straight into a safe sleeve so the Tap 7 thread cannot bend."
+      ],
+      "caution": "NEVER unscrew setting lever screw #5443 completely—the setting lever will drop off inside the keyless works, forcing a dial-side teardown just to re-seat it.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Movement Cushion",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply a tiny film of Moebius 9504 onto the winding stem square and pilot tip before final insertion.",
+      "rebuildCheck": "Insert stem in Position 2, tighten screw #5443 snugly, and verify crisp detent clicks between winding and time-setting."
+    },
+    {
+      "id": "6497-s03",
+      "order": 3,
+      "title": "Remove Casing Clamps & Uncase Movement",
+      "subAssembly": "mainplate",
+      "instruction": "Unscrew the two casing clamp screws (#5101) and lift both casing clamps/tabs free of the case lip. Invert the case carefully onto a soft cushion or lift the movement straight out by its edge (removing any movement spacer ring if present) and secure it gently in a movement holder.",
+      "hints": [
+        "Keep both casing clamps and both #5101 screws isolated from movement bridge screws.",
+        "Note dial orientation (small seconds at 9 o'clock when crown tube is at 3 o'clock)."
+      ],
+      "caution": "Do not grip or press the dial surface while lifting the movement free of the case middle.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Movement Holder",
+        "Movement Cushion",
+        "Finger Cots"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Keep case ring, clamps, and #5101 threads completely dry.",
+      "rebuildCheck": "Confirm movement sits square inside the case with zero rattle and the stem tube aligns dead-center with the mainplate channel."
+    },
+    {
+      "id": "6497-s04",
+      "order": 4,
+      "title": "Unwind Mainspring Power Safely",
+      "subAssembly": "mainplate",
+      "instruction": "Re-insert the winding stem temporarily into the winding position for controlled grip. Hold the crown lightly against tension with your thumb and finger, gently push click #425 away from ratchet wheel #415 teeth using sharpened pegwood, and allow the crown to slip smoothly backward until zero mainspring tension remains.",
+      "hints": [
+        "Watch the balance wheel slow and stop completely before removing any bridge screw.",
+        "Withdraw the temporary stem again if preferred before flipping to the dial side."
+      ],
+      "caution": "NEVER unscrew a pallet bridge, train bridge, or barrel bridge on a wound mainspring—stored torque will strip pivots and launch wheels.",
+      "tools": [
+        "Sharpened Pegwood",
+        "Movement Holder",
+        "Finger Cots"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Do not wind power until train freedom check and escapement seating pass cleanly.",
+      "rebuildCheck": "After final assembly, wind 1–2 clicks and verify the balance immediately starts swinging freely."
+    },
+    {
+      "id": "6497-s05",
+      "order": 5,
+      "title": "Remove Hands (Small Seconds at 9h, Minute, Hour)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Slide a thin protective dial sheet beneath the hands. Align hands carefully and use twin hand levers (or a Presto puller) to lift the small seconds hand at 9 o'clock (0.27 mm tube), the minute hand (1.15 mm tube), and the hour hand (2.00 mm tube) straight upward with even pressure.",
+      "hints": [
+        "Place each hand face-up in a soft dust-free pocket—never pile hands together.",
+        "Note the subdial small seconds pivot sits low and delicate at 9 o'clock."
+      ],
+      "caution": "Sideways prying bends the extended fourth-wheel seconds pivot or scratches dial lacquer permanently.",
+      "tools": [
+        "Dual Hand Levers / Presto Puller",
+        "Protective Dial Film",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep all hand tubes strictly clean and dry.",
+      "rebuildCheck": "Verify all three hands rotate completely parallel with clean clearance from the dial, crystal, and each other across 24 hours."
+    },
+    {
+      "id": "6497-s06",
+      "order": 6,
+      "title": "Remove Dial & Dial Washer",
+      "subAssembly": "mainplate",
+      "instruction": "Locate the two edge-mounted dial foot locking screws (#5750) around the mainplate rim. Turn each just enough (roughly half a turn) to release the two dial feet. Lift the dial straight upward away from the movement, then carefully retrieve the ultra-thin curved dial washer resting over the hour wheel.",
+      "hints": [
+        "Check dial feet straightness right away and store the dial face-up under a dust cover.",
+        "Place the foil dial washer in a hand-clean compartment so cleaning jets never warp it."
+      ],
+      "caution": "Never lever against the dial edge with metal tools—use finger cots or Rodico lift pressure only.",
+      "tools": [
+        "Fine Flathead Screwdriver",
+        "Rodico",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry dial feet, locking screws, and foil dial washer.",
+      "rebuildCheck": "Seat the dial washer centered over hour wheel #250, drop the dial flat onto the plate, and snug both #5750 screws evenly."
+    },
+    {
+      "id": "6497-s07",
+      "order": 7,
+      "title": "Remove Hour Wheel & Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Confirm train wheel bridge #110 is STILL screwed down on the reverse side to support the center wheel arbor. Lift hour wheel #250 straight off the cannon pinion tube. Next, grip cannon pinion #242 squarely with a proper cannon pinion puller and draw it straight upward off the center wheel post.",
+      "hints": [
+        "Keep a clear mental note (or macro photo) of the motion works layout before removing the wheels.",
+        "Inspect the cannon pinion tube pinch/friction fit before re-assembly."
+      ],
+      "caution": "Never pull the cannon pinion with train wheel bridge #110 already removed—unbraced vertical force will bend or snap the center wheel arbor.",
+      "tools": [
+        "Cannon Pinion Puller",
+        "Anti-Magnetic Tweezers (#3)",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray B4",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light film of Moebius 9504 / HP-1300 on the center wheel post; minimal Moebius 9010 inside hour wheel bore.",
+      "rebuildCheck": "Press cannon pinion straight down while #110 is installed on the back; verify smooth hand-setting slip torque."
+    },
+    {
+      "id": "6497-s08",
+      "order": 8,
+      "title": "Disassemble Motion Works & Dial-Side Keyless Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "With the dial side exposed, lift off minute wheel #260, setting wheel #450, and intermediate setting wheel #453. Shield setting lever jumper #445 with pegwood or clear film before unscrewing #5445 and lifting the jumper. Lift yoke spring #440 under Rodico/film control, then remove yoke #435, sliding pinion #407, winding pinion #410, and finally setting lever #443 with screw #5443.",
+      "hints": [
+        "Take a macro photo showing the exact hook angle of yoke spring #440 and how yoke #435 sits inside sliding pinion #407.",
+        "Notice which face of sliding pinion #407 faces winding pinion #410."
+      ],
+      "caution": "Never unhook yoke spring #440 or unscrew jumper #445 uncovered—stored spring tension can launch them across the room instantaneously.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Pegwood",
+        "Rodico",
+        "Clear Film Shield",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B4",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 on setting lever pivot, yoke contact nose, sliding pinion groove/teeth, winding pinion bore, and jumper detent beak.",
+      "rebuildCheck": "Insert stem briefly and cycle winding ↔ time-setting positions; every detent click and clutch engagement must feel positive."
+    },
+    {
+      "id": "6497-s09",
+      "order": 9,
+      "title": "Remove Balance Cock & Balance Complete",
+      "subAssembly": "balance",
+      "instruction": "Flip the movement bridge-side up. Verify zero power remains in the barrel. Back out balance cock screw #5121 while steadying balance cock #121 with brass tweezers. Lift the entire balance cock and balance wheel assembly straight vertically to clear the pallet fork horns and lower jewel, then rest it hairspring-up inside a covered dust-free pocket.",
+      "hints": [
+        "Pulling the balance complete first protects the impulse jewel and pallet fork guard pin from accidental snagging.",
+        "Do not disturb the ETACHRON stud holder or regulator arm unless correcting beat error or rate."
+      ],
+      "caution": "Never tilt horizontally while lifting, and keep magnetized steel tweezers far away from the spiral hairspring.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Anti-Magnetic Tweezers (#3/#5)",
+        "Pegwood",
+        "Covered Dust Tray"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep hairspring, collet, rim, and roller strictly dry. Oil only the two Incabloc cap jewels.",
+      "rebuildCheck": "Seat straight vertically onto steady pin with impulse jewel centered inside pallet horns; verify immediate lively oscillation."
+    },
+    {
+      "id": "6497-s10",
+      "order": 10,
+      "title": "Service Cock-Side & Dial-Side Incabloc Shock Jewels",
+      "subAssembly": "balance",
+      "instruction": "Under 15x–20x loupe, carefully unlatch both ends of the Incabloc lyre spring on balance cock #121 using fine pegwood or a brass needle, hinging it open without unclipping its pivot. Lift out the flat cap jewel (endstone) and hole jewel chaton as a mated pair. Repeat on the dial-side mainplate Incabloc setting. Clean flat faces in solvent + pithwood, place one micro-dome drop of Moebius 9010 on each flat cap jewel center, re-mate chaton and endstone, and close both springs.",
+      "hints": [
+        "Ideal oil droplet diameter covers roughly 1/3 to 1/2 of the cap jewel's flat center.",
+        "Use Rodico gently to pick up clean endstones—never grip flat faces with bare fingers."
+      ],
+      "caution": "Service BOTH cock-side and dial-side shock settings. Over-oiling floods the balance staff cone and ruins amplitude.",
+      "tools": [
+        "15x–20x Loupe",
+        "Fine Brass Needle / Pegwood",
+        "0.05 mm Red Micro-Oiler",
+        "Moebius 9010",
+        "Pithwood",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "One micro-dome droplet of Moebius 9010 on the clean center of each flat cap jewel before closing.",
+      "rebuildCheck": "Inspect through each closed endstone under loupe for a crisp, centered circular oil ring with zero spillover."
+    },
+    {
+      "id": "6497-s11",
+      "order": 11,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew both pallet bridge screws (#5125) carefully and lift pallet bridge #125 straight off its two locating pins. Grip pallet fork #710 gently across its central body with fine anti-magnetic tweezers and lift vertically clear of the escape wheel teeth and mainplate jewel.",
+      "hints": [
+        "Inspect both entry and exit ruby stones under 15x–20x magnification for chips or loose shellac.",
+        "Store the pallet fork alone in a padded hand-clean compartment."
+      ],
+      "caution": "HAND CLEAN ONLY: Pallet stones are held with shellac. Never soak in alcohol or heated/aggressive ultrasonic baths that soften or dissolve shellac.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Fine Anti-Magnetic Tweezers (#5)",
+        "15x Loupe"
+      ],
+      "recommendedTray": "Tray A4",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Run pallet fork pivots dry per modern ETA spec. Apply Moebius 9415 sparsely to every 3rd–5th escape wheel tooth to distribute onto stone impulse faces.",
+      "rebuildCheck": "Test fork snap gently—it must bank cleanly on both sides and snap briskly when tipped past center under slight train torque."
+    },
+    {
+      "id": "6497-s12",
+      "order": 12,
+      "title": "Remove Crown Wheel (Left-Hand Screw!), Ratchet Wheel & Click",
+      "subAssembly": "geartrain",
+      "instruction": "First remove crown wheel screw #5420 by turning CLOCKWISE (it is a CONFIRMED left-hand reverse thread!). Lift crown wheel #420 and separate crown wheel core ring #422. Next unscrew ratchet wheel screw #5415 counter-clockwise (standard right-hand thread) and lift ratchet wheel #415. Finally, control click spring #430 under pegwood/clear film while removing click screw #5425, click #425, and spring #430.",
+      "hints": [
+        "Keep crown wheel core ring #422 paired with wheel #420 so it never vanishes in the washer basket.",
+        "Notice click spring #430 seats into a recess with no separate screw."
+      ],
+      "caution": "CRITICAL: ETA 5420 crown wheel screw is LEFT-HAND (reverse) threaded—turn CLOCKWISE to loosen, COUNTER-CLOCKWISE to tighten. Turning the wrong way snaps the screw head off!",
+      "tools": [
+        "Fitted Flathead Screwdrivers",
+        "Pegwood",
+        "Clear Film Shield",
+        "Tweezers (#3)"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Thin film of Moebius HP-1300 on crown wheel core #422, ratchet wheel shoulder, and trace on click pivot; keep spring #430 dry.",
+      "rebuildCheck": "Confirm click #425 snaps cleanly into ratchet teeth with positive return tension after every fraction of a turn."
+    },
+    {
+      "id": "6497-s13",
+      "order": 13,
+      "title": "Lift Train Wheel Bridge & Remove All 4 Going-Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Back out both train wheel bridge screws (#5110) alternately in small steps. Gently tease train wheel bridge #110 straight vertically off its two steady pins. Remove the going-train wheels cleanly in order: Escape wheel, Fourth (9h small seconds) wheel, Third wheel, and Center wheel #201 (which lifts freely now that cannon pinion #242 is already off).",
+      "hints": [
+        "Take a macro photo of wheel overlap heights before removing the first wheel.",
+        "Inspect the extended 9 o'clock seconds pivot on the fourth wheel under loupe."
+      ],
+      "caution": "During reassembly, verify all 4 upper pivots drop cleanly into their bridge jewels before applying even light screwdriver pressure.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Pegwood",
+        "Anti-Magnetic Tweezers (#3)",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 on center wheel pivots; Moebius 9010 on third, fourth, and escape wheel upper/lower jewels from outside.",
+      "rebuildCheck": "Give center wheel #201 a light puff/nudge before installing the escapement—the entire train must spin freely and coast smoothly to rest."
+    },
+    {
+      "id": "6497-s14",
+      "order": 14,
+      "title": "Remove Barrel Bridge & Mainspring Barrel Complete",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew all THREE barrel bridge screws (#5105) evenly in alternating steps. Gently ease barrel bridge #105 straight vertically off its two steady pins (never pry hard against the mainplate). Lift the complete mainspring barrel (#182) straight out of its mainplate recess.",
+      "hints": [
+        "Group all three #5105 barrel bridge screws together, separate from the two #5110 train bridge screws.",
+        "Removing train wheel bridge #110 first provides full clearance around the center wheel pinion / barrel tooth mesh."
+      ],
+      "caution": "Verify zero residual tension remains in the barrel before opening or handling the barrel drum.",
+      "tools": [
+        "Fitted Flathead Screwdriver",
+        "Pegwood",
+        "Tweezers (#2/#3)",
+        "Finger Cots"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 on barrel arbor upper and lower bearings.",
+      "rebuildCheck": "Confirm barrel rotates smoothly with slight endshake under tightened #105 before installing the ratchet/crown wheels."
+    },
+    {
+      "id": "6497-s15",
+      "order": 15,
+      "title": "Open Mainspring Barrel & Inspect Arbor / Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Wearing finger cots, carefully pop the snap-fit barrel lid off drum #180 without distorting the toothed rim. Lift out barrel arbor #195, then gently withdraw mainspring #770 to inspect for cupping, kinks, fatigue, or dried grease. Clean drum, lid, arbor, and spring before reloading with a mainspring winder.",
+      "hints": [
+        "Always check the barrel arbor hook and outer spring bridle for sharp wear.",
+        "Public replacement reference for ETA 770 mainspring: ~1.50 mm height × 0.175–0.180 mm thickness × 440–450 mm length."
+      ],
+      "caution": "Use a properly sized mainspring winder for reassembly—never thumb-wind a mainspring directly into the drum, which introduces permanent kinks.",
+      "tools": [
+        "Finger Cots",
+        "Mainspring Winder",
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray B3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Thin uniform film of Moebius 8200 on the mainspring coils / inside barrel wall; HP-1300 on arbor bearings.",
+      "rebuildCheck": "Press barrel lid flush all around the rim and confirm the arbor spins freely without rubbing."
+    },
+    {
+      "id": "6497-s16",
+      "order": 16,
+      "title": "Inspect Bare Mainplate, Steady Pins & All Pressed-In Jewels",
+      "subAssembly": "mainplate",
+      "instruction": "With mainplate #100 stripped bare (and dial-side Incabloc serviced), inspect every pressed-in ruby jewel hole, steady pin bore, minute wheel post, and threaded screw hole under 10x–20x loupe. Gently peg out stubborn dried oil rings from every jewel countersink with freshly sharpened pegwood before loading the cleaning baskets.",
+      "hints": [
+        "Confirm all 17 jewels are accounted for: 5 balance (2 hole + 2 cap + 1 impulse), 2 pallet stones, 2 pallet pivots, 2 escape, 2 fourth, 2 third, 2 center.",
+        "Confirm all 17 screws are sorted cleanly by group before ultrasonic cleaning."
+      ],
+      "caution": "Never poke metal needles or steel broaches inside ruby jewel holes—always use soft sharpened pegwood.",
+      "tools": [
+        "10x–20x Loupe",
+        "Sharpened Pegwood",
+        "Cleaning Baskets"
+      ],
+      "recommendedTray": "Tray C4",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Clean, completely dry chassis ready for strictly reverse-order rebuild.",
+      "rebuildCheck": "Verify zero lint, fibers, cracked jewels, or dried oil film before beginning reassembly from the mainspring barrel outward."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "6497-t1",
+      "symptom": "Crown wheel screw #5420 refuses to loosen",
+      "causeAndFix": "ETA 5420 is a confirmed LEFT-HAND (reverse) thread on the 6497-1. Stop turning counter-clockwise immediately—turn CLOCKWISE to loosen and counter-clockwise to tighten.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "6497-t2",
+      "symptom": "Setting lever drops loose inside keyless works after removing stem",
+      "causeAndFix": "Setting lever screw #5443 was backed out more than 1–1.5 turns. Remove hands, dial, and dial-side cover/jumper to re-seat setting lever #443 cleanly onto the screw tip.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "6497-t3",
+      "symptom": "Center wheel arbor bends or resists cannon pinion removal",
+      "causeAndFix": "Never pull cannon pinion #242 after lifting train wheel bridge #110. Reinstall #110 securely first so the center wheel arbor is supported vertically during extraction.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "6497-t4",
+      "symptom": "Train wheel bridge #110 refuses to sit flat",
+      "causeAndFix": "One of the 4 going-train wheel pivots (Center #201, Third, Fourth, or Escape) is perched outside its ruby jewel. Never force screws down—lift slightly, gently align pivots with pegwood, and feel them drop home.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "6497-t5",
+      "symptom": "Balance stays dead or low amplitude after seating balance cock #121",
+      "causeAndFix": "Check that the impulse (roller) jewel sits cleanly inside the pallet fork horns, both Incabloc springs are latched flat, and the dial-side/cock-side cap jewels received only a centered micro-drop of Moebius 9010.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "6497-t6",
+      "symptom": "Click fails to hold winding tension",
+      "causeAndFix": "Inspect recess-seated click spring #430 to ensure it has not popped out of its slot or launched during reassembly, and confirm click #425 pivots freely on screw #5425.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

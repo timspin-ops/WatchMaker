@@ -77,7 +77,9 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     func isPushDetent(for caliber: Caliber) -> Bool {
-        self == .settingLeverScrew && (caliber.id.hasPrefix("tmi-") || caliber.id.hasPrefix("seiko-") || caliber.id.hasPrefix("miyota-"))
+        // Verified by all 10 caliber audits: ONLY ETA/Unitas 6497-1 uses a threaded setting lever screw (#5443).
+        // NH35A/NH36A/NH34A, Seiko 7S26/4R36, Miyota 8215/9015, ETA 2824-2/SW200-1, AND Valjoux 7750 use push-detent buttons!
+        self == .settingLeverScrew && caliber.id != "eta-6497-1"
     }
 
     /// Per-caliber stem release label & tool cue (push-detent button vs. threaded setting lever screw!)
@@ -90,9 +92,13 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
     func toolSpec(for caliber: Caliber) -> String {
         if self == .settingLeverScrew {
-            return isPushDetent(for: caliber)
-                ? "Pegwood / #3 tweezers — press recessed push-dimple gently in winding position (do NOT unscrew!)"
-                : "1.00 mm flat blade · Loosen setting lever screw 1–1.5 turns CCW ONLY (never remove fully!)"
+            if caliber.id == "eta-6497-1" {
+                return "1.00 mm flat blade · Pull crown to Position 2, loosen #5443 screw 1–1.5 turns CCW ONLY (never remove fully!)"
+            }
+            if caliber.id == "eta-2824-sw200" {
+                return "0.80 mm blade / pegwood · Pull crown to Position 2 (time-setting), press recessed push-detent gently!"
+            }
+            return "Pegwood / #3 tweezers · Crown PUSHED IN (Position 0), press recessed push-detent gently (do NOT unscrew!)"
         }
         return toolSpec
     }

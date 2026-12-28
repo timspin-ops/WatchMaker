@@ -1,0 +1,1445 @@
+{
+  "id": "tmi-nh35a",
+  "name": "TMI NH35A",
+  "compatibilityNote": "Compatible with TMI NH35A architecture (independent reference; commercial equivalent of Seiko 4R35).",
+  "summary": "Dependable 24-jewel automatic date movement featuring bi-directional Magic Lever winding, hand-winding, hacking seconds, push-button stem release, direct-drive center seconds, and quick-set date.",
+  "windingType": "Automatic",
+  "complications": [
+    "Date",
+    "Hacking",
+    "Hand Wind"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "27.40 mm",
+    "heightMM": "5.32 mm",
+    "jewels": 24,
+    "vph": 21600,
+    "frequencyHz": "3 Hz",
+    "powerReserveHours": "41+ h",
+    "liftAngleDeg": 53,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 17,
+    "hacking": true,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": true,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.96,
+    "thicknessScale": 1.02,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "tmi-nh35a-rotor-weight",
+      "name": "Oscillating Weight (Rotor) with Steel Ball Bearing",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Rotor Body",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry exterior; minimal Moebius 9010 on steel ball race only if flushed",
+      "benchTip": "Uses steel ball bearings (zero ruby jewels inside the bearing). Avoid soaking the bearing in ultrasonic baths."
+    },
+    {
+      "id": "tmi-nh35a-rotor-screw",
+      "name": "Rotor Central Screw",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "0012 354",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread. Hold the rotor steady with pegwood or a finger cot when loosening."
+    },
+    {
+      "id": "tmi-nh35a-eccentric-cam",
+      "name": "Eccentric Cam & Driving Pin (Rotor Hub Interface)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Eccentric Cam",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (ultra-light film on cam face)",
+      "benchTip": "Drives the forked Magic Lever pawl arms back and forth on every rotor rotation."
+    },
+    {
+      "id": "tmi-nh35a-auto-bridge",
+      "name": "Automatic Train Bridge",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "0191 183",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate; oil jewel sinks only",
+      "benchTip": "Confirm locating pins are fully aligned before tightening screws alternately."
+    },
+    {
+      "id": "tmi-nh35a-auto-bridge-screw",
+      "name": "Automatic Train Bridge Screw",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "0012 354",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand threads; pull down level in alternating half-turns."
+    },
+    {
+      "id": "tmi-nh35a-magic-lever",
+      "name": "Pawl Lever (Magic Lever)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Pawl Lever (Magic Lever)",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot only — keep pawl tips very light/dry)",
+      "benchTip": "Inspect both forked claws under a 10x loupe for burrs. Over-oiling makes winding slip or turn sticky."
+    },
+    {
+      "id": "tmi-nh35a-first-reduction-wheel",
+      "name": "First Reduction Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "1st Reduction Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots sparingly)",
+      "benchTip": "Align the wheel reference hole relative to the balance bridge guide pin during reassembly."
+    },
+    {
+      "id": "tmi-nh35a-reduction-wheel-clip",
+      "name": "Reduction Wheel Holder / Retaining Clip",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Reduction Wheel Clip",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Shield with clear film or Rodico while unhooking so tension cannot launch it."
+    },
+    {
+      "id": "tmi-nh35a-second-reduction-wheel",
+      "name": "Second Reduction Wheel & Pinion",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "2nd Reduction Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots sparingly)",
+      "benchTip": "Steps down rotor torque directly to the ratchet wheel; check fine teeth for dried oil paste."
+    },
+    {
+      "id": "tmi-nh35a-balance-wheel",
+      "name": "Balance Wheel Complete (Rim, Staff & Roller Table)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "0310 340",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (no oil on rim or roller)",
+      "benchTip": "Lift straight up to protect pivots; store hairspring-up inside a covered pocket."
+    },
+    {
+      "id": "tmi-nh35a-impulse-jewel",
+      "name": "Balance Roller Impulse Jewel (Ruby Pin)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Impulse Jewel (1J)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — NEVER oil",
+      "benchTip": "Held in the roller table with shellac; harsh solvents or ultrasonic baths loosen it."
+    },
+    {
+      "id": "tmi-nh35a-hairspring",
+      "name": "Spiral Hairspring with Collet & Stud",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Balance Spring",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — strictly NO oil",
+      "benchTip": "Use only anti-magnetic tweezers. One kink or stray oil speck destroys rate."
+    },
+    {
+      "id": "tmi-nh35a-balance-cock",
+      "name": "Balance Cock (Bridge)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Balance Cock",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry bridge (service Diashock separately)",
+      "benchTip": "Verify the roller jewel enters cleanly between the pallet fork horns during reassembly."
+    },
+    {
+      "id": "tmi-nh35a-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "0012 100",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread; tighten snug only after the cock rests flat on its steady pin."
+    },
+    {
+      "id": "tmi-nh35a-stud-carrier",
+      "name": "Stud Carrier & Beat-Error Lever",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Seiko Stud Carrier",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Authentic Seiko friction-fit regulator carrier (not ETA Etachron). Nudge with pegwood only."
+    },
+    {
+      "id": "tmi-nh35a-regulator-lever",
+      "name": "Regulator Lever with Curb Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Seiko Regulator",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Make tiny corrections when tuning rate on a timegrapher set to 53° lift angle."
+    },
+    {
+      "id": "tmi-nh35a-diashock-spring-upper",
+      "name": "Diashock Lyre Spring — Upper (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Diashock Spring (Upper)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Hover soft pegwood above the 3-arm spring while unlatching so it cannot fly off."
+    },
+    {
+      "id": "tmi-nh35a-diashock-cap-upper",
+      "name": "Diashock Cap Jewel (Endstone) — Upper (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Cap Jewel (1J)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (micro-dome droplet, ~1/3–1/2 diameter)",
+      "benchTip": "Clean flat face with pithwood and solvent dip; never touch with bare fingers."
+    },
+    {
+      "id": "tmi-nh35a-diashock-hole-upper",
+      "name": "Diashock Hole Jewel Chaton — Upper (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Hole Jewel (1J)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (receives cap jewel oil ring)",
+      "benchTip": "Confirm the jewel hole is crisp and concentric with the cap jewel oil dome."
+    },
+    {
+      "id": "tmi-nh35a-diashock-frame-upper",
+      "name": "Diashock Frame / Setting — Upper (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Diashock Frame",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect the seating recess for lint before re-inserting the hole jewel and cap jewel."
+    },
+    {
+      "id": "tmi-nh35a-diashock-spring-lower",
+      "name": "Diashock Lyre Spring — Lower (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Diashock Spring (Lower)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Always service the dial-side Diashock too—skipping it kills dial-down amplitude."
+    },
+    {
+      "id": "tmi-nh35a-diashock-cap-lower",
+      "name": "Diashock Cap Jewel (Endstone) — Lower (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Cap Jewel (1J)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (micro-dome droplet, ~1/3–1/2 diameter)",
+      "benchTip": "Handle gently with Rodico and clean flat face thoroughly before micro-oiling."
+    },
+    {
+      "id": "tmi-nh35a-diashock-hole-lower",
+      "name": "Diashock Hole Jewel Chaton — Lower (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Hole Jewel (1J)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (receives cap jewel oil ring)",
+      "benchTip": "Check that both upper and lower chatons seat completely flat in their frames."
+    },
+    {
+      "id": "tmi-nh35a-diashock-frame-lower",
+      "name": "Diashock Frame / Setting — Lower (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Diashock Frame",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Peg out the perimeter groove before reseating the dial-side Diashock spring."
+    },
+    {
+      "id": "tmi-nh35a-hacking-lever",
+      "name": "Hacking Lever (Balance Stop Lever)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "0601 183",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry tip; trace Moebius 9504 at pivot post only",
+      "benchTip": "Swings inward to brake the balance wheel rim when the crown is pulled to Position 2."
+    },
+    {
+      "id": "tmi-nh35a-pallet-fork",
+      "name": "Pallet Fork with Staff & Guard Pin",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "0301 020",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pivots (NEVER oil pallet arbor pivots)",
+      "benchTip": "Grip by the central body with anti-magnetic tweezers so the guard pin never bends."
+    },
+    {
+      "id": "tmi-nh35a-pallet-stones",
+      "name": "Pallet Entry & Exit Ruby Stones",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Pallet Stones (2J)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (impulse faces via every ~3rd escape tooth)",
+      "benchTip": "Shellac retains both ruby stones—keep completely out of ultrasonic cleaning baths."
+    },
+    {
+      "id": "tmi-nh35a-pallet-bridge",
+      "name": "Pallet Fork Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Pallet Bridge",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (NEVER oil pallet jewel)",
+      "benchTip": "Lower straight down onto locating pins; confirm fork snaps crisply between banking pins."
+    },
+    {
+      "id": "tmi-nh35a-pallet-bridge-screw",
+      "name": "Pallet Bridge Screw",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "0012 354",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread; do not torque down until both pallet pivots sit in their jewels."
+    },
+    {
+      "id": "tmi-nh35a-pallet-arbor-jewels",
+      "name": "Pallet Arbor Hole Jewels (Upper & Lower)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Pallet Jewels (2J)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry — NEVER oil",
+      "benchTip": "Peg out with sharpened pegwood prior to cleaning; oil here slows pallet snap."
+    },
+    {
+      "id": "tmi-nh35a-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0181 540 (Assy)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 8217 braking grease (inner wall only)",
+      "benchTip": "Check outer teeth under magnification for burrs before closing the barrel."
+    },
+    {
+      "id": "tmi-nh35a-barrel-lid",
+      "name": "Mainspring Barrel Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Barrel Lid",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry face (light HP-1300 at arbor hole)",
+      "benchTip": "Snap flat evenly with finger cots or brass pusher; never bend the rim."
+    },
+    {
+      "id": "tmi-nh35a-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Barrel Arbor",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (bearing shoulders)",
+      "benchTip": "Inspect the hook for wear and confirm smooth rotation inside the closed barrel."
+    },
+    {
+      "id": "tmi-nh35a-mainspring",
+      "name": "Automatic Mainspring with Slipping Bridle",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Mainspring",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 (light film on coils)",
+      "benchTip": "Automatic slipping bridle prevents over-winding; replace if coned or kinked."
+    },
+    {
+      "id": "tmi-nh35a-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0283 020",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (trace HP-1300 under square)",
+      "benchTip": "Driven by both Magic Lever automatic winding and manual crown winding."
+    },
+    {
+      "id": "tmi-nh35a-ratchet-screw",
+      "name": "Ratchet Wheel Screw (Standard Right-Hand Thread)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0012 919",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CONFIRMED normal RIGHT-HAND thread on NH35A/4R35/7S26 — turn COUNTER-CLOCKWISE to loosen."
+    },
+    {
+      "id": "tmi-nh35a-crown-wheel",
+      "name": "Crown / Hand-Winding Transmission Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0282 020",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (center post/bearing)",
+      "benchTip": "Inspect every tooth edge for chips from gritty manual winding."
+    },
+    {
+      "id": "tmi-nh35a-ratchet-sliding-spring",
+      "name": "Ratchet Sliding Wheel Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0363 184",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (trace 9504 at contact lip)",
+      "benchTip": "Controls tension/engagement under the barrel and train wheel bridge."
+    },
+    {
+      "id": "tmi-nh35a-click",
+      "name": "Click Pawl",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0383 030",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Trace Moebius HP-1300 on pivot",
+      "benchTip": "Confirm crisp tooth-by-tooth return against the ratchet wheel."
+    },
+    {
+      "id": "tmi-nh35a-click-spring",
+      "name": "Click Return Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Click Spring",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep covered with clear film or Rodico while letting down mainspring tension."
+    },
+    {
+      "id": "tmi-nh35a-barrel-train-bridge",
+      "name": "Barrel & Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0114 183",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate (oil jewels from outside after seating)",
+      "benchTip": "Combined bridge spanning both the mainspring barrel and going train."
+    },
+    {
+      "id": "tmi-nh35a-barrel-train-screw",
+      "name": "Barrel & Train Wheel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "0012 100",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread; tighten gently only after every train pivot drops in."
+    },
+    {
+      "id": "tmi-nh35a-lower-bridge-screw",
+      "name": "Lower Plate Screw for Barrel & Train Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0012 354",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Keep grouped separately so you do not mix with auto bridge or date guard screws."
+    },
+    {
+      "id": "tmi-nh35a-center-wheel",
+      "name": "Center Wheel & Hollow Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0221 020",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (center post bearing)",
+      "benchTip": "Hollow central bore carries the elongated fourth wheel sweep-seconds pinion."
+    },
+    {
+      "id": "tmi-nh35a-center-wheel-bridge",
+      "name": "Center Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0122 302",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate",
+      "benchTip": "Secures the upper bearing of the center wheel assembly."
+    },
+    {
+      "id": "tmi-nh35a-center-wheel-bridge-screw",
+      "name": "Center Wheel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0012 354",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread; check end-shake after snugging down."
+    },
+    {
+      "id": "tmi-nh35a-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0231 020",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Inspect pinion leaves under loupe for hardened oil residue."
+    },
+    {
+      "id": "tmi-nh35a-fourth-wheel",
+      "name": "Fourth (Direct-Drive Sweep Seconds) Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0241 026",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Direct-drive center seconds layout (NO separate Miyota-style indirect pinion/friction spring)."
+    },
+    {
+      "id": "tmi-nh35a-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "0271 020",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); 9415 on every ~3rd tooth",
+      "benchTip": "Handle gently by the arbor; never press directly on club teeth."
+    },
+    {
+      "id": "tmi-nh35a-train-jewels-core",
+      "name": "Going Train Pressed Ruby Hole Jewels (Core 8J)",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Train Jewels (8J)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (center/3rd/4th/escape jewel sinks)",
+      "benchTip": "Upper & lower hole jewels for center, 3rd, 4th, and escape wheels."
+    },
+    {
+      "id": "tmi-nh35a-additional-jewels-delta",
+      "name": "Additional Auto / Support Ruby Jewels (Unmapped 7J Delta)",
+      "subAssembly": "geartrain",
+      "quantity": 7,
+      "referenceCode": "Unmapped 7J (24J Total)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 / HP-1300 per bearing load",
+      "benchTip": "Completes the stamped 24-jewel count (17 confirmed core + 7 unmapped positions not itemized on public TMI sheets)."
+    },
+    {
+      "id": "tmi-nh35a-mainplate",
+      "name": "Mainplate Chassis",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Mainplate",
+      "dimensions": "Ø27.40 mm × H5.32 mm total",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry base; oil designated jewel sinks",
+      "benchTip": "Peg out every jewel hole and inspect steady pins before cleaning."
+    },
+    {
+      "id": "tmi-nh35a-spacer-ring",
+      "name": "Plastic Movement Spacer / Holding Ring (Grey)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Casing Spacer Ring",
+      "dimensions": "Outer Ø29.36 mm",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Accepts friction-fit dial feet (NO dial foot screws). Keep out of harsh cleaning chemicals."
+    },
+    {
+      "id": "tmi-nh35a-steady-pins",
+      "name": "Bridge Locating / Steady Pins",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Steady Pins",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify all pins are straight and burr-free so bridges seat flat without rocking."
+    },
+    {
+      "id": "tmi-nh35a-dial",
+      "name": "Dial (Reference — Friction-Fit Feet)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Dial",
+      "dimensions": "Aftermarket std Ø28.5 mm; case-dependent",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Feet press into the grey plastic spacer ring; protect lacquer with dial film during hand removal."
+    },
+    {
+      "id": "tmi-nh35a-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Hand — Hour",
+      "dimensions": "Post ~Ø1.50 mm; length case-dependent",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Install first at exact 12:00 with a properly sized hand-setting pusher."
+    },
+    {
+      "id": "tmi-nh35a-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Hand — Minute",
+      "dimensions": "Post ~Ø0.89–0.90 mm; length case-dependent",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Confirm parallel clearance above the hour hand across a full 360° sweep."
+    },
+    {
+      "id": "tmi-nh35a-seconds-hand",
+      "name": "Sweep Seconds Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Hand — Seconds",
+      "dimensions": "Post ~Ø0.20–0.21 mm; length case-dependent",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Align directly over the elongated central fourth-wheel pinion and press straight down gently."
+    },
+    {
+      "id": "tmi-nh35a-front-crystal",
+      "name": "Front Crystal (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Crystal",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Leave pressed in place unless cracked, heavily scratched, or replacing its gasket."
+    },
+    {
+      "id": "tmi-nh35a-caseback",
+      "name": "Caseback (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Caseback",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove gasket before cleaning; inspect threading for grit before re-closing."
+    },
+    {
+      "id": "tmi-nh35a-caseback-gasket",
+      "name": "Caseback O-Ring Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Gasket",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease (Fomblin / Bergeon 7055)",
+      "benchTip": "Replace if flattened or cracked; never pinch when closing the caseback."
+    },
+    {
+      "id": "tmi-nh35a-crown",
+      "name": "Crown (Tap 10 / 0.90 mm)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Crown (Tap 10)",
+      "dimensions": "Internal thread Tap 10 (0.90 mm)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease on crown tube gasket",
+      "benchTip": "Verify stem threads smoothly and crown clears the case tube cleanly."
+    },
+    {
+      "id": "tmi-nh35a-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0351 200 (351-200)",
+      "dimensions": "Tap 10 (0.90 mm) thread",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (light film on winding square)",
+      "benchTip": "Push crown all the way in to Position 0 before depressing the stem release detent."
+    },
+    {
+      "id": "tmi-nh35a-stem-detent",
+      "name": "Push-Button Stem Release Detent (Setting Lever Tab)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Push Detent (No Screw)",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (contact cam)",
+      "benchTip": "NO setting lever screw exists on NH35A — press this small dimple gently in Position 0."
+    },
+    {
+      "id": "tmi-nh35a-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Winding Pinion",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (bore & teeth)",
+      "benchTip": "Note tooth orientation facing the clutch wheel during teardown."
+    },
+    {
+      "id": "tmi-nh35a-clutch-wheel",
+      "name": "Clutch Wheel (Sliding Pinion)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Clutch Wheel",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (yoke groove)",
+      "benchTip": "Slides smoothly along the stem square across winding (0), date (1), and time-setting (2)."
+    },
+    {
+      "id": "tmi-nh35a-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Yoke",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (pivot & nose)",
+      "benchTip": "Its nose seats inside the clutch wheel groove; photograph before lifting."
+    },
+    {
+      "id": "tmi-nh35a-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Yoke Spring",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (micro-trace at sliding tip)",
+      "benchTip": "Spring-loaded — shield with Rodico or clear film before unhooking."
+    },
+    {
+      "id": "tmi-nh35a-yoke-spring-screw",
+      "name": "Yoke Spring Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0012 168",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread; hold the yoke spring down while loosening."
+    },
+    {
+      "id": "tmi-nh35a-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Setting Lever",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (pivot & detent notches)",
+      "benchTip": "Carries the push-button stem release detent pin; check notches for crisp clicks."
+    },
+    {
+      "id": "tmi-nh35a-intermediate-wheels",
+      "name": "Intermediate / Setting Wheels",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Setting Wheels",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 / 9504 (metal posts sparingly)",
+      "benchTip": "Couple the keyless clutch to the motion works for time setting."
+    },
+    {
+      "id": "tmi-nh35a-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Minute Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (post)",
+      "benchTip": "Verify smooth tooth mesh with both cannon pinion and hour wheel."
+    },
+    {
+      "id": "tmi-nh35a-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Cannon Pinion",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (center post friction fit)",
+      "benchTip": "Pull straight upward with cannon pinion tweezers—never twist aggressively."
+    },
+    {
+      "id": "tmi-nh35a-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Hour Wheel",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (light bore film)",
+      "benchTip": "Rides directly beneath the thin foil dial washer."
+    },
+    {
+      "id": "tmi-nh35a-dial-washer",
+      "name": "Dial Washer (Curved Foil Spring)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Dial Washer",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Often sticks to the underside of the dial—verify you have it before setting the dial aside."
+    },
+    {
+      "id": "tmi-nh35a-date-ring",
+      "name": "Date Indicator Ring (1–31)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Date Ring",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry — keep printed numerals clean",
+      "benchTip": "Keep out of chemical cleaning baths so printed date numerals never fade or smudge."
+    },
+    {
+      "id": "tmi-nh35a-date-guard-plate",
+      "name": "Date Indicator Maintaining Plate (Guard Plate)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0808 183",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Retains the date ring 1–31 flat on the dial side."
+    },
+    {
+      "id": "tmi-nh35a-date-guard-screw",
+      "name": "Date Indicator Maintaining Plate Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 4,
+      "referenceCode": "0012 354",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Some catalog revisions list 3–4 screws; bag exact count physically removed from your movement."
+    },
+    {
+      "id": "tmi-nh35a-date-driving-wheel",
+      "name": "Date Driving Wheel with Advancing Finger",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Date Driving Wheel",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry on plastic teeth; trace 9504 on metal post",
+      "benchTip": "Advances the date ring once every 24 hours; never use quick-set between 9 PM and 3 AM."
+    },
+    {
+      "id": "tmi-nh35a-date-jumper",
+      "name": "Date Jumper & Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0810 183",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Trace Moebius 9504 on tooth contact tip",
+      "benchTip": "Note exact spring tail engagement before lifting; cover loosely with film to prevent launch."
+    },
+    {
+      "id": "tmi-nh35a-date-corrector-wheel",
+      "name": "Date Corrector Setting Wheel (Quick-Set)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Date Corrector Wheel",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry on plastic teeth",
+      "benchTip": "Plastic teeth shear easily if quick-set is forced during the 9 PM–3 AM date-change window."
+    },
+    {
+      "id": "tmi-nh35a-corrector-guard-screw",
+      "name": "Corrector Setting Transmission Wheel Guard Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "0012 485",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Standard right-hand thread; keep separate from `0012 354` date guard plate screws."
+    }
+  ],
+  "steps": [
+    {
+      "id": "nh35-s1",
+      "order": 1,
+      "title": "Open Caseback & Inspect Gasket",
+      "subAssembly": "mainplate",
+      "instruction": "Secure the watch case in a holder and unscrew the caseback with an appropriate case wrench or friction ball. Lift the caseback O-ring gasket gently with pegwood and inspect it for flattening, cracking, or dried silicone debris.",
+      "hints": [
+        "Set the caseback and gasket in their own clean compartment away from movement screws.",
+        "Avoid dragging metal tweezers across the gasket seating groove."
+      ],
+      "caution": "Verify the caseback wrench pins engage cleanly before applying torque to prevent caseback scratches.",
+      "tools": [
+        "Case Holder",
+        "Caseback Wrench / Friction Ball",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Apply a thin film of silicone grease (Fomblin / Bergeon 7055) to a clean gasket before closing.",
+      "rebuildCheck": "Confirm the caseback seats evenly with zero pinched gasket and passes pressure testing before daily wear."
+    },
+    {
+      "id": "nh35-s2",
+      "order": 2,
+      "title": "Release Winding Stem via Push-Button Detent (Position 0)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Push the crown ALL the way inward to Position 0 (normal winding position). Locate the small dimpled push-button stem release tab next to the winding stem tube — there is NO setting lever screw on the NH35A. Gently press the dimple with fine tweezers while pulling the crown and stem straight out smoothly.",
+      "hints": [
+        "The release button sits recessed near the stem exit when the crown is fully pushed in.",
+        "Lift the cased movement (with its grey plastic spacer ring) straight out into an NH35 movement holder."
+      ],
+      "caution": "NEVER pull or press the release button in Position 1 (date) or Position 2 (time-setting) — the setting lever will jump off the yoke and jam the keyless works.",
+      "tools": [
+        "Fine Tweezers",
+        "NH35 Movement Holder",
+        "Finger Cots"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Lightly coat the stem winding square with Moebius 9504 before final insertion.",
+      "rebuildCheck": "Insert the stem gently while rotating slightly until it clicks cleanly into Position 0; tug lightly to confirm it is locked."
+    },
+    {
+      "id": "nh35-s3",
+      "order": 3,
+      "title": "Align & Remove Hands (Seconds → Minute → Hour)",
+      "subAssembly": "mainplate",
+      "instruction": "Temporarily re-insert a service stem and turn the hands to 12:00 (confirming you are clear of the 9 PM–3 AM date-change zone if quick-setting). Slip protective dial film beneath the hands, then lift them straight upward with matched hand levers or a Presto puller in strict order: Sweep Seconds, then Minute, then Hour.",
+      "hints": [
+        "Store hands flat, dial-side up, inside a dust-free tray pocket.",
+        "Always check the underside of the dial film to ensure tiny specks or lume flakes stay off the dial."
+      ],
+      "caution": "Never pry against bare dial lacquer or twist sideways — the delicate central fourth-wheel seconds post bends easily.",
+      "tools": [
+        "Matched Hand Levers / Presto Puller",
+        "Protective Dial Film",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep all hand tubes completely clean and dry.",
+      "rebuildCheck": "Install Hour → Minute → Seconds at exact 12:00 and verify crisp parallel clearance across a full 360° sweep."
+    },
+    {
+      "id": "nh35-s4",
+      "order": 4,
+      "title": "Lift Friction-Fit Dial & Plastic Spacer Ring",
+      "subAssembly": "mainplate",
+      "instruction": "The NH35A has NO dial foot screws. Its dial feet press straight into friction slots inside the grey plastic movement spacer ring. Slip thin protective film beneath the rim and lift the dial evenly from opposite sides until both feet release cleanly, then note the spacer orientation (3H / 3.8H / 4H) before lifting it off if servicing the bare plate.",
+      "hints": [
+        "Check the back of the dial right away — the ultra-thin foil dial washer loves to cling to it.",
+        "Do not put the plastic spacer ring into harsh chemical cleaning solutions."
+      ],
+      "caution": "Prying from only one side can bend or snap the soldered dial feet.",
+      "tools": [
+        "Pegwood",
+        "Protective Dial Film",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep dial and plastic spacer ring completely dry.",
+      "rebuildCheck": "Confirm the dial sits completely flat on the spacer with the date numeral centered inside the window."
+    },
+    {
+      "id": "nh35-s5",
+      "order": 5,
+      "title": "Remove Date Indicator Maintaining Plate & Date Ring",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Steady the date indicator maintaining plate with pegwood while backing out all 4 small `0012 354` screws evenly (some variants use 3–4; note the exact count removed). Lift the guard plate straight off, then lift the printed 1–31 date ring carefully without smudging or scratching the numerals.",
+      "hints": [
+        "Keep date guard screws grouped together in their own pocket.",
+        "Store the printed date ring flat in a hand-clean tray compartment."
+      ],
+      "caution": "Never run the printed date ring through ultrasonic cleaning baths or aggressive solvents.",
+      "tools": [
+        "0.80 mm / 1.00 mm Screwdriver",
+        "Pegwood",
+        "Tweezers (#3)"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry on date ring numerals and maintaining plate.",
+      "rebuildCheck": "Advance hands past midnight after rebuild to verify a crisp date snap, then confirm smooth back-setting without binding."
+    },
+    {
+      "id": "nh35-s6",
+      "order": 6,
+      "title": "Remove Date Jumper, Driving Wheel & Corrector Wheel",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Cover the date jumper spring loosely with clear film or Rodico before noting its engagement angle and lifting it off. Lift out the date driving wheel (with its advancing finger), remove the `0012 485` corrector guard screw, and lift the quick-set date corrector wheel cleanly off its post.",
+      "hints": [
+        "Inspect the plastic corrector wheel teeth carefully under a 10x loupe for rounding or sheared tips.",
+        "Take a quick macro photo of the date jumper spring tail before removing it."
+      ],
+      "caution": "Date jumper springs are under tension and vanish instantly if lifted uncovered.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Clear Film Shield",
+        "Rodico",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry on plastic teeth; apply a trace of Moebius 9504 strictly to metal pivot posts and jumper tip.",
+      "rebuildCheck": "Test quick-set date safely with hands parked at 6:00 — never force between 9 PM and 3 AM."
+    },
+    {
+      "id": "nh35-s7",
+      "order": 7,
+      "title": "Remove Motion Works (Dial Washer, Hour, Minute & Cannon Pinion)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift the curved foil dial washer, then remove the hour wheel and minute wheel straight up off their posts. Grip the cannon pinion cleanly using cannon pinion tweezers or a proper puller and draw it straight upward off the center wheel arbor.",
+      "hints": [
+        "Double-check you accounted for the dial washer before setting dial-side parts aside.",
+        "Store the ultra-thin dial washer in a covered pocket so airflow cannot blow it away."
+      ],
+      "caution": "Never twist the cannon pinion aggressively or lever hard against the mainplate.",
+      "tools": [
+        "Cannon Pinion Puller / Tweezers",
+        "Pegwood",
+        "Tweezers (#3)"
+      ],
+      "recommendedTray": "Tray B3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light Moebius HP-1300 on center post for cannon pinion; light 9010 on minute wheel post and hour wheel bore; dial washer dry.",
+      "rebuildCheck": "Verify smooth time-setting slip on the cannon pinion and firm hour-wheel mesh with zero wobble."
+    },
+    {
+      "id": "nh35-s8",
+      "order": 8,
+      "title": "Disassemble Keyless Works & Hacking Lever",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Shield the yoke spring with Rodico or clear film while backing out the `0012 168` yoke spring screw and unhooking the spring. Lift out the yoke, setting lever (with integral push-button detent), clutch wheel (sliding pinion), winding pinion, and intermediate setting wheels. Remove and inspect the thin `0601 183` hacking (balance stop) lever near the base layer.",
+      "hints": [
+        "Snap a macro photo of how the yoke nose rides in the clutch wheel groove before lifting.",
+        "Inspect the hacking lever's flexible contact arm for bending."
+      ],
+      "caution": "Always control the yoke spring during removal — it is the easiest part in the keyless works to launch.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Clear Film Shield",
+        "Rodico",
+        "Tweezers (#3)"
+      ],
+      "recommendedTray": "Tray B4",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Thin sheen of Moebius 9504 on sliding clutch groove, yoke nose, setting lever notches, and stem square; keep hacking tip dry.",
+      "rebuildCheck": "Cycle Position 0 (wind), Position 1 (quick-set date), and Position 2 (time-setting + balance immediately stops/hacks)."
+    },
+    {
+      "id": "nh35-s9",
+      "order": 9,
+      "title": "Remove Oscillating Weight (Rotor) & Automatic Train Bridge",
+      "subAssembly": "rotor",
+      "instruction": "Hold the rotor steady with a finger cot or pegwood, loosen the central `0012 354` rotor screw (standard right-hand thread), and lift off the rotor with its integral steel ball bearing. Back out the two `0012 354` automatic train bridge screws alternately and lift the `0191 183` bridge straight up.",
+      "hints": [
+        "Keep the rotor bearing out of harsh ultrasonic baths unless thoroughly flushed, dried, and lightly re-oiled.",
+        "Group auto bridge screws separately from barrel/train bridge screws."
+      ],
+      "caution": "Slipping a screwdriver off the rotor screw can gouge the rotor or neighboring hairspring.",
+      "tools": [
+        "1.40 mm / 1.20 mm Screwdrivers",
+        "Finger Cots",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Keep bridge dry; sparingly oil steel bearing race only if grit was flushed out.",
+      "rebuildCheck": "Verify the rotor spins effortlessly 360° with crisp Magic Lever winding clicks in both directions."
+    },
+    {
+      "id": "nh35-s10",
+      "order": 10,
+      "title": "Remove Magic Lever (Pawl Lever) & Reduction Wheels",
+      "subAssembly": "rotor",
+      "instruction": "Remove the second reduction wheel, shield the reduction wheel retaining clip if lifting, then remove the forked pawl lever (Magic Lever) and first reduction wheel. Inspect the two pawl claws under 10x magnification for wear, burrs, or dried oil paste.",
+      "hints": [
+        "Photograph the orientation of the Magic Lever claws around the first reduction wheel before removing.",
+        "Note the first reduction wheel alignment hole relative to the balance bridge guide pin for rebuild."
+      ],
+      "caution": "Excess oil on the Magic Lever claws causes sluggish bi-directional winding and oil migration toward the hairspring.",
+      "tools": [
+        "10x Loupe",
+        "Tweezers (#3)",
+        "Clear Film Shield",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 sparingly on reduction wheel pivots and pawl pivot only; keep pawl tips ultra-light/dry.",
+      "rebuildCheck": "Confirm the eccentric cam drives both pawl claws cleanly to advance the ratchet wheel in both rotor directions."
+    },
+    {
+      "id": "nh35-s11",
+      "order": 11,
+      "title": "Let Down Mainspring Power Safely",
+      "subAssembly": "geartrain",
+      "instruction": "With the automatic train removed for direct ratchet access, hold a freshly dressed screwdriver snugly in the `0012 919` ratchet wheel screw slot. Apply slight clockwise winding tension to unload the click, nudge the click clear of the ratchet teeth with pegwood, and slowly let the screwdriver slip back under thumb control until zero tension remains.",
+      "hints": [
+        "Watch the balance wheel slow and stop completely before moving to the escapement.",
+        "Test lightly afterward to confirm the ratchet wheel no longer springs back."
+      ],
+      "caution": "Never unscrew a pallet or train bridge while mainspring torque is stored — stored power snaps pivots and launches wheels.",
+      "tools": [
+        "1.20 mm / 1.40 mm Screwdriver",
+        "Pegwood",
+        "Movement Holder"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Keep dry until train freedom check passes.",
+      "rebuildCheck": "After rebuild, wind 2–3 clicks and confirm crisp ratchet hold with zero kickback."
+    },
+    {
+      "id": "nh35-s12",
+      "order": 12,
+      "title": "Remove Balance Cock & Balance Wheel Complete",
+      "subAssembly": "balance",
+      "instruction": "Remove the single `0012 100` balance cock screw. Grip the cock near its steady pin with brass or anti-magnetic tweezers and lift straight upward vertically so the lower balance pivot and roller jewel exit cleanly without snagging the pallet fork horns. Rest the assembly hairspring-up on a cushioned pocket.",
+      "hints": [
+        "Support the balance rim lightly so it does not dangle aggressively by the hairspring.",
+        "Never bring magnetized steel tweezers anywhere near the hairspring."
+      ],
+      "caution": "Hand Clean Only — NEVER put an assembled balance/hairspring in an ultrasonic bath or harsh shellac-dissolving solvent.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Anti-Magnetic Tweezers (#3/#5)",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep hairspring, roller, and impulse jewel strictly DRY.",
+      "rebuildCheck": "Verify the hacking lever is clear, seat the roller jewel inside the pallet fork horns, and confirm immediate lively oscillation."
+    },
+    {
+      "id": "nh35-s13",
+      "order": 13,
+      "title": "Service BOTH Diashock Shock Absorbers (Cock Side & Dial Side)",
+      "subAssembly": "balance",
+      "instruction": "Under a 15x–20x loupe, hover soft pegwood over the delicate 3-armed Diashock lyre spring and carefully unlatch it. Lift out the flat cap jewel (endstone) and hole jewel chaton with Rodico, clean flat faces with solvent dip + pithwood, place one micro-dome droplet of Moebius 9010 (~1/3–1/2 jewel diameter) centered on the flat face, and re-latch. Repeat on the dial-side mainplate Diashock.",
+      "hints": [
+        "Never touch a clean cap jewel flat face with fingers or bare metal tweezers.",
+        "Both upper (cock-side) AND lower (dial-side) shock settings must be cleaned and micro-oiled."
+      ],
+      "caution": "Skipping the dial-side Diashock leaves the lower balance pivot dry and causes severe dial-down amplitude drop.",
+      "tools": [
+        "15x–20x Loupe",
+        "0.05 mm Red Micro-Oiler",
+        "Moebius 9010",
+        "Pithwood",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "One centered micro-dome droplet of Moebius 9010 per flat cap jewel face.",
+      "rebuildCheck": "Inspect through each closed cap jewel under loupe for a crisp, centered oil ring touching the hole jewel with zero spillover."
+    },
+    {
+      "id": "nh35-s14",
+      "order": 14,
+      "title": "Remove Pallet Fork & Pallet Bridge",
+      "subAssembly": "pallet",
+      "instruction": "Loosen the single `0012 354` pallet bridge screw and lift the pallet bridge straight off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
+      "hints": [
+        "Inspect both ruby pallet stones and the guard pin under 10x magnification.",
+        "Store the pallet fork alone in a padded hand-clean pocket."
+      ],
+      "caution": "Hand Clean Only — pallet stones are retained with shellac; ultrasonic baths or strong solvents can loosen them.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Fine Tweezers (#5)",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C4",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Apply Moebius 9415 sparingly to every ~3rd escape wheel tooth (transferring to impulse stones); keep pallet arbor pivots DRY.",
+      "rebuildCheck": "Nudge the fork gently — it must snap decisively between both banking pins and hold position."
+    },
+    {
+      "id": "nh35-s15",
+      "order": 15,
+      "title": "Remove Ratchet Wheel & Click Assembly",
+      "subAssembly": "geartrain",
+      "instruction": "Confirm the mainspring is completely unwound, then unscrew the `0012 919` ratchet wheel screw by turning COUNTER-CLOCKWISE (standard right-hand thread on NH35A/4R35/7S26). Lift off the ratchet wheel, then remove the click pawl (`0383 030`) and control its return spring carefully.",
+      "hints": [
+        "If the whole barrel arbor spins while loosening, hold the ratchet wheel gently with brass tweezers.",
+        "Double-check slot fit with a freshly dressed screwdriver blade."
+      ],
+      "caution": "Control the click spring with clear film or Rodico so it does not launch.",
+      "tools": [
+        "1.20 mm / 1.40 mm Screwdrivers",
+        "Brass Tweezers (#3)",
+        "Clear Film Shield"
+      ],
+      "recommendedTray": "Tray D1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Trace Moebius HP-1300 under the ratchet square and on the click pivot; keep threads dry.",
+      "rebuildCheck": "Verify the ratchet wheel advances cleanly tooth-by-tooth with crisp click engagement."
+    },
+    {
+      "id": "nh35-s16",
+      "order": 16,
+      "title": "Lift Combined Barrel/Train Bridge, Center Bridge & Going Train",
+      "subAssembly": "geartrain",
+      "instruction": "Remove the `0012 354` center wheel bridge screw and lift the `0122 302` center wheel bridge. Back out the three `0012 100` barrel/train bridge screws and `0012 354` lower plate screw alternately, then lift the combined `0114 183` bridge straight up vertically. Remove the direct-drive going train in order: Escape Wheel → elongated central Fourth Wheel → Third Wheel → Center Wheel, plus the `0282 020` winding transmission wheel.",
+      "hints": [
+        "Do NOT search for an indirect sweep-seconds pinion or friction spring — NH35A drives the center seconds hand directly via the elongated fourth wheel.",
+        "Photograph wheel overlaps before lifting."
+      ],
+      "caution": "Lift bridges straight vertically — prying diagonally snaps delicate escape or fourth-wheel pivots.",
+      "tools": [
+        "1.00 mm / 1.20 mm Screwdrivers",
+        "Pegwood",
+        "Tweezers (#3)"
+      ],
+      "recommendedTray": "Tray D2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on escape/3rd/4th jewel sinks from the outside after seating; HP-1300 on center post & winding wheel bearing.",
+      "rebuildCheck": "Lower the bridge straight down; verify EVERY pivot enters its jewel BEFORE tightening any screw, then confirm smooth train coast & recoil."
+    },
+    {
+      "id": "nh35-s17",
+      "order": 17,
+      "title": "Remove & Service Mainspring Barrel Complete",
+      "subAssembly": "geartrain",
+      "instruction": "Lift the complete mainspring barrel straight out. Open the barrel lid gently with a flat plastic or finger-protected edge (avoid distorting the lip), remove the barrel arbor, and carefully spiral the mainspring out if inspecting or replacing.",
+      "hints": [
+        "Inspect the automatic slipping bridle and inner barrel wall for old dried braking grease.",
+        "Replace any coned, kinked, or fatigued mainspring with a fresh factory-spec NH35/4R35 spring."
+      ],
+      "caution": "Wear finger cots to keep skin oil off bare steel mainspring coils.",
+      "tools": [
+        "Finger Cots",
+        "Tweezers (#2/#3)",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray D3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light Moebius 8200 on mainspring coils; specialized Moebius 8217 braking grease ONLY on the inner barrel wall; HP-1300 on arbor shoulders.",
+      "rebuildCheck": "Verify smooth lid closure and effortless arbor spin inside the closed barrel before placing it back in the mainplate."
+    },
+    {
+      "id": "nh35-s18",
+      "order": 18,
+      "title": "Inspect Bare Mainplate, Peg Out Jewels & Sort Cleaning Baskets",
+      "subAssembly": "mainplate",
+      "instruction": "With the mainplate completely bare, inspect every pressed ruby hole jewel, steady pin, threaded post, and recess under 10x–20x magnification. Peg out dried oil from all jewel holes using sharpened pegwood, then sort parts into proper cleaning baskets (Plates & Bridges, Wheels & Pinions, Hand-Clean Only).",
+      "hints": [
+        "Never stick metal needles or broaches inside ruby jewel holes — always sharpened pegwood.",
+        "Keep plastics, printed date ring, dial, hands, pallet fork, and balance/hairspring strictly OUT of ultrasonic baths."
+      ],
+      "caution": "Verify zero lint, broken pivot tips, or stray shavings before beginning reverse rebuild (Step 18 → Step 1).",
+      "tools": [
+        "10x–20x Loupe",
+        "Sharpened Pegwood",
+        "Cleaning Baskets"
+      ],
+      "recommendedTray": "Tray D4",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Dry mainplate chassis; oil only specified jewel sinks after reassembly and freedom checks.",
+      "rebuildCheck": "After full reverse rebuild, verify timegrapher at 21,600 vph / 53° lift angle across dial-up, dial-down, and crown-down (healthy target 250°–290°+, beat error < 0.8 ms)."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "nh35-t1",
+      "symptom": "Quick-set date feels stiff, skips, or refuses to advance",
+      "causeAndFix": "Never force quick-set between 9:00 PM and 3:00 AM when the date driving finger is engaged — the plastic `date corrector wheel` teeth strip easily. Move hands to 6:00 first and inspect the corrector wheel under 10x loupe.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "nh35-t2",
+      "symptom": "Magic Lever fails to wind in one or both directions",
+      "causeAndFix": "Inspect the forked pawl claws for wear or excess grease, verify the eccentric cam engages cleanly between the claws, and confirm the first reduction wheel hole aligns relative to the balance bridge guide pin.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "nh35-t3",
+      "symptom": "Stem will not release or lock back in properly",
+      "causeAndFix": "Push the crown all the way into Position 0 before touching the push-button release detent (there is NO setting lever screw). If forced in Position 1 or 2, the setting lever jumped off the yoke and requires dial-side keyless re-seating.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "nh35-t4",
+      "symptom": "Low amplitude in dial-down position after service",
+      "causeAndFix": "The lower (dial-side) Diashock cap jewel was likely left dirty or dry. Always remove, clean, and micro-oil BOTH the cock-side and dial-side Diashock cap jewels with Moebius 9010.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "nh35-t5",
+      "symptom": "Balance wheel does not stop (hack) when crown is pulled to Position 2",
+      "causeAndFix": "Inspect the `0601 183` hacking (balance stop) lever for a bent contact arm or mis-seated link to the setting lever during dial-side keyless reassembly.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "nh35-t6",
+      "symptom": "Ratchet wheel screw feels stuck or whole arbor spins",
+      "causeAndFix": "On NH35A/4R35/7S26 the `0012 919` ratchet wheel screw is a normal RIGHT-HAND thread (turn COUNTER-CLOCKWISE to loosen). Ensure the click is engaged or brace the ratchet wheel gently with brass tweezers so the arbor cannot spin.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}
