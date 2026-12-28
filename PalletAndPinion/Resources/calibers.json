@@ -639,6 +639,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "eta-6497-1-extra-8",
+        "order": 8,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "eta-6497-1-extra-9",
+        "order": 9,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -1478,6 +1522,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "tmi-nh35a-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "tmi-nh35a-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -2341,6 +2429,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "tmi-nh36a-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "tmi-nh36a-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -3205,6 +3337,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "tmi-nh34a-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour & GMT)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour → GMT) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "tmi-nh34a-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -4043,6 +4219,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "miyota-8215-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "miyota-8215-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -4883,6 +5103,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "miyota-9015-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "miyota-9015-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -5723,6 +5987,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "eta-2824-sw200-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "eta-2824-sw200-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -6585,6 +6893,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "seiko-7s26-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "seiko-7s26-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -7448,6 +7800,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "seiko-4r36-extra-10",
+        "order": 10,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "seiko-4r36-extra-11",
+        "order": 11,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
@@ -8429,6 +8825,50 @@
         "recommendedBasket": "Plates & Bridges",
         "rebuildOilCue": "Dry base plate; oil only specified jewel sinks after reassembly.",
         "rebuildCheck": "Verify zero lint, dried oil haze, or stray shavings before starting the reverse rebuild."
+      },
+      {
+        "id": "valjoux-7750-extra-11",
+        "order": 11,
+        "title": "Remove Hands (Seconds, Minute, Hour)",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Align all hands directly over 12:00, slip a thin protective dial sheet under the hands, then place twin hand-removal levers opposite each other (or a Presto puller) and lift straight upward with even, gentle squeeze pressure.",
+        "hints": [
+          "Remove all hands together or top-down (Seconds → Minute → Hour) and place them in a soft dust-free pocket.",
+          "Never pry against bare dial lacquer—always use protective dial film."
+        ],
+        "caution": "Sideways twisting bends the delicate seconds post or scratches the sunburst dial permanently.",
+        "tools": [
+          "Dual Hand Levers",
+          "Protective Dial Film",
+          "Rodico",
+          "Hand Press Set"
+        ],
+        "recommendedTray": "Tray C2",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Keep hand tubes completely dry and clean.",
+        "rebuildCheck": "On rebuild, advance hands past midnight until date snaps, then press Hour → Minute → Seconds level at 12:00 with even clearance from top & side views."
+      },
+      {
+        "id": "valjoux-7750-extra-12",
+        "order": 12,
+        "title": "Release Retaining C-Clips & Control Tension Springs",
+        "subAssembly": "keylessCalendar",
+        "instruction": "Before unhooking any yoke spring, click spring, date jumper spring, or day-wheel C-clip, cover it loosely with a small piece of transparent film or hover a soft pegwood tip directly over it. Gently nudge the open end outward with brass tweezers to slide it off its post.",
+        "hints": [
+          "Photograph the exact hook angle of every spring before lifting—tiny flat springs flip upside down easily.",
+          "Use Rodico to pick up released C-clips instead of squeezing hard with sharp steel tweezers."
+        ],
+        "caution": "Watchmaker rule: NEVER remove a spring or C-clip uncovered—stored tension can launch it across the room in a millisecond.",
+        "tools": [
+          "Pegwood",
+          "Rodico",
+          "Brass Tweezers (#3)",
+          "Clear Film Shield"
+        ],
+        "recommendedTray": "Tray C3",
+        "recommendedBasket": "Hand-Clean Only",
+        "rebuildOilCue": "Dry on C-clips and flat springs; apply a microscopic touch of Moebius 9504 / 9010 strictly at sliding contact noses.",
+        "rebuildCheck": "Confirm the C-clip snaps solidly into its groove around 360° and every spring rests flush with positive return snap."
       }
     ],
     "troubleshooting": [
