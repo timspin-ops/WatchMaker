@@ -8,7 +8,7 @@ struct TimegrapherView: View {
     @StateObject private var engine = AcousticBeatEngine()
     @State private var beforeSnapshot: TimegrapherSnapshot?
     @State private var afterSnapshot: TimegrapherSnapshot?
-    @State private var selectedTab = 0 // 0 = Mic Meter, 1 = Tuning & Hairspring Guide
+    @State private var selectedTab = 0
 
     var body: some View {
         ScrollView {
@@ -37,58 +37,85 @@ struct TimegrapherView: View {
     private var meterSection: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("ACOUSTIC BEAT ANALYZER")
+                Text("PRO DSP ACOUSTIC TIMEGRAPHER")
                     .font(BenchTheme.monoSpec(10.5, weight: .bold))
                     .foregroundStyle(BenchTheme.brass)
                     .tracking(1.2)
-                Text("Target: \(caliber.specs.vph) vph (\(caliber.specs.frequencyHz)) · Lift \(caliber.specs.liftAngleDeg)°")
+                Text("3.2–14 kHz band-pass · Median outlier filter · Lift \(caliber.specs.liftAngleDeg)° · Target \(caliber.specs.vph) vph")
                     .font(.caption)
                     .foregroundStyle(BenchTheme.pewter)
             }
+
+            // Room Noise Calibration Card
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(engine.isCalibrating ? "CALIBRATING ROOM NOISE…" : (engine.noiseCalibrated ? "ROOM CALIBRATED" : "STEP 1: CALIBRATE MIC"))
+                        .font(BenchTheme.monoSpec(10, weight: .bold))
+                        .foregroundStyle(engine.noiseCalibrated ? BenchTheme.emerald : BenchTheme.brass)
+                    Text(engine.noiseCalibrated
+                         ? String(format: "Noise floor: %.4f · Gate ×4.5 · SNR %+.0f dB", engine.noiseFloorRMS, engine.signalSNRdB)
+                         : "Keep the watch away for 2.5 s to profile room hum & hiss.")
+                        .font(.caption2)
+                        .foregroundStyle(BenchTheme.pewter)
+                }
+                Spacer()
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.5)
+                    engine.calibrateRoomNoise()
+                } label: {
+                    Text(engine.isCalibrating ? "\(Int(engine.calibrationProgress * 100))%" : (engine.noiseCalibrated ? "Re-Cal" : "Calibrate"))
+                        .font(BenchTheme.monoSpec(11, weight: .bold))
+                        .foregroundStyle(BenchTheme.obsidian)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(engine.noiseCalibrated ? BenchTheme.emerald : BenchTheme.brass, in: Capsule())
+                }
+                .disabled(engine.isCalibrating)
+            }
+            .padding(12)
+            .benchCard(cornerRadius: 14, border: (engine.noiseCalibrated ? BenchTheme.emerald : BenchTheme.brass).opacity(0.4))
 
             // Live Big Readouts
             HStack(spacing: 10) {
                 readoutCard("RATE", String(format: "%+.1f s/d", engine.rateSecPerDay), rateColor(engine.rateSecPerDay))
                 readoutCard("BEAT ERROR", String(format: "%.2f ms", engine.beatErrorMS), engine.beatErrorMS <= 0.8 ? BenchTheme.emerald : BenchTheme.amberWarn)
-                readoutCard("TICKS", "\(engine.tickCount)", BenchTheme.pearl)
+                readoutCard("SNR / TICKS", String(format: "%+.0fdB · %d", engine.signalSNRdB, engine.tickCount), engine.signalSNRdB >= 10 ? BenchTheme.emerald : BenchTheme.pearl)
             }
 
             // Live Beat Strip Trace
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("LIVE BEAT TRACE")
+                    Text("LIVE BEAT TRACE (±4 ms)")
                         .font(BenchTheme.monoSpec(10, weight: .semibold))
                         .foregroundStyle(BenchTheme.brass)
                     Spacer()
-                    Text(engine.isListening ? "LISTENING — HOLD NEAR CROWN" : "IDLE")
+                    Text(engine.isListening ? (engine.signalSNRdB >= 10 ? "LOCKED — STRONG TICK" : "HOLD CLOSER TO CROWN") : "IDLE")
                         .font(BenchTheme.monoSpec(9.5, weight: .semibold))
-                        .foregroundStyle(engine.isListening ? BenchTheme.emerald : BenchTheme.pewter)
+                        .foregroundStyle(engine.isListening ? (engine.signalSNRdB >= 10 ? BenchTheme.emerald : BenchTheme.amberWarn) : BenchTheme.pewter)
                 }
 
                 GeometryReader { geo in
                     ZStack {
                         RoundedRectangle(cornerRadius: 12)
-                            .fill(BenchTheme.obsidian.opacity(0.9))
-                        // Center reference line
+                            .fill(BenchTheme.obsidian.opacity(0.92))
                         Path { p in
                             p.move(to: CGPoint(x: 0, y: geo.size.height / 2))
                             p.addLine(to: CGPoint(x: geo.size.width, y: geo.size.height / 2))
                         }
-                        .stroke(BenchTheme.brass.opacity(0.25), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+                        .stroke(BenchTheme.brass.opacity(0.28), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
 
-                        // Plotted tick offsets
                         ForEach(Array(engine.recentOffsetsMS.enumerated()), id: \.offset) { idx, offset in
                             let x = (CGFloat(idx) / CGFloat(max(engine.recentOffsetsMS.count - 1, 1))) * (geo.size.width - 16) + 8
                             let clamped = min(max(offset, -4.0), 4.0)
                             let y = geo.size.height / 2 - CGFloat(clamped / 4.0) * (geo.size.height * 0.40)
                             Circle()
                                 .fill(idx % 2 == 0 ? BenchTheme.brassBright : BenchTheme.emerald)
-                                .frame(width: 5, height: 5)
+                                .frame(width: 5.5, height: 5.5)
                                 .position(x: x, y: y)
                         }
                     }
                 }
-                .frame(height: 120)
+                .frame(height: 124)
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(BenchTheme.slateBorder, lineWidth: 0.9))
             }
             .padding(14)
@@ -119,9 +146,7 @@ struct TimegrapherView: View {
 
             // Before / After Comparison Snapshots
             HStack(spacing: 10) {
-                Button {
-                    saveSnapshot(label: "Before Service")
-                } label: {
+                Button { saveSnapshot(label: "Before Service") } label: {
                     Label("Save Before", systemImage: "bookmark")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(BenchTheme.pearl)
@@ -129,10 +154,7 @@ struct TimegrapherView: View {
                         .padding(.vertical, 10)
                         .background(BenchTheme.slateSurface, in: RoundedRectangle(cornerRadius: 12))
                 }
-
-                Button {
-                    saveSnapshot(label: "After Service")
-                } label: {
+                Button { saveSnapshot(label: "After Service") } label: {
                     Label("Save After", systemImage: "checkmark.seal")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(BenchTheme.obsidian)
@@ -147,18 +169,14 @@ struct TimegrapherView: View {
                     Text("BEFORE vs AFTER SERVICE")
                         .font(BenchTheme.monoSpec(10.5, weight: .bold))
                         .foregroundStyle(BenchTheme.brass)
-                    if let b = beforeSnapshot {
-                        snapshotRow(b, accent: BenchTheme.amberWarn)
-                    }
-                    if let a = afterSnapshot {
-                        snapshotRow(a, accent: BenchTheme.emerald)
-                    }
+                    if let b = beforeSnapshot { snapshotRow(b, accent: BenchTheme.amberWarn) }
+                    if let a = afterSnapshot { snapshotRow(a, accent: BenchTheme.emerald) }
                 }
                 .padding(14)
                 .benchCard()
             }
 
-            Text("Bench Tip: Place your iPhone microphone lightly against the case side/crown in a quiet room. Acoustic detection estimates rate & beat error relative to \(caliber.specs.vph) vph.")
+            Text("DSP Note: High-pass 3.2 kHz filtering strips room rumble, speech, and fan hum while preserving metallic escapement transients. Hold your iPhone mic lightly against the watch crown.")
                 .font(.caption)
                 .foregroundStyle(BenchTheme.pewter)
         }
@@ -206,15 +224,11 @@ struct TimegrapherView: View {
 
     private func guideBlock(title: String, color: Color, bullets: [String]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(color)
+            Text(title).font(.headline).foregroundStyle(color)
             ForEach(bullets, id: \.self) { b in
                 HStack(alignment: .top, spacing: 8) {
                     Text("•").foregroundStyle(color)
-                    Text(b)
-                        .font(.subheadline)
-                        .foregroundStyle(BenchTheme.pearl.opacity(0.92))
+                    Text(b).font(.subheadline).foregroundStyle(BenchTheme.pearl.opacity(0.92))
                 }
             }
         }
@@ -225,12 +239,8 @@ struct TimegrapherView: View {
 
     private func readoutCard(_ label: String, _ value: String, _ color: Color) -> some View {
         VStack(spacing: 3) {
-            Text(label)
-                .font(BenchTheme.monoSpec(9, weight: .semibold))
-                .foregroundStyle(BenchTheme.pewter)
-            Text(value)
-                .font(BenchTheme.monoSpec(14, weight: .bold))
-                .foregroundStyle(color)
+            Text(label).font(BenchTheme.monoSpec(9, weight: .semibold)).foregroundStyle(BenchTheme.pewter)
+            Text(value).font(BenchTheme.monoSpec(13, weight: .bold)).foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
@@ -239,13 +249,10 @@ struct TimegrapherView: View {
 
     private func snapshotRow(_ s: TimegrapherSnapshot, accent: Color) -> some View {
         HStack {
-            Text(s.label)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(accent)
+            Text(s.label).font(.subheadline.weight(.semibold)).foregroundStyle(accent)
             Spacer()
             Text(String(format: "%+.1f s/d · %.2f ms", s.rateSecPerDay, s.beatErrorMS))
-                .font(BenchTheme.monoSpec(12, weight: .semibold))
-                .foregroundStyle(BenchTheme.pearl)
+                .font(BenchTheme.monoSpec(12, weight: .semibold)).foregroundStyle(BenchTheme.pearl)
         }
     }
 
@@ -274,20 +281,21 @@ struct TimegrapherView: View {
 
     private func loadSnapshots() {
         if let d = UserDefaults.standard.data(forKey: "tg_\(caliber.id)_Before Service"),
-           let s = try? JSONDecoder().decode(TimegrapherSnapshot.self, from: d) {
-            beforeSnapshot = s
-        }
+           let s = try? JSONDecoder().decode(TimegrapherSnapshot.self, from: d) { beforeSnapshot = s }
         if let d = UserDefaults.standard.data(forKey: "tg_\(caliber.id)_After Service"),
-           let s = try? JSONDecoder().decode(TimegrapherSnapshot.self, from: d) {
-            afterSnapshot = s
-        }
+           let s = try? JSONDecoder().decode(TimegrapherSnapshot.self, from: d) { afterSnapshot = s }
     }
 }
 
-// MARK: - Lightweight On-Device AVAudioEngine Beat Detector
+// MARK: - Pro DSP Engine (Room Noise Calibration + 3.2 kHz–14 kHz Band-Pass + Sample-Clock Precision + Median Filter!)
 
 final class AcousticBeatEngine: ObservableObject {
     @Published var isListening = false
+    @Published var isCalibrating = false
+    @Published var noiseCalibrated = false
+    @Published var calibrationProgress: Double = 0
+    @Published var noiseFloorRMS: Float = 0.015
+    @Published var signalSNRdB: Double = 0
     @Published var rateSecPerDay: Double = 0
     @Published var beatErrorMS: Double = 0
     @Published var tickCount: Int = 0
@@ -295,9 +303,37 @@ final class AcousticBeatEngine: ObservableObject {
     @Published var errorMessage: String?
 
     private var audioEngine: AVAudioEngine?
-    private var lastTickTime: Double = 0
+    private var lastTickSample: Int64 = 0
+    private var processedSamples: Int64 = 0
+    private var currentSampleRate: Double = 48000
     private var intervals: [Double] = []
     private var targetInterval: Double = 1.0 / 6.0
+
+    // Simple 1-pole high-pass (~3.2 kHz) + low-pass (~14 kHz) state
+    private var hpPrevX: Float = 0
+    private var hpPrevY: Float = 0
+    private var lpPrevY: Float = 0
+
+    // Room calibration accumulation
+    private var calSamplesCount: Int = 0
+    private var calTargetSamples: Int = 0
+    private var calEnergySum: Double = 0
+
+    func calibrateRoomNoise() {
+        stop()
+        errorMessage = nil
+        isCalibrating = true
+        calibrationProgress = 0
+        calSamplesCount = 0
+        calEnergySum = 0
+
+        startAudioSession { [weak self] fmt in
+            guard let self else { return }
+            self.currentSampleRate = fmt.sampleRate
+            self.calTargetSamples = Int(fmt.sampleRate * 2.5)
+            self.isListening = false
+        }
+    }
 
     func start(targetVPH: Int) {
         stop()
@@ -306,13 +342,32 @@ final class AcousticBeatEngine: ObservableObject {
         intervals.removeAll()
         recentOffsetsMS.removeAll()
         tickCount = 0
-        lastTickTime = 0
+        lastTickSample = 0
+        processedSamples = 0
+        hpPrevX = 0; hpPrevY = 0; lpPrevY = 0
+        isCalibrating = false
 
+        startAudioSession { [weak self] fmt in
+            self?.currentSampleRate = fmt.sampleRate
+            self?.isListening = true
+        }
+    }
+
+    func stop() {
+        audioEngine?.inputNode.removeTap(onBus: 0)
+        audioEngine?.stop()
+        audioEngine = nil
+        isListening = false
+        isCalibrating = false
+    }
+
+    private func startAudioSession(onReady: @escaping (AVAudioFormat) -> Void) {
         let session = AVAudioSession.sharedInstance()
         session.requestRecordPermission { [weak self] granted in
             DispatchQueue.main.async {
                 guard let self else { return }
                 guard granted else {
+                    self.isCalibrating = false
                     self.errorMessage = "Microphone access denied. Enable in Settings → Privacy → Microphone."
                     return
                 }
@@ -327,54 +382,106 @@ final class AcousticBeatEngine: ObservableObject {
                     }
                     try eng.start()
                     self.audioEngine = eng
-                    self.isListening = true
+                    onReady(fmt)
                 } catch {
+                    self.isCalibrating = false
                     self.errorMessage = "Audio error: \(error.localizedDescription)"
                 }
             }
         }
     }
 
-    func stop() {
-        audioEngine?.inputNode.removeTap(onBus: 0)
-        audioEngine?.stop()
-        audioEngine = nil
-        isListening = false
+    private func bandPassSample(_ x: Float, sampleRate: Double) -> Float {
+        // High-pass ~3.2 kHz strips AC hum, speech, traffic & table rumble
+        let rcHP = 1.0 / (2.0 * Double.pi * 3200.0)
+        let dt = 1.0 / sampleRate
+        let aHP = Float(rcHP / (rcHP + dt))
+        let hp = aHP * (hpPrevY + x - hpPrevX)
+        hpPrevX = x
+        hpPrevY = hp
+
+        // Low-pass ~14 kHz strips ultra-high hiss
+        let rcLP = 1.0 / (2.0 * Double.pi * 14000.0)
+        let aLP = Float(dt / (rcLP + dt))
+        lpPrevY += aLP * (hp - lpPrevY)
+        return lpPrevY
     }
 
     private func processBuffer(_ buffer: AVAudioPCMBuffer, sampleRate: Double) {
         guard let ch = buffer.floatChannelData?[0] else { return }
-        let frameCount = Int(buffer.frameLength)
-        var peak: Float = 0
-        for i in 0..<frameCount {
-            let v = abs(ch[i])
-            if v > peak { peak = v }
-        }
-        guard peak > 0.08 else { return }
+        let n = Int(buffer.frameLength)
+        let gateThreshold = max(noiseFloorRMS * 4.5, 0.025)
+        let minGapSamples = Int64(targetInterval * 0.68 * sampleRate)
 
-        let now = CFAbsoluteTimeGetCurrent()
-        let minGap = targetInterval * 0.65
-        if lastTickTime > 0 {
-            let dt = now - lastTickTime
-            guard dt >= minGap else { return }
-            if dt <= targetInterval * 1.45 {
-                intervals.append(dt)
-                if intervals.count > 40 { intervals.removeFirst() }
-                let offsetMS = (dt - targetInterval) * 1000.0
-                DispatchQueue.main.async {
-                    self.tickCount += 1
-                    self.recentOffsetsMS.append(offsetMS)
-                    if self.recentOffsetsMS.count > 36 { self.recentOffsetsMS.removeFirst() }
-                    self.recomputeMetrics()
-                }
+        var peakInBuf: Float = 0
+        var sumSq: Double = 0
+        var bestPeakIdx = -1
+
+        for i in 0..<n {
+            let y = abs(bandPassSample(ch[i], sampleRate: sampleRate))
+            sumSq += Double(y * y)
+            if y > peakInBuf {
+                peakInBuf = y
+                bestPeakIdx = i
             }
         }
-        lastTickTime = now
+
+        if isCalibrating {
+            calEnergySum += sumSq
+            calSamplesCount += n
+            let prog = min(Double(calSamplesCount) / Double(max(calTargetSamples, 1)), 1.0)
+            DispatchQueue.main.async { self.calibrationProgress = prog }
+            if calSamplesCount >= calTargetSamples {
+                let rms = Float(sqrt(calEnergySum / Double(max(calSamplesCount, 1))))
+                DispatchQueue.main.async {
+                    self.noiseFloorRMS = max(rms, 0.004)
+                    self.noiseCalibrated = true
+                    self.stop()
+                    HapticsManager.shared.doubleClick()
+                }
+            }
+            return
+        }
+
+        let bufRMS = max(Float(sqrt(sumSq / Double(max(n, 1)))), 0.0001)
+        let snr = 20.0 * log10(Double(max(peakInBuf, 0.0001) / max(noiseFloorRMS, 0.002)))
+        DispatchQueue.main.async { self.signalSNRdB = max(min(snr, 45), -10) }
+
+        if peakInBuf > gateThreshold && bestPeakIdx >= 0 {
+            let sampleStamp = processedSamples + Int64(bestPeakIdx)
+            if lastTickSample > 0 {
+                let deltaSamples = sampleStamp - lastTickSample
+                if deltaSamples >= minGapSamples {
+                    let dt = Double(deltaSamples) / sampleRate
+                    // Accept within ±22% of expected beat period (rejects stray bumps!)
+                    if dt >= targetInterval * 0.78 && dt <= targetInterval * 1.22 {
+                        intervals.append(dt)
+                        if intervals.count > 48 { intervals.removeFirst() }
+                        let offsetMS = (dt - targetInterval) * 1000.0
+                        DispatchQueue.main.async {
+                            self.tickCount += 1
+                            self.recentOffsetsMS.append(offsetMS)
+                            if self.recentOffsetsMS.count > 36 { self.recentOffsetsMS.removeFirst() }
+                            self.recomputeMetrics()
+                        }
+                    }
+                    lastTickSample = sampleStamp
+                }
+            } else {
+                lastTickSample = sampleStamp
+            }
+        }
+        processedSamples += Int64(n)
     }
 
     private func recomputeMetrics() {
-        guard intervals.count >= 6 else { return }
-        let avg = intervals.reduce(0, +) / Double(intervals.count)
+        guard intervals.count >= 8 else { return }
+        // Median-trimmed average eliminates random room clinks
+        let sorted = intervals.sorted()
+        let trim = max(sorted.count / 6, 1)
+        let core = Array(sorted[trim..<(sorted.count - trim)])
+        guard !core.isEmpty else { return }
+        let avg = core.reduce(0, +) / Double(core.count)
         let driftRatio = (targetInterval - avg) / targetInterval
         rateSecPerDay = max(min(driftRatio * 86400.0, 300), -300)
 
