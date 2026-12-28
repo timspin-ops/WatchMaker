@@ -281,6 +281,46 @@ enum WatchmakerSceneBuilder {
         botRim.position = SCNVector3(0, -Elevation.plateHalfH + 0.015, 0)
         mainplate.addChildNode(botRim)
 
+        // Machined TOP-SIDE (train side) indentations / wheel wells (so beginners see exactly where each part seats!)
+        func addPocket(x: Float, z: Float, radius: CGFloat, topY: Float, isBottom: Bool = false) {
+            let depth: CGFloat = 0.018
+            let floor = SCNNode(geometry: SCNCylinder(radius: radius, height: depth))
+            floor.geometry?.materials = [HorologyMaterials.gunmetal]
+            floor.position = SCNVector3(x, isBottom ? topY + Float(depth / 2) - 0.002 : topY - Float(depth / 2) + 0.002, z)
+            mainplate.addChildNode(floor)
+            let lip = SCNNode(geometry: SCNTorus(ringRadius: radius, pipeRadius: 0.012))
+            lip.geometry?.materials = [HorologyMaterials.brassPerlage]
+            lip.position = SCNVector3(x, isBottom ? topY - 0.001 : topY + 0.001, z)
+            mainplate.addChildNode(lip)
+        }
+        // Train-side machined pockets (barrel, center, third, fourth, escape, pallet channel, balance well)
+        addPocket(x: -0.82 * rf, z: -0.46 * rf, radius: 0.72 * rScale, topY: Elevation.plateHalfH)
+        addPocket(x: 0.0, z: 0.0, radius: 0.50 * rScale, topY: Elevation.plateHalfH)
+        addPocket(x: 0.56 * rf, z: 0.42 * rf, radius: 0.38 * rScale, topY: Elevation.plateHalfH)
+        addPocket(x: -0.08 * rf, z: 0.84 * rf, radius: 0.32 * rScale, topY: Elevation.plateHalfH)
+        addPocket(x: 0.46 * rf, z: -0.62 * rf, radius: 0.27 * rScale, topY: Elevation.plateHalfH)
+        addPocket(x: 0.84 * rf, z: 0.18 * rf, radius: 0.65 * rScale, topY: Elevation.plateHalfH)
+
+        // Dial-side (BOTTOM) machined indentations: keyless works bay + date ring groove!
+        if caliber.layer3D.hasCalendar {
+            let groove = SCNNode(geometry: SCNTube(innerRadius: 1.43 * rScale, outerRadius: 1.87 * rScale, height: 0.02))
+            groove.geometry?.materials = [HorologyMaterials.gunmetal]
+            groove.position = SCNVector3(0, -Elevation.plateHalfH + 0.004, 0)
+            mainplate.addChildNode(groove)
+        }
+        let keylessBay = SCNNode(geometry: SCNBox(width: 0.92 * rScale, height: 0.02, length: 0.76 * rScale, chamferRadius: 0.08))
+        keylessBay.geometry?.materials = [HorologyMaterials.gunmetal]
+        keylessBay.position = SCNVector3(1.10 * rf, -Elevation.plateHalfH + 0.004, 0.05 * rf)
+        mainplate.addChildNode(keylessBay)
+
+        // Countersunk locating steady-pin dimples around the plate
+        for (px, pz) in [(-1.38, -0.20), (-0.20, -0.72), (-0.32, 0.62), (0.64, 0.14), (0.28, 0.74), (1.40, 0.18)] {
+            let pinHole = SCNNode(geometry: SCNCylinder(radius: 0.055, height: 0.025))
+            pinHole.geometry?.materials = [HorologyMaterials.gunmetal]
+            pinHole.position = SCNVector3(Float(px) * rf, Elevation.plateHalfH - 0.006, Float(pz) * rf)
+            mainplate.addChildNode(pinHole)
+        }
+
         // Embedded lower ruby jewel bearings seated right inside the mainplate!
         let jewelCoords: [(Float, Float, CGFloat)] = [
             (0.0, 0.0, 0.12),

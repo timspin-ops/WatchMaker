@@ -130,9 +130,27 @@ struct IndividualPart3DView: UIViewRepresentable {
             return HorologyShapes.makeWheelWithPinion(radius: 0.95, thickness: 0.11, teeth: 24, spokes: spokes, rimMat: mat, pinionRadius: 0.26, pinionTeeth: 8)
         }
         if n.contains("mainplate") {
-            let p = SCNNode(geometry: SCNCylinder(radius: 1.12, height: 0.18))
+            let g = SCNNode()
+            let p = SCNNode(geometry: SCNTube(innerRadius: 0.12, outerRadius: 1.12, height: 0.16))
             p.geometry?.materials = [HorologyMaterials.nickelPerlage]
-            return p
+            g.addChildNode(p)
+            // Machined top-side wheel pockets & barrel recess
+            for (px, pz, pr) in [(-0.46, -0.26, 0.42), (0.34, 0.24, 0.24), (-0.06, 0.48, 0.20), (0.28, -0.36, 0.17), (0.48, 0.10, 0.36)] {
+                let well = SCNNode(geometry: SCNCylinder(radius: pr, height: 0.02))
+                well.geometry?.materials = [HorologyMaterials.gunmetal]
+                well.position = SCNVector3(Float(px), 0.075, Float(pz))
+                g.addChildNode(well)
+                let lip = SCNNode(geometry: SCNTorus(ringRadius: pr, pipeRadius: 0.009))
+                lip.geometry?.materials = [HorologyMaterials.goldWheel]
+                lip.position = SCNVector3(Float(px), 0.082, Float(pz))
+                g.addChildNode(lip)
+            }
+            // Underside dial-side keyless bay & date groove
+            let groove = SCNNode(geometry: SCNTube(innerRadius: 0.80, outerRadius: 1.06, height: 0.018))
+            groove.geometry?.materials = [HorologyMaterials.gunmetal]
+            groove.position = SCNVector3(0, -0.076, 0)
+            g.addChildNode(groove)
+            return g
         }
         // Default curved beveled bridge / lever / spring
         let mat = n.contains("spring") ? HorologyMaterials.bluedSteel : (n.contains("lever") || n.contains("yoke") ? HorologyMaterials.gunmetal : HorologyMaterials.rhodiumGeneva)
