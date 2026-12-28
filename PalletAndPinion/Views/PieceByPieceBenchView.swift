@@ -111,7 +111,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
                         let isDialSide = (id == .handsStack || id == .watchDial || id == .dateRing)
                         node.position.y = by + (isDialSide ? -1.8 : 2.0)
                         node.opacity = 0.0
-                        let drop = SCNAction.moveTo(x: node.position.x, y: CGFloat(by), z: node.position.z, duration: 0.62)
+                        let drop = SCNAction.move(to: SCNVector3(node.position.x, by, node.position.z), duration: 0.62)
                         drop.timingMode = .easeInEaseOut
                         let fadeIn = SCNAction.fadeIn(duration: 0.25)
                         if id.isScrew || id == .caseBackPlate {
