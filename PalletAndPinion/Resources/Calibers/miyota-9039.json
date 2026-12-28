@@ -1,0 +1,1494 @@
+{
+  "id": "miyota-9039",
+  "name": "Miyota 9039",
+  "compatibilityNote": "Compatible with Miyota 9039 slim no-date hi-beat automatic architecture (independent reference).",
+  "summary": "Ultra-thin 3.90 mm true no-date hi-beat (28,800 vph / 4 Hz) automatic with two-position crown (no ghost date), direct-drive center seconds, unidirectional clockwise ball-bearing rotor, slim top-mounted automatic guard, Parashock shock absorbers, hacking, and hand-winding.",
+  "windingType": "Automatic",
+  "complications": [
+    "Hi-Beat 4 Hz",
+    "Direct-Drive Center Seconds",
+    "No-Date (2-Position Crown)",
+    "Hacking",
+    "Hand Wind"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "26.00 mm (casing 25.60 mm)",
+    "heightMM": "3.90 mm (~5.64 mm w/ hand stack)",
+    "jewels": 24,
+    "vph": 28800,
+    "frequencyHz": "4 Hz",
+    "powerReserveHours": "42 h",
+    "liftAngleDeg": 51,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 24,
+    "hacking": true,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.93,
+    "thicknessScale": 0.78,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "miyota-9039-rotor",
+      "name": "Oscillating Weight (Unidirectional Rotor)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "119-B02",
+      "dimensions": "Unidirectional CW (viewed from caseback)",
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior (bearing serviced separately)",
+      "benchTip": "Winds clockwise only when viewed from the caseback and freewheels counter-clockwise, giving the 9039 its familiar brisk rotor whir."
+    },
+    {
+      "id": "miyota-9039-rotor-bearing",
+      "name": "Rotor Central Ball Bearing Assembly",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Integral to 119-B02 hub",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry after rinse or ultra-micro trace Moebius 9010",
+      "benchTip": "Steel ball-bearing race contains zero ruby jewels. Over-oiling slows free-spin and attracts lint; verify minimal radial play before remounting."
+    },
+    {
+      "id": "miyota-9039-rotor-screw",
+      "name": "Oscillating Weight Mounting Screw",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "923-999",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Held by three tiny screws in a triangular pattern around the central hub—not a single central bolt. Snug evenly with a freshly dressed blade."
+    },
+    {
+      "id": "miyota-9039-auto-guard",
+      "name": "Automatic Train Wheel Guard (Winding Bridge)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "117-354",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry plate surfaces",
+      "benchTip": "Slim top-mounted guard/bridge that retains the automatic reduction wheels and reversing clutch. Lift straight up to avoid tilting thin pivots."
+    },
+    {
+      "id": "miyota-9039-auto-guard-screw",
+      "name": "Automatic Train Wheel Guard Screw",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "930-701 (see audit note re: 927-020)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Public distributor tables occasionally cross-label these fasteners with stud screw code 927-020. Keep them segregated on the tray by exact length and head profile."
+    },
+    {
+      "id": "miyota-9039-reduction-wheel-1",
+      "name": "Intermediate Reduction Wheel & Pinion (1)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "088-254",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot trace only)",
+      "benchTip": "Part of the geared unidirectional reduction path—this caliber does NOT use a Seiko-style Magic Lever eccentric pawl."
+    },
+    {
+      "id": "miyota-9039-reduction-clip",
+      "name": "Reduction Wheel (1) Spring Clip",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "115-101",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Micro retaining clip prone to launching. Shield with Rodico or pegwood whenever unclipping or seating."
+    },
+    {
+      "id": "miyota-9039-reduction-wheel-2",
+      "name": "Intermediate Reduction Wheel & Pinion (2)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "088-252",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot trace only)",
+      "benchTip": "Keep gear teeth spotless and dry; lubricate only the bearing pivot."
+    },
+    {
+      "id": "miyota-9039-reduction-wheel-3",
+      "name": "Intermediate Reduction Wheel & Pinion (3)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "088-253",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot trace only)",
+      "benchTip": "Inspect leaf pinion surfaces under 10x loupe for burrs or dried oil sludge before reassembly."
+    },
+    {
+      "id": "miyota-9039-reduction-wheel-4",
+      "name": "Intermediate Reduction Wheel & Pinion (4)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "138-252",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot trace only)",
+      "benchTip": "Verify clean engagement with the reversing wheel during dry trial spin before installing the rotor."
+    },
+    {
+      "id": "miyota-9039-reversing-wheel",
+      "name": "Reversing Wheel (Unidirectional Clutch)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "141-251",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Clean dry clutch interior (trace Moebius 9010 on pivots only)",
+      "benchTip": "Allows CW power transfer to the barrel while decoupling CCW. Never flood the internal micro-pawl with thick oil or it will slip instead of winding."
+    },
+    {
+      "id": "miyota-9039-ratchet-sliding-1",
+      "name": "Ratchet Sliding Wheel (1)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "087-B08",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot trace only)",
+      "benchTip": "Decouples automatic and manual winding inputs cleanly so the rotor does not spin rapidly when hand-winding."
+    },
+    {
+      "id": "miyota-9039-ratchet-sliding-2",
+      "name": "Ratchet Sliding Wheel (2)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "087-C03",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivot trace only)",
+      "benchTip": "Verify free axial slide along its slot before closing the automatic guard."
+    },
+    {
+      "id": "miyota-9039-balance-wheel",
+      "name": "Balance Wheel (Annular Rim)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "039-993 (complete balance assembly)",
+      "dimensions": "28,800 vph / 4 Hz, 51 deg lift angle",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Supplied factory-regulated as part of complete balance 039-993. Check axial flatness and rim trueness against the braking lever path."
+    },
+    {
+      "id": "miyota-9039-balance-staff",
+      "name": "Balance Staff",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Part of 039-993",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Pivots lubricated via Parashock cap jewels only",
+      "benchTip": "Inspect both conical pivot tips under 20x magnification for flatness, mushrooming, or hairline bends."
+    },
+    {
+      "id": "miyota-9039-hairspring",
+      "name": "Hairspring (Free/Index-Regulated Spiral)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Part of 039-993",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Rinse gently in One-Dip or clean solvent and air-dry on lint-free paper. Never touch coils with bare fingers or ultrasonic baskets."
+    },
+    {
+      "id": "miyota-9039-hairspring-collet",
+      "name": "Hairspring Collet",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Part of 039-993",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Leave undisturbed unless performing beat-error correction."
+    },
+    {
+      "id": "miyota-9039-hairspring-stud",
+      "name": "Hairspring Stud",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Part of 039-993",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Seat flush into the balance cock stud slot before snugging the stud screw."
+    },
+    {
+      "id": "miyota-9039-stud-screw",
+      "name": "Balance Stud Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "927-020",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry threads",
+      "benchTip": "Micro screw retaining the hairspring stud. Keep untouched if removing the complete balance assembly intact with cock."
+    },
+    {
+      "id": "miyota-9039-roller-impulse-pin",
+      "name": "Roller Table & Ruby Impulse Pin (1 Jewel)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Part of 039-993",
+      "dimensions": "1 ruby jewel pin",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Ultrasonic cavitation can soften shellac holding the jewel pin. Verify pin is perpendicular and centered inside the pallet fork horns during seating."
+    },
+    {
+      "id": "miyota-9039-balance-cock",
+      "name": "Balance Bridge (Cock) & Regulator Assembly",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "710-204",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry exterior (Parashock oiled separately)",
+      "benchTip": "Confirm the hacking brake lever is swung clear before lowering the cock onto the mainplate, or you can bend the hairspring."
+    },
+    {
+      "id": "miyota-9039-regulator-index",
+      "name": "Regulator Index Lever & Curb Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Integral to 710-204",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Inspect that the outer hairspring terminal coil passes centered between the two curb pins with equal clearance on both sides."
+    },
+    {
+      "id": "miyota-9039-balance-cock-screw",
+      "name": "Balance Bridge Mounting Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "923-998",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Shared Miyota 9-series bridge screw code (also used on barrel/train and center wheel bridges)."
+    },
+    {
+      "id": "miyota-9039-parashock-cap-upper",
+      "name": "Parashock Cap Jewel — Upper (Cock-Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "094-010",
+      "dimensions": "1 ruby endstone",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (centered droplet ~50–65% diameter)",
+      "benchTip": "Clean by soaking in solvent and pegwood/pith contact. Seat flat onto the hole jewel chaton so oil forms a neat, centered capillary circle."
+    },
+    {
+      "id": "miyota-9039-parashock-hole-upper",
+      "name": "Parashock Hole Jewel & Chaton — Upper",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "098-090 (pair assembly)",
+      "dimensions": "1 ruby hole jewel",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Lubricated by mated upper cap jewel",
+      "benchTip": "Keep upper (cock-side) and lower (dial-side) Parashock jewels segregated so paired tolerances remain matched."
+    },
+    {
+      "id": "miyota-9039-parashock-spring-upper",
+      "name": "Parashock Retaining Spring — Upper",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "098-090 (pair assembly)",
+      "dimensions": "Circular/spiral wire spring",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Citizen Parashock uses a circular wire spring rather than a hinged Incabloc lyre. Work under a loose Rodico ring and unlatch laterally—never pry vertically."
+    },
+    {
+      "id": "miyota-9039-parashock-cap-lower",
+      "name": "Parashock Cap Jewel — Lower (Dial-Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "094-040",
+      "dimensions": "1 ruby endstone",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (centered droplet ~50–65% diameter)",
+      "benchTip": "Dirty lower cap jewels are a primary cause of dial-up/dial-down amplitude drop. Always service both sides."
+    },
+    {
+      "id": "miyota-9039-parashock-hole-lower",
+      "name": "Parashock Hole Jewel & Chaton — Lower",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "098-090 (pair assembly)",
+      "dimensions": "1 ruby hole jewel",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Lubricated by mated lower cap jewel",
+      "benchTip": "Ensure the cone-shaped outer seat is spotless and drops squarely into the mainplate shock housing."
+    },
+    {
+      "id": "miyota-9039-parashock-spring-lower",
+      "name": "Parashock Retaining Spring — Lower",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "098-090 (pair assembly)",
+      "dimensions": "Circular/spiral wire spring",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Confirm all spring tabs click fully beneath the housing undercut groove before flipping the mainplate over."
+    },
+    {
+      "id": "miyota-9039-pallet-fork",
+      "name": "Jeweled Pallet Fork & Staff",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "035-702",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Pivots strictly dry; stones oiled with Moebius 9415",
+      "benchTip": "Never ultrasonic pallet forks—solvent heat or cavitation weakens pallet-stone shellac. Inspect horns and guard pin alignment."
+    },
+    {
+      "id": "miyota-9039-pallet-stones",
+      "name": "Pallet Fork Stones (Entry & Exit)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Shellacked in 035-702",
+      "dimensions": "2 ruby pallet jewels",
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (after Fixodrop/epilame treatment)",
+      "benchTip": "Apply a tiny trace of 9415 on the impulse faces (or via every 3rd–4th escape wheel tooth) to prevent drag at 28,800 vph."
+    },
+    {
+      "id": "miyota-9039-pallet-bridge",
+      "name": "Pallet Bridge (Cock)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "708-091",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (hole jewel stays dry)",
+      "benchTip": "Seat gently straight down while guiding the upper pallet staff pivot; confirm crisp lock/unlock flick with a light half-turn wind before installing balance."
+    },
+    {
+      "id": "miyota-9039-pallet-bridge-screw",
+      "name": "Pallet Bridge Mounting Screw",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "922-820",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Shared small screw code used on both the pallet bridge and click/click spring."
+    },
+    {
+      "id": "miyota-9039-pallet-jewels",
+      "name": "Pallet Staff Hole Jewels (Upper & Lower)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Pressed in 708-091 & mainplate",
+      "dimensions": "2 ruby hole jewels",
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Strictly Dry — Zero Oil!",
+      "benchTip": "Keep pallet pivot hole jewels dry so viscous drag cannot rob escapement energy at 4 Hz."
+    },
+    {
+      "id": "miyota-9039-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "032-991",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); epilame + trace 9415 on teeth",
+      "benchTip": "Verify razor-free club teeth and clean pivot tips. During dry rebuild, a gentle puff of air must spin it freely with crisp recoil."
+    },
+    {
+      "id": "miyota-9039-hacking-lever",
+      "name": "Brake Lever for Second Hand (Hacking Lever)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "269-402",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry contact tip; micro-trace Moebius 9504 at pivot only",
+      "benchTip": "Swings inward when crown is pulled to Pos 1 (time-setting) to lightly arrest the balance wheel rim. Inspect tip for wear or slight bend if watch fails to stop or restart."
+    },
+    {
+      "id": "miyota-9039-operating-lever",
+      "name": "Hacking Operating Lever",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "257-152",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-trace Moebius 9504 at sliding contact",
+      "benchTip": "Links keyless setting-lever motion to the braking lever (269-402). Verify clean return snap when pushing crown from Pos 1 back to Pos 0."
+    },
+    {
+      "id": "miyota-9039-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Part of 001-992 (barrel complete)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 / 8217 thin film on slipping wall",
+      "benchTip": "Miyota sells the barrel as sealed unit 001-992. If servicing inside, inspect toothed rim for burrs and clean dried grease thoroughly before relubricating."
+    },
+    {
+      "id": "miyota-9039-barrel-lid",
+      "name": "Mainspring Barrel Lid (Cover)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Part of 001-992",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (arbor bearing only)",
+      "benchTip": "Open evenly around the snap groove using brass or plastic tools—never lever against the teeth. Snap flush when closing."
+    },
+    {
+      "id": "miyota-9039-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Part of 001-992",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on upper/lower journals",
+      "benchTip": "Inspect mainspring hook for crispness and check both bearing shoulders for radial wear."
+    },
+    {
+      "id": "miyota-9039-mainspring",
+      "name": "Mainspring with Automatic Sliding Bridle",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Part of 001-992",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light Moebius 8200 on coils & bridle contact",
+      "benchTip": "Handle with finger cots. Note winding direction before uncoiling; replace the entire barrel complete (001-992) if bridle slips prematurely or coils set flat."
+    },
+    {
+      "id": "miyota-9039-barrel-train-bridge",
+      "name": "Combined Barrel & Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "701-J09",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior (jewel holes oiled from outside after seating)",
+      "benchTip": "Captures barrel arbor, center/sweep path, third, fourth, and escape pivots simultaneously. NEVER cinch screws until it drops completely flat under its own weight!"
+    },
+    {
+      "id": "miyota-9039-barrel-train-screw",
+      "name": "Barrel & Train Wheel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 5,
+      "referenceCode": "923-998",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Tighten gradually in alternating cross-pattern after confirming free train wheel spin and crisp endshake."
+    },
+    {
+      "id": "miyota-9039-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "059-805 (alt. 059-802)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry teeth (barrel arbor square lightly greased if dry)",
+      "benchTip": "Must be exposed by removing the rotor and automatic guard first so you can safely let down mainspring torque before unbolting the main bridge."
+    },
+    {
+      "id": "miyota-9039-click",
+      "name": "Click (Anti-Backlash Pawl)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "060-551",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Micro-trace Moebius 9504 at pivot & sliding nose",
+      "benchTip": "Confirm crisp engagement with ratchet teeth without sticky lag."
+    },
+    {
+      "id": "miyota-9039-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "903-A15",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Tiny flat spring under tension—always cover with pegwood or Rodico when unscrewing or repositioning."
+    },
+    {
+      "id": "miyota-9039-click-screw",
+      "name": "Click Mounting Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "922-820",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Shared small screw code with pallet bridge and click spring."
+    },
+    {
+      "id": "miyota-9039-click-spring-screw",
+      "name": "Click Spring Mounting Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "922-820",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Hold spring flat before snugging screw to avoid twisting its tail."
+    },
+    {
+      "id": "miyota-9039-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "058-502",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Micro-trace Moebius HP-1300 on hub bearing surface",
+      "benchTip": "Retained beneath the combined barrel and train wheel bridge (701-J09)—no separate exposed crown wheel screw on top."
+    },
+    {
+      "id": "miyota-9039-center-wheel",
+      "name": "Center Wheel & Pinion (9039 No-Date Profile)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "012-A43",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 on main pivots",
+      "benchTip": "Distinct 9039 part code (differs from 9015 012-A20) to match the slimmer 1.75 mm no-date hand-stack geometry."
+    },
+    {
+      "id": "miyota-9039-center-wheel-bridge",
+      "name": "Center Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "702-201",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior",
+      "benchTip": "Separate bridge retaining the center wheel arbor; check smooth free rotation before closing the main train bridge."
+    },
+    {
+      "id": "miyota-9039-center-wheel-screw",
+      "name": "Center Wheel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "923-998",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Shared Miyota 9-series bridge screw code."
+    },
+    {
+      "id": "miyota-9039-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "017-A11",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (upper & lower pivots)",
+      "benchTip": "Keep wheel rims dry and check pinion leaves under 10x loupe before seating into the mainplate jewel."
+    },
+    {
+      "id": "miyota-9039-fourth-wheel",
+      "name": "Fourth Wheel & Pinion (Direct-Drive Sweep Seconds)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "023-A59",
+      "dimensions": "0.17 mm sweep second hand post",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots only)",
+      "benchTip": "9039-specific part code (differs from 9015 023-A21). Direct-drive center seconds—no Miyota 8215-style indirect friction spring."
+    },
+    {
+      "id": "miyota-9039-manual-guard",
+      "name": "Manual Winding Train Wheel Guard",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "117-361",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Retains the manual winding train gear path beneath the main bridge/plate geometry."
+    },
+    {
+      "id": "miyota-9039-manual-guard-screw",
+      "name": "Manual Winding Train Wheel Guard Screw",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "930-701",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verify exact screw length match against automatic guard screws (also listed under 930-701 in public catalogs)."
+    },
+    {
+      "id": "miyota-9039-core-train-jewels",
+      "name": "Core Train & Escape Ruby Hole Jewels",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Pressed in 701-J09, 702-201 & mainplate",
+      "dimensions": "Escape (2) + 4th (2) + 3rd (2) + Center (2)",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (1/3–1/2 cup fill; HP-1300 on center)",
+      "benchTip": "Inspect every hole jewel with pegwood point and 10x loupe for chips, cracks, or dried oil rings before oiling."
+    },
+    {
+      "id": "miyota-9039-additional-jewels",
+      "name": "Additional Pressed Ruby Jewels (Auto/Train Distribution)",
+      "subAssembly": "geartrain",
+      "quantity": 7,
+      "referenceCode": "Factory-pressed (individual map unpublished)",
+      "dimensions": "7 jewels (completes 24J official total)",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 / HP-1300 by load",
+      "benchTip": "Miyota does not publish an official factory diagram assigning these remaining 7 jewels individually; distributed across automatic reduction/reversing bearings and/or barrel arbor."
+    },
+    {
+      "id": "miyota-9039-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "065-A05 (long option 065-A25)",
+      "dimensions": "Tap 10 (0.90 mm thread); ~19.9–20.0 mm uncut",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 micro-film on square & detent groove",
+      "benchTip": "Push crown FULLY IN (Pos 0) before pressing the detent dimple to release! Strictly 2 positions (Pos 0 wind / Pos 1 hack + set)—NO ghost date."
+    },
+    {
+      "id": "miyota-9039-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "063-351",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 light film on inner bore & stem contact",
+      "benchTip": "Inspect Breguet-style ratchet teeth for chipping from reversed forced winding."
+    },
+    {
+      "id": "miyota-9039-clutch-wheel",
+      "name": "Clutch Wheel (Sliding Pinion)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "064-991",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 thin film inside bore & yoke groove",
+      "benchTip": "Note asymmetrical tooth orientation before lifting: ratchet teeth face winding pinion; bevel teeth face setting wheel."
+    },
+    {
+      "id": "miyota-9039-setting-wheel",
+      "name": "Setting Wheel (Intermediate)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "076-751",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 micro-trace on post",
+      "benchTip": "Engages clutch wheel in Pos 1 to transfer time-setting rotation smoothly to the minute wheel."
+    },
+    {
+      "id": "miyota-9039-yoke",
+      "name": "Yoke",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "071-999",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 thin film on pivot & sliding nib",
+      "benchTip": "Guides sliding pinion cleanly between Pos 0 and Pos 1. If stem detent is pressed in Pos 1, the yoke can slip out of the clutch groove."
+    },
+    {
+      "id": "miyota-9039-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "067-995",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 thin film on detent dimple & sliding face",
+      "benchTip": "Push-button detent architecture—no external setting lever screw to back out."
+    },
+    {
+      "id": "miyota-9039-setting-lever-pin",
+      "name": "Setting Lever Pivot / Locator Pin",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "906-A12",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (press-fit locator)",
+      "benchTip": "Inspect for tight press fit and burr-free vertical alignment before installing the setting lever."
+    },
+    {
+      "id": "miyota-9039-setting-lever-spring",
+      "name": "Setting Lever Spring (2-Position Jumper)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "077-998",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9504 micro-trace at detent nose",
+      "benchTip": "Provides crisp two-click detent (Pos 0 wind, Pos 1 hack/time-set) with ZERO intermediate ghost date notch. Shield with Rodico during removal."
+    },
+    {
+      "id": "miyota-9039-cannon-pinion",
+      "name": "Cannon Pinion with Driving Wheel (9039 No-Date)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "028-A49",
+      "dimensions": "1.00 mm minute hand pipe; 1.75 mm total stack profile",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 micro-trace on center post friction shoulder",
+      "benchTip": "9039-specific no-date part (differs from 9015 028-A16). Pull strictly vertically with parallel levers; test slipping clutch friction so hands set smoothly without dragging."
+    },
+    {
+      "id": "miyota-9039-minute-wheel",
+      "name": "Minute Wheel & Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "072-998",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 micro-trace on post",
+      "benchTip": "Check pinion leaves and wheel teeth for stripped spots caused by forced back-setting."
+    },
+    {
+      "id": "miyota-9039-hour-wheel",
+      "name": "Hour Wheel (9039 No-Date Profile)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "075-B28",
+      "dimensions": "1.52 mm hour hand pipe",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 ultra-light trace on cannon pinion shoulder",
+      "benchTip": "9039-specific lower-profile hour wheel (not interchangeable with date-equipped 9015)."
+    },
+    {
+      "id": "miyota-9039-mainplate",
+      "name": "Mainplate (Baseplate)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Factory-only (no standalone spare #)",
+      "dimensions": "26.00 mm OD (25.60 mm casing), 3.90 mm movement height",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry surfaces (pressed jewels oiled separately)",
+      "benchTip": "True no-date mainplate lacks calendar cutout hardware. Inspect barrel recess, center tube, dial-screw threads, and keyless posts under 10x–20x."
+    },
+    {
+      "id": "miyota-9039-locating-pins",
+      "name": "Bridge Steady / Locating Pins",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Pressed in mainplate (approx. count)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Strictly Dry",
+      "benchTip": "Align bridges squarely before seating screws. If a bridge hangs up on a pin, never force it down with screw torque."
+    },
+    {
+      "id": "miyota-9039-hour-wheel-guard",
+      "name": "Hour Wheel Guard",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "176-A04",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Slim retaining guard for the dial-side hour wheel (no calendar maintaining plate is present on the 9039)."
+    },
+    {
+      "id": "miyota-9039-dial-washer",
+      "name": "Dial Washer (Tension Foil)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "078-400",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Curved spring washer seated over the hour wheel before installing the dial to eliminate axial hand play."
+    },
+    {
+      "id": "miyota-9039-dial-spacer",
+      "name": "Dial Spacer Ring (9039-Specific)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "212-A47",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Non-metallic spacer—keep out of aggressive solvents and ultrasonic baths."
+    },
+    {
+      "id": "miyota-9039-dial-screw",
+      "name": "Dial Foot Fixing Screw (Side-Edge)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "929-808",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Accessed radially along the movement perimeter. Back out only enough to release the dial feet; over-tightening distorts dial flatness."
+    },
+    {
+      "id": "miyota-9039-casing-clamp",
+      "name": "Casing Clamp (Case-Dependent)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "082-060 (optional)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Fitted only in cases requiring clamp tabs instead of a press-fit retention ring."
+    },
+    {
+      "id": "miyota-9039-casing-clamp-screw",
+      "name": "Casing Clamp Screw (Case-Dependent)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "924-752 (optional)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Do not over-torque against plastic spacer rings or case rebates."
+    },
+    {
+      "id": "miyota-9039-movement-spacer",
+      "name": "Movement Holder / Plastic Spacer Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "500-00228",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Remove before cleaning; wipe gently with microfiber or Rodico to preserve dimensional snap fit."
+    },
+    {
+      "id": "miyota-9039-dial",
+      "name": "Dial (No-Date, Two Dial Feet)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": "No date aperture",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Handle strictly by edges using finger cots. Protect indices and lacquer with dial-protector film during hand work."
+    },
+    {
+      "id": "miyota-9039-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": "1.52 mm mounting hole",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Press flat over the 075-B28 hour wheel pipe with minimum 0.40 mm clearance above the dial."
+    },
+    {
+      "id": "miyota-9039-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": "1.00 mm mounting hole",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Verify crisp parallelism with hour hand through a full 12-hour rotation before fitting the seconds hand."
+    },
+    {
+      "id": "miyota-9039-hand-second",
+      "name": "Sweep Seconds Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": "0.17 mm mounting hole",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Lift and press strictly vertically to protect the delicate direct-drive fourth wheel pivot (023-A59). Keep >= 0.40 mm clearance beneath crystal."
+    },
+    {
+      "id": "miyota-9039-crystal",
+      "name": "Front Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Inspect inner surface with blower bulb for dust motes before uncasing/recasing the movement."
+    },
+    {
+      "id": "miyota-9039-caseback",
+      "name": "Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (inspect rotor clearance marks)",
+      "benchTip": "Remove gasket before ultrasonic cleaning. Check inside center for circular rub arcs indicating loose rotor screws."
+    },
+    {
+      "id": "miyota-9039-caseback-gasket",
+      "name": "Caseback Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Ultra-light silicone grease film",
+      "benchTip": "Replace if flattened, stretched, or nicked. Seat cleanly into groove without twisting."
+    },
+    {
+      "id": "miyota-9039-crown",
+      "name": "Winding Crown",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific (Tap 10 / 0.90 mm thread)",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Ultra-light silicone grease on crown gasket only",
+      "benchTip": "Check thread lock and gasket compression during uncasing; never force cross-threaded onto stem 065-A05."
+    }
+  ],
+  "steps": [
+    {
+      "id": "miyota-9039-step-01",
+      "order": 1,
+      "title": "Pre-Check & Open Caseback",
+      "subAssembly": "mainplate",
+      "instruction": "Brush grit away from the caseback seam, record baseline timegrapher rate/amplitude at a 51 deg lift angle, then unscrew or pop the caseback and remove the caseback gasket.",
+      "hints": [
+        "Note whether the rotor spins freely and smoothly CW/CCW before opening.",
+        "Keep the gasket in a dry clean compartment away from solvents."
+      ],
+      "caution": "Never attempt to ultrasonic-clean the caseback with its rubber gasket still seated.",
+      "tools": [
+        "Caseback wrench",
+        "Rubber ball",
+        "Anti-static tweezers",
+        "Blower bulb"
+      ],
+      "recommendedTray": "Tray A — Case & External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Wipe a microscopic silicone grease film onto the clean/new caseback gasket before closing.",
+      "rebuildCheck": "Caseback seats evenly and seals flat with no pinched gasket lip."
+    },
+    {
+      "id": "miyota-9039-step-02",
+      "order": 2,
+      "title": "Release Crown & Stem (Pos 0!)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Push the crown FULLY IN to Position 0 (normal winding position—there is no intermediate date position on the 9039). Locate the small circular detent dimple beside the stem tube, press gently straight down with a fine pin pusher, and withdraw crown and stem (065-A05) smoothly.",
+      "hints": [
+        "Miyota 9039 has strictly two crown positions: Pos 0 (wind) and Pos 1 (hack + time-set).",
+        "Release pressure on the detent the instant the stem slides clear."
+      ],
+      "caution": "Do NOT press the stem release while pulled to Pos 1—doing so risks dislodging the yoke off the sliding pinion groove inside the keyless works.",
+      "tools": [
+        "Fine pin pusher / 0.8 mm driver",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray A — Case & External",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Apply a thin film of Moebius 9504 to the stem square and detent groove.",
+      "rebuildCheck": "Stem snaps cleanly in and transitions crisply between Pos 0 (manual wind) and Pos 1 (hack & set) with no ghost click."
+    },
+    {
+      "id": "miyota-9039-step-03",
+      "order": 3,
+      "title": "Uncase Movement & Remove Spacer Ring",
+      "subAssembly": "mainplate",
+      "instruction": "Loosen optional casing clamps (082-060 / 924-752) if fitted, invert gently onto a movement cushion, lift out the movement with plastic spacer ring (500-00228), remove the spacer, and secure the movement in an 11-1/2 ligne movement holder.",
+      "hints": [
+        "Handle strictly by edges or movement holder jaws.",
+        "Check the inside of the caseback for circular rotor rub marks."
+      ],
+      "caution": "Avoid touching the dial surface or bumping the delicate hand stack against the case rehaut while lifting.",
+      "tools": [
+        "Movement cushion",
+        "11-1/2 ligne movement holder",
+        "1.0 mm screwdriver"
+      ],
+      "recommendedTray": "Tray A — Case & External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Keep spacer ring, dial, and movement edges completely dry.",
+      "rebuildCheck": "Movement sits level inside the case with zero rattle and clear rotor swing."
+    },
+    {
+      "id": "miyota-9039-step-04",
+      "order": 4,
+      "title": "Remove Hands (S → M → H)",
+      "subAssembly": "mainplate",
+      "instruction": "Align all hands at 12:00, slip thin polyethylene dial protector film beneath them, and lift straight upward using matched hand levers in strict order: sweep seconds (0.17 mm), minute (1.00 mm), then hour (1.52 mm).",
+      "hints": [
+        "Store hands separately inside a lined tray so lume plots never rub together.",
+        "Note Miyota 9039's slimmer 1.75 mm hand-stack height compared with the date-equipped 9015 (2.10 mm)."
+      ],
+      "caution": "Never lever sideways when pulling the seconds hand—tilting bends the thin direct-drive fourth wheel pivot (023-A59).",
+      "tools": [
+        "Dial protector film",
+        "Twin hand levers",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray B — Dial & Hands",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Strictly dry—zero oil on hands or dial.",
+      "rebuildCheck": "All three hands sit parallel with >= 0.40 mm clearance above dial, between each other, and beneath crystal."
+    },
+    {
+      "id": "miyota-9039-step-05",
+      "order": 5,
+      "title": "Remove Dial & Spacer",
+      "subAssembly": "mainplate",
+      "instruction": "Locate the two side-edge dial foot fixing screws (929-808) along the movement perimeter. Back each screw off just enough to clear the dial feet, lift the no-date dial straight up by its edges, then remove dial washer (078-400) and dial spacer (212-A47).",
+      "hints": [
+        "Unlike Swiss eccentric dial clamps, these tiny perimeter screws lock directly into the dial feet radially.",
+        "Photograph dial-side layout before touching motion works."
+      ],
+      "caution": "Do not pry the dial against the movement rim or fully remove tiny screws unnecessarily if they remain captive.",
+      "tools": [
+        "0.8–1.0 mm screwdriver",
+        "Finger cots",
+        "Plastic tweezers"
+      ],
+      "recommendedTray": "Tray B — Dial & Hands",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep dial, dial washer, and dial spacer strictly dry.",
+      "rebuildCheck": "Dial sits dead flat with no distortion and hands clear all indices."
+    },
+    {
+      "id": "miyota-9039-step-06",
+      "order": 6,
+      "title": "Remove No-Date Motion Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Remove hour wheel guard (176-A04) if fitted, lift the no-date hour wheel (075-B28) straight off, pull cannon pinion with driving wheel (028-A49) vertically off the center post with parallel levers, and lift minute wheel (072-998) from its post.",
+      "hints": [
+        "There is NO date ring, NO date jumper, NO date driving wheel, and NO quickset wheel on the Miyota 9039.",
+        "Keep 028-A49 and 075-B28 labeled as 9039-specific so they are never mixed with 9015 parts."
+      ],
+      "caution": "Use parallel jaw pressure when lifting the cannon pinion so the center wheel arbor is never bent or scored.",
+      "tools": [
+        "Cannon pinion levers",
+        "Brass/bronze tweezers"
+      ],
+      "recommendedTray": "Tray C — Keyless & Motion Works",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Apply a very light trace of Moebius HP-1300 on the center post friction shoulder and minute wheel post; keep gear teeth dry.",
+      "rebuildCheck": "Hand-setting turns smoothly with firm, slip-free cannon pinion friction and zero dragging."
+    },
+    {
+      "id": "miyota-9039-step-07",
+      "order": 7,
+      "title": "Disassemble Dial-Side Keyless Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Cover setting lever spring (077-998) with Rodico/pegwood to control tension, lift the spring, then remove setting lever (067-995), yoke (071-999), setting wheel (076-751), clutch wheel/sliding pinion (064-991), and winding pinion (063-351). Leave pressed locator pin (906-A12) in place.",
+      "hints": [
+        "Take a quick orientation reference photo before lifting the asymmetrical clutch wheel (064-991).",
+        "Re-insert the stem momentarily only if needed to gently align sliding components during removal."
+      ],
+      "caution": "Small tensioned keyless springs will launch easily across the bench if uncovered.",
+      "tools": [
+        "Fine non-magnetic tweezers",
+        "Pegwood",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray C — Keyless & Motion Works",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Apply thin films of Moebius 9504 to steel-on-steel sliding faces: setting lever detent, yoke tip, clutch groove, and stem square.",
+      "rebuildCheck": "Setting lever clicks crisply between exactly two positions (Pos 0 wind, Pos 1 hack + set) with smooth yoke throw."
+    },
+    {
+      "id": "miyota-9039-step-08",
+      "order": 8,
+      "title": "Remove Oscillating Weight (3-Screw Rotor)",
+      "subAssembly": "rotor",
+      "instruction": "Flip the movement bridge-side up. Remove the three small triangular-pattern rotor mounting screws (923-999) evenly and lift the unidirectional rotor (119-B02) straight off its central hub.",
+      "hints": [
+        "Keep the three rotor screws grouped—they are shorter than bridge screws.",
+        "Test the steel ball bearing for radial grit before cleaning."
+      ],
+      "caution": "Do not slip with the screwdriver blade into the hairspring area below the rotor hub.",
+      "tools": [
+        "0.8–1.0 mm freshly dressed screwdriver",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray D — Automatic Winding",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Service ball bearing clean/dry or with an ultra-micro trace of Moebius 9010; rotor threads stay dry.",
+      "rebuildCheck": "Rotor spins freely CCW and engages winding smoothly CW with zero caseback or bridge rub."
+    },
+    {
+      "id": "miyota-9039-step-09",
+      "order": 9,
+      "title": "Remove Automatic Winding Bridge & Reduction Train",
+      "subAssembly": "rotor",
+      "instruction": "Unscrew automatic train wheel guard (117-354) fasteners (930-701 / verify against stud screw 927-020), lift the guard straight up, unclip reduction spring clip (115-101) under Rodico, and remove reduction wheels (088-254, 088-252, 088-253, 138-252), reversing wheel (141-251), and ratchet sliding wheels (087-B08, 087-C03).",
+      "hints": [
+        "Note how the geared reversing wheel replaces any Seiko-style Magic Lever pawl.",
+        "Keep automatic gear wheels ordered sequentially on your tray."
+      ],
+      "caution": "Spring clip 115-101 is tiny and springs effortlessly—shield it at all times.",
+      "tools": [
+        "1.0 mm screwdriver",
+        "Tweezers",
+        "Rodico",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray D — Automatic Winding",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Lubricate reduction wheel pivots with micro-traces of Moebius 9010; keep reversing wheel interior clean and unflooded.",
+      "rebuildCheck": "Rotating the upper input wheel CW drives the ratchet cleanly; CCW slips smoothly with zero binding."
+    },
+    {
+      "id": "miyota-9039-step-10",
+      "order": 10,
+      "title": "Mandatory Mainspring Power Let-Down",
+      "subAssembly": "geartrain",
+      "instruction": "With the ratchet wheel (059-805) now exposed, temporarily insert the winding stem in Pos 0. Hold the crown lightly with thumb and forefinger, apply just enough winding torque to unload the click (060-551), ease the click back clear of ratchet teeth, and slowly let the crown slip backward until zero torque remains.",
+      "hints": [
+        "Listen and feel for smooth controlled unwinding—never let the crown snap free.",
+        "Verify the balance wheel has stopped completely before continuing."
+      ],
+      "caution": "Never unbolt the pallet bridge or combined barrel/train bridge under mainspring tension—instant pivot and pallet tooth damage will result.",
+      "tools": [
+        "Winding stem + crown",
+        "Fine pegwood or click tool"
+      ],
+      "recommendedTray": "Tray E — Going Train & Barrel",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "No oil during let-down; inspect ratchet teeth cleanly before final torque test.",
+      "rebuildCheck": "During rebuild, confirm barrel accepts ~40 manual turns smoothly without slipping prematurely."
+    },
+    {
+      "id": "miyota-9039-step-11",
+      "order": 11,
+      "title": "Remove Balance Bridge & Complete Balance",
+      "subAssembly": "balance",
+      "instruction": "Confirm the hacking brake lever (269-402) is clear of the rim, unscrew balance bridge screw (923-998), and lift balance bridge (710-204) gently while supporting the underside of the complete balance (039-993). Invert safely onto a clean balance tack or cushion.",
+      "hints": [
+        "Leave stud screw (927-020) fastened if the balance assembly is staying intact for One-Dip hand cleaning.",
+        "Note the regulator index position before removing."
+      ],
+      "caution": "Never yank the balance cock while pulling away sideways or the hairspring will stretch immediately.",
+      "tools": [
+        "1.2 mm screwdriver",
+        "Non-magnetic tweezers",
+        "Balance tack/cushion"
+      ],
+      "recommendedTray": "Tray F — Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Hairspring, collet, stud, and roller jewel pin stay STRICTLY DRY.",
+      "rebuildCheck": "Balance starts swinging eagerly upon light breath/wind and stops cleanly when Pos 1 engages brake lever 269-402."
+    },
+    {
+      "id": "miyota-9039-step-12",
+      "order": 12,
+      "title": "Service Parashock Settings (Upper & Lower)",
+      "subAssembly": "balance",
+      "instruction": "Working inside a loose Rodico corral, unhook each circular Parashock retaining spring (098-090) laterally—never vertically—and lift out the cap jewel (094-010 cock-side / 094-040 dial-side) and hole jewel chaton. Keep upper and lower sets strictly segregated.",
+      "hints": [
+        "Clean cap and hole jewels by soaking in clean solvent and gentle pith/pegwood polishing—no ultrasonic.",
+        "Inspect flat cap jewel faces at 20x for dried oil rings."
+      ],
+      "caution": "Prying vertically deforms the spiral Parashock retaining spring tabs permanently.",
+      "tools": [
+        "Fine tweezers",
+        "Rodico",
+        "Pegwood",
+        "20x loupe"
+      ],
+      "recommendedTray": "Tray F — Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Center a circular micro-droplet of Moebius 9010 (~50–65% of jewel diameter) onto each flat cap jewel before re-mating.",
+      "rebuildCheck": "Centered, unbroken circular oil interface visible through both cap jewels after springs latch squarely."
+    },
+    {
+      "id": "miyota-9039-step-13",
+      "order": 13,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Verify zero mainspring tension again. Remove the two pallet bridge screws (922-820), lift pallet bridge (708-091) straight up, and extract pallet fork (035-702) cleanly with non-magnetic tweezers.",
+      "hints": [
+        "Inspect entry and exit ruby stones for chipped edges or debris before hand-cleaning.",
+        "Keep pallet fork strictly out of ultrasonic baths."
+      ],
+      "caution": "Any lateral slip against the pallet fork staff bends the tiny pivot immediately.",
+      "tools": [
+        "0.8–1.0 mm screwdriver",
+        "Fine non-magnetic tweezers"
+      ],
+      "recommendedTray": "Tray F — Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Pallet pivots and hole jewels stay DRY. Treat stones with epilame and apply minuscule Moebius 9415 impulse trace.",
+      "rebuildCheck": "With a light half-turn wind, pallet fork snaps crisply from bank to bank without sluggish hanging."
+    },
+    {
+      "id": "miyota-9039-step-14",
+      "order": 14,
+      "title": "Remove Ratchet Wheel, Click & Click Spring",
+      "subAssembly": "geartrain",
+      "instruction": "Test ratchet wheel retention carefully, lift off ratchet wheel (059-805), cover click spring (903-A15) with pegwood/Rodico, unscrew its mounting screw (922-820), then unscrew click (060-551) screw (922-820) and remove both components.",
+      "hints": [
+        "Keep ratchet wheel tooth side oriented identically on your tray.",
+        "Double-check fastener torque direction gently first—never force a tight screw blindly."
+      ],
+      "caution": "Click spring 903-A15 is tiny and will launch if left unguarded when lifting.",
+      "tools": [
+        "1.2 mm & 0.8 mm screwdrivers",
+        "Pegwood",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray E — Going Train & Barrel",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Micro-trace Moebius 9504 on click pivot and sliding nose; keep spring and screw threads dry.",
+      "rebuildCheck": "Click snaps crisply back into ratchet teeth with zero sticking."
+    },
+    {
+      "id": "miyota-9039-step-15",
+      "order": 15,
+      "title": "Remove Combined Barrel & Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "instruction": "Remove manual winding guard (117-361) and its 3 screws (930-701), remove the 5 mounting screws (923-998) for the combined barrel & train wheel bridge (701-J09), gently free from locating pins, and lift straight up without rocking. Also lift center wheel bridge (702-201) via its screw (923-998) and crown wheel (058-502).",
+      "hints": [
+        "Note how crown wheel (058-502) sits captive beneath the main bridge—no exposed top screw.",
+        "Inspect all underside jewel holes and brass bearing recesses."
+      ],
+      "caution": "The single 701-J09 bridge captures ~5–6 pivots at once. Rocking during removal or forcing screws during rebuild snaps pivots immediately.",
+      "tools": [
+        "1.2 mm screwdriver",
+        "Brass/plastic pegwood",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray E — Going Train & Barrel",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Oil train bridge hole jewels from the outside AFTER the bridge seats flat (9010 on 3rd/4th/escape; HP-1300 on barrel/center).",
+      "rebuildCheck": "Bridge drops completely flat under its own weight before tightening a single screw; escape wheel spins freely and recoils cleanly on a puff of air."
+    },
+    {
+      "id": "miyota-9039-step-16",
+      "order": 16,
+      "title": "Remove Going Train & Hacking Levers",
+      "subAssembly": "geartrain",
+      "instruction": "Lift each going-train wheel straight upward in order: escape wheel (032-991), direct-drive fourth/sweep seconds wheel (023-A59), third wheel (017-A11), and center wheel (012-A43). Then lift hacking brake lever (269-402) and operating lever (257-152) cleanly.",
+      "hints": [
+        "Inspect the slender fourth wheel sweep seconds pivot tip under 10x–20x.",
+        "Confirm zero friction-spring parts exist—Miyota 9039 uses direct-drive center seconds."
+      ],
+      "caution": "Store 023-A59 flat in a compartmentalized basket so its extended sweep-seconds pivot cannot snag mesh.",
+      "tools": [
+        "Fine non-magnetic tweezers",
+        "10x loupe"
+      ],
+      "recommendedTray": "Tray E — Going Train & Barrel",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on 3rd/4th/escape pivots; HP-1300 on center wheel; trace 9504 at hacking lever pivot only.",
+      "rebuildCheck": "Entire train spins effortlessly with balanced endshake and zero lateral binding."
+    },
+    {
+      "id": "miyota-9039-step-17",
+      "order": 17,
+      "title": "Remove & Inspect Mainspring Barrel Complete",
+      "subAssembly": "geartrain",
+      "instruction": "Lift complete barrel assembly (001-992) straight from its mainplate recess. Miyota supplies 001-992 as a sealed unit; if opening for service, pry the lid evenly around the seam with brass/plastic tools, remove arbor, and uncoil the sliding-bridle mainspring wearing finger cots.",
+      "hints": [
+        "Replace the whole 001-992 assembly if the mainspring shows kinks, flattening, or early bridle slip.",
+        "Note mainspring winding direction before lifting it out."
+      ],
+      "caution": "Never lever against the toothed outer rim of the barrel drum.",
+      "tools": [
+        "Tweezers",
+        "Finger cots",
+        "Brass/plastic barrel opener"
+      ],
+      "recommendedTray": "Tray E — Going Train & Barrel",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Thin film of Moebius 8200 / 8217 on barrel wall sliding-bridle zone; HP-1300 on arbor journals.",
+      "rebuildCheck": "Barrel snaps closed squarely, arbor rotates smoothly, and automatic slip occurs smoothly around full wind."
+    },
+    {
+      "id": "miyota-9039-step-18",
+      "order": 18,
+      "title": "Bare Mainplate Inspection & Cleaning Prep",
+      "subAssembly": "mainplate",
+      "instruction": "Inspect the completely stripped mainplate under 10x–20x magnification: peg out every jewel bore, check barrel recess and center tube for brass galling, verify dial-screw threads (929-808) and keyless posts are tight, and sort ultrasonic-safe parts separately from Hand-Clean Only assemblies.",
+      "hints": [
+        "Confirm zero plastic rings, dial parts, pallet fork, Parashock jewels, or hairspring are placed in the ultrasonic tank.",
+        "Verify every steady/locating pin is straight and firmly pressed."
+      ],
+      "caution": "Dry all cleaned plates and jewels thoroughly before starting reverse reassembly (Steps 18 → 1).",
+      "tools": [
+        "10x–20x loupe",
+        "Pegwood",
+        "Blower bulb",
+        "Fine mesh baskets"
+      ],
+      "recommendedTray": "Tray G — Bare Mainplate",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Apply Moebius lubricants strictly during reverse rebuild after parts are spotless and bone-dry.",
+      "rebuildCheck": "Clean movement regulated at 51 deg lift angle hits healthy amplitude (~270–310 deg full wind) with beat error < 0.8 ms."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "miyota-9039-ts-01",
+      "symptom": "Loud rotor whir / \"helicoptering\" sensation",
+      "causeAndFix": "Mild CCW free-spin whir is completely normal for Miyota 9039's unidirectional CW winding system. If unusually loud or scraping, tighten all 3 rotor screws (923-999), service the steel ball bearing clean/dry (or ultra-micro 9010 trace), and check inside the caseback for rotor rub marks.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "miyota-9039-ts-02",
+      "symptom": "Low amplitude (< 240–250 deg full wind) or short power reserve",
+      "causeAndFix": "Demagnetize first. Inspect balance poise and hairspring flatness, clean and re-oil both upper and lower Parashock cap jewels (094-010 / 094-040) with Moebius 9010, service or replace sealed barrel (001-992), epilame/micro-oil pallet stones (9415), and verify the combined bridge (701-J09) sits flat without pinched pivots.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "miyota-9039-ts-03",
+      "symptom": "Hacking fails to stop seconds or watch hesitates to restart",
+      "causeAndFix": "Inspect brake lever (269-402) and operating lever (257-152) for bends, debris, or sticky pivot oil. Verify clean keyless actuation from Pos 1 back to Pos 0 so the tip clears the balance rim decisively without lingering drag.",
+      "relatedSubAssembly": "pallet"
+    },
+    {
+      "id": "miyota-9039-ts-04",
+      "symptom": "Erratic timekeeping / hands lag despite strong balance amplitude",
+      "causeAndFix": "Check cannon pinion (028-A49) friction—tighten gently if slipping. Confirm true 9039 hand-stack compatibility (1.75 mm height vs. 9015's 2.10 mm) and check >= 0.40 mm clearances around the 0.17 mm sweep seconds hand.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "miyota-9039-ts-05",
+      "symptom": "Keyless skipping / stem pulls loose / stuck in time-setting",
+      "causeAndFix": "Usually caused by pressing the stem release dimple in Pos 1 instead of Pos 0, slipping yoke (071-999) out of clutch wheel (064-991). Remove dial/hands, reset keyless works, verify crisp two-position click (no ghost date), lubricate steel sliding points with Moebius 9504, and confirm stem (065-A05) length.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "miyota-9039-ts-06",
+      "symptom": "Automatic winding fails to maintain power reserve",
+      "causeAndFix": "Clean automatic reduction train and inspect reversing wheel (141-251) for gummy oil causing clutch slip under CW load. Replace 141-251 if internal micro-pawl slips; confirm all 3 rotor screws (923-999) are snug.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "miyota-9039-ts-07",
+      "symptom": "Watch feels sluggish or locks immediately after seating main bridge",
+      "causeAndFix": "A train pivot missed its jewel hole under the combined barrel & train bridge (701-J09). Loosen all 5 bridge screws (923-998) immediately, check pivot straightness under 20x, and never tighten screws until the bridge drops completely flat and escape wheel spins free on air puff.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

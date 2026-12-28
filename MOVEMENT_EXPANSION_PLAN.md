@@ -9,13 +9,14 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 
 ---
 
-## Completed Foundation (Wave 0 — 10 Calibers Live)
-- `eta-6497-1` · `tmi-nh35a` · `tmi-nh36a` · `tmi-nh34a` · `miyota-8215` · `miyota-9015` · `eta-2824-sw200` · `seiko-7s26` · `seiko-4r36` · `valjoux-7750`
-- **Totals:** `880` part entries · `1,149` physical pieces · `220` screws · `195` sequential steps.
+## Completed Foundation (Wave 0 + Wave 1 — 15 Calibers Live!)
+- **Wave 0 (10):** `eta-6497-1` · `tmi-nh35a` · `tmi-nh36a` · `tmi-nh34a` · `miyota-8215` · `miyota-9015` · `eta-2824-sw200` · `seiko-7s26` · `seiko-4r36` · `valjoux-7750`
+- **Wave 1 (5):** `eta-2892-a2` · `eta-2836-2` · `seiko-6r15` · `miyota-9039` · `eta-6498-1`
+- **Totals:** `1,319` part entries · `1,722` physical pieces · `331` screws · `290` sequential steps.
 
 ---
 
-## Wave 1 — Highest-Volume Modern Swiss & Japanese Icons (5 Calibers)
+## Wave 1 — COMPLETED ✅ (All 5 Merged & Validated)
 1. **`eta-2892-a2`** — ETA 2892-A2 / Sellita SW300-1 (slim luxury Swiss auto, 21J/25J, 3.60 mm)
 2. **`eta-2836-2`** — ETA 2836-2 / Sellita SW220-1 (day-date Swiss workhorse, 25J/26J)
 3. **`seiko-6r15`** — Seiko 6R15 / NE15 / 6R35 (mid-tier Spron 510 upgrade over 4R35, 23J/24J)

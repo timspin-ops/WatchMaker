@@ -10,14 +10,14 @@ enum CaliberSceneRouter {
             switch caliber.id {
             case "valjoux-7750":
                 return Valjoux7750Builder.build(animated: animated)
-            case "eta-6497-1":
-                return Unitas6497Builder.build(animated: animated)
-            case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-7s26", "seiko-4r36":
-                return NHFamilyBuilder.build(caliber: caliber, animated: animated)
-            case "miyota-8215", "miyota-9015":
+            case "miyota-8215", "miyota-9015", "miyota-9039":
                 return MiyotaBuilder.build(caliber: caliber, animated: animated)
-            case "eta-2824-sw200":
+            case "eta-2824-sw200", "eta-2892-a2", "eta-2836-2":
                 return ETA2824Builder.build(animated: animated)
+            case "eta-6497-1", "eta-6498-1":
+                return Unitas6497Builder.build(animated: animated)
+            case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-7s26", "seiko-4r36", "seiko-6r15":
+                return NHFamilyBuilder.build(caliber: caliber, animated: animated)
             default:
                 return WatchmakerSceneBuilder.build(for: caliber, animated: animated)
             }
@@ -30,9 +30,9 @@ enum CaliberSceneRouter {
 
         let rf = caliber.layer3D.radiusScale
         let caseR = CGFloat(2.18 * rf)
-        let is6497 = (caliber.id == "eta-6497-1")
+        let is6497 = (caliber.id == "eta-6497-1" || caliber.id == "eta-6498-1")
         let is7750 = (caliber.id == "valjoux-7750")
-        let is9015 = (caliber.id == "miyota-9015")
+        let is9015 = (caliber.id == "miyota-9015" || caliber.id == "miyota-9039" || caliber.id == "eta-2892-a2")
         let topY: Float = is7750 ? 0.96 : (is6497 ? 0.60 : (is9015 ? 0.72 : 0.84))
         // Slimmer real-watch case thickness hugging the actual movement height!
         let midH: CGFloat = CGFloat(topY + 0.14)
@@ -369,11 +369,13 @@ enum CaliberSceneRouter {
         // 7S26 (4.9/27.4=0.179), NH3x/4R36 (5.32/27.4=0.194), 8215 (5.67/26=0.218), 7750 (7.9/30=0.263).
         let slimYScale: Float = {
             switch caliber.id {
-            case "eta-6497-1": return 0.54
-            case "miyota-9015": return 0.78 // MiyotaBuilder already applies tMul=0.72 -> net 0.56
+            case "eta-6497-1", "eta-6498-1": return 0.54
+            case "eta-2892-a2": return 0.56 // 3.60/25.60 = 0.141
+            case "miyota-9015", "miyota-9039": return 0.78 // MiyotaBuilder already applies tMul=0.72 -> net 0.56
             case "seiko-7s26": return 0.64  // 4.90/27.4 = 0.179
             case "eta-2824-sw200": return 0.65 // 4.60/25.6 = 0.180
-            case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-4r36": return 0.69
+            case "eta-2836-2": return 0.68 // 5.05/25.6 = 0.197
+            case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-4r36", "seiko-6r15": return 0.69
             case "miyota-8215": return 0.72 // MiyotaBuilder already applies tMul=1.05 -> net 0.756
             case "valjoux-7750": return 0.82
             default: return 0.68

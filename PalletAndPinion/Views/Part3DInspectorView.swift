@@ -136,7 +136,7 @@ struct IndividualPart3DView: UIViewRepresentable {
             g.addChildNode(ring)
             return g
         }
-        if n.contains("dial clamp") || n.contains("casing clamp") {
+        if n.contains("dial clamp") || n.contains("casing clamp") || n.contains("case clamp") {
             let g = SCNNode()
             let tab = SCNNode(geometry: SCNBox(width: 0.92, height: 0.08, length: 0.34, chamferRadius: 0.02))
             tab.geometry?.materials = [HorologyMaterials.polishedSteel]
@@ -346,7 +346,7 @@ struct IndividualPart3DView: UIViewRepresentable {
             }
             return g
         }
-        if n.contains("pallet fork") {
+        if n.contains("pallet fork") || n.contains("guard pin") || n.contains("safety dart") {
             let g = SCNNode()
             let body = HorologyShapes.makeCurvedBridge(length: 1.6, width: 0.30, thickness: 0.12, mat: HorologyMaterials.polishedSteel)
             g.addChildNode(body)
@@ -432,7 +432,7 @@ struct IndividualPart3DView: UIViewRepresentable {
             g.addChildNode(lobe1); g.addChildNode(lobe2)
             return g
         }
-        if n.contains("wheel") || n.contains("pinion") || n.contains("clutch") || n.contains("runner") || n.contains("star") {
+        if n.contains("wheel") || n.contains("pinion") || n.contains("clutch") || n.contains("runner") || n.contains("star") || n.contains("reduction gear") || n.contains("corrector") {
             let isRose = n.contains("fourth")
             let isSteel = n.contains("ratchet") || n.contains("crown") || n.contains("sliding") || n.contains("winding")
             let mat = isRose ? HorologyMaterials.roseCopper : (isSteel ? HorologyMaterials.polishedSteel : HorologyMaterials.goldWheel)
