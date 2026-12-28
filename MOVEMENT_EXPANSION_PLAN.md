@@ -9,12 +9,13 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 
 ---
 
-## Completed Foundation (Waves 0–3 — 25 Calibers Live!)
+## Completed Foundation (Waves 0–4 — 30 Calibers Live!)
 - **Wave 0 (10):** `eta-6497-1` · `tmi-nh35a` · `tmi-nh36a` · `tmi-nh34a` · `miyota-8215` · `miyota-9015` · `eta-2824-sw200` · `seiko-7s26` · `seiko-4r36` · `valjoux-7750`
 - **Wave 1 (5):** `eta-2892-a2` · `eta-2836-2` · `seiko-6r15` · `miyota-9039` · `eta-6498-1`
 - **Wave 2 (5):** `miyota-9075` · `eta-2893-2` · `eta-7001` · `miyota-8205` · `seiko-7s36`
 - **Wave 3 (5):** `seagull-st1901` · `orient-f6922` · `pt5000` · `seagull-st3600` · `vostok-2416b`
-- **Totals:** `2,152` part entries · `2,832` physical pieces · `571` screws · `509` sequential steps.
+- **Wave 4 (5):** `sellita-sw500` · `eta-2894-2` · `ronda-r150` · `soprod-m100` · `miyota-8315`
+- **Totals:** `2,676` part entries · `3,555` physical pieces · `738` screws · `617` sequential steps.
 
 ---
 
@@ -39,7 +40,7 @@ Every caliber added follows our **multi-agent specialist audit pipeline**:
 14. **`seagull-st3600`** — Seagull ST3600 (6497-1 architecture beginner bench favorite, 17J)
 15. **`vostok-2416b`** — Vostok 2416B (unique Russian auto date, 31J, indirect seconds & slip-spring layout)
 
-## Wave 4 — Chronographs & Specialty Swiss (5 Calibers)
+## Wave 4 — COMPLETED ✅ (All 5 Merged & Validated)
 16. **`sellita-sw500`** — Sellita SW500 / SW510 (7750-family chronograph, 25J/27J)
 17. **`eta-2894-2`** — ETA 2894-2 (modular Dubois-Dépraz-style thin chrono, 37J)
 18. **`ronda-r150`** — Ronda R150 (modern Swiss alternative auto, 25J)

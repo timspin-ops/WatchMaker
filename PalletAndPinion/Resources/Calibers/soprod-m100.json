@@ -1,0 +1,1746 @@
+{
+  "id": "soprod-m100",
+  "name": "Soprod M100",
+  "compatibilityNote": "Compatible with Soprod M100 / A10 / A10-2 architecture (Seiko 4L25 lineage; independent reference). Shares ETA 2892-A2 casing, dial-foot, and hand-size footprint, NOT internal parts.",
+  "summary": "Slim Swiss 11½-ligne (25.60 × 3.60 mm), 25-jewel, 28,800 vph (4 Hz) automatic date movement derived from the Seiko 4L25 lineage via Soprod A10. Designed as a direct ETA 2892-A2 casing alternative featuring a geared bi-directional reversing/pawl-wheel automatic module (no Magic Lever), 3-screw 7-ball-bearing rotor hub, double-cone Incabloc shock protection, Glucydur balance, Pos 1 stem release, hacking, hand-winding, and ~42 h power reserve.",
+  "windingType": "Automatic",
+  "complications": [
+    "Hi-Beat 4 Hz",
+    "Date",
+    "Hacking",
+    "Hand Wind",
+    "Slim Profile"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "25.60 mm",
+    "heightMM": "3.60 mm",
+    "jewels": 25,
+    "vph": 28800,
+    "frequencyHz": "4 Hz",
+    "powerReserveHours": "42 h",
+    "liftAngleDeg": 49,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 26,
+    "hacking": true,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": true,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.93,
+    "thicknessScale": 0.72,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "soprod-m100-caseback",
+      "name": "Caseback (Screw-Down or Snap)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect gasket recess and threads; cover exhibition crystal if fitted before setting on the bench."
+    },
+    {
+      "id": "soprod-m100-caseback-gasket",
+      "name": "Caseback Sealing Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (very thin film)",
+      "benchTip": "Check for flattening, cracks, or nicks; replace routinely during full overhaul."
+    },
+    {
+      "id": "soprod-m100-front-crystal",
+      "name": "Front Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Clean with lint-free wipe and blower; keep case covered to avoid dust on the dial side."
+    },
+    {
+      "id": "soprod-m100-crown",
+      "name": "Winding Crown",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Tap 10 (0.90 mm) thread",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease on crown gasket",
+      "benchTip": "Verify tube gasket resilience; avoid submerging crowns with glued gaskets in heated ultrasonic baths."
+    },
+    {
+      "id": "soprod-m100-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "98900401A10",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 / HP-1300 (trace on square & sliding zones)",
+      "benchTip": "Soprod-specific profile — do NOT substitute an ETA 2892-A2 stem. Release only in Position 1 (fully pushed in)."
+    },
+    {
+      "id": "soprod-m100-movement-spacer-ring",
+      "name": "Movement Spacer / Casing Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Matches 25.60 mm casing Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify alignment notch against stem passage before tightening casing clamps."
+    },
+    {
+      "id": "soprod-m100-casing-clamps",
+      "name": "Movement Casing Clamps",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Evenly alternate tension when tightening to avoid flexing the slim 3.60 mm mainplate."
+    },
+    {
+      "id": "soprod-m100-casing-clamp-screws",
+      "name": "Movement Casing Clamp Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Inspect slot sharpness; keep separated from bridge screws on the tray."
+    },
+    {
+      "id": "soprod-m100-dial",
+      "name": "Dial",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "ETA 2892-A2 dial-foot footprint",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Support only by outer edges with finger cots; never touch painted indices or gloss lacquer."
+    },
+    {
+      "id": "soprod-m100-dial-feet",
+      "name": "Dial Feet",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "ETA 2892-A2 position footprint",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check straightness before lowering dial onto mainplate; bent feet tilt the dial and foul the hour wheel."
+    },
+    {
+      "id": "soprod-m100-dial-foot-locks",
+      "name": "Dial Foot Securing Screws / Locks",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Side-accessible dial-foot securing screws/keys; inspect edge under loupe before turning to confirm lock direction."
+    },
+    {
+      "id": "soprod-m100-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 mm Ø hole",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press vertically with a flat-faced hand setter onto the hour wheel tube; align cleanly at 12:00 after date snap."
+    },
+    {
+      "id": "soprod-m100-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.90 mm Ø hole",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Seat squarely onto the cannon pinion post; maintain parallel clearance above the hour hand."
+    },
+    {
+      "id": "soprod-m100-hand-second",
+      "name": "Sweep Second Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.25 mm Ø hole",
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Support the dial side jewel carefully when pressing onto the slender 0.25 mm fourth-wheel pivot."
+    },
+    {
+      "id": "soprod-m100-rotor",
+      "name": "Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (keep weight segment dry)",
+      "benchTip": "Bi-directional winding rotor; verify zero rub marks against the caseback or automatic bridge."
+    },
+    {
+      "id": "soprod-m100-rotor-bearing",
+      "name": "Rotor Ball Bearing Assembly (7-Ball)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "A10.0700.002",
+      "dimensions": "7 steel balls",
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (trace / single micro-drop) or dry after Epilame",
+      "benchTip": "Check for gritty feel or radial play; over-oiling attracts lint and drags automatic winding efficiency."
+    },
+    {
+      "id": "soprod-m100-rotor-screws",
+      "name": "Rotor Hub Mounting Screws",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "A10.0706.002",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (no threadlocker unless spec'd)",
+      "benchTip": "A10/M100 3-screw bearing hub layout (verify whether your unit uses 3 hub screws or a central clamp before turning; alt ref A10.0850.006)."
+    },
+    {
+      "id": "soprod-m100-auto-bridge",
+      "name": "Automatic Winding Bridge / Framework",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 on wheel pivots",
+      "benchTip": "Houses the geared bi-directional winding train — remember Soprod M100/A10 uses reversing wheels, NOT a Seiko Magic Lever."
+    },
+    {
+      "id": "soprod-m100-auto-bridge-screws",
+      "name": "Automatic Winding Bridge Screws",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Confirm equal seat height and torque alternately to prevent tilting the reversing/reduction train."
+    },
+    {
+      "id": "soprod-m100-auto-bridge-pins",
+      "name": "Automatic Winding Bridge Locating Pins",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Press-fitted steady pins; verify straightness and cleanliness before seating the automatic module."
+    },
+    {
+      "id": "soprod-m100-reversing-wheel",
+      "name": "Reversing Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "A10.0336.026 (#1480)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame-treated; Moebius 9010 trace (never heavy oil)",
+      "benchTip": "Bi-directional rectification wheel (distinct from Seiko Magic Lever). Verify free spin one way and positive lock the other."
+    },
+    {
+      "id": "soprod-m100-pawl-winding-wheel",
+      "name": "Pawl Winding / Switcher Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "98901488A10 (#1488)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame-treated; trace Moebius 9010",
+      "benchTip": "Soprod-proprietary winding wheel (also cataloged as A10.0335.023). Inspect micro-pawls carefully after gentle solvent cleaning."
+    },
+    {
+      "id": "soprod-m100-reduction-wheel",
+      "name": "Automatic Reduction Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "A10.0336.016 (#1481)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots",
+      "benchTip": "Steps down rotor speed and multiplies torque toward the ratchet driving wheel."
+    },
+    {
+      "id": "soprod-m100-ratchet-driving-wheel",
+      "name": "Ratchet Driving Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "A10.0336.028 (#1482)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots",
+      "benchTip": "Couples the automatic reduction train to the mainspring barrel ratchet wheel."
+    },
+    {
+      "id": "soprod-m100-auto-jewels",
+      "name": "Automatic Winding Bridge Jewel Bearings",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 on active pivots",
+      "benchTip": "Pressed-in synthetic rubies supporting the automatic reduction/reversing arbors."
+    },
+    {
+      "id": "soprod-m100-balance-cock",
+      "name": "Balance Cock",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Lift vertically after loosening screw; clear the hacking lever and guard against twisting the hairspring stud."
+    },
+    {
+      "id": "soprod-m100-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Check seating flatness so balance endshake stays consistent."
+    },
+    {
+      "id": "soprod-m100-balance-cock-pin",
+      "name": "Balance Cock Steady / Locating Pin",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Ensures repeatable axial centering of the balance pivot over the dial-side shock setting."
+    },
+    {
+      "id": "soprod-m100-balance-wheel",
+      "name": "Glucydur Balance Wheel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check rim flatness and poising visually under high magnification; never rest on the hairspring."
+    },
+    {
+      "id": "soprod-m100-balance-staff",
+      "name": "Balance Staff",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Inspect both conical pivots for mushrooming, burrs, or bends before re-assembly."
+    },
+    {
+      "id": "soprod-m100-hairspring",
+      "name": "Hairspring (In-House Jura Spring)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "28,800 vph (4 Hz)",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (absolutely oil-free!)",
+      "benchTip": "Rinse gently in One-Dip or clean solvent if magnetized/contaminated; never subject to direct ultrasonic cavitation."
+    },
+    {
+      "id": "soprod-m100-hairspring-collet",
+      "name": "Hairspring Collet",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check concentricity on the balance staff shoulder."
+    },
+    {
+      "id": "soprod-m100-hairspring-stud",
+      "name": "Hairspring Stud & Carrier",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep stud clamping screw snug to prevent beat-error drift after shock."
+    },
+    {
+      "id": "soprod-m100-regulator-index",
+      "name": "Index Regulator Assembly & Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "In-house Swiss index regulator (not Triovis). Check that the outer coil breathes evenly between the regulator pins."
+    },
+    {
+      "id": "soprod-m100-roller-table-impulse-pin",
+      "name": "Roller Table & Impulse Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (no oil on impulse jewel)",
+      "benchTip": "Verify shellac security on the impulse jewel; never use heated harsh baths that soften shellac."
+    },
+    {
+      "id": "soprod-m100-incabloc-cock-spring",
+      "name": "Incabloc Lyre Spring (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood while unlatching — these tiny lyre springs launch effortlessly across the bench."
+    },
+    {
+      "id": "soprod-m100-incabloc-cock-cap-jewel",
+      "name": "Incabloc Cap Jewel (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (centered droplet covering ~2/3 Ø)",
+      "benchTip": "Clean with sharpened pegwood and clean solvent; re-seat dry side outward."
+    },
+    {
+      "id": "soprod-m100-incabloc-cock-hole-jewel",
+      "name": "Incabloc Hole Jewel & Setting/Chaton (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 via cap jewel interface",
+      "benchTip": "Soprod A10/M100 upgraded Seiko 4L25's Diashock to Swiss double-cone Incabloc."
+    },
+    {
+      "id": "soprod-m100-incabloc-dial-spring",
+      "name": "Incabloc Lyre Spring (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Service both dial-side and cock-side shock settings on every full overhaul for healthy vertical amplitude."
+    },
+    {
+      "id": "soprod-m100-incabloc-dial-cap-jewel",
+      "name": "Incabloc Cap Jewel (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (centered droplet covering ~2/3 Ø)",
+      "benchTip": "Use Rodico sparingly and finish with clean pegwood inspection under 20x loupe."
+    },
+    {
+      "id": "soprod-m100-incabloc-dial-hole-jewel",
+      "name": "Incabloc Hole Jewel & Setting/Chaton (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 via cap jewel interface",
+      "benchTip": "Ensure chaton seats squarely inside the beveled brass block before locking the lyre spring."
+    },
+    {
+      "id": "soprod-m100-pallet-bridge",
+      "name": "Pallet Fork Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify steady pins engage cleanly before tightening bridge screws to avoid binding pallet endshake."
+    },
+    {
+      "id": "soprod-m100-pallet-bridge-screws",
+      "name": "Pallet Bridge Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Snug alternately while checking fork drop clearance side-to-side."
+    },
+    {
+      "id": "soprod-m100-pallet-bridge-pins",
+      "name": "Pallet Bridge Steady Pins",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect for burrs from prior prying; never lever a bridge sideways off its steady pins."
+    },
+    {
+      "id": "soprod-m100-pallet-fork",
+      "name": "Pallet Fork & Arbor",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry on pivots (do NOT oil pallet pivots!)",
+      "benchTip": "Brief clean solvent/One-Dip swish only; check guard pin straightness and banking clearance."
+    },
+    {
+      "id": "soprod-m100-pallet-stones",
+      "name": "Entry & Exit Pallet Stones (Rubies)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (microscopic trace on impulse faces)",
+      "benchTip": "Shellac-set synthetic rubies — ultrasonic cleaning or aggressive heat can loosen or dissolve shellac."
+    },
+    {
+      "id": "soprod-m100-pallet-jewels",
+      "name": "Pallet Fork Jewel Bearings (Upper/Lower)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (pallet pivots run dry)",
+      "benchTip": "Pressed-in hole jewels in mainplate and pallet bridge; inspect cleanly with pegwood before assembly."
+    },
+    {
+      "id": "soprod-m100-barrel-bridge",
+      "name": "Barrel / Ratchet Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on barrel arbor bearing",
+      "benchTip": "Separate slim barrel bridge housing the ratchet wheel, crown wheel, click, and upper barrel bearing."
+    },
+    {
+      "id": "soprod-m100-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Tighten progressively while checking barrel axial endshake."
+    },
+    {
+      "id": "soprod-m100-barrel-bridge-pins",
+      "name": "Barrel Bridge Steady Pins",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Lift bridge straight up so pins do not deform mainplate holes."
+    },
+    {
+      "id": "soprod-m100-barrel-complete-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "A10.0200.007 (#180)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 / braking grease on inner wall (per auto bridle spec)",
+      "benchTip": "Factory supplies complete barrel as A10.0200.007 (#180). Inspect drum teeth and internal wall scoring."
+    },
+    {
+      "id": "soprod-m100-barrel-lid",
+      "name": "Mainspring Barrel Cover / Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "A10.0200.007 (#180)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry inside rim",
+      "benchTip": "Mark original rotational alignment before popping open; seat fully flush around perimeter."
+    },
+    {
+      "id": "soprod-m100-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "A10.0200.007 (#180)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on pivot shoulders",
+      "benchTip": "Verify mainspring inner hook engages cleanly with zero burrs or rounding."
+    },
+    {
+      "id": "soprod-m100-mainspring",
+      "name": "Mainspring (Nivaflex NM, Slipping Bridle)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "A10.0200.007 (#180)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light mainspring oil / factory-lubricated",
+      "benchTip": "Automatic slipping-bridle mainspring — exact ribbon dimensions are factory-only. Replace if coned or fatigued."
+    },
+    {
+      "id": "soprod-m100-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (light oil on arbor square only)",
+      "benchTip": "Verify crisp engagement with the click and automatic ratchet driving wheel."
+    },
+    {
+      "id": "soprod-m100-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Right-hand thread typically; confirm lightly before applying full torque."
+    },
+    {
+      "id": "soprod-m100-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (trace under wheel face)",
+      "benchTip": "Inspect bevel and spur teeth for hand-winding wear."
+    },
+    {
+      "id": "soprod-m100-crown-wheel-core",
+      "name": "Crown Wheel Core / Seating Washer",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (very thin film)",
+      "benchTip": "Orientation-sensitive core ring; never pinch beneath the crown wheel during tightening."
+    },
+    {
+      "id": "soprod-m100-crown-wheel-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Thread direction NOT publicly confirmed for M100/A10: check screw head for reverse-thread line marks and test gently before applying torque (single-screw Swiss setups are commonly LH)."
+    },
+    {
+      "id": "soprod-m100-click",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (trace on pivot post)",
+      "benchTip": "Check locking nose for chipping before reinstalling."
+    },
+    {
+      "id": "soprod-m100-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood during removal and seating — easily flicked away."
+    },
+    {
+      "id": "soprod-m100-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify smooth click swing with positive snap back against ratchet teeth."
+    },
+    {
+      "id": "soprod-m100-train-bridge",
+      "name": "Gear Train Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 on fast pivots; HP-1300 on center",
+      "benchTip": "Lower evenly over train pivots; never force down with screws until every pivot is sighted in its ruby jewel."
+    },
+    {
+      "id": "soprod-m100-train-bridge-screws",
+      "name": "Gear Train Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Tighten incrementally while verifying free train backlash."
+    },
+    {
+      "id": "soprod-m100-train-bridge-pins",
+      "name": "Gear Train Bridge Steady Pins",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Align cleanly with mainplate holes before finger-seating the bridge."
+    },
+    {
+      "id": "soprod-m100-center-wheel",
+      "name": "Center Wheel (Great / Drive Wheel)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 on arbor & upper pivot",
+      "benchTip": "Verify straight post and crisp friction fit compatibility with the cannon pinion."
+    },
+    {
+      "id": "soprod-m100-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots",
+      "benchTip": "Inspect pinion leaves with pegwood for hardened dried oil or debris."
+    },
+    {
+      "id": "soprod-m100-fourth-wheel",
+      "name": "Fourth Wheel (Sweep Seconds Pinion)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.25 mm seconds tip",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on pivots",
+      "benchTip": "Handle the slender central sweep-seconds pivot gently; never flex laterally when fitting the second hand."
+    },
+    {
+      "id": "soprod-m100-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame-treated; Moebius 9010 on pivots; 9415 via pallet stones",
+      "benchTip": "Inspect all 15 club-shaped teeth for microscopic burrs or dried shellac residue."
+    },
+    {
+      "id": "soprod-m100-train-jewels",
+      "name": "Gear Train & Center Jewel Bearings",
+      "subAssembly": "geartrain",
+      "quantity": 15,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (escape/4th/3rd); HP-1300 (center/barrel)",
+      "benchTip": "Mainplate & bridge pressed-in synthetic ruby bearings accounting for remaining count in the 25-jewel total (incl. balance, pallet, & auto bearings)."
+    },
+    {
+      "id": "soprod-m100-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (thin film on pivot & detents)",
+      "benchTip": "Over-pressing the stem release dimple or pulling the stem in Pos 3 flips this lever out of place."
+    },
+    {
+      "id": "soprod-m100-setting-lever-jumper",
+      "name": "Setting Lever Jumper (Detent Spring)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (trace on detent nose)",
+      "benchTip": "Creates crisp tactile clicks across Positions 1 (wind), 2 (quickset), and 3 (time-set)."
+    },
+    {
+      "id": "soprod-m100-setting-lever-jumper-screws",
+      "name": "Setting Lever Jumper / Cover Plate Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield jumper spring with pegwood while backing out screws."
+    },
+    {
+      "id": "soprod-m100-yoke",
+      "name": "Yoke (Clutch Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on sliding nose & pivot",
+      "benchTip": "Check that the yoke fork tracks squarely inside the sliding pinion groove."
+    },
+    {
+      "id": "soprod-m100-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (trace on contact face)",
+      "benchTip": "High-loss spring — always keep a pegwood finger over it when freeing from the yoke."
+    },
+    {
+      "id": "soprod-m100-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (light film on inner bore)",
+      "benchTip": "Breguet-tooth face engages the sliding pinion in Position 1 for manual winding."
+    },
+    {
+      "id": "soprod-m100-sliding-pinion",
+      "name": "Sliding Pinion (Clutch Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (groove & square bore)",
+      "benchTip": "Confirm crisp transition between winding pinion (Pos 1), quickset (Pos 2), and setting wheel (Pos 3)."
+    },
+    {
+      "id": "soprod-m100-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on stud",
+      "benchTip": "Transmits time-setting rotation from sliding pinion to minute wheel."
+    },
+    {
+      "id": "soprod-m100-intermediate-setting-wheel",
+      "name": "Intermediate Setting / Keyless Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on stud",
+      "benchTip": "Couples keyless setting/winding action cleanly without excessive backlash."
+    },
+    {
+      "id": "soprod-m100-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.90 mm Ø minute hand post",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 on inner friction waist",
+      "benchTip": "Pull strictly vertically with dedicated cannon pinion puller; check slip torque after reassembly."
+    },
+    {
+      "id": "soprod-m100-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on post",
+      "benchTip": "Provides 12:1 reduction ratio between cannon pinion and hour wheel."
+    },
+    {
+      "id": "soprod-m100-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 mm Ø hour hand pipe",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry / trace Moebius 9010 on pipe",
+      "benchTip": "Matches ETA 2892-A2 nominal 1.50 mm hand tube; verify dial washer presence if fitted."
+    },
+    {
+      "id": "soprod-m100-dial-washer",
+      "name": "Dial Washer (Spring Foil Washer)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify whether fitted on your specific variant before flipping the movement over — keeps hour wheel engaged."
+    },
+    {
+      "id": "soprod-m100-hacking-lever",
+      "name": "Hacking (Stop-Second) Lever & Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry on balance contact tip; trace 9504 on pivot",
+      "benchTip": "Inspect position before removing or lowering balance cock so the balance rim or hairspring is never trapped."
+    },
+    {
+      "id": "soprod-m100-date-ring",
+      "name": "Date Indicator Ring (3 o'clock)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Printed numerals — NEVER immerse in harsh ultrasonic solutions or solvent dips that strip ink."
+    },
+    {
+      "id": "soprod-m100-date-maintaining-plate",
+      "name": "Date Ring Maintaining / Cover Plate",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Keep flat; check that plate does not pinch the date ring after tightening retaining screws."
+    },
+    {
+      "id": "soprod-m100-date-maintaining-screws",
+      "name": "Date Maintaining Plate Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Keep together in their own tray compartment — lengths can differ from movement bridge screws."
+    },
+    {
+      "id": "soprod-m100-date-jumper",
+      "name": "Date Jumper",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (trace on pivot & tooth tip)",
+      "benchTip": "Centers the numeral squarely inside the dial date aperture after each midnight transition."
+    },
+    {
+      "id": "soprod-m100-date-jumper-spring",
+      "name": "Date Jumper Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield carefully while unscrewing the date maintaining plate — easily sprung."
+    },
+    {
+      "id": "soprod-m100-date-driving-wheel",
+      "name": "Date Driving Wheel & Finger",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (trace on pivot)",
+      "benchTip": "Advances date ring once every 24 hours; never activate quickset while finger is engaged near midnight."
+    },
+    {
+      "id": "soprod-m100-date-corrector-wheel",
+      "name": "Date Corrector (Quickset) Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (trace on sliding hub)",
+      "benchTip": "Engages in crown Position 2 for instant date advance. Check teeth for shear marks from midnight quickset abuse."
+    },
+    {
+      "id": "soprod-m100-mainplate",
+      "name": "Mainplate (Bare Plate)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "A10.0100.xxx series",
+      "dimensions": "25.60 mm Ø casing / 26.20 mm overall",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (apply oil only to jewel bearings after cleaning)",
+      "benchTip": "Slim 11½-ligne foundation shared with A10 / Seiko 4L25 lineage. Verify all jewel recesses and steady-pin holes are spotless before rebuilding."
+    }
+  ],
+  "steps": [
+    {
+      "id": "soprod-m100-step-01-pre-inspection",
+      "order": 1,
+      "title": "Pre-Teardown Diagnostic & Visual Audit",
+      "subAssembly": "mainplate",
+      "instruction": "Before opening the watch, check amplitude, beat error, and rate on a timegrapher across horizontal and vertical positions. Test crown clicks across Positions 1 (wind), 2 (quickset), and 3 (hacking/time-set), confirm rotor spins freely without scraping, and verify the date jumps smoothly near midnight.",
+      "hints": [
+        "Set timegrapher lift angle to 49° (note: legacy A10/4L25 sheets cited 47°).",
+        "Record baseline beat rate (28,800 vph / 4 Hz) and vertical amplitude (healthy target ≥210–220°)."
+      ],
+      "caution": "Do not operate the date quickset between roughly 9 PM and 3 AM when the date driving finger may be engaged.",
+      "tools": [
+        "Timegrapher",
+        "10x Loupe",
+        "Bench Mat"
+      ],
+      "recommendedTray": "Pre-Check Notes",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "None (diagnostic only)",
+      "rebuildCheck": "Baseline rate, amplitude, beat error, hacking, and date-jump health recorded."
+    },
+    {
+      "id": "soprod-m100-step-02-open-caseback",
+      "order": 2,
+      "title": "Remove Caseback & Inspect Gasket",
+      "subAssembly": "mainplate",
+      "instruction": "Mount the watch head firmly in a padded case holder, open the caseback with the appropriate wrench or suction tool, and lift away the sealing gasket for inspection. Set the crystal side down only on a soft dust-free pad.",
+      "hints": [
+        "Use protective film across screw-down notches to avoid slipping and marring the caseback.",
+        "Inspect the gasket seat for dried grease or corrosion before separating the movement."
+      ],
+      "caution": "Protect exhibition glass casebacks from uneven jaw pressure.",
+      "tools": [
+        "Case Wrench",
+        "Case Holder",
+        "Brass Tweezers",
+        "Rodico"
+      ],
+      "recommendedTray": "Case Tray",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Rebuild: apply a very thin uniform film of silicone grease to the clean or replaced gasket.",
+      "rebuildCheck": "Caseback turns smoothly without cross-threading; gasket sits evenly in its groove."
+    },
+    {
+      "id": "soprod-m100-step-03-let-down-power",
+      "order": 3,
+      "title": "Release Mainspring Power Safely",
+      "subAssembly": "geartrain",
+      "instruction": "With the crown fully pushed in (Position 1, winding position), grip the crown tightly between thumb and forefinger. Turn slightly clockwise to relieve click tension, gently push the click outward with a fine screwdriver or pegwood, and let the crown unwind slowly and continuously until completely run down.",
+      "hints": [
+        "Listen and feel for steady, controlled unwinding all the way to zero torque.",
+        "Never let the crown spin free — sudden unloading risks snapping ratchet teeth or chipping pallet stones."
+      ],
+      "caution": "Confirm the crown is completely run down before loosening any bridge or balance screws.",
+      "tools": [
+        "Pegwood",
+        "0.8 mm Screwdriver",
+        "Movement Holder"
+      ],
+      "recommendedTray": "Main Bench",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Rebuild: wind 10–15 gentle turns only after balance and pallet assembly are seated.",
+      "rebuildCheck": "Zero remaining tension on barrel ratchet wheel; balance wheel rests stationary."
+    },
+    {
+      "id": "soprod-m100-step-04-release-stem",
+      "order": 4,
+      "title": "Release Winding Stem in Position 1 & Uncase",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Ensure the crown is FULLY PUSHED IN to Position 1 (normal running/winding position). Locate the small recessed release dimple/button near the stem entry on the movement bridge. Depress it lightly while pulling the crown and stem straight out. Loosen the two casing clamps and lift the movement and spacer ring out of the case.",
+      "hints": [
+        "Do NOT pull the stem out to Position 3 before pressing the release dimple — unlike some movements, M100/A10 requires Position 1.",
+        "Keep the stem straight along its bore axis while withdrawing."
+      ],
+      "caution": "Over-depressing the release dimple flips the setting lever and yoke out of place beneath the dial side, requiring full dial-side teardown to reset.",
+      "tools": [
+        "0.6–0.8 mm Push Pin / Screwdriver",
+        "Case Clamp Screwdriver",
+        "Brass Tweezers",
+        "Movement Ring Holder"
+      ],
+      "recommendedTray": "Case / Keyless Tray",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Rebuild: lightly trace Moebius 9504 onto stem square and sliding zones; seat stem gently in Pos 1 until positive click.",
+      "rebuildCheck": "Stem locks crisply in Pos 1, advances date in Pos 2, and hacks/sets time in Pos 3."
+    },
+    {
+      "id": "soprod-m100-step-05-remove-hands",
+      "order": 5,
+      "title": "Remove Hour, Minute & Sweep Second Hands",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Secure the movement dial-up in a fitted holder. Advance hands to 12:00 if helpful for reference. Slide a thin dial protector beneath the hands and use opposing hand levers (or presta puller) to lift the second, minute, and hour hands straight upward together without prying against the dial surface.",
+      "hints": [
+        "Work directly across the center post so the slender 0.25 mm fourth-wheel tip isn't bent sideways.",
+        "Place hands immediately into a rigid covered box so luminous plots and polished faces stay unmarked."
+      ],
+      "caution": "Never force levers against lacquer or raised baton indices.",
+      "tools": [
+        "Dial Protector",
+        "Hand Levers",
+        "Rodico",
+        "Finger Cots"
+      ],
+      "recommendedTray": "Hands / Dial Box",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: press hands strictly vertically (1.50 / 0.90 / 0.25 mm) using hollow-tipped hand pushers.",
+      "rebuildCheck": "Hands sit parallel with clear spacing and sweep 360° with zero dial or crystal contact."
+    },
+    {
+      "id": "soprod-m100-step-06-remove-dial",
+      "order": 6,
+      "title": "Unlock Dial Foot Screws & Remove Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Inspect the side edges of the movement under a loupe to locate the two dial-foot locking screws/keys matching ETA 2892-A2 dial-foot positions. Back them off slightly until free, then lift the dial straight upward without tilting so the dial feet slide cleanly out of their bores.",
+      "hints": [
+        "Confirm locking mechanism style visually before turning — inspect whether side screws retract straight or act as eccentric cams.",
+        "Check immediately for a loose dial washer clinging to the underside of the dial."
+      ],
+      "caution": "Store the dial face-up inside a rigid dust-proof dome or tray immediately.",
+      "tools": [
+        "Fine Screwdriver",
+        "10x Loupe",
+        "Dust Cover Dome"
+      ],
+      "recommendedTray": "Hands / Dial Box",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: seat dial feet squarely, tighten locking screws gently until snug with zero dial shift.",
+      "rebuildCheck": "Dial sits flat around perimeter with centered date window alignment."
+    },
+    {
+      "id": "soprod-m100-step-07-remove-hour-wheel",
+      "order": 7,
+      "title": "Remove Dial Washer & Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Check whether a thin foil dial washer sits over the hour wheel pipe; remove it first if present. Lift the hour wheel straight upward off the cannon pinion with brass tweezers.",
+      "hints": [
+        "Note the direction of any slight dome/bow in the dial washer.",
+        "Keep the hour wheel clean and separate from identical-looking steel wheels."
+      ],
+      "caution": "Thin dial washers are easily missed and lost during handling or cleaning.",
+      "tools": [
+        "Brass Tweezers",
+        "Movement Holder"
+      ],
+      "recommendedTray": "Calendar Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Rebuild: keep hour wheel pipe dry or with a microscopic trace of Moebius 9010.",
+      "rebuildCheck": "Hour wheel rotates smoothly and seats cleanly beneath the dial washer."
+    },
+    {
+      "id": "soprod-m100-step-08-remove-date-plate",
+      "order": 8,
+      "title": "Unscrew Date Ring Maintaining Plate",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Back out the three screws securing the date ring maintaining plate while shielding the date jumper spring area with sharpened pegwood. Lift the plate straight up and place it safely aside.",
+      "hints": [
+        "Notice whether any maintaining plate screw differs in length from movement bridge screws.",
+        "Do not pry the plate if it sticks lightly on dried grease."
+      ],
+      "caution": "The date jumper spring can launch instantly if unshielded when the cover plate lifts off.",
+      "tools": [
+        "0.8–1.0 mm Screwdriver",
+        "Pegwood",
+        "Tweezers"
+      ],
+      "recommendedTray": "Calendar Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Rebuild: seat plate flat over date ring without pinching; snug screws progressively.",
+      "rebuildCheck": "Date ring advances freely with zero vertical bind beneath the maintaining plate."
+    },
+    {
+      "id": "soprod-m100-step-09-remove-date-parts",
+      "order": 9,
+      "title": "Remove Date Ring, Jumper, Spring & Calendar Wheels",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift out the date indicator ring by its outer rim (never touch printed numerals). Remove the date jumper spring and jumper carefully, followed by the date driving wheel and date corrector (quickset) wheel.",
+      "hints": [
+        "Keep the date ring in a dedicated dry dish — NEVER put printed numerals into ultrasonic baths.",
+        "Inspect corrector wheel and date ring internal teeth for damage caused by midnight quickset abuse."
+      ],
+      "caution": "Verify the date jumper spring stays captured in fine tweezers or under pegwood control.",
+      "tools": [
+        "Brass Tweezers",
+        "Pegwood",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Calendar Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: apply trace Moebius 9504 to jumper pivot/tip, driving wheel, and corrector sliding hub; leave spring dry.",
+      "rebuildCheck": "Quickset in Pos 2 clicks crisply; midnight snap centers each numeral cleanly in the aperture."
+    },
+    {
+      "id": "soprod-m100-step-10-remove-minute-cannon",
+      "order": 10,
+      "title": "Remove Minute Wheel & Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift the minute wheel off its post. Pull the cannon pinion strictly vertically off the center wheel post using dedicated cannon pinion pullers or gentle opposing presta jaws.",
+      "hints": [
+        "Never twist or pry sideways — bending the center post damages train endshake on a 28,800 vph movement.",
+        "Note the cannon pinion slip torque so you can verify smooth hand-setting resistance at rebuild."
+      ],
+      "caution": "Protect surrounding keyless levers and dial-side jewel settings from tool contact.",
+      "tools": [
+        "Cannon Pinion Puller",
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Motion Work Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Rebuild: apply trace Moebius HP-1300 inside the cannon pinion friction waist and 9010 on the minute wheel post.",
+      "rebuildCheck": "Hands set smoothly without slipping on their own during normal running."
+    },
+    {
+      "id": "soprod-m100-step-11-remove-keyless-works",
+      "order": 11,
+      "title": "Disassemble Keyless Works & Hacking Lever",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Cover the setting lever jumper and yoke spring with pegwood while unscrewing the jumper cover screws. Lift out the setting lever jumper, setting lever, yoke spring, yoke, sliding pinion, winding pinion, setting wheel, intermediate setting wheel, and hacking (stop-second) lever.",
+      "hints": [
+        "Photograph or sketch exact lever overlap before removing any spring.",
+        "Inspect the sliding pinion groove and winding pinion teeth for hand-winding wear."
+      ],
+      "caution": "Yoke springs are extremely energetic; always trap the spring tail with pegwood before lifting.",
+      "tools": [
+        "0.8 mm Screwdriver",
+        "Pegwood",
+        "Fine Tweezers"
+      ],
+      "recommendedTray": "Keyless Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Rebuild: lubricate sliding pinion, yoke, setting lever detents, and hacking lever pivot very sparingly with Moebius 9504; keep the balance contact tip dry.",
+      "rebuildCheck": "Crisp detent clicks across Pos 1/2/3; hacking lever halts the balance rim cleanly only in Pos 3."
+    },
+    {
+      "id": "soprod-m100-step-12-remove-rotor",
+      "order": 12,
+      "title": "Remove Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "instruction": "Flip the movement bridge-side up into a secure holder. Inspect the rotor hub: Soprod A10/M100 typically uses a 3-screw bearing hub around the 7-ball-bearing race. Loosen the three hub screws evenly and lift the rotor and bearing assembly cleanly off.",
+      "hints": [
+        "Confirm whether your specific unit has 3 hub screws (A10.0706.002 / A10.0850.006) or a central clamping screw before applying torque.",
+        "Check the 7-ball bearing for roughness or radial wobble."
+      ],
+      "caution": "Keep drivers strictly seated in the small hub screw slots to prevent slipping onto the bridge finishing.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Brass Tweezers",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Automatic Tray",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Rebuild: keep rotor dry; at most one microscopic drop of Moebius 9010 (or dry after Epilame) on the bearing race. Torque all 3 hub screws evenly.",
+      "rebuildCheck": "Rotor rotates freely with minimal noise and zero rub against bridges or caseback."
+    },
+    {
+      "id": "soprod-m100-step-13-remove-auto-module",
+      "order": 13,
+      "title": "Remove Automatic Winding Bridge & Reversing Train",
+      "subAssembly": "rotor",
+      "instruction": "Unscrew the two automatic winding bridge screws and lift the module straight up off its two locating pins. Remove the reversing wheel (A10.0336.026 / #1480), pawl winding wheel (98901488A10 / #1488), reduction wheel (A10.0336.016 / #1481), and ratchet driving wheel (A10.0336.028 / #1482).",
+      "hints": [
+        "Reminder: Soprod M100/A10 uses geared bidirectional reversing/pawl wheels — NOT a Seiko Magic Lever.",
+        "Test the reversing wheel and pawl wheel directionality before cleaning so you can spot binding or wear."
+      ],
+      "caution": "Never force heavy grease onto reversing or pawl wheels — stickiness kills automatic winding efficiency.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Automatic Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Rebuild: Epilame-treat reversing and pawl wheels; apply only trace Moebius 9010 on pivots.",
+      "rebuildCheck": "Spinning rotor either direction advances the ratchet wheel smoothly with zero heavy dragging."
+    },
+    {
+      "id": "soprod-m100-step-14-remove-balance",
+      "order": 14,
+      "title": "Remove Balance Cock & Complete Balance Assembly",
+      "subAssembly": "balance",
+      "instruction": "Confirm the hacking lever is retracted clear of the balance rim. Loosen the balance cock screw, lift the cock gently off its locating pin using pegwood or fine tweezers, rotate slightly to clear the bridge, and withdraw the complete balance (wheel, Glucydur rim, hairspring, stud, roller table) vertically onto a clean dust-protected dish.",
+      "hints": [
+        "Never grip or drag across the hairspring coils.",
+        "Always rest the balance assembly cock-side down so the balance wheel weight doesn't twist the hairspring."
+      ],
+      "caution": "Check hacking lever clearance carefully on removal and reassembly to prevent bending the rim or hairspring.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Fine Anti-Magnetic Tweezers",
+        "Pegwood",
+        "Dust Cover"
+      ],
+      "recommendedTray": "Balance Dish",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: leave balance, hairspring, stud, regulator pins, and impulse jewel 100% oil-free!",
+      "rebuildCheck": "Balance swings immediately and energetically when seated and cock screw is snugged."
+    },
+    {
+      "id": "soprod-m100-step-15-service-incabloc",
+      "order": 15,
+      "title": "Disassemble Both Incabloc Shock Settings (Cock & Dial Sides)",
+      "subAssembly": "balance",
+      "instruction": "On the balance cock first, then on the dial side of the mainplate, swing open the Incabloc lyre spring gently while shielding it with pegwood. Remove the cap jewel and beveled chaton/hole jewel from each side. Keep cock-side and dial-side pairs separate.",
+      "hints": [
+        "Soprod A10/M100 uses double-cone Swiss Incabloc (upgraded from Seiko 4L25's Diashock).",
+        "Inspect cap jewel contact flats under 20x magnification for dried oil rings or pitting."
+      ],
+      "caution": "Always cover the lyre spring with pegwood or Rodico edge before unlatching — they vanish easily.",
+      "tools": [
+        "Pegwood",
+        "Fine Tweezers",
+        "20x Loupe"
+      ],
+      "recommendedTray": "Shock Jewel Dish",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: apply a clean centered droplet of Moebius 9010 covering ~2/3 of the cap jewel diameter after Epilame or clean pegwood drying.",
+      "rebuildCheck": "Both lyre springs click firmly back into their notches; concentric oil meniscus visible through each jewel."
+    },
+    {
+      "id": "soprod-m100-step-16-remove-pallet",
+      "order": 16,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Double-check mainspring power is completely zero. Unscrew the two pallet bridge screws, lift the bridge straight upward off its steady pins, and lift the pallet fork straight out with anti-magnetic tweezers without dragging the guard pin or stones.",
+      "hints": [
+        "Inspect both ruby pallet stones and shellac under high magnification.",
+        "Check fork horns and guard pin for flatness and symmetry."
+      ],
+      "caution": "Pallet stones are shellac-set — NEVER run the pallet fork through heated ultrasonic cleaning baths!",
+      "tools": [
+        "0.8 mm Screwdriver",
+        "Fine Tweezers",
+        "20x Loupe"
+      ],
+      "recommendedTray": "Escapement Dish",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: leave pallet pivots completely DRY; apply microscopic Moebius 9415 only to pallet stone impulse faces (after Epilame).",
+      "rebuildCheck": "Pallet fork jumps crisply from banking to banking when tapped gently after escape wheel engagement."
+    },
+    {
+      "id": "soprod-m100-step-17-remove-ratchet-crown-click",
+      "order": 17,
+      "title": "Remove Ratchet Wheel, Crown Wheel, Core & Click",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the ratchet wheel screw and lift off the ratchet wheel. Inspect the crown wheel screw head carefully for reverse-thread indicator marks before testing lightly to determine direction (thread direction is not publicly confirmed for M100/A10; single-screw Swiss setups are commonly left-hand / clockwise to loosen). Remove crown wheel and core washer, then shield the click spring with pegwood while removing the click screw, click, and spring.",
+      "hints": [
+        "Do NOT force the crown wheel screw until you confirm turning direction — shearing it ruins the arbor.",
+        "Track the exact orientation of the crown wheel core/washer ring."
+      ],
+      "caution": "Always shield the click spring before lifting the click to keep it from springing off the bench.",
+      "tools": [
+        "1.0–1.2 mm Screwdriver",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Barrel / Winding Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Rebuild: trace Moebius HP-1300 on click post and beneath crown wheel/core; leave screw threads dry.",
+      "rebuildCheck": "Ratchet turns smoothly against the click with crisp positive tooth locking."
+    },
+    {
+      "id": "soprod-m100-step-18-remove-barrel-bridge",
+      "order": 18,
+      "title": "Remove Barrel Bridge & Mainspring Barrel",
+      "subAssembly": "geartrain",
+      "instruction": "Loosen the three barrel bridge screws evenly and lift the separate slim barrel bridge off its two locating pins. Lift out the complete mainspring barrel assembly (A10.0200.007 / #180).",
+      "hints": [
+        "Inspect the upper barrel arbor jewel/bearing inside the bridge for wear or dark grease residue.",
+        "Keep barrel bridge screws grouped separately from train bridge screws."
+      ],
+      "caution": "Do not flex the slim barrel bridge sideways off its steady pins.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Barrel / Winding Tray",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Rebuild: trace Moebius HP-1300 on upper and lower barrel arbor bearings.",
+      "rebuildCheck": "Barrel turns smoothly with crisp slight axial endshake when bridge screws are tightened."
+    },
+    {
+      "id": "soprod-m100-step-19-remove-train-bridge",
+      "order": 19,
+      "title": "Remove Gear Train Bridge & Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Loosen the three gear train bridge screws and lift the bridge evenly off its locating pins. Lift out the escape wheel, fourth wheel (0.25 mm sweep seconds tip), third wheel, and center wheel in order.",
+      "hints": [
+        "Inspect all wheel teeth and pinion leaves for burrs, bends, or hardened oil deposits.",
+        "Handle the fourth wheel carefully — its central seconds pinion is slender and easily bent."
+      ],
+      "caution": "Never pry bridges off steady pins using screwdrivers near jewel holes.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Fine Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Gear Train Tray",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Rebuild: Moebius 9010 on escape/4th/3rd pivots; Moebius HP-1300 on center wheel arbor & upper pivot; Epilame-treat escape wheel.",
+      "rebuildCheck": "After tightening train bridge, a gentle puff spins the train smoothly with slight backlash recoil."
+    },
+    {
+      "id": "soprod-m100-step-20-service-barrel",
+      "order": 20,
+      "title": "Open Barrel, Inspect & Clean Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Mark the barrel drum and lid rotational alignment with a tiny pegwood scratch if reusing. Pop the lid open carefully without gouging the groove, remove the barrel arbor, and uncoil the Nivaflex NM mainspring carefully (wear finger cots to keep coils flat and safe).",
+      "hints": [
+        "Factory supplies the complete barrel as A10.0200.007 (#180); exact mainspring ribbon dimensions are unpublished.",
+        "Inspect the automatic slipping bridle and inner drum wall for scoring or dried clumps."
+      ],
+      "caution": "Replace any fatigued, heavily coned, or kinked mainspring rather than trying to flatten it by hand.",
+      "tools": [
+        "Finger Cots",
+        "Brass Tweezers",
+        "Pegwood",
+        "Mainspring Winder"
+      ],
+      "recommendedTray": "Barrel / Winding Tray",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Rebuild: apply fresh braking grease lightly to the barrel wall per automatic bridle spec; clean/lightly oil spring and HP-1300 on arbor shoulders.",
+      "rebuildCheck": "Barrel lid snaps flat flush all around perimeter; arbor rotates smoothly inside."
+    },
+    {
+      "id": "soprod-m100-step-21-clean-inspect-mainplate",
+      "order": 21,
+      "title": "Inspect Bare Mainplate & Clean All Components",
+      "subAssembly": "mainplate",
+      "instruction": "Inspect the stripped mainplate (A10.0100.xxx series, 25.60 mm Ø casing / 26.20 mm overall) under 10–20x magnification. Peg out every ruby jewel hole, steady pin bore, and recess. Sort components strictly by cleaning rule: ultrasonic safe metal parts, fine mesh basket for tiny springs/screws/pinions, and hand-clean only for pallet fork, balance/hairspring, cap jewels, date ring, and mainspring.",
+      "hints": [
+        "Confirm 25-jewel cleanliness across mainplate, train bridge, pallet bridge, auto bridge, and Incabloc settings.",
+        "Thoroughly dry every washed basket before lubrication to eliminate solvent dilution."
+      ],
+      "caution": "NEVER put pallet fork, balance complete/hairspring, cap jewels, printed date ring, or gaskets into heated ultrasonic tanks.",
+      "tools": [
+        "Pegwood",
+        "Ultrasonic Cleaner",
+        "Fine Mesh Baskets",
+        "One-Dip / Clean Solvent",
+        "Air Blower"
+      ],
+      "recommendedTray": "Clean Parts Trays",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Apply Epilame to escape wheel, pallet stones, reversing wheel, and pawl winding wheel before oiling.",
+      "rebuildCheck": "Zero dried oil halos, lint, or solvent residue remain on any jewel, pinion, or plate."
+    },
+    {
+      "id": "soprod-m100-step-22-rebuild-train-barrel",
+      "order": 22,
+      "title": "Rebuild Gear Train, Barrel, Bridge & Manual Winding",
+      "subAssembly": "geartrain",
+      "instruction": "Install the center, third, fourth, and escape wheels into the bare mainplate, followed by the cleaned/fresh mainspring barrel. Seat the train bridge and barrel bridge over their locating pins, sight every pivot into its ruby jewel, and snug screws progressively. Reinstall click, spring, screw, crown wheel core, crown wheel, screw (check thread direction!), and ratchet wheel.",
+      "hints": [
+        "Verify smooth train backlash by nudging the center wheel gently — wheels must spin freely to a gentle recoil stop.",
+        "Check barrel endshake before fitting the ratchet wheel."
+      ],
+      "caution": "Never force a bridge down with screws if resistance is felt — a misaligned pivot snaps immediately.",
+      "tools": [
+        "0.8–1.2 mm Screwdrivers",
+        "Tweezers",
+        "Oilers (Black/Red/Blue)",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Rebuild Bench",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 9010 on fast train pivots; HP-1300 on center wheel, barrel arbor, click post, and crown wheel core.",
+      "rebuildCheck": "Train spins effortlessly and ratchet locks solidly against the click."
+    },
+    {
+      "id": "soprod-m100-step-23-rebuild-escapement-balance",
+      "order": 23,
+      "title": "Rebuild Pallet Fork, Balance & Both Incabloc Settings",
+      "subAssembly": "pallet",
+      "instruction": "Seat the dry-pivoted pallet fork, lower the pallet bridge onto its steady pins, and snug its two screws. Give the crown a few gentle turns to confirm crisp escape lock/drop. Seat the cleaned and oiled Incabloc settings (dial side first, then cock side). Check the hacking lever is retracted, lower the balance complete and cock, and snug the balance cock screw.",
+      "hints": [
+        "Confirm the roller jewel enters the pallet fork slot smoothly without catching.",
+        "Apply microscopic Moebius 9415 to the pallet stones only after Epilame treatment."
+      ],
+      "caution": "Keep the balance hairspring, collet, stud, and pallet pivots strictly oil-free.",
+      "tools": [
+        "0.8–1.0 mm Screwdrivers",
+        "Anti-Magnetic Tweezers",
+        "Micro Oiler",
+        "20x Loupe"
+      ],
+      "recommendedTray": "Rebuild Bench",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9415 microscopic trace on pallet stones; 9010 centered droplet (~2/3 Ø) on both Incabloc cap jewels.",
+      "rebuildCheck": "Immediate lively balance motion; verify amplitude, beat error, and rate at 49° lift angle."
+    },
+    {
+      "id": "soprod-m100-step-24-rebuild-auto-module",
+      "order": 24,
+      "title": "Reinstall Automatic Winding Module & Rotor",
+      "subAssembly": "rotor",
+      "instruction": "Install the Epilame-treated reversing wheel (#1480), pawl winding wheel (#1488), reduction wheel (#1481), and ratchet driving wheel (#1482). Seat the automatic bridge cleanly onto its locating pins and tighten its two screws. Mount the rotor and 7-ball-bearing assembly with its three hub screws.",
+      "hints": [
+        "Confirm smooth bi-directional rectification: spinning the rotor either direction must advance the ratchet wheel.",
+        "Verify zero axial wobble or rubbing against bridges."
+      ],
+      "caution": "Do not over-oil the ball bearing or reversing/pawl wheels.",
+      "tools": [
+        "1.0 mm Screwdriver",
+        "Tweezers",
+        "Oiler (Black)"
+      ],
+      "recommendedTray": "Rebuild Bench",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Trace Moebius 9010 on auto wheel pivots; dry or single micro-drop on 7-ball bearing.",
+      "rebuildCheck": "Smooth silent rotor sweep both CW and CCW with effective ratchet advance."
+    },
+    {
+      "id": "soprod-m100-step-25-rebuild-keyless-calendar",
+      "order": 25,
+      "title": "Rebuild Keyless Works, Motion Work & Date Calendar",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Install the winding pinion, sliding pinion, setting wheel, intermediate setting wheel, yoke, yoke spring, setting lever, hacking lever, and setting lever jumper with its two cover screws. Test stem insertion in Position 1 and crisp Pos 1/2/3 clicks. Fit cannon pinion, minute wheel, date corrector wheel, date driving wheel, date jumper & spring, printed date ring, maintaining plate (3 screws), hour wheel, and dial washer (if fitted).",
+      "hints": [
+        "Double-check hacking action: stop-second lever must cleanly pause the balance in Pos 3 and clear it completely in Pos 1 and 2.",
+        "Test quickset in Pos 2 safely away from the midnight transition zone."
+      ],
+      "caution": "Never force the crown stem in sideways; insert lightly straight in Position 1.",
+      "tools": [
+        "0.8 mm Screwdriver",
+        "Pegwood",
+        "Tweezers",
+        "Oiler"
+      ],
+      "recommendedTray": "Rebuild Bench",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 sparingly on keyless sliding faces, yoke, stem square, date jumper tip/pivot, and corrector hub; HP-1300 in cannon pinion waist.",
+      "rebuildCheck": "Crisp clicks in Pos 1/2/3, smooth manual winding, centered date snap, and instant hacking."
+    },
+    {
+      "id": "soprod-m100-step-26-rebuild-dial-hands-case",
+      "order": 26,
+      "title": "Fit Dial, Hands, Recase & Final Timing Check",
+      "subAssembly": "mainplate",
+      "instruction": "Lower the dial straight onto its two feet and tighten the dial-foot locks gently. Advance past midnight to locate exact date snap, then press hour (1.50 mm), minute (0.90 mm), and sweep second (0.25 mm) hands straight and parallel at 12:00. Fit movement spacer ring and casing clamps, insert stem in Position 1 until positive click, install greased caseback gasket, close caseback, and perform final timegrapher and positional checks.",
+      "hints": [
+        "Use a silicone-greased gasket and clean caseback threads before sealing.",
+        "Recheck rate, beat error, and vertical/horizontal amplitude on the timegrapher at 49° lift angle."
+      ],
+      "caution": "Verify parallel clearance between hands, indices, and crystal over a full 24-hour sweep.",
+      "tools": [
+        "Hand Pressers",
+        "Dial Protector",
+        "Case Clamp Screwdriver",
+        "Case Wrench",
+        "Timegrapher"
+      ],
+      "recommendedTray": "Final QC",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Thin silicone grease film on caseback and crown gaskets.",
+      "rebuildCheck": "All functions verified: winding, quickset, midnight jump, hacking, casing seal, and healthy amplitude."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "soprod-m100-ts-stem-release-slip",
+      "symptom": "Stem will not lock or clicks out of setting lever",
+      "causeAndFix": "Most commonly caused by pulling the crown to Position 3 before pressing the release dimple, or over-depressing the dimple so the setting lever/yoke flipped off position. Requires dial/hands removal to re-seat keyless works correctly. Always release stem gently in Position 1 (fully pushed in).",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "soprod-m100-ts-heavy-winding",
+      "symptom": "Heavy/gritty rotor feel or stiff manual winding / short reserve",
+      "causeAndFix": "Dirty, dry, or over-oiled reversing wheel (#1480 / A10.0336.026) or pawl winding wheel (#1488 / 98901488A10) drags the automatic train and saps winding efficiency below the ~42 h reserve. Clean gently, Epilame-treat, apply only trace Moebius 9010 on pivots, and verify one-way locking.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "soprod-m100-ts-low-amplitude",
+      "symptom": "Low amplitude (below ~210° vertical)",
+      "causeAndFix": "Check timegrapher lift angle first (49° official M100 vs 47° legacy A10/4L25). Next inspect both Incabloc cap jewels for dried oil rings, barrel arbor friction/mainspring fatigue, train wheel endshake, and reversing wheel drag.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "soprod-m100-ts-hacking-fouling",
+      "symptom": "Balance stops randomly or won't restart after setting time",
+      "causeAndFix": "Misaligned hacking (stop-second) lever brushing or trapping the Glucydur balance rim or hairspring after balance cock installation. Remove balance cock carefully, confirm lever rests clear in Pos 1 & 2, and re-seat vertically.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "soprod-m100-ts-date-quickset-jam",
+      "symptom": "Date refuses to quickset or stops half-shifted",
+      "causeAndFix": "Operating quickset in Pos 2 near midnight while the date driving finger is engaged can shear teeth on the date ring or corrector wheel. Inspect internal teeth, verify jumper spring tension, and ensure maintaining plate screws don't pinch the ring.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "soprod-m100-ts-loose-rotor-screw",
+      "symptom": "Audible scraping or clicking when wrist moves",
+      "causeAndFix": "Loose rotor hub screw(s) (typically 3 screws around the 7-ball-bearing race on A10/M100) allow the rotor to tilt and scrape bridges or the caseback. Inspect all hub screws for tightness and check bearing play.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "soprod-m100-ts-eta-part-mismatch",
+      "symptom": "Replacement stem or internal gear won't fit correctly",
+      "causeAndFix": "Although Soprod M100 shares casing diameter (25.60 mm), height (3.60 mm), dial-foot positions, and hand holes (1.50/0.90/0.25 mm) with ETA 2892-A2, its internal gears, winding wheels, and stem (98900401A10) are Soprod/Seiko 4L-proprietary. Always source true Soprod A10/M100 parts.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

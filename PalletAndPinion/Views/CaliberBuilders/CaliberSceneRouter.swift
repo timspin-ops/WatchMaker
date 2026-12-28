@@ -8,11 +8,11 @@ enum CaliberSceneRouter {
     static func build(for caliber: Caliber, animated: Bool = true) -> WatchmakerSceneBuilder.BuiltWatch {
         let base: WatchmakerSceneBuilder.BuiltWatch = {
             switch caliber.id {
-            case "valjoux-7750", "seagull-st1901":
+            case "valjoux-7750", "sellita-sw500", "eta-2894-2", "seagull-st1901":
                 return Valjoux7750Builder.build(animated: animated)
-            case "miyota-8215", "miyota-8205", "miyota-9015", "miyota-9039", "miyota-9075", "vostok-2416b":
+            case "miyota-8215", "miyota-8205", "miyota-8315", "miyota-9015", "miyota-9039", "miyota-9075", "vostok-2416b":
                 return MiyotaBuilder.build(caliber: caliber, animated: animated)
-            case "eta-2824-sw200", "eta-2836-2", "eta-2892-a2", "eta-2893-2", "pt5000":
+            case "eta-2824-sw200", "eta-2836-2", "eta-2892-a2", "eta-2893-2", "pt5000", "ronda-r150", "soprod-m100":
                 return ETA2824Builder.build(animated: animated)
             case "eta-6497-1", "eta-6498-1", "eta-7001", "seagull-st3600":
                 return Unitas6497Builder.build(animated: animated)
@@ -31,8 +31,8 @@ enum CaliberSceneRouter {
         let rf = caliber.layer3D.radiusScale
         let caseR = CGFloat(2.18 * rf)
         let is6497 = (caliber.id == "eta-6497-1" || caliber.id == "eta-6498-1" || caliber.id == "eta-7001" || caliber.id == "seagull-st3600")
-        let is7750 = (caliber.id == "valjoux-7750" || caliber.id == "seagull-st1901")
-        let is9015 = (caliber.id == "miyota-9015" || caliber.id == "miyota-9039" || caliber.id == "eta-2892-a2" || caliber.id == "eta-2893-2")
+        let is7750 = (caliber.id == "valjoux-7750" || caliber.id == "sellita-sw500" || caliber.id == "eta-2894-2" || caliber.id == "seagull-st1901")
+        let is9015 = (caliber.id == "miyota-9015" || caliber.id == "miyota-9039" || caliber.id == "eta-2892-a2" || caliber.id == "eta-2893-2" || caliber.id == "soprod-m100")
         let topY: Float = is7750 ? 0.96 : (is6497 ? 0.60 : (is9015 ? 0.72 : 0.84))
         // Slimmer real-watch case thickness hugging the actual movement height!
         let midH: CGFloat = CGFloat(topY + 0.14)
@@ -371,18 +371,20 @@ enum CaliberSceneRouter {
             switch caliber.id {
             case "eta-7001": return 0.50 // 2.50/23.30 ultra-thin manual dress
             case "eta-6497-1", "eta-6498-1", "seagull-st3600": return 0.54
-            case "eta-2892-a2": return 0.56 // 3.60/25.60 = 0.141
+            case "eta-2892-a2", "soprod-m100": return 0.56 // 3.60/25.60 = 0.141
             case "eta-2893-2": return 0.61 // 4.10/25.60 = 0.160
+            case "ronda-r150": return 0.63 // 4.40/25.60 = 0.172
             case "miyota-9015", "miyota-9039": return 0.78 // MiyotaBuilder already applies tMul=0.72 -> net 0.56
             case "miyota-9075": return 0.84 // 4.92/26.00 = 0.189 flyer GMT
             case "seiko-7s26", "seiko-7s36": return 0.64  // 4.90/27.4 = 0.179
             case "eta-2824-sw200", "pt5000": return 0.65 // 4.60/25.6 = 0.180
             case "eta-2836-2": return 0.68 // 5.05/25.6 = 0.197
             case "tmi-nh35a", "tmi-nh36a", "tmi-nh34a", "seiko-4r36", "seiko-6r15", "orient-f6922": return 0.69
-            case "miyota-8215", "miyota-8205": return 0.72 // MiyotaBuilder already applies tMul=1.05 -> net 0.756
+            case "miyota-8215", "miyota-8205", "miyota-8315": return 0.72 // MiyotaBuilder already applies tMul=1.05 -> net 0.756
             case "vostok-2416b": return 0.86 // 6.30/24.00 auto date
             case "seagull-st1901": return 0.78 // 6.25/31.30 manual chrono
-            case "valjoux-7750": return 0.82
+            case "eta-2894-2": return 0.76 // 6.10/28.00 modular chrono
+            case "valjoux-7750", "sellita-sw500": return 0.82
             default: return 0.68
             }
         }()

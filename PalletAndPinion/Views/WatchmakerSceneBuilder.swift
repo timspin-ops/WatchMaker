@@ -102,7 +102,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
             if caliber.id == "seagull-st3600" {
                 return "1.00 mm flat blade · Start in Position 0, loosen #5443 screw 1–1.5 turns CCW ONLY (never remove fully!)"
             }
-            if caliber.id == "eta-2824-sw200" || caliber.id == "eta-2892-a2" || caliber.id == "eta-2836-2" || caliber.id == "eta-2893-2" || caliber.id == "pt5000" {
+            if caliber.id == "eta-2824-sw200" || caliber.id == "eta-2892-a2" || caliber.id == "eta-2836-2" || caliber.id == "eta-2893-2" || caliber.id == "eta-2894-2" || caliber.id == "pt5000" {
                 return "0.80–1.00 mm blade / pegwood · Pull crown to Position 2 (time-setting), press recessed push-detent very lightly!"
             }
             if caliber.id == "vostok-2416b" {

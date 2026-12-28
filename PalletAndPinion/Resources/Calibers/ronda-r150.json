@@ -1,0 +1,1512 @@
+{
+  "id": "ronda-r150",
+  "name": "Ronda R150 (Mecano)",
+  "compatibilityNote": "Compatible with Ronda R150 (Mecano Series 100) architecture; shares 25.60 mm casing diameter with ETA 2824-2 / SW200-1 but is NOT a drop-in parts replacement (independent reference).",
+  "summary": "Swiss 11½-ligne, 28,800 vph (4 Hz) automatic date movement with 25 jewels, ~40 h power reserve, bi-directional ball-bearing winding (no Magic Lever), Incabloc shock protection, index fine regulation, stop-seconds hacking lever, and quickset date. Total height is 4.40 mm (0.20 mm thinner than ETA 2824-2) with proprietary bridges, dial-foot layout, and 1.80 mm stem height.",
+  "windingType": "Automatic",
+  "complications": [
+    "Hi-Beat 4 Hz",
+    "Date",
+    "Hacking",
+    "Hand Wind"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "25.60 mm",
+    "heightMM": "4.40 mm",
+    "jewels": 25,
+    "vph": 28800,
+    "frequencyHz": "4 Hz",
+    "powerReserveHours": "~40 h",
+    "liftAngleDeg": 51,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 23,
+    "hacking": true,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": false,
+    "hasCalendar": true,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.93,
+    "thicknessScale": 0.88,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "ronda-r150-rotor-weight",
+      "name": "Oscillating Weight (Rotor Body)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "2120.034.CO",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (bearing lubricated separately)",
+      "benchTip": "Supplied as an assembled unit with its ball bearing. Lift straight off once retaining fasteners are removed; do not flex the heavy rim."
+    },
+    {
+      "id": "ronda-r150-rotor-bearing",
+      "name": "Rotor Ball Bearing Hub",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "2120.034.CO (sub-unit)",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry or trace Moebius 9010 (tiny drop only)",
+      "benchTip": "Spin-test after cleaning to confirm smooth, silent coasting with no gritty drag or axial/radial play."
+    },
+    {
+      "id": "ronda-r150-rotor-screws",
+      "name": "Rotor Retaining Screws",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Public teardowns report three small bearing-plate screws rather than a single central ETA-style screw; verify fastener layout visually before applying torque."
+    },
+    {
+      "id": "ronda-r150-auto-bridge",
+      "name": "Automatic Device Bridge",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "2110.025",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (wheel pivot sinks)",
+      "benchTip": "Houses the bi-directional automatic winding gear train as a removable module; lift vertically to avoid bending wheel pivots."
+    },
+    {
+      "id": "ronda-r150-auto-bridge-screws",
+      "name": "Automatic Device Bridge Screws",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Exact per-bridge screw count and 4000-series number are not listed in open Ronda docs; bag and label fasteners by hole position during teardown."
+    },
+    {
+      "id": "ronda-r150-oscillating-weight-wheel",
+      "name": "Oscillating Weight Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "3004.250.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots, sparingly)",
+      "benchTip": "Meshes directly with the rotor pinion teeth; inspect tooth tips for wear or debris after cleaning."
+    },
+    {
+      "id": "ronda-r150-reversing-wheel",
+      "name": "Reversing Wheel (Pawl Winding Wheel)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "3004.257.CO3",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame + minimal Moebius 9010 (or Lubeta V105)",
+      "benchTip": "Bi-directional pawl winding wheel (Umkehrrad). Never over-oil — excess lubricant gums the internal pawls and causes sluggish winding."
+    },
+    {
+      "id": "ronda-r150-aux-reversing-wheel",
+      "name": "Auxiliary Reversing Wheel (Connecting)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "3004.270.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Epilame + minimal Moebius 9010 (pivots)",
+      "benchTip": "Links the reversing gear path (Umkehrverbindungsrad); verify smooth one-way/free meshing against 3004.257.CO3 during test assembly."
+    },
+    {
+      "id": "ronda-r150-reduction-wheel-1",
+      "name": "Automatic Reduction Wheel 1",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "3400.031.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Steps down rotor speed into torque for the barrel ratchet drive; inspect pivot tips under loupe."
+    },
+    {
+      "id": "ronda-r150-reduction-wheel-2",
+      "name": "Automatic Reduction Wheel 2 (Ratchet Driving Wheel)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "3400.032.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Transfers winding torque toward the ratchet winding wheel; verify clean endshake beneath the automatic bridge."
+    },
+    {
+      "id": "ronda-r150-ratchet-winding-wheel",
+      "name": "Ratchet Winding Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "3004.259.TA",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post/pivots, trace)",
+      "benchTip": "Final automatic gear driving the barrel ratchet wheel; verify clean meshing with zero binding when the crown is turned manually."
+    },
+    {
+      "id": "ronda-r150-balance-cock",
+      "name": "Balance Bridge / Cock",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "2050.047.CO4",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (Incabloc setting oiled separately)",
+      "benchTip": "Remove the Incabloc shock setting separately for hand cleaning before washing the bridge."
+    },
+    {
+      "id": "ronda-r150-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Seat the balance cock squarely over its locating pin before snugging this screw so the upper pivot is not stressed."
+    },
+    {
+      "id": "ronda-r150-balance-wheel",
+      "name": "Glucydur Balance Wheel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Never place the complete balance in an ultrasonic bath. Inspect the rim for hacking-lever drag marks and verify poising visually."
+    },
+    {
+      "id": "ronda-r150-hairspring",
+      "name": "Hairspring (Balance Spring)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (One-Dip solvent rinse only if oily)",
+      "benchTip": "Handle only by the stud or bridge; verify perfectly concentric coils centered between the regulator pins."
+    },
+    {
+      "id": "ronda-r150-balance-staff",
+      "name": "Balance Staff & Roller Table (with Impulse Jewel)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (roller jewel must remain bone dry)",
+      "benchTip": "Check both pivots under high magnification for bent tips or burrs and verify the shellac-mounted impulse jewel is tight."
+    },
+    {
+      "id": "ronda-r150-collet",
+      "name": "Hairspring Collet",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Used to adjust beat error only with dedicated colleting tools; keep hairspring pinned securely."
+    },
+    {
+      "id": "ronda-r150-stud-carrier",
+      "name": "Hairspring Stud & Stud Holder",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Adjustable stud carrier allows beat-error centering on the timegrapher (lift angle 51°)."
+    },
+    {
+      "id": "ronda-r150-regulator-index",
+      "name": "Index Regulator Assembly & Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Fine-adjustment index regulator; confirm the outer hairspring coil sits centered between the pins without binding during breathing."
+    },
+    {
+      "id": "ronda-r150-shock-cock-setting",
+      "name": "Cock-Side Incabloc Shock Setting (Chaton)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry exterior",
+      "benchTip": "Conforms to NIHS 91-10 shock-resistance standards. Remove from the balance cock carefully so the spring does not launch."
+    },
+    {
+      "id": "ronda-r150-shock-cock-hole-jewel",
+      "name": "Cock-Side Incabloc Hole Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (supplied via cap jewel)",
+      "benchTip": "Peg out pivot hole gently with sharpened pegwood and rinse in clean solvent before reassembly."
+    },
+    {
+      "id": "ronda-r150-shock-cock-cap-jewel",
+      "name": "Cock-Side Incabloc Cap Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (tiny centered droplet)",
+      "benchTip": "Place one tiny centered droplet covering ~60% of the jewel face; flip flat onto the hole-jewel setting."
+    },
+    {
+      "id": "ronda-r150-shock-cock-spring",
+      "name": "Cock-Side Incabloc Lyre Spring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Unhinge both prongs together with fine brass tweezers or oiler tip; always shield with a finger or Rodico edge."
+    },
+    {
+      "id": "ronda-r150-shock-dial-setting",
+      "name": "Dial-Side Incabloc Shock Setting (Chaton)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry exterior",
+      "benchTip": "Lower balance shock mount pressed into the mainplate; service identically to the cock-side unit."
+    },
+    {
+      "id": "ronda-r150-shock-dial-hole-jewel",
+      "name": "Dial-Side Incabloc Hole Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (supplied via cap jewel)",
+      "benchTip": "Hand-clean in solvent; do not rely solely on ultrasonic agitation to clear dried oil from the bore."
+    },
+    {
+      "id": "ronda-r150-shock-dial-cap-jewel",
+      "name": "Dial-Side Incabloc Cap Jewel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 (tiny centered droplet)",
+      "benchTip": "Verify the droplet sits centered and clean before clipping the lyre spring closed."
+    },
+    {
+      "id": "ronda-r150-shock-dial-spring",
+      "name": "Dial-Side Incabloc Lyre Spring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Incabloc (exact ref unpublished)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify both spring tips click firmly beneath the chamfered rim of the setting."
+    },
+    {
+      "id": "ronda-r150-pallet-bridge",
+      "name": "Pallet Bridge / Cock",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "2040.025",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (pallet pivots dry)",
+      "benchTip": "Boley ref 125. Lower straight down onto its steady pin so the upper pallet pivot is not snapped."
+    },
+    {
+      "id": "ronda-r150-pallet-bridge-screws",
+      "name": "Pallet Bridge Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Snug evenly while checking pallet fork freedom between each turn. Exact R150 screw ref/count should be confirmed physically."
+    },
+    {
+      "id": "ronda-r150-pallet-fork",
+      "name": "Pallet Fork with Pallet Stones",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "3238.007.CO3",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Epilame + Moebius 9415 (impulse faces only; pivots dry)",
+      "benchTip": "Boley ref 710. Avoid ultrasonic baths that can soften shellac holding the synthetic ruby pallet stones."
+    },
+    {
+      "id": "ronda-r150-train-bridge",
+      "name": "Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "2020.214",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 / 9010 (jewel oil sinks after assembly)",
+      "benchTip": "Teardown reviews note this bridge partially overlaps the barrel bridge — remove and clear the train bridge before lifting the barrel bridge."
+    },
+    {
+      "id": "ronda-r150-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Tighten incrementally in cross-checks while verifying smooth train wheel freedom. Verify exact count/mapping on the bench."
+    },
+    {
+      "id": "ronda-r150-escape-wheel",
+      "name": "Escape Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3240.034.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); epilame teeth",
+      "benchTip": "Handle delicately by the hub; inspect club-tooth impulse faces under loupe before oiling."
+    },
+    {
+      "id": "ronda-r150-fourth-wheel",
+      "name": "Sweep Second (4th) Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3136.222.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Long central pivot passes through to carry the 0.25 mm sweep second hand; check straightness carefully."
+    },
+    {
+      "id": "ronda-r150-third-wheel",
+      "name": "Third Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3122.079.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Low-speed/higher-torque train wheel; verify zero axial play or burr damage."
+    },
+    {
+      "id": "ronda-r150-center-wheel",
+      "name": "Great / Center Wheel & Pinion",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3112.041.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Drives the cannon pinion on the dial side via friction spring 3315.003; confirm smooth rotation after seating."
+    },
+    {
+      "id": "ronda-r150-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "2010.028",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (barrel arbor bearing)",
+      "benchTip": "Boley ref 105. Partially overlapped by the train wheel bridge — clear the train bridge first before lifting."
+    },
+    {
+      "id": "ronda-r150-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Exact bridge screw count is unpublished in open Ronda docs; note each screw length and location on your bench mat."
+    },
+    {
+      "id": "ronda-r150-barrel-drum",
+      "name": "Mainspring Barrel Drum & Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3100.054.CO.1140",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 / 8217 braking grease on inner wall",
+      "benchTip": "Boley ref 180 (supplied assembled). Pop lid gently using the notch; inspect inner braking wall for wear."
+    },
+    {
+      "id": "ronda-r150-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3100.054.CO.1140 (sub-unit)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (bearing shoulders, sparingly)",
+      "benchTip": "Check the inner hook that engages the mainspring eye and verify smooth square fit inside the ratchet wheel."
+    },
+    {
+      "id": "ronda-r150-mainspring",
+      "name": "Nivaflex Mainspring with Slipping Bridle",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3100.054.CO.1140 (sub-unit)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 (light coat) / wall greased for bridle slip",
+      "benchTip": "Replace if coned, kinked, or losing power reserve (~40 h). Always reinstall using a proper mainspring winder."
+    },
+    {
+      "id": "ronda-r150-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3011.048.TA",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry teeth (light HP-1300 only on underside if needed)",
+      "benchTip": "Sits on the barrel arbor square; verify clean engagement with both click 3500.087 and ratchet winding wheel 3004.259.TA."
+    },
+    {
+      "id": "ronda-r150-ratchet-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CAUTION: Thread direction (LH vs RH) is NOT published in open Ronda TI_R150 text — test gently before applying loosening torque so you do not shear the head."
+    },
+    {
+      "id": "ronda-r150-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3008.030.TA",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (core bearing surface, trace)",
+      "benchTip": "Runs on crown wheel core 2130.237; inspect teeth for rounding from aggressive manual winding."
+    },
+    {
+      "id": "ronda-r150-crown-wheel-core",
+      "name": "Crown Wheel Core / Ring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "2130.237",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (trace on running surface)",
+      "benchTip": "Keep oriented flat side down beneath the crown wheel screw; verify free rotation after snugging."
+    },
+    {
+      "id": "ronda-r150-crown-wheel-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "5420/150 (Jules Borel ref)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "CAUTION: Many Swiss automatics use a left-hand (reverse) thread on the crown wheel screw, though open R150 docs do not explicitly confirm it — test with minimal torque first."
+    },
+    {
+      "id": "ronda-r150-click",
+      "name": "Click (Pawl)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3500.087",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (pivot post, trace)",
+      "benchTip": "Confirm crisp spring return against the ratchet wheel teeth when winding in Position I."
+    },
+    {
+      "id": "ronda-r150-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "3905.086",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Trace Moebius 9504 at contact point",
+      "benchTip": "Tiny spring under tension — control with Rodico or brass tweezers when removing and refitting."
+    },
+    {
+      "id": "ronda-r150-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3000.214.CO",
+      "dimensions": "Tap 10 (0.90 mm thread); 1.20 mm max Ø; 1.80 mm height; 0.80 mm travel",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (sliding/pilot surfaces, light)",
+      "benchTip": "Boley ref 401. Remove and reinsert ONLY in Position I (pushed fully in) using dedicated holder H R150.1T."
+    },
+    {
+      "id": "ronda-r150-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3002.030.FI",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (bore and teeth, light)",
+      "benchTip": "Slides onto the square stem shaft with Breguet ratchet teeth facing the sliding pinion."
+    },
+    {
+      "id": "ronda-r150-sliding-pinion",
+      "name": "Sliding Pinion (Clutch Wheel)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3001.074.FI",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (square bore & yoke groove)",
+      "benchTip": "Ensure the yoke nib rides cleanly inside the central groove before installing the setting lever jumper."
+    },
+    {
+      "id": "ronda-r150-yoke",
+      "name": "Yoke (Clutch Lever, 3 Positions)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3015.101",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (pivot & sliding groove)",
+      "benchTip": "Keep flat against the mainplate during assembly; inspect nib for wear."
+    },
+    {
+      "id": "ronda-r150-setting-wheel-yoke",
+      "name": "Setting Wheel Yoke",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3015.105.CO",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (pivot points, light)",
+      "benchTip": "Couples the quickset/setting path between crown positions; verify smooth pivot swing."
+    },
+    {
+      "id": "ronda-r150-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3017.066",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (axle & cam track)",
+      "benchTip": "Houses the push-piece dimple for stem release; never over-press the detent button or the lever jumps out of engagement."
+    },
+    {
+      "id": "ronda-r150-setting-lever-spring",
+      "name": "Setting Lever Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3905.088",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Trace Moebius 9504 at sliding tip",
+      "benchTip": "Shield with pegwood or Rodico during lift-off to prevent launching this thin spring."
+    },
+    {
+      "id": "ronda-r150-setting-lever-jumper",
+      "name": "Setting Lever Jumper (3 Positions)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3905.092",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (detent teeth, trace)",
+      "benchTip": "Retains the keyless works and provides tactile clicks for Positions I, II, and III."
+    },
+    {
+      "id": "ronda-r150-setting-lever-axle",
+      "name": "Setting Lever Axle",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3909.081",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (post, trace)",
+      "benchTip": "Keep track of this tiny axle post during keyless teardown; inspect for bending if stem release feels stiff."
+    },
+    {
+      "id": "ronda-r150-intermediate-setting-wheel",
+      "name": "Intermediate Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3004.262.TA",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 / HP-1300 (pivot pin, trace)",
+      "benchTip": "Transfers hand-setting motion toward the minute wheel in Position III."
+    },
+    {
+      "id": "ronda-r150-corrector-intermediate-wheel",
+      "name": "Corrector Intermediate Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3004.265.TA",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (pivot pin, trace)",
+      "benchTip": "Links Position II quickset rotation to the date corrector; inspect teeth for damage from over-speed quickset cranking."
+    },
+    {
+      "id": "ronda-r150-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3004.277.TA",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivot pin, trace)",
+      "benchTip": "Confirm clean meshing with both the clutch/sliding pinion and the minute wheel."
+    },
+    {
+      "id": "ronda-r150-stop-lever",
+      "name": "Stop Lever (Hacking Lever)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3016.035",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry tip (trace 9504 at pivot)",
+      "benchTip": "Brakes the Glucydur balance rim directly in Position III; check that it clears the rim cleanly in Positions I and II."
+    },
+    {
+      "id": "ronda-r150-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3305.393.CO",
+      "dimensions": "0.90 mm minute hand pipe",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 / HP-1300 (center post)",
+      "benchTip": "Pull straight off vertically with cannon pinion tongs; verify proper slipping clutch tension during hand-setting."
+    },
+    {
+      "id": "ronda-r150-friction-spring",
+      "name": "Cannon Pinion Friction Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3315.003",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (trace on friction contact)",
+      "benchTip": "Check seating and tension carefully; weak friction causes the minute hand to slip or lag behind the gear train."
+    },
+    {
+      "id": "ronda-r150-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3007.093.CO",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (post, trace)",
+      "benchTip": "Boley ref 260. Verify teeth mesh smoothly with both cannon pinion and hour wheel."
+    },
+    {
+      "id": "ronda-r150-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3301.336.TA",
+      "dimensions": "1.50 mm hour hand pipe",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Trace Moebius HP-1300 around cannon pinion tube",
+      "benchTip": "Keep flat against the dial train; verify any dial washer/friction foil present during teardown is reinstalled before the dial."
+    },
+    {
+      "id": "ronda-r150-date-driving-wheel",
+      "name": "Date Indicator Driving Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3004.255.CO2",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivot, trace)",
+      "benchTip": "Boley ref 2556. Carries the midnight advancing finger that indexes the date ring every 24 hours."
+    },
+    {
+      "id": "ronda-r150-date-corrector",
+      "name": "Date Corrector",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3507.075.CO",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (cam/pivot surfaces, trace)",
+      "benchTip": "Quickset engages counter-clockwise in Position II; Ronda warns not to exceed 5 days/second during correction."
+    },
+    {
+      "id": "ronda-r150-date-jumper",
+      "name": "Date Jumper",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3500.084.CO",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (nose & track, trace)",
+      "benchTip": "Boley ref 2576. Always cover with a finger or pegwood when lifting the maintaining plate so the jumper does not launch."
+    },
+    {
+      "id": "ronda-r150-date-ring",
+      "name": "Date Indicator Ring (31-Day, D3)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "3504.245.AA.1.A",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (light Moebius 9504 on tooth flanks only if needed)",
+      "benchTip": "Never ultrasonically clean printed date numerals — gently hand-clean with Rodico or soft brush."
+    },
+    {
+      "id": "ronda-r150-date-maintaining-plate",
+      "name": "Date Indicator Maintaining Plate",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "2130.239",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Holds the date ring flat and contains the date jumper; ensure clean seating before snugging its micro-screws."
+    },
+    {
+      "id": "ronda-r150-date-maintaining-screws",
+      "name": "Date Maintaining Plate Micro-Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "4000.360-series (exact count unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Exact screw count is not listed in open Ronda PDFs; confirm on the physical plate and use a properly dressed micro-blade."
+    },
+    {
+      "id": "ronda-r150-keyless-screws",
+      "name": "Keyless / Setting Lever Retaining Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "4000-series (exact mapping unpublished)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Verify exact screw locations and lengths during teardown; keep organized in a compartmented tray."
+    },
+    {
+      "id": "ronda-r150-mainplate",
+      "name": "Mainplate (Jewelled)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "2000.725",
+      "dimensions": "25.60 mm casing Ø; 26.00 mm total Ø; 4.40 mm height",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry exterior (jewel bores oiled post-clean)",
+      "benchTip": "Boley ref 100. Peg out all ruby hole jewels before ultrasonic washing; note 1.20 mm movement rest height."
+    },
+    {
+      "id": "ronda-r150-ruby-jewels",
+      "name": "Pressed-In Synthetic Ruby Jewels (25-Jewel Set)",
+      "subAssembly": "mainplate",
+      "quantity": 25,
+      "referenceCode": "Unpublished factory ref (set)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 / HP-1300 by location (pallet stones: 9415)",
+      "benchTip": "Factory per-position 25-jewel breakdown is not publicly published by Ronda; includes train, escapement, balance Incabloc, and winding bearings."
+    },
+    {
+      "id": "ronda-r150-steady-pins",
+      "name": "Bridge Steady / Locating Pins",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Exact pin count is unpublished; inspect pressed-in pins for bending before refitting bridges."
+    },
+    {
+      "id": "ronda-r150-dial-screws",
+      "name": "Dial-Securing Screws / Clamps (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry threads",
+      "benchTip": "Do NOT assume ETA 2824-2 dial-foot positions match — R150 dial-foot coordinates and lock style differ. Inspect movement edge before pulling dial."
+    },
+    {
+      "id": "ronda-r150-dial",
+      "name": "Dial with Dial Feet (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Store face-up in a dust-free tray; check dial feet alignment before seating onto the R150 mainplate."
+    },
+    {
+      "id": "ronda-r150-hand-hour",
+      "name": "Hour Hand (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific (Hand Fitting Code 1)",
+      "dimensions": "1.50 mm hole Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Ronda TI_R150 specifies max press force < 40 N; use dedicated holder H R150.1A when pressing."
+    },
+    {
+      "id": "ronda-r150-hand-minute",
+      "name": "Minute Hand (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific (Hand Fitting Code 1)",
+      "dimensions": "0.90 mm hole Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Ronda TI_R150 specifies max press force < 40 N; verify parallel clearance above hour hand across 360°."
+    },
+    {
+      "id": "ronda-r150-hand-second",
+      "name": "Sweep Second Hand (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific (Hand Fitting Code 1)",
+      "dimensions": "0.25 mm hole Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Ronda TI_R150 specifies max press force < 30 N; align cleanly over the dial index with zero contact on minute hand or crystal."
+    },
+    {
+      "id": "ronda-r150-spacer-ring",
+      "name": "Movement Spacer Ring & Casing Clamps (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Because R150 is 4.40 mm tall vs. 4.60 mm on ETA 2824-2, verify proper spacer height and clamp security."
+    },
+    {
+      "id": "ronda-r150-crown",
+      "name": "Crown (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific (Tap 10)",
+      "dimensions": "0.90 mm thread Ø",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Silicone grease on crown gaskets",
+      "benchTip": "Ronda specifies 10/15 N push force for screwed-crown operation; inspect gaskets before water-resistance testing."
+    },
+    {
+      "id": "ronda-r150-crystal",
+      "name": "Front Crystal (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Blow off dust with clean air bulb before final casing."
+    },
+    {
+      "id": "ronda-r150-caseback",
+      "name": "Caseback (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove rubber gasket before ultrasonic case cleaning."
+    },
+    {
+      "id": "ronda-r150-caseback-gasket",
+      "name": "Caseback Gasket (Case Reference)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Case-specific",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Thin film silicone grease",
+      "benchTip": "Replace if flattened, cracked, or stretched."
+    }
+  ],
+  "steps": [
+    {
+      "id": "ronda-r150-step-01",
+      "order": 1,
+      "title": "Caseback Opening & Initial Inspection",
+      "subAssembly": "mainplate",
+      "instruction": "Mount the watch face-down in a padded case holder, open the caseback, remove the caseback gasket for inspection, and record pre-service timegrapher readings using lift angle 51°.",
+      "hints": [
+        "Set your timegrapher lift angle to 51° before taking baseline amplitude (normal range ~200°–315°).",
+        "Check crown operation in Positions I (wind), II (date quickset CCW), and III (time setting & hacking)."
+      ],
+      "caution": "Inspect rotor swing and caseback clearance for rub marks before disturbing the movement.",
+      "tools": [
+        "Caseback Wrench",
+        "Padded Case Holder",
+        "Timegrapher",
+        "Loupe"
+      ],
+      "recommendedTray": "Case / External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Lubricate new or clean caseback gasket lightly with silicone grease before closing.",
+      "rebuildCheck": "Post-service rate settles within target tolerance across positions at 51° lift angle and passes pressure test."
+    },
+    {
+      "id": "ronda-r150-step-02",
+      "order": 2,
+      "title": "Stem Removal (Position I Only)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Push the crown fully inward to Position I (rest / winding position). Gently depress the setting lever push-piece dimple while drawing the winding stem (3000.214.CO) straight out.",
+      "hints": [
+        "Ronda specifies stem removal and reinsertion ONLY in Position I using holder H R150.1T.",
+        "Apply minimal downward pressure on the detent dimple — stop immediately as the stem releases."
+      ],
+      "caution": "Never depress the stem-release button in Position II or III, and do not over-press — displacing the setting lever or yoke requires dial removal to reset the keyless works.",
+      "tools": [
+        "Fine Pin / Stem Pusher",
+        "Movement Holder H R150.1T",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Case / External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Lightly dress stem pilot/sliding zones with Moebius 9504.",
+      "rebuildCheck": "Stem clicks cleanly into Position I and cycles positively through I, II, and III."
+    },
+    {
+      "id": "ronda-r150-step-03",
+      "order": 3,
+      "title": "Uncasing, Spacer Ring & Let Down Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Release any casing clamps and remove the movement spacer ring. Lift the movement into a movement holder, reinstall the stem in Position I briefly, hold slight winding pressure, disengage click (3500.087), and let the mainspring unwind slowly to zero tension.",
+      "hints": [
+        "Always unwind completely before removing balance, pallet fork, or train bridges.",
+        "Remove the stem again in Position I before proceeding to hand removal."
+      ],
+      "caution": "Never snap the click open while letting the crown fly freely — uncontrolled unwind can damage train teeth and pivot tips.",
+      "tools": [
+        "Movement Holder",
+        "Dressed Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Case / External",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "No oil on spacer ring or case clamps.",
+      "rebuildCheck": "Movement seats securely with zero vertical rattle inside the 4.40 mm case recess."
+    },
+    {
+      "id": "ronda-r150-step-04",
+      "order": 4,
+      "title": "Remove Hands (Second, Minute, Hour)",
+      "subAssembly": "mainplate",
+      "instruction": "Slip a thin dial protector over the dial face, then lift the sweep second hand (0.25 mm), minute hand (0.90 mm), and hour hand (1.50 mm) straight up with balanced hand levers or a Presto puller.",
+      "hints": [
+        "Store hands face-up in a covered box so lume and lacquer remain unmarked.",
+        "Ronda R150 uses Hand Fitting Code 1 (1.50 / 0.90 / 0.25 mm)."
+      ],
+      "caution": "Do not pry unevenly against the dial center hole — bent seconds pivots are irreversible.",
+      "tools": [
+        "Dial Protector",
+        "Hand Levers / Presto Puller",
+        "Fine Tweezers"
+      ],
+      "recommendedTray": "Dial / Hands",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Hands and dial stay strictly dry; press using holder H R150.1A.",
+      "rebuildCheck": "Press force must remain < 40 N (hour/minute) and < 30 N (second) with clean parallel clearance across 360°."
+    },
+    {
+      "id": "ronda-r150-step-05",
+      "order": 5,
+      "title": "Remove Dial & Hour Wheel",
+      "subAssembly": "mainplate",
+      "instruction": "Locate the dial-securing screws/locks around the mainplate edge, loosen them carefully, and lift the dial straight off. Lift off the hour wheel (3301.336.TA) and check for any dial washer or friction foil.",
+      "hints": [
+        "Do NOT assume ETA 2824-2 dial-foot positions match — the R150 has its own dial layout.",
+        "Check dial feet for straightness before setting the dial aside."
+      ],
+      "caution": "Store the dial face-up under a dust dome; avoid touching printed indices or lume.",
+      "tools": [
+        "Dressed Micro Screwdriver",
+        "Fine Tweezers",
+        "Dust Cover"
+      ],
+      "recommendedTray": "Dial / Hands",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Light trace of Moebius HP-1300 on the cannon pinion outer tube beneath the hour wheel.",
+      "rebuildCheck": "Dial sits flat and locked; hour wheel rotates freely with proper endshake."
+    },
+    {
+      "id": "ronda-r150-step-06",
+      "order": 6,
+      "title": "Remove Date Maintaining Plate, Date Ring & Jumper",
+      "subAssembly": "keylessCalendar",
+      "instruction": "While shielding the date jumper (3500.084.CO) area with pegwood or a finger, remove the micro-screws securing the date indicator maintaining plate (2130.239). Lift off the plate, then carefully remove the date ring (3504.245.AA.1.A) and date jumper.",
+      "hints": [
+        "Hand-clean the printed date ring only — never put it in ultrasonic solution.",
+        "Note the exact position and length of each maintaining-plate micro-screw."
+      ],
+      "caution": "The date jumper is under spring tension and will launch across the bench if uncovered when lifting the maintaining plate.",
+      "tools": [
+        "Dressed Micro Screwdriver",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Dial Side / Calendar",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Trace Moebius 9504 on the date jumper nose and contact track; keep printed ring surface dry.",
+      "rebuildCheck": "Date snaps crisply at midnight and centers evenly in the date window."
+    },
+    {
+      "id": "ronda-r150-step-07",
+      "order": 7,
+      "title": "Remove Date Driving Wheel & Date Corrector",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift off the date indicator driving wheel (3004.255.CO2) and date corrector (3507.075.CO), checking tooth tips for wear from quickset use.",
+      "hints": [
+        "Note orientation of the midnight advancing finger on 3004.255.CO2 before removal."
+      ],
+      "caution": "Check corrector teeth closely if the watch arrived with stuck quickset — Ronda warns never to exceed 5 days/second.",
+      "tools": [
+        "Fine Tweezers",
+        "Loupe"
+      ],
+      "recommendedTray": "Dial Side / Calendar",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Trace Moebius HP-1300 on driving-wheel pivot and 9504 on corrector cam surfaces.",
+      "rebuildCheck": "Quickset advances smoothly counter-clockwise in Position II with zero binding (test outside 9 PM–3 AM danger zone)."
+    },
+    {
+      "id": "ronda-r150-step-08",
+      "order": 8,
+      "title": "Disassemble Keyless Works & Stop Lever",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Control spring tension while removing the setting lever jumper (3905.092), setting lever spring (3905.088), yoke (3015.101), setting wheel yoke (3015.105.CO), setting lever (3017.066), setting lever axle (3909.081), intermediate setting wheel (3004.262.TA), corrector intermediate wheel (3004.265.TA), setting wheel (3004.277.TA), winding pinion (3002.030.FI), sliding pinion (3001.074.FI), and stop lever (3016.035).",
+      "hints": [
+        "Photograph the exact lever and spring overlap before lifting anything.",
+        "Keep tiny springs inside a fine mesh basket during cleaning."
+      ],
+      "caution": "Setting lever spring 3905.088 can flick away if lifted uncovered.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Brass Tweezers",
+        "Rodico / Pegwood"
+      ],
+      "recommendedTray": "Dial Side / Keyless",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Apply Moebius 9504 sparingly to sliding pinion bore/groove, yoke pivots, setting lever cam, and jumper teeth.",
+      "rebuildCheck": "Stem snaps crisply across Positions I, II, and III; stop lever brakes the balance cleanly only in Position III."
+    },
+    {
+      "id": "ronda-r150-step-09",
+      "order": 9,
+      "title": "Remove Minute Wheel, Cannon Pinion & Friction Spring",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift off the minute wheel (3007.093.CO), then pull the cannon pinion (3305.393.CO) straight upward off the center post using cannon pinion tongs. Inspect friction spring 3315.003.",
+      "hints": [
+        "Pull perfectly vertically to avoid bending the center post."
+      ],
+      "caution": "Never squeeze or deform the cannon pinion wall with standard tweezers.",
+      "tools": [
+        "Cannon Pinion Tongs / Puller",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Dial Side / Keyless",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 (trace) on minute-wheel post; 9504 on center-post friction seat.",
+      "rebuildCheck": "Hands set smoothly in Position III without slipping under normal train torque."
+    },
+    {
+      "id": "ronda-r150-step-10",
+      "order": 10,
+      "title": "Service Dial-Side Incabloc Shock Setting",
+      "subAssembly": "balance",
+      "instruction": "With the movement dial-side up, unhook the Incabloc lyre spring evenly, lift out the cap jewel and hole-jewel chaton for separate hand cleaning, and keep the spring safely captured.",
+      "hints": [
+        "Clean cap jewel, hole jewel, and chaton in clean solvent (e.g., One-Dip) by hand — never rely on ultrasonic alone."
+      ],
+      "caution": "Always shield the lyre spring with a finger or Rodico while unhooking so it cannot ping away.",
+      "tools": [
+        "Fine Tweezers",
+        "Oiler",
+        "Pegwood",
+        "Loupe"
+      ],
+      "recommendedTray": "Balance / Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Place one tiny centered droplet of Moebius 9010 on the clean cap jewel face (~60% coverage).",
+      "rebuildCheck": "Both lyre-spring legs latch squarely under the setting rim; oil drop sits centered."
+    },
+    {
+      "id": "ronda-r150-step-11",
+      "order": 11,
+      "title": "Remove Oscillating Weight (Rotor)",
+      "subAssembly": "rotor",
+      "instruction": "Flip the movement bridge-side up. Confirm the rotor retaining layout (three small bearing-plate screws reported in public teardowns), loosen evenly, and lift the assembled rotor (2120.034.CO) straight off.",
+      "hints": [
+        "Verify fastener style visually before turning — always match screwdriver blade width tightly."
+      ],
+      "caution": "Do not lever the rotor edge against the mainplate or automatic bridge.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Automatic Module",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Leave rotor body dry; bearing dry or absolute trace of Moebius 9010.",
+      "rebuildCheck": "Rotor spins silently and freely in both directions with zero caseback or bridge rub."
+    },
+    {
+      "id": "ronda-r150-step-12",
+      "order": 12,
+      "title": "Remove Automatic Winding Module",
+      "subAssembly": "rotor",
+      "instruction": "Remove the screws securing the automatic device bridge (2110.025) and lift the module cleanly off the movement. Disassemble oscillating weight wheel (3004.250.CO), reversing wheel (3004.257.CO3), auxiliary reversing wheel (3004.270.CO), reduction wheels (3400.031.CO / 3400.032.CO), and ratchet winding wheel (3004.259.TA).",
+      "hints": [
+        "Note wheel order and mesh before lifting each gear.",
+        "Epilame-treat reversing wheels after cleaning to prevent oil spread."
+      ],
+      "caution": "Never over-oil the reversing wheel — excess oil causes sticky pawls and weak automatic winding.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Fine Tweezers",
+        "Fine Mesh Basket"
+      ],
+      "recommendedTray": "Automatic Module",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 on reduction/weight wheel pivots; minimal 9010/Lubeta V105 on epilamed reverser.",
+      "rebuildCheck": "Rotor turns smoothly in either direction and winds the barrel ratchet wheel consistently."
+    },
+    {
+      "id": "ronda-r150-step-13",
+      "order": 13,
+      "title": "Remove Balance Cock & Complete Balance Assembly",
+      "subAssembly": "balance",
+      "instruction": "Remove the balance cock screw, gently release the balance cock (2050.047.CO4) from its steady pin, and lift the complete balance straight up while watching the stop lever (3016.035) clearance.",
+      "hints": [
+        "Never pull the balance wheel horizontally — clear the pallet horns and stop lever vertically.",
+        "Store upside-down in a balance tack or protective tray."
+      ],
+      "caution": "Never put the complete balance assembly into an ultrasonic bath.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Fine Tweezers",
+        "Balance Tack"
+      ],
+      "recommendedTray": "Balance / Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Keep balance rim, roller jewel, and hairspring bone dry; service Incabloc separately.",
+      "rebuildCheck": "Balance swings briskly with clean impulse, centered hairspring, and horizontal amplitude ~200°–315° (lift angle 51°)."
+    },
+    {
+      "id": "ronda-r150-step-14",
+      "order": 14,
+      "title": "Service Cock-Side Incabloc Shock Setting",
+      "subAssembly": "balance",
+      "instruction": "Unhinge the cock-side Incabloc lyre spring on balance cock 2050.047.CO4, remove cap jewel and hole-jewel chaton, and hand-clean separately in solvent.",
+      "hints": [
+        "Peg out hole jewel gently with sharpened pegwood before rinsing."
+      ],
+      "caution": "Keep hairspring well clear of tweezers and solvents while servicing the cock jewel.",
+      "tools": [
+        "Fine Tweezers",
+        "Pegwood",
+        "Oiler",
+        "Loupe"
+      ],
+      "recommendedTray": "Balance / Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "One tiny centered drop of Moebius 9010 on the cap jewel face.",
+      "rebuildCheck": "Setting seats flush and spring clips firmly beneath both rim notches."
+    },
+    {
+      "id": "ronda-r150-step-15",
+      "order": 15,
+      "title": "Remove Pallet Bridge & Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew and lift the pallet bridge (2040.025) straight off its steady pin, then lift out the pallet fork (3238.007.CO3) carefully by its body.",
+      "hints": [
+        "Inspect both synthetic ruby pallet stones under loupe for chips or shellac cracks."
+      ],
+      "caution": "Hand-clean only — ultrasonic cavitation can loosen shellac holding the pallet stones.",
+      "tools": [
+        "Dressed Micro Screwdriver",
+        "Fine Tweezers",
+        "Loupe"
+      ],
+      "recommendedTray": "Balance / Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Epilame + tiny dab of Moebius 9415 on pallet stone impulse faces only; keep pallet pivots dry.",
+      "rebuildCheck": "Pallet fork snaps crisply from banking to banking with clean lock and drop before installing balance."
+    },
+    {
+      "id": "ronda-r150-step-16",
+      "order": 16,
+      "title": "Remove Ratchet Wheel, Crown Wheel, Click & Click Spring",
+      "subAssembly": "geartrain",
+      "instruction": "Remove the ratchet wheel screw and ratchet wheel (3011.048.TA), then remove the crown wheel screw (5420/150), crown wheel (3008.030.TA), and core (2130.237). Carefully release click spring (3905.086) and remove click (3500.087).",
+      "hints": [
+        "Confirm the mainspring is completely unwound before loosening either screw.",
+        "Test crown wheel and ratchet wheel screw thread directions gently with minimal torque first."
+      ],
+      "caution": "Open Ronda TI_R150 documentation does not explicitly state LH vs RH thread direction for R150 — never force a screw that resists CCW rotation, as forcing a left-hand thread shears the head instantly.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Barrel / Winding",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Trace Moebius HP-1300 on crown wheel core surface; trace 9504 on click pivot and click spring contact.",
+      "rebuildCheck": "Winding feels crisp and smooth in Position I with reliable click lock."
+    },
+    {
+      "id": "ronda-r150-step-17",
+      "order": 17,
+      "title": "Remove Train Wheel Bridge & Gear Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew and lift the train wheel bridge (2020.214) evenly off its locating pins. Lift out the escape wheel (3240.034.CO), sweep second / 4th wheel (3136.222.CO), third wheel (3122.079.CO), and great/center wheel (3112.041.CO).",
+      "hints": [
+        "Because the train wheel bridge partially overlaps the barrel bridge on the R150, always clear the train bridge first.",
+        "Inspect the long sweep-second pivot carefully for straightness."
+      ],
+      "caution": "Do not twist bridges horizontally — lift vertically to protect fine wheel pivots.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Brass Tweezers",
+        "Fine Mesh Basket"
+      ],
+      "recommendedTray": "Gear Train",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 on center/3rd pivots; Moebius 9010 on 4th and escape pivots; epilame escape teeth.",
+      "rebuildCheck": "Train spins freely and coasts smoothly before installing the pallet fork."
+    },
+    {
+      "id": "ronda-r150-step-18",
+      "order": 18,
+      "title": "Remove Barrel Bridge & Mainspring Barrel",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew and lift the barrel bridge (2010.028), then remove the assembled mainspring barrel (3100.054.CO.1140) from the bare mainplate.",
+      "hints": [
+        "Keep bridge screws separated by length and location."
+      ],
+      "caution": "Inspect lower barrel bearing sink in the mainplate for wear or dryness.",
+      "tools": [
+        "Dressed Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Barrel / Winding",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius HP-1300 (trace) on upper and lower barrel arbor bearings.",
+      "rebuildCheck": "Barrel rotates flat with minimal endshake and zero drag against the mainplate."
+    },
+    {
+      "id": "ronda-r150-step-19",
+      "order": 19,
+      "title": "Open Barrel, Remove Arbor & Inspect Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Pop the barrel lid cleanly at the notch, lift out the barrel arbor, and carefully uncoil the Nivaflex slipping-bridle mainspring while inspecting for kinks, rust, or coning.",
+      "hints": [
+        "Note the winding direction of the spring coils inside the drum before removing.",
+        "Clean the inner barrel braking wall thoroughly before applying fresh braking grease."
+      ],
+      "caution": "Protect your eyes and coil the spring out slowly — use a proper mainspring winder for reinstallation.",
+      "tools": [
+        "Mainspring Winder",
+        "Barrel Closing Tool",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Barrel / Winding",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Light braking grease (Moebius 8200 / 8217) on inner wall; HP-1300 sparingly on arbor bearing shoulders.",
+      "rebuildCheck": "Mainspring slips smoothly at full wind (<30 CW crown turns) and delivers ~40 h power reserve."
+    },
+    {
+      "id": "ronda-r150-step-20",
+      "order": 20,
+      "title": "Peg Jewels, Wash Bare Mainplate & Reverse Rebuild",
+      "subAssembly": "mainplate",
+      "instruction": "Inspect the bare jewelled mainplate (2000.725), peg out every accessible ruby hole jewel with sharpened pegwood, wash approved baskets in clean watchmaker solvent/rinse, dry thoroughly, then rebuild in exact reverse order (steps 19 → 1).",
+      "hints": [
+        "Keep hand-clean-only parts (balance, hairspring, pallet fork, shock jewels, date ring, dial, hands) strictly out of ultrasonic baths.",
+        "Verify functional checks after every sub-assembly: train spin, pallet lock/drop, balance amplitude (51° lift angle), keyless detent, quickset ≤ 5 d/s, and automatic winding."
+      ],
+      "caution": "Never over-oil jewels or reversers — tiny, precise quantities keep 28,800 vph amplitude crisp and stable.",
+      "tools": [
+        "Pegwood",
+        "Ultrasonic / Cleaning Machine",
+        "Moebius Oilers",
+        "Timegrapher"
+      ],
+      "recommendedTray": "Plates & Bridges",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Apply Moebius HP-1300 (high torque), 9010 (high speed / Incabloc), 9415 (pallet stones), 9504 (keyless & date), 8200/8217 (barrel wall).",
+      "rebuildCheck": "Clean final timegrapher reading at 51° lift angle, crisp date change, positive hacking, and smooth bi-directional auto winding."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "ronda-r150-ts-01",
+      "symptom": "Low amplitude (< 200° horizontal at 51° lift angle) or erratic rate",
+      "causeAndFix": "Dried or contaminated lubrication in Incabloc cap jewels, pallet stones, or train pivots; weak/dirty mainspring bridle; or dragging stop lever (3016.035). Full clean, fresh Moebius 9010/9415/HP-1300 oiling, inspect bridle slip, and verify regulator index pin centering.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "ronda-r150-ts-02",
+      "symptom": "Weak or sluggish automatic winding / short power reserve",
+      "causeAndFix": "Dirty, worn, or over-oiled reversing wheel (3004.257.CO3) or sluggish ball-bearing rotor (2120.034.CO). Strip the automatic bridge module, clean and epilame the reverser, apply minimal 9010/Lubeta V105, and confirm rotor spins freely.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "ronda-r150-ts-03",
+      "symptom": "Date quickset jams, skips, or fails to advance cleanly",
+      "causeAndFix": "Often caused by exceeding Ronda's 5 days/second quickset speed limit in Position II (CCW) or adjusting inside the ~9:00 PM–3:00 AM danger zone. Inspect date corrector (3507.075.CO), intermediate wheel (3004.265.TA), driving wheel (3004.255.CO2), and date jumper (3500.084.CO) for bent/stripped teeth.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "ronda-r150-ts-04",
+      "symptom": "Crown stem will not latch or jumps straight into wrong position",
+      "causeAndFix": "Common result of pressing the stem-release detent outside Position I or pressing too deeply, unseating setting lever (3017.066) or yoke (3015.101) from sliding pinion (3001.074.FI). Remove hands/dial and reset keyless works properly.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "ronda-r150-ts-05",
+      "symptom": "Watch fails to hack in Position III or loses amplitude when unlocked",
+      "causeAndFix": "Stop lever (3016.035) bent, unseated, or dragging lightly against the Glucydur balance rim in Positions I/II. Check clearance across all crown positions under loupe.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "ronda-r150-ts-06",
+      "symptom": "ETA 2824-2 dial or replacement parts will not fit",
+      "causeAndFix": "Despite sharing 25.60 mm casing Ø, the Ronda R150 is 4.40 mm thick (vs. 4.60 mm), has a 1.80 mm stem height, and uses proprietary dial-foot coordinates and bridges. Always source genuine Ronda R150 parts.",
+      "relatedSubAssembly": "mainplate"
+    }
+  ]
+}

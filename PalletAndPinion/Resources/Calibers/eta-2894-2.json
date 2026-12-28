@@ -1,0 +1,1902 @@
+{
+  "id": "eta-2894-2",
+  "name": "ETA 2894-2",
+  "compatibilityNote": "Compatible with ETA 2894-2 architecture (ETA 2892-A2 base + in-house ETA #8510 chronograph module; independent reference).",
+  "summary": "Swiss 12½-ligne (28.00 × 6.10 mm), 37-jewel, 28,800 vph (4 Hz) modular automatic chronograph combining a modified ETA 2892-A2 base movement (21J) with a removable dial-side ETA #8510 cam-operated chronograph module (+16J), featuring small seconds at 3 o'clock, 30-minute counter at 9 o'clock, 12-hour counter at 6 o'clock, central chrono seconds, and date (typically 4:30).",
+  "windingType": "Chronograph",
+  "complications": [
+    "Chronograph",
+    "Hi-Beat 4 Hz",
+    "Date",
+    "Small Seconds",
+    "Hacking",
+    "Hand Wind"
+  ],
+  "difficulty": "Advanced",
+  "specs": {
+    "diameterMM": "28.00 mm (28.60 mm flange)",
+    "heightMM": "6.10 mm",
+    "jewels": 37,
+    "vph": 28800,
+    "frequencyHz": "4 Hz",
+    "powerReserveHours": "42 h",
+    "liftAngleDeg": 51,
+    "stemTap": "Tap 10 (0.90 mm)",
+    "screwCountApprox": 36,
+    "hacking": true,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": true,
+    "hasChronograph": true,
+    "hasCalendar": true,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.98,
+    "thicknessScale": 1.18,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "eta-2894-2-caseback",
+      "name": "Caseback (Screw-Down or Snap)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify caseback gasket seat is spotless before sealing; shield exhibition sapphire crystal if fitted."
+    },
+    {
+      "id": "eta-2894-2-caseback-gasket",
+      "name": "Caseback Sealing Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (very thin film)",
+      "benchTip": "Inspect for flattening, cracks, or nicks and replace during full service."
+    },
+    {
+      "id": "eta-2894-2-front-crystal",
+      "name": "Front Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep the case head covered to stop dust settling on the dial or inside the flange."
+    },
+    {
+      "id": "eta-2894-2-crown",
+      "name": "Winding Crown",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "Tap 10 / 0.90 mm thread",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease on crown gasket",
+      "benchTip": "Inspect crown tube gasket; never leave internal rubber gaskets in ultrasonic baths."
+    },
+    {
+      "id": "eta-2894-2-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #401 (401/842)",
+      "dimensions": "Tap 10 (0.90 mm)",
+      "imageName": "PartKeyless",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 (light film on square & clutch groove)",
+      "benchTip": "ONLY release stem when crown is pulled out to outermost time-setting / hacking Position 2."
+    },
+    {
+      "id": "eta-2894-2-spacer-ring",
+      "name": "Movement Spacer / Casing Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "28.00 mm base / 28.60 mm flange",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify pusher clearance notches align squarely with the 2 o'clock and 4 o'clock case tubes."
+    },
+    {
+      "id": "eta-2894-2-casing-clamp",
+      "name": "Casing Clamp",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Secures the 2894-2 assembly inside the mid-case; verify pusher engagement alignment."
+    },
+    {
+      "id": "eta-2894-2-casing-clamp-screw",
+      "name": "Casing Clamp Screw",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Do not over-torque; uneven tightening can twist the movement relative to the case pushers."
+    },
+    {
+      "id": "eta-2894-2-dial",
+      "name": "Dial (3-6-9 Subdials + Date Aperture)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "Small secs 3h; 30-min 9h; 12-hr 6h; date 4:30 (typ.)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Never touch painted or matte dial surfaces with fingers; lift strictly vertically to protect dial feet."
+    },
+    {
+      "id": "eta-2894-2-dial-foot",
+      "name": "Dial Feet (attached to dial)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Inspect for bends before seating into the chronograph module perimeter clamp slots."
+    },
+    {
+      "id": "eta-2894-2-dial-clamp",
+      "name": "Eccentric Dial Foot Clamp / Lock",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Turn gently to unlock dial feet without prying against the dial edge."
+    },
+    {
+      "id": "eta-2894-2-hand-hour",
+      "name": "Hour Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "1.50 mm hole (verify H1/H2 height)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Confirm H1/H2 hand-height clearance above date ring and applied indices before pressing."
+    },
+    {
+      "id": "eta-2894-2-hand-minute",
+      "name": "Minute Hand",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "0.90 mm hole (verify H1/H2 height)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep strictly parallel to dial plane and centered cleanly away from hour hand tail."
+    },
+    {
+      "id": "eta-2894-2-hand-chrono-seconds",
+      "name": "Central Chronograph Seconds Hand",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "0.25 mm hole (typ.; check 0.20 mm var.)",
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Sits high on a thin extended central coupling post—pull strictly vertically and never force a loose/tight tube."
+    },
+    {
+      "id": "eta-2894-2-hand-small-seconds",
+      "name": "Small Seconds Hand (3 o'clock)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "0.20 mm hole",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Recessed sub-register hand; protect subdial lacquer with dial foil during removal."
+    },
+    {
+      "id": "eta-2894-2-hand-chrono-30min",
+      "name": "30-Minute Counter Hand (9 o'clock)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "0.20 mm hole",
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Press squarely at exact reset zero; re-check after several start/stop/reset cycles."
+    },
+    {
+      "id": "eta-2894-2-hand-chrono-12hr",
+      "name": "12-Hour Counter Hand (6 o'clock)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": "0.20 mm hole",
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Confirm zero creep during start/stop cycles and clear clearance over 6h subdial numerals."
+    },
+    {
+      "id": "eta-2894-2-pusher-start-stop",
+      "name": "Start/Stop Pusher (2 o'clock, Pusher A)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Silicone grease on gasket",
+      "benchTip": "Keep 2h and 4h pushers separated in case they differ in stem length."
+    },
+    {
+      "id": "eta-2894-2-pusher-reset",
+      "name": "Reset Pusher (4 o'clock, Pusher B)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Silicone grease on gasket",
+      "benchTip": "Inspect inner tip for wear where it meets the #8510 module reset lever."
+    },
+    {
+      "id": "eta-2894-2-pusher-tube",
+      "name": "Pusher Case Tube",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (interior clean before grease)",
+      "benchTip": "Case-mounted guide tubes; peg out dried grime before installing fresh O-rings."
+    },
+    {
+      "id": "eta-2894-2-pusher-gasket",
+      "name": "Pusher Sealing Gasket / O-Ring",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Silicone grease (very thin film)",
+      "benchTip": "Replace during every full service to prevent moisture ingress and stiff pusher action."
+    },
+    {
+      "id": "eta-2894-2-pusher-spring",
+      "name": "Pusher Return Spring",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify uniform spring rate so both pushers return crisply without dragging."
+    },
+    {
+      "id": "eta-2894-2-pusher-cclip",
+      "name": "Pusher Retaining C-Clip / Circlip",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (Case BOM)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with finger cot or pegwood when popping off so clips never launch across the bench."
+    },
+    {
+      "id": "eta-2894-2-rotor",
+      "name": "Oscillating Weight / Rotor",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1143",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect rim for caseback rub marks; genuine 2892-A2/2894-2 base uses ball-bearing hub #1497."
+    },
+    {
+      "id": "eta-2894-2-rotor-central-bolt",
+      "name": "Oscillating Weight Central Bolt",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1491",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Secures rotor/weight assembly centrally onto ball bearing hub #1497."
+    },
+    {
+      "id": "eta-2894-2-rotor-bearing",
+      "name": "Rotor Ball Bearing Hub",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1497",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (sparingly — or Lubeta V105; keep clean)",
+      "benchTip": "Check for radial play or gritty feel; a worn #1497 bearing causes scraping and sluggish winding."
+    },
+    {
+      "id": "eta-2894-2-rotor-bearing-screw",
+      "name": "Rotor Ball Bearing Retaining Screw",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "ETA #51497",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "3 small screws securing ball bearing unit #1497; keep screwdriver blade dressed squarely."
+    },
+    {
+      "id": "eta-2894-2-auto-bridge-upper",
+      "name": "Automatic Framework / Upper Bridge",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1134",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Slim automatic upper bridge housing the reversing wheels; lift evenly after unscrewing."
+    },
+    {
+      "id": "eta-2894-2-auto-bridge-lower",
+      "name": "Lower Automatic Bridge (Jewelled)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1141",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Key 2892-A2 upgrade houses pressed jewelled bearings rather than a fixed stud."
+    },
+    {
+      "id": "eta-2894-2-auto-bridge-screw",
+      "name": "Automatic Winding Bridge Screw",
+      "subAssembly": "rotor",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Remove the entire slim automatic winding unit FIRST before touching the balance cock."
+    },
+    {
+      "id": "eta-2894-2-reversing-wheel",
+      "name": "Bi-Directional Reversing Wheel",
+      "subAssembly": "rotor",
+      "quantity": 2,
+      "referenceCode": "ETA #1488",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Lubeta V105 dip (10–30 s), blow dry, air-dry 15 min",
+      "benchTip": "NO Seiko Magic Lever! Never apply neat 9010 or heavy oil—sticky reversing wheels cause 'helicopter rotor' during hand-wind."
+    },
+    {
+      "id": "eta-2894-2-auto-reduction-wheel",
+      "name": "Automatic Reduction Wheel (Intermediate)",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1481 / #1490",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (tiny dot on pivots)",
+      "benchTip": "Transfers bi-directional reversing wheel rotation toward the ratchet driving wheel."
+    },
+    {
+      "id": "eta-2894-2-ratchet-driving-wheel",
+      "name": "Ratchet Wheel Driving Wheel",
+      "subAssembly": "rotor",
+      "quantity": 1,
+      "referenceCode": "ETA #1482",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (tiny dot on pivots)",
+      "benchTip": "Confirm smooth tooth mesh with the barrel ratchet wheel after automatic bridge seating."
+    },
+    {
+      "id": "eta-2894-2-auto-jewels",
+      "name": "Automatic Bridge Pressed Ruby Jewels",
+      "subAssembly": "rotor",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartRotor",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 / HP-1300 per pivot spec",
+      "benchTip": "Part of the 21-jewel base ETA 2892-A2 count (+4 jewels over a classic 17J lever movement)."
+    },
+    {
+      "id": "eta-2894-2-balance-complete",
+      "name": "Balance Complete (Wheel, Staff, Hairspring & Etachron)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA #721",
+      "dimensions": "28,800 vph / 4 Hz; 51° lift angle",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (hairspring, roller jewel & pins strictly DRY)",
+      "benchTip": "Check flatness and truing before reinstalling; protect hairspring in a clean one-dip rinse basket if cleaning."
+    },
+    {
+      "id": "eta-2894-2-balance-wheel",
+      "name": "Balance Wheel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check rim clearance against center wheel and pallet cock."
+    },
+    {
+      "id": "eta-2894-2-balance-staff",
+      "name": "Balance Staff",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (pivots oiled via cap jewels)",
+      "benchTip": "Inspect both pivots at 20x for mushrooming or bent tips."
+    },
+    {
+      "id": "eta-2894-2-hairspring",
+      "name": "Hairspring (Flat)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Any residual oil sticks coils together and causes massive rate gain."
+    },
+    {
+      "id": "eta-2894-2-hairspring-collet",
+      "name": "Hairspring Collet",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify concentric seating on balance staff."
+    },
+    {
+      "id": "eta-2894-2-hairspring-stud",
+      "name": "Hairspring Stud & Stud Holder",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Rotate stud holder carefully to fine-tune beat error; avoid twisting outer terminal curve."
+    },
+    {
+      "id": "eta-2894-2-impulse-jewel",
+      "name": "Impulse Jewel / Roller Pin (Ruby)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Strictly Dry",
+      "benchTip": "Shellac-set ruby (1J of 21J base); keep out of hot alcohol or prolonged ultrasonic baths."
+    },
+    {
+      "id": "eta-2894-2-etachron-regulator",
+      "name": "Etachron Regulator Assembly & Pins",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #721)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Ensure hairspring floats dead-center between the eccentric regulator pins without pinching."
+    },
+    {
+      "id": "eta-2894-2-balance-cock",
+      "name": "Balance Cock",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove Incabloc setting prior to full ultrasonic wash or wash in micro-basket."
+    },
+    {
+      "id": "eta-2894-2-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Support balance cock flat when tightening so balance endshake remains exact."
+    },
+    {
+      "id": "eta-2894-2-hacking-lever",
+      "name": "Stop-Seconds / Hacking Lever",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "ETA #9433",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (light 9010 on pivot if needed)",
+      "benchTip": "Engages balance rim lightly when crown is pulled to Pos. 2; seated beneath the slim automatic unit."
+    },
+    {
+      "id": "eta-2894-2-incabloc-cock-block",
+      "name": "Incabloc Shock Block (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect setting seat for brass burrs before closing lyre spring."
+    },
+    {
+      "id": "eta-2894-2-incabloc-cock-hole",
+      "name": "Incabloc Hole Jewel / Chaton (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (oil applied on cap jewel)",
+      "benchTip": "1J of 21J base; keep matched strictly to cock-side cap jewel."
+    },
+    {
+      "id": "eta-2894-2-incabloc-cock-cap",
+      "name": "Incabloc Cap Jewel / Endstone (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny centered droplet on epilamed face)",
+      "benchTip": "1J of 21J base; clean with pegwood and epilame before applying a 1/3-diameter droplet of 9010."
+    },
+    {
+      "id": "eta-2894-2-incabloc-cock-spring",
+      "name": "Incabloc Lyre Spring (Cock Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Latch both shoulders carefully without splaying the lyre arms."
+    },
+    {
+      "id": "eta-2894-2-incabloc-dial-block",
+      "name": "Incabloc Shock Block (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Accessible from the dial side of the bare 2892-A2 base once the #8510 chrono module is lifted off."
+    },
+    {
+      "id": "eta-2894-2-incabloc-dial-hole",
+      "name": "Incabloc Hole Jewel / Chaton (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry (oil applied on cap jewel)",
+      "benchTip": "1J of 21J base; keep separated from cock-side shock jewels."
+    },
+    {
+      "id": "eta-2894-2-incabloc-dial-cap",
+      "name": "Incabloc Cap Jewel / Endstone (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (tiny centered droplet on epilamed face)",
+      "benchTip": "1J of 21J base; verify zero dust specks under 20x loupe before closing."
+    },
+    {
+      "id": "eta-2894-2-incabloc-dial-spring",
+      "name": "Incabloc Lyre Spring (Dial Side)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (Incabloc OEM)",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Never slip the screwdriver blade off the lyre spring onto the mainplate."
+    },
+    {
+      "id": "eta-2894-2-pallet-fork",
+      "name": "Pallet Fork (with Entry & Exit Stones)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "ETA #710",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 (micro smear on exit stone/every 3rd tooth after epilame)",
+      "benchTip": "Shellac-set stones: NO hot ultrasonic or prolonged alcohol soak! Keep fork slot/horns strictly DRY."
+    },
+    {
+      "id": "eta-2894-2-pallet-stones",
+      "name": "Pallet Entry & Exit Stones (Ruby)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (in #710)",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 after Fixodrop epilame",
+      "benchTip": "2J of 21J base; verify lock, drop, and draw before dropping in balance complete."
+    },
+    {
+      "id": "eta-2894-2-pallet-bridge",
+      "name": "Pallet Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Ensure steady pins align cleanly before snugging screws."
+    },
+    {
+      "id": "eta-2894-2-pallet-bridge-screw",
+      "name": "Pallet Bridge Screw",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Tighten alternating sides evenly while confirming free pallet snap."
+    },
+    {
+      "id": "eta-2894-2-pallet-jewels",
+      "name": "Pallet Arbor Hole Jewels (Mainplate + Bridge)",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Strictly Dry (per ETA pallet pivot rule)",
+      "benchTip": "2J of 21J base; peg thoroughly before pallet installation."
+    },
+    {
+      "id": "eta-2894-2-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Separate bridge from going train bridge; peg arbor bearing cleanly."
+    },
+    {
+      "id": "eta-2894-2-barrel-bridge-screw",
+      "name": "Barrel Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Confirm barrel spins freely with clean axial endshake after tightening."
+    },
+    {
+      "id": "eta-2894-2-barrel-drum",
+      "name": "Mainspring Barrel Drum",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #180 / #182 (complete)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8217 / Klüber P125 braking grease (thin even film on inner wall)",
+      "benchTip": "Inspect inner wall for scoring before installing automatic slipping mainspring."
+    },
+    {
+      "id": "eta-2894-2-barrel-lid",
+      "name": "Barrel Cover / Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #180 / #182 (complete)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (micro HP-1300 on arbor hole)",
+      "benchTip": "Snap flush all around without prying notches into the drum lip."
+    },
+    {
+      "id": "eta-2894-2-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #195",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (tiny dot on shoulders/pivots)",
+      "benchTip": "Inspect hook lip for rounding or slippage wear."
+    },
+    {
+      "id": "eta-2894-2-mainspring",
+      "name": "Mainspring (Automatic Slipping Bridle)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #180)",
+      "dimensions": "~42 h power reserve",
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 / light oil per spec; bridle wall gets 8217/P125",
+      "benchTip": "Control carefully inside finger cots or mainspring winder; replace if coned or kinked."
+    },
+    {
+      "id": "eta-2894-2-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #415",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (tiny drop on core contact)",
+      "benchTip": "Check tooth tips for chips caused by rough manual winding."
+    },
+    {
+      "id": "eta-2894-2-ratchet-wheel-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Standard right-hand (RH) thread — turn CCW to loosen."
+    },
+    {
+      "id": "eta-2894-2-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #420",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius HP-1300 (core shoulder only)",
+      "benchTip": "Clean core ring carefully so crown wheel does not drag on barrel bridge."
+    },
+    {
+      "id": "eta-2894-2-crown-wheel-screw",
+      "name": "Crown Wheel Screw (LEFT-HAND Thread!)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #5420",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "LEFT-HAND / REVERSE THREAD! Turn CLOCKWISE to loosen, COUNTER-CLOCKWISE to tighten."
+    },
+    {
+      "id": "eta-2894-2-click",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #425",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (micro dot on pivot)",
+      "benchTip": "Inspect nose profile to confirm crisp engagement against ratchet teeth."
+    },
+    {
+      "id": "eta-2894-2-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #425 (pair)",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Control carefully during removal so spring does not launch."
+    },
+    {
+      "id": "eta-2894-2-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify click pivots freely without binding when screw is snug."
+    },
+    {
+      "id": "eta-2894-2-train-bridge",
+      "name": "Going Train Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Lower evenly over train pivots; never force bridge screws if a pivot is unseated."
+    },
+    {
+      "id": "eta-2894-2-train-bridge-screw",
+      "name": "Going Train Bridge Screw",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "ETA #5105",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify all 3 train wheels + escape wheel recoil smoothly after tightening."
+    },
+    {
+      "id": "eta-2894-2-center-wheel",
+      "name": "Center / Intermediate Driving Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #203",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius HP-1300 (pivots)",
+      "benchTip": "Higher torque pivot than 3rd/4th wheels; inspect tooth profile and endshake."
+    },
+    {
+      "id": "eta-2894-2-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #210",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Supports extended driving wheel #283 on dial side to feed the #8510 chrono module."
+    },
+    {
+      "id": "eta-2894-2-fourth-wheel",
+      "name": "Fourth Wheel (Seconds Wheel)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #227",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Drives small-seconds coupling wheel #284 toward the 3 o'clock subdial."
+    },
+    {
+      "id": "eta-2894-2-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "ETA #705",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); teeth Epilamed + micro 9415",
+      "benchTip": "Check every club tooth for burrs or oil migration under 20x magnification."
+    },
+    {
+      "id": "eta-2894-2-train-jewels",
+      "name": "Going Train & Escape Hole Jewels (2 each × 4 wheels)",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGearTrain",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010 (escape/4th/3rd); HP-1300 (center)",
+      "benchTip": "8J of 21J base: 2 center + 2 third + 2 fourth + 2 escape hole jewels."
+    },
+    {
+      "id": "eta-2894-2-driving-wheel-3rd",
+      "name": "Driving Wheel on Third Wheel (Base → Module)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "ETA #283",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (micro dot on post)",
+      "benchTip": "Transfers going-train drive up to the #8510 chrono module; ETA cites holder #4080.45.122 when fitting."
+    },
+    {
+      "id": "eta-2894-2-driving-wheel-4th",
+      "name": "Driving Wheel on Seconds/4th Wheel (Base → 3h Small Secs)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "ETA #284",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (micro dot on post)",
+      "benchTip": "Transfers running seconds rotation from the 4th wheel up into the module's 3 o'clock subdial train."
+    },
+    {
+      "id": "eta-2894-2-cannon-pinion-2894",
+      "name": "Cannon Pinion with Driving Wheel (2894-2)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #242 / #242/1",
+      "dimensions": "Variant by hand height H1/H2",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 / 9504 (very light on friction post)",
+      "benchTip": "Replaces standard 2892-A2 #240 cannon pinion to span the extra 2.50 mm module height."
+    },
+    {
+      "id": "eta-2894-2-setting-lever",
+      "name": "Setting Lever (Tirette)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #443 (or #443/1)",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (light film on cam/pin)",
+      "benchTip": "Press release dimple lightly ONLY in Position 2 (outermost time-setting/hacking) to avoid keyless collapse."
+    },
+    {
+      "id": "eta-2894-2-setting-lever-jumper",
+      "name": "Setting Lever Jumper (3-Position)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #445 (or #445/2)",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (contact tip)",
+      "benchTip": "Defines crisp click positions: 0=Wind, 1=Quickset Date, 2=Time-Set/Hack."
+    },
+    {
+      "id": "eta-2894-2-setting-lever-jumper-screw",
+      "name": "Setting Lever Jumper Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify jumper spring tension and crisp 3-position detent before adding the #8510 module."
+    },
+    {
+      "id": "eta-2894-2-yoke",
+      "name": "Yoke (Bascule)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #435",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (tip in clutch groove)",
+      "benchTip": "Ensure beak engages sliding pinion groove squarely."
+    },
+    {
+      "id": "eta-2894-2-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood during removal so spring cannot launch."
+    },
+    {
+      "id": "eta-2894-2-clutch-wheel",
+      "name": "Sliding Pinion / Clutch Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #407",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (light film in groove & square)",
+      "benchTip": "Inspect bevel teeth for chipping from forced crown turns."
+    },
+    {
+      "id": "eta-2894-2-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #410",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (light film on bore)",
+      "benchTip": "Matches unidirectional engagement on clutch wheel teeth."
+    },
+    {
+      "id": "eta-2894-2-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #450",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (post)",
+      "benchTip": "Transfers hand-setting torque from clutch wheel to minute wheel."
+    },
+    {
+      "id": "eta-2894-2-intermediate-setting-wheel",
+      "name": "Intermediate Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (posts)",
+      "benchTip": "Verify free meshing with quickset/time-setting teeth across dial side."
+    },
+    {
+      "id": "eta-2894-2-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #260",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (post)",
+      "benchTip": "Check axial freedom beneath module base plate."
+    },
+    {
+      "id": "eta-2894-2-hour-wheel",
+      "name": "Hour Wheel (Extended / Module Interface)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Verify H1/H2 height",
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (inner bore light film)",
+      "benchTip": "Pairs with cannon pinion #242/1 to reach hand stack above the date disc."
+    },
+    {
+      "id": "eta-2894-2-dial-washer",
+      "name": "Hour Wheel Tension / Dial Washer",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartKeyless",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Do not omit—prevents hour wheel from riding up and disengaging minute wheel."
+    },
+    {
+      "id": "eta-2894-2-module-retaining-screw",
+      "name": "Chronograph Module Retaining Screw",
+      "subAssembly": "chronograph",
+      "quantity": 3,
+      "referenceCode": "ETA #58510",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "3 screws fasten the ETA #8510 module onto the 2892-A2 base; lift module strictly straight up after removal."
+    },
+    {
+      "id": "eta-2894-2-module-chassis-plate",
+      "name": "Chronograph Module Base Plate / Chassis (ETA #8510)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "ETA #8510 (module assembly)",
+      "dimensions": "28.00 mm Ø; +2.50 mm stack",
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (factory-lubed exchange unit; strip only if servicing)",
+      "benchTip": "ETA in-house module (NOT Dubois Depraz). Do NOT dunk fully assembled module into ultrasonic bath."
+    },
+    {
+      "id": "eta-2894-2-module-top-bridge",
+      "name": "Chronograph Module Top Plate / Bridge(s)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Internal bridge(s) housing chrono runners and levers; ETA treats #8510 as an exchange unit."
+    },
+    {
+      "id": "eta-2894-2-module-locating-pins",
+      "name": "Module Alignment / Locating Pins & Posts",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Indexes module rigidly to 2892-A2 dial side; never rock or tilt module on removal or seating."
+    },
+    {
+      "id": "eta-2894-2-module-internal-screws",
+      "name": "Module Internal Bridge & Lever Screws (grouped)",
+      "subAssembly": "chronograph",
+      "quantity": 6,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Exact individual factory ref codes and lengths are unpublished; map carefully if stripping #8510."
+    },
+    {
+      "id": "eta-2894-2-module-jewels",
+      "name": "Chronograph Module Pressed Ruby Jewels (+16J)",
+      "subAssembly": "chronograph",
+      "quantity": 16,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 / HP-1300 per pivot load (if stripped)",
+      "benchTip": "Completes 21J base + 16J module = 37 jewels total; exact hole-by-hole drawing map is unpublished by ETA."
+    },
+    {
+      "id": "eta-2894-2-chrono-cam",
+      "name": "Chronograph Operating Cam / Shuttle",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9504 (thin film on cam lobes)",
+      "benchTip": "Cam-operated architecture (NOT column wheel); keep chronograph ON/engaged if stripping module internally."
+    },
+    {
+      "id": "eta-2894-2-chrono-coupling-clutch",
+      "name": "Horizontal Coupling / Rocker Clutch Assembly",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 / HP-1300 (pivots only)",
+      "benchTip": "Engages driving wheel #283 input smoothly with central chrono seconds runner."
+    },
+    {
+      "id": "eta-2894-2-chrono-coupling-wheels",
+      "name": "Horizontal Coupling & Intermediate Chrono Wheels",
+      "subAssembly": "chronograph",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Verify crisp meshing with #283 driving wheel by checking 1-tooth phase alignment during reassembly."
+    },
+    {
+      "id": "eta-2894-2-chrono-operating-lever",
+      "name": "Operating Lever (Start/Stop)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (sliding contacts)",
+      "benchTip": "Actuated by Pusher A at 2 o'clock; inspect return geometry for crisp click."
+    },
+    {
+      "id": "eta-2894-2-chrono-reset-lever",
+      "name": "Reset Lever",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (sliding contacts)",
+      "benchTip": "Actuated by Pusher B at 4 o'clock; verify it clears cam lobe when chrono is running."
+    },
+    {
+      "id": "eta-2894-2-chrono-blocking-lever",
+      "name": "Blocking / Brake Lever",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry / light 9504 at pivot only",
+      "benchTip": "Locks chrono seconds runner when stopped; clean gently in case polymer/coated contact surfaces exist."
+    },
+    {
+      "id": "eta-2894-2-chrono-seconds-runner",
+      "name": "Central Chronograph Seconds Runner (with Heart Cam)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots); Dry on heart cam face or micro 9504",
+      "benchTip": "Delicate extended central post carrying the high central chrono seconds hand."
+    },
+    {
+      "id": "eta-2894-2-chrono-30min-runner",
+      "name": "30-Minute Recorder Wheel (9 o'clock, w/ Heart Cam)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Indexed cleanly by minute jumper spring so the 9h subdial hand aligns dead on each minute mark."
+    },
+    {
+      "id": "eta-2894-2-chrono-12hr-runner",
+      "name": "12-Hour Recorder Wheel (6 o'clock, w/ Heart Cam)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Check friction clutch drag so the 12h counter advances smoothly without excessive amplitude drop."
+    },
+    {
+      "id": "eta-2894-2-chrono-small-secs-wheel",
+      "name": "Small Seconds Runner Wheel (3 o'clock)",
+      "subAssembly": "chronograph",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartWheelPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (pivots)",
+      "benchTip": "Driven off base 4th wheel via driving wheel #284."
+    },
+    {
+      "id": "eta-2894-2-chrono-reset-hammers",
+      "name": "Reset Hammers (Seconds / Minutes / Hours)",
+      "subAssembly": "chronograph",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (pivot & cam tip very light)",
+      "benchTip": "Returns heart cams simultaneously to zero; check synchronized seating before final closure."
+    },
+    {
+      "id": "eta-2894-2-chrono-jumpers",
+      "name": "Recorder & Cam Jumpers (Minute / Hour / Cam)",
+      "subAssembly": "chronograph",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (micro film on tip)",
+      "benchTip": "Controls indexing feel; excessive tension stalls amplitude or bends delicate jumper noses."
+    },
+    {
+      "id": "eta-2894-2-chrono-return-springs",
+      "name": "Lever, Hammer & Friction Return Springs (grouped)",
+      "subAssembly": "chronograph",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref (in #8510)",
+      "dimensions": null,
+      "imageName": "PartChronograph",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Verify uniform tension; individual factory spring codes inside #8510 are unpublished."
+    },
+    {
+      "id": "eta-2894-2-date-ring",
+      "name": "Date Indicator Ring (4:30 default; 6h/3h var.)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref (position-specific)",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (track lightly wiped)",
+      "benchTip": "Sits OVER (on top of) the #8510 chrono module directly beneath the dial; never soak printed numerals."
+    },
+    {
+      "id": "eta-2894-2-date-maintaining-plate",
+      "name": "Date Maintaining Plate / Cover",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Retains date ring flat atop the #8510 chronograph module."
+    },
+    {
+      "id": "eta-2894-2-date-maintaining-screw",
+      "name": "Date Maintaining Plate Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Control spring pressure when removing last screw so date jumper cannot launch."
+    },
+    {
+      "id": "eta-2894-2-date-driving-wheel",
+      "name": "Additional Date Indicator Driving Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "ETA #2556/2",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 (post)",
+      "benchTip": "Align notch on #2556/2 with the plate indicator mark during reassembly so midnight flip stays phased."
+    },
+    {
+      "id": "eta-2894-2-date-jumper",
+      "name": "Date Jumper",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 (micro film on jewel/nose tip)",
+      "benchTip": "Checks crisp tooth-by-tooth indexing on the date ring."
+    },
+    {
+      "id": "eta-2894-2-date-jumper-spring",
+      "name": "Date Jumper Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartCalendar",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Always restrain with pegwood during disassembly—prone to launching."
+    },
+    {
+      "id": "eta-2894-2-mainplate",
+      "name": "Base Mainplate (ETA 2892-A2 Architecture)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "25.60 mm bare / 28.00 mm w/ module",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect every pressed jewel hole, steady pin, pillar thread, and setting-lever post under 10x–20x loupe."
+    }
+  ],
+  "steps": [
+    {
+      "id": "eta-2894-2-step-01",
+      "order": 1,
+      "title": "Pre-Teardown Bench Diagnostics & Amplitude Delta",
+      "subAssembly": "mainplate",
+      "instruction": "Before opening the case, wind manually, verify crisp 3-position crown detents, test quickset date (outside 9 PM–3 AM), and record timegrapher rate/amplitude/beat error at 51° lift angle with Chronograph OFF and Chronograph ON.",
+      "hints": [
+        "Compare Dial Up and Crown Down amplitude drop when the chronograph is engaged.",
+        "Verify Start/Stop (2h), Reset (4h), and zero alignment of all 3 chrono hands."
+      ],
+      "caution": "Do not force stuck pushers or quickset during the midnight danger zone.",
+      "tools": [
+        "Timegrapher (51° lift angle)",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray 1 — Case & Exterior",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry inspection only.",
+      "rebuildCheck": "Baseline diagnostics logged before teardown."
+    },
+    {
+      "id": "eta-2894-2-step-02",
+      "order": 2,
+      "title": "Check Chronograph State & Let Down Mainspring Power",
+      "subAssembly": "geartrain",
+      "instruction": "Stop and reset the chronograph so zero alignment is confirmed. Open the caseback and inspect the gasket, then plan to let down the mainspring power gently after uncasing via the crown/click before disturbing the pallet fork.",
+      "hints": [
+        "Note: if you later intend to strip the #8510 module internally, engage chrono ON before opening the module."
+      ],
+      "caution": "Never remove the pallet fork or balance while mainspring torque remains.",
+      "tools": [
+        "Caseback wrench",
+        "Rubber ball / cushion"
+      ],
+      "recommendedTray": "Tray 1 — Case & Exterior",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Chrono reset verified; caseback gasket removed for hand cleaning."
+    },
+    {
+      "id": "eta-2894-2-step-03",
+      "order": 3,
+      "title": "Uncase Movement & Release Winding Stem (POSITION 2!)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Pull the crown all the way out to the outermost time-setting / hacking Position 2. Lightly depress the setting lever (#443) detent button with a dressed 0.8–1.0 mm screwdriver and slide the stem straight out. Undo the 2 casing clamps/screws and lift the movement from the case.",
+      "hints": [
+        "Confirm seconds hand hacks (stops) in Pos. 2 before pressing the detent button."
+      ],
+      "caution": "CRITICAL: NEVER press the stem release detent in Pos. 0 or Pos. 1, or too deeply—doing so dislodges setting lever #443 and collapses the keyless works!",
+      "tools": [
+        "0.8–1.0 mm dressed screwdriver",
+        "Case cushion"
+      ],
+      "recommendedTray": "Tray 1 — Case & Exterior",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Reinstall stem by pushing/twisting gently WITHOUT pressing detent.",
+      "rebuildCheck": "Stem removes cleanly without dropping keyless works."
+    },
+    {
+      "id": "eta-2894-2-step-04",
+      "order": 4,
+      "title": "Remove Case Pushers, Tubes, Springs & Gaskets (2h & 4h)",
+      "subAssembly": "chronograph",
+      "instruction": "From inside the mid-case, carefully unclip the pusher retaining C-clips (shielding with pegwood/finger cot), extract the 2 o'clock Start/Stop and 4 o'clock Reset pushers, springs, and O-ring gaskets, and keep 2h/4h parts segregated.",
+      "hints": [
+        "Inspect pusher tube bores for dried grime or corrosion."
+      ],
+      "caution": "Never ultrasonic rubber/nitrile pusher gaskets.",
+      "tools": [
+        "Pegwood",
+        "Tweezers",
+        "Finger cot"
+      ],
+      "recommendedTray": "Tray 1 — Case & Exterior",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Fresh silicone grease film on new O-rings.",
+      "rebuildCheck": "Both pushers cycle smoothly with crisp spring return."
+    },
+    {
+      "id": "eta-2894-2-step-05",
+      "order": 5,
+      "title": "Remove All 6 Hands (Multi-Tiered Post Heights)",
+      "subAssembly": "mainplate",
+      "instruction": "Place protective dial foil over the dial and subdials. Pull the high-mounted Central Chronograph Seconds hand strictly vertically first, followed by Minute, Hour, and the 3 recessed subdial hands (Small Seconds 3h, 30-Min 9h, 12-Hr 6h). Store all 6 individually protected.",
+      "hints": [
+        "Note standard hole sizes: Hour 1.50 mm, Minute 0.90 mm, Chrono Secs 0.25 mm, Subdials 0.20 mm."
+      ],
+      "caution": "Never pry laterally against the tall central chrono seconds post—it bends or widens the hand tube easily.",
+      "tools": [
+        "Balanced hand puller / levers",
+        "Dial protector foil"
+      ],
+      "recommendedTray": "Tray 2 — Dial & Hands",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "All 6 hands intact, straight, and free of lacquer/lume scratches."
+    },
+    {
+      "id": "eta-2894-2-step-06",
+      "order": 6,
+      "title": "Unlock Dial Clamps & Lift Dial",
+      "subAssembly": "mainplate",
+      "instruction": "Turn the 2 perimeter eccentric dial-foot clamps gently to release the dial feet, then lift the dial straight upward away from the date ring and module. Store face-up in a covered dial box.",
+      "hints": [
+        "Inspect dial feet for prior bending or stress cracks."
+      ],
+      "caution": "Never tilt the dial while lifting over the tall hand posts.",
+      "tools": [
+        "1.0 mm screwdriver",
+        "Dial box"
+      ],
+      "recommendedTray": "Tray 2 — Dial & Hands",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Dial lifted cleanly; zero bent feet or scuffs."
+    },
+    {
+      "id": "eta-2894-2-step-07",
+      "order": 7,
+      "title": "Remove Date Ring, Maintaining Plate & Jumper (OVER Module!)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Restrain the date jumper spring with pegwood while backing out the 3 date maintaining plate screws. Lift off the maintaining plate, date jumper, jumper spring, date driving wheel (#2556/2), and flat date indicator ring seated ON TOP of the #8510 chrono module.",
+      "hints": [
+        "Note the exact alignment notch position on driving wheel #2556/2."
+      ],
+      "caution": "Date ring sits ABOVE the #8510 module directly beneath the dial—shield jumper spring so it cannot fly.",
+      "tools": [
+        "1.0 mm screwdriver",
+        "Brass tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray 3 — Date & Chrono Module",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on #2556/2 post; 9504 micro-film on jumper nose.",
+      "rebuildCheck": "Midnight flip aligned; quickset works crisply outside 9 PM–3 AM."
+    },
+    {
+      "id": "eta-2894-2-step-08",
+      "order": 8,
+      "title": "Remove Dial-Side ETA #8510 Chronograph Module (3 Screws)",
+      "subAssembly": "chronograph",
+      "instruction": "Unscrew the 3 module retaining screws (ETA #58510) fastening the #8510 chronograph module to the ETA 2892-A2 base. Lift the module STRICTLY STRAIGHT UP—no rocking or tilting—to clear the extended coupling wheels (#283, #284) and center post.",
+      "hints": [
+        "Decision Gate: ETA officially treats #8510 as an exchange unit. For healthy modules with old oil, either carefully strip internally (chrono ON) or exchange complete #8510; never blindly ultrasonic it assembled."
+      ],
+      "caution": "Rocking or tilting the module bends the extended vertical coupling pins and driving wheel posts.",
+      "tools": [
+        "1.2 mm screwdriver",
+        "Brass tweezers",
+        "Movement holder"
+      ],
+      "recommendedTray": "Tray 3 — Date & Chrono Module",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry exterior; verify 1-tooth mesh on #283 when lowering back on.",
+      "rebuildCheck": "Module seats flat with zero drag before tightening the 3 #58510 screws."
+    },
+    {
+      "id": "eta-2894-2-step-09",
+      "order": 9,
+      "title": "Optional: Strip / Service #8510 Module (Experienced Watchmakers)",
+      "subAssembly": "chronograph",
+      "instruction": "If servicing the module internally rather than exchanging, engage the chronograph ON first so levers and jumping fingers sit clear. Document every lever, cam, spring, and screw position as you remove top bridges, hammers, jumpers, runners, cam/shuttle, and coupling clutch.",
+      "hints": [
+        "Keep polymer/Delrin blocking lever surfaces and printed components out of harsh solvents."
+      ],
+      "caution": "Individual internal #8510 spare parts and factory drawings are unpublished—photograph every layer before lifting.",
+      "tools": [
+        "Micro screwdrivers",
+        "Camera/loupe",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray 3 — Date & Chrono Module",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9010 on pivots; 9504 light film on cam lobes/hammer tips/sliding levers.",
+      "rebuildCheck": "Start/Stop/Reset cycle smoothly with zero excessive amplitude drop."
+    },
+    {
+      "id": "eta-2894-2-step-10",
+      "order": 10,
+      "title": "Remove Coupling Driving Wheels (#283, #284) & Base Keyless Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "From the dial side of the bare 2892-A2 base, remove extended cannon pinion (#242/1), hour wheel, tension washer, minute wheel, intermediate setting wheels, driving wheel on 3rd wheel (#283), driving wheel on 4th wheel (#284), and the keyless works: setting lever jumper (#445), yoke spring, yoke (#435), sliding pinion (#407), winding pinion (#410), and setting lever (#443).",
+      "hints": [
+        "Note the exact seating of the setting lever pin inside the yoke/clutch groove."
+      ],
+      "caution": "ETA recommends holder tool #4080.45.122 when fitting driving wheel #283 to avoid bending the 3rd wheel pivot.",
+      "tools": [
+        "Tweezers",
+        "1.0 mm screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray 4 — Base Keyless & Motion",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 on sliding pinion/yoke/setting lever; 9010 on posts.",
+      "rebuildCheck": "Crisp 3-position winding/quickset/time-set action verified."
+    },
+    {
+      "id": "eta-2894-2-step-11",
+      "order": 11,
+      "title": "Flip to Movement Side: Remove Rotor & Slim Automatic Bridge FIRST",
+      "subAssembly": "rotor",
+      "instruction": "Remove central oscillating weight bolt (#1491) and lift the rotor (#1143) and ball bearing hub (#1497, 3 screws #51497). Unscrew the slim automatic winding bridge (#1134/#1141) screws, lift the bridge assembly cleanly, and extract the 2 reversing wheels (#1488), reduction wheel (#1481/#1490), and ratchet driving wheel (#1482).",
+      "hints": [
+        "Architecture note: bi-directional twin reversing wheels (#1488) — NO Seiko Magic Lever!"
+      ],
+      "caution": "Always remove the automatic module BEFORE touching the balance cock so you have unobstructed clearance.",
+      "tools": [
+        "1.2–1.4 mm screwdrivers",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Tray 5 — Rotor & Auto Bridge",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Reversing wheels (#1488): Lubeta V105 dip ONLY (10–30 s), blow dry, 15 min air-dry.",
+      "rebuildCheck": "Smooth winding in both directions; NO 'helicopter rotor' during hand-wind."
+    },
+    {
+      "id": "eta-2894-2-step-12",
+      "order": 12,
+      "title": "Verify Zero Mainspring Power & Remove Hacking Lever (#9433)",
+      "subAssembly": "balance",
+      "instruction": "Confirm the barrel is completely unwound (zero power on the train) before lifting the escapement. Carefully lift out the stop-seconds/hacking lever (#9433) from its post under the automatic bridge area.",
+      "hints": [
+        "Inspect the delicate braking nose that touches the balance rim."
+      ],
+      "caution": "Never bend the hacking lever blade—too much force drags the balance rim even when pushed in.",
+      "tools": [
+        "Fine brass tweezers",
+        "Loupe"
+      ],
+      "recommendedTray": "Tray 6 — Balance & Escapement",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Dry (micro 9010 on pivot only if required).",
+      "rebuildCheck": "Seconds stop crisply in Pos. 2 and restart instantly in Pos. 0."
+    },
+    {
+      "id": "eta-2894-2-step-13",
+      "order": 13,
+      "title": "Remove Balance Complete (#721) & Protect Etachron Regulator",
+      "subAssembly": "balance",
+      "instruction": "Unscrew the balance cock screw, lift the balance complete straight up with a gentle rocking clearance over the pallet fork horns, and rest it inverted in a padded tray. Do not disturb the Etachron regulator pins or stud unless adjusting beat error.",
+      "hints": [
+        "Check hairspring concentricity and flatness immediately under magnification."
+      ],
+      "caution": "Protect balance/hairspring from drafts, magnetization, and harsh ultrasonic agitation.",
+      "tools": [
+        "1.0 mm screwdriver",
+        "Fine tweezers",
+        "Balance tray"
+      ],
+      "recommendedTray": "Tray 6 — Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Hairspring, roller jewel, and regulator pins STRICTLY DRY.",
+      "rebuildCheck": "Amplitude healthy (>270° DU baseline, 51° lift angle) after reassembly."
+    },
+    {
+      "id": "eta-2894-2-step-14",
+      "order": 14,
+      "title": "Remove & Separate BOTH Incabloc Shock Settings (Cock & Dial)",
+      "subAssembly": "balance",
+      "instruction": "Carefully unlatch the cock-side Incabloc lyre spring, lift out the hole jewel and cap jewel pair, and place them in a labeled micro-container. Repeat for the dial-side Incabloc block so cock-side and dial-side stones are never mixed.",
+      "hints": [
+        "Clean cap jewels with pegwood and treat with Fixodrop epilame before applying 9010."
+      ],
+      "caution": "Do not splay lyre springs when opening; keep screwdriver tip strictly controlled.",
+      "tools": [
+        "Oiling/Incabloc tweezers",
+        "Fine pegwood",
+        "Labeled containers"
+      ],
+      "recommendedTray": "Tray 6 — Balance & Escapement",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 centered 1/3-diameter droplet on inner cap jewel face.",
+      "rebuildCheck": "Jewels spotless, epilamed, and latched cleanly inside lyre springs."
+    },
+    {
+      "id": "eta-2894-2-step-15",
+      "order": 15,
+      "title": "Remove Pallet Bridge & Pallet Fork (#710)",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew the 2 pallet bridge screws, lift off the pallet bridge, and extract the pallet fork vertically. Inspect both shellac-set entry/exit stones and pivots at 20x magnification.",
+      "hints": [
+        "Keep pallet arbor hole jewels strictly DRY per ETA escapement guidance."
+      ],
+      "caution": "NO prolonged alcohol or hot ultrasonic bath—solvents dissolve the shellac holding the pallet stones!",
+      "tools": [
+        "1.0 mm screwdriver",
+        "Brass tweezers",
+        "20x loupe"
+      ],
+      "recommendedTray": "Tray 6 — Balance & Escapement",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Micro Moebius 9415 on exit stone (every 3rd tooth) after Fixodrop epilame.",
+      "rebuildCheck": "Crisp lock, drop, and draw when tested manually."
+    },
+    {
+      "id": "eta-2894-2-step-16",
+      "order": 16,
+      "title": "Remove Going Train Bridge & Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Back out the 3 train bridge screws (#5105), lift the going train bridge evenly, and extract escape wheel (#705), fourth wheel (#227), third wheel (#210), and center/intermediate wheel (#203).",
+      "hints": [
+        "Inspect every pivot tip for wear rings, scoring, or rust before cleaning."
+      ],
+      "caution": "Never pry the train bridge upward—wiggle gently on steady pins to prevent snapping a pivot.",
+      "tools": [
+        "1.2 mm screwdriver",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Tray 7 — Train & Barrel",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9010 on escape/4th/3rd pivots; HP-1300 on center wheel pivots.",
+      "rebuildCheck": "Free spin and smooth recoil when puffed with air before pallet install."
+    },
+    {
+      "id": "eta-2894-2-step-17",
+      "order": 17,
+      "title": "Remove Ratchet Wheel, Crown Wheel (LH Thread!) & Click",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the ratchet wheel (#415, standard RH thread). Next, loosen the crown wheel screw (#5420) by turning CLOCKWISE (LEFT-HAND / reverse thread!) and remove crown wheel (#420). Restrain click spring and remove click (#425) and screw.",
+      "hints": [
+        "Inspect crown wheel core seat for dryness or galling."
+      ],
+      "caution": "CRITICAL: Crown wheel screw #5420 is LEFT-HAND THREAD! Turn CLOCKWISE to loosen, COUNTER-CLOCKWISE to tighten—turning CCW to loosen snaps the screw head off.",
+      "tools": [
+        "1.4–1.6 mm dressed screwdriver",
+        "Pegwood",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray 7 — Train & Barrel",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius HP-1300 on crown core shoulder, ratchet core, and click pivot.",
+      "rebuildCheck": "Crisp ratchet click; LH screw snugged CCW without excess torque."
+    },
+    {
+      "id": "eta-2894-2-step-18",
+      "order": 18,
+      "title": "Remove Barrel Bridge & Mainspring Barrel Complete (#180)",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the 2 barrel bridge screws, lift off the separate slim barrel bridge, and extract the complete mainspring barrel assembly.",
+      "hints": [
+        "Check upper and lower barrel arbor bushings for elongation or brass dust."
+      ],
+      "caution": "Verify no oil spills from barrel onto adjacent train wheel teeth.",
+      "tools": [
+        "1.4 mm screwdriver",
+        "Brass tweezers"
+      ],
+      "recommendedTray": "Tray 7 — Train & Barrel",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Dry bridge; HP-1300 micro dot on arbor bearings.",
+      "rebuildCheck": "Barrel turns freely with clean axial endshake."
+    },
+    {
+      "id": "eta-2894-2-step-19",
+      "order": 19,
+      "title": "Disassemble Barrel, Arbor & Slipping Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Press down firmly and evenly on the protruding barrel arbor square to pop the barrel lid free. Remove the arbor (#195) and carefully unwind the automatic slipping-bridle mainspring while controlling tension inside finger cots.",
+      "hints": [
+        "Inspect inner barrel wall thoroughly and clean out all old dried braking grease."
+      ],
+      "caution": "Never yank or kink the slipping bridle—kinked springs degrade torque and power reserve.",
+      "tools": [
+        "Finger cots / vise",
+        "Brass tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray 7 — Train & Barrel",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 8217 / Klüber P125 thin film on inner barrel wall; HP-1300 on arbor.",
+      "rebuildCheck": "Lid snaps flush all around; bridle slips smoothly at full wind."
+    },
+    {
+      "id": "eta-2894-2-step-20",
+      "order": 20,
+      "title": "Inspect Bare Mainplate & Reverse Rebuild Checkpoints",
+      "subAssembly": "mainplate",
+      "instruction": "Inspect every pressed ruby jewel hole, steady pin, thread, setting lever post, and Incabloc block seat on the bare ETA 2892-A2 mainplate. Clean and peg all jewel holes, then execute exact reverse rebuild: Barrel -> Train -> Ratchet/Crown (LH CCW!) -> Pallet -> Incablocs/Balance -> Hacking Lever -> Auto Bridge & Reversing Wheels -> Base Keyless & #283/#284 -> Straight-Down #8510 Module -> Date Ring (#2556/2 notch aligned) -> Dial & 6 Hands -> Pushers & Casing.",
+      "hints": [
+        "Verify 1-tooth mesh between #283 and #8510 input wheel with movement running and Pusher A in Start.",
+        "Check amplitude delta with Chrono OFF vs ON at 51° lift angle."
+      ],
+      "caution": "Never over-oil this movement—excess oil creeps onto reversing wheels (#1488) or hairspring coils rapidly.",
+      "tools": [
+        "20x loupe / microscope",
+        "Pegwood",
+        "Timegrapher (51° lift angle)"
+      ],
+      "recommendedTray": "Tray 8 — Bare Mainplate",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Confirm epilame on pallet stones & escape wheel; zero stray oil near hairspring.",
+      "rebuildCheck": "28,800 vph, 51° lift angle, crisp 3-position keyless, smooth chrono start/stop/reset, zero hand contact."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "eta-2894-2-ts-01",
+      "symptom": "Sluggish automatic winding or 'helicopter rotor' spinning wildly during hand-wind",
+      "causeAndFix": "Most common 2892-A2/2894-2 base fault: dried, dirty, or over-oiled bi-directional reversing wheels (#1488) locking in both directions, or a worn ball-bearing hub (#1497). Degrease #1488 ultrasonically, dip in Lubeta V105 (10–30 s), blow dry, air-dry 15 min, and replace worn wheels or bearing.",
+      "relatedSubAssembly": "rotor"
+    },
+    {
+      "id": "eta-2894-2-ts-02",
+      "symptom": "Large amplitude drop or watch stops when chronograph is engaged",
+      "causeAndFix": "Check mainspring/barrel braking grease torque first, then inspect #8510 module coupling drag, binding hammers/jumpers, or misaligned #283 driving wheel mesh. Service (chrono ON) or exchange the complete #8510 module if excessive drag persists.",
+      "relatedSubAssembly": "chronograph"
+    },
+    {
+      "id": "eta-2894-2-ts-03",
+      "symptom": "Central chronograph seconds hand stutters, jumps on start, or shifts at reset",
+      "causeAndFix": "Inspect coupling clutch/intermediate wheel backlash and friction spring inside the #8510 module, and verify the hand tube on the tall central chrono seconds post is not widened or loose from prior lateral prying.",
+      "relatedSubAssembly": "chronograph"
+    },
+    {
+      "id": "eta-2894-2-ts-04",
+      "symptom": "Stiff, mushy, or non-actuating Start/Stop (2h) or Reset (4h) pushers",
+      "causeAndFix": "Service case-side pusher tubes, replace dried O-ring gaskets with a light silicone film, check for bent pusher stems, and verify movement casing clamps hold the #8510 module squarely aligned with both pushers.",
+      "relatedSubAssembly": "chronograph"
+    },
+    {
+      "id": "eta-2894-2-ts-05",
+      "symptom": "Collapsed keyless works (crown pulls out or loses wind / quickset / time-set clicks)",
+      "causeAndFix": "Usually caused by pressing the stem release detent in Pos. 0 or Pos. 1 instead of outermost time-setting Pos. 2, dislodging setting lever #443. Requires removing hands, dial, date ring, and #8510 module to reseat #443, yoke #435, and sliding pinion #407.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "eta-2894-2-ts-06",
+      "symptom": "Date drags past midnight, sits crooked, or quickset stops working",
+      "causeAndFix": "Date ring sits OVER the #8510 module beneath the dial. Clean dried residue under the date track, inspect date jumper spring tension, confirm notch alignment on additional date driving wheel #2556/2, and check for teeth sheared by quicksetting inside the 9 PM–3 AM danger zone.",
+      "relatedSubAssembly": "keylessCalendar"
+    }
+  ]
+}
