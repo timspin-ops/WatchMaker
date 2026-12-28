@@ -38,6 +38,7 @@ struct CaliberLibraryView: View {
     @State private var windingFilter: WindingType?
     @State private var difficultyFilter: DifficultyLevel?
     @State private var showTeardownPicker = false
+    @State private var showMovementID = false
 
     private var filteredCalibers: [Caliber] {
         store.calibers.filter { cal in
@@ -99,6 +100,38 @@ struct CaliberLibraryView: View {
                         }
                         .padding(14)
                         .benchCard(cornerRadius: 18, border: BenchTheme.brass.opacity(0.42))
+                        .padding(.horizontal, 16)
+                    }
+                    .buttonStyle(.plain)
+
+                    // Prominent ID My Movement Card (Watches, Maker Marks & Clones/Equivalents)
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.45)
+                        showMovementID = true
+                    } label: {
+                        HStack(spacing: 14) {
+                            ZStack {
+                                Circle()
+                                    .fill(BenchTheme.emerald.opacity(0.2))
+                                    .frame(width: 46, height: 46)
+                                Image(systemName: "magnifyingglass.circle.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(BenchTheme.emerald)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("ID My Movement — What’s Inside?")
+                                    .font(.headline)
+                                    .foregroundStyle(BenchTheme.pearl)
+                                Text("Lookup by watch make/model, bridge maker’s marks & clone equivalents")
+                                    .font(.caption)
+                                    .foregroundStyle(BenchTheme.pewter)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .foregroundStyle(BenchTheme.emerald)
+                        }
+                        .padding(14)
+                        .benchCard(cornerRadius: 18, border: BenchTheme.emerald.opacity(0.42))
                         .padding(.horizontal, 16)
                     }
                     .buttonStyle(.plain)
@@ -174,6 +207,9 @@ struct CaliberLibraryView: View {
             .searchable(text: $searchText, prompt: "Search calibers, GMT, chronograph...")
             .benchBackdrop()
             .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showMovementID) {
+                MovementIdentifierView()
+            }
             .sheet(isPresented: $showTeardownPicker) {
                 NavigationStack {
                     ScrollView {
