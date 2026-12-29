@@ -40,6 +40,12 @@ struct CaliberDetailView: View {
                     Text(HeroDisplayMode.model3D.rawValue).tag(HeroDisplayMode.model3D)
                 }
                 .pickerStyle(.segmented)
+                .onChange(of: heroMode) { _, nextMode in
+                    if bundledGLB != nil && nextMode == .model3D && explodeAmount < 0.05 {
+                        explodeAmount = 0.65
+                        webResetToken += 1
+                    }
+                }
 
                 if heroMode == .macro {
                     InteractiveMacroHeroView(caliber: caliber) { sub in
@@ -54,12 +60,14 @@ struct CaliberDetailView: View {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
-                } else if heroMode == .usdz, let glbFile = bundledGLB {
+                } else if (heroMode == .usdz || heroMode == .model3D), let glbFile = bundledGLB {
                     ZStack(alignment: .bottom) {
                         WatchGLBViewer(
                             modelFileName: glbFile,
                             explodeAmount: explodeAmount,
                             showRotor: showRotor,
+                            highlightSubAssembly: selectedSubAssembly?.rawValue,
+                            preset: heroMode == .model3D ? "hero34" : "overhead",
                             resetToken: webResetToken,
                             onSelectPart: { partName in
                                 selectedUSDZPart = partName
@@ -75,14 +83,14 @@ struct CaliberDetailView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .top, spacing: 6) {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("TMI 25062025 BLUEPRINT · ORBIT · TAP")
+                                    Text("TMI 25062025 BRIDGES · ORBIT · TAP")
                                         .font(BenchTheme.monoSpec(8.8, weight: .bold))
                                         .foregroundStyle(BenchTheme.pearl)
                                         .padding(.horizontal, 10)
                                         .padding(.vertical, 5)
                                         .background(.ultraThinMaterial, in: Capsule())
 
-                                    Text("Escape wheel 15T exact · other gear teeth visual approx")
+                                    Text("15T escape exact · skeleton rotor display option")
                                         .font(BenchTheme.monoSpec(8.0, weight: .semibold))
                                         .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
                                         .padding(.horizontal, 9)
@@ -90,6 +98,18 @@ struct CaliberDetailView: View {
                                         .background(BenchTheme.obsidian.opacity(0.78), in: Capsule())
                                 }
                                 Spacer()
+
+                                if selectedSubAssembly != nil {
+                                    Button("All") {
+                                        selectedSubAssembly = nil
+                                        HapticsManager.shared.detent(intensity: 0.4)
+                                    }
+                                    .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 6)
+                                    .background(BenchTheme.brassBright, in: Capsule())
+                                }
 
                                 Button {
                                     HapticsManager.shared.detent(intensity: 0.45)
@@ -116,7 +136,7 @@ struct CaliberDetailView: View {
                                         .background(.ultraThinMaterial, in: Circle())
                                 }
                                 .buttonStyle(.plain)
-                                .accessibilityLabel("Reset overhead view")
+                                .accessibilityLabel("Reset view")
                             }
                             Spacer()
 

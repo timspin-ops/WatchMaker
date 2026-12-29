@@ -276,6 +276,17 @@ with BuildPart() as mp:
 
 save_part(mp.part, "Mainplate_Perlage", "perlage_nickel", group="mainplate", part_code="0100")
 
+# Dark machined bore shadow liners inside perimeter locating holes (razor-sharp realism!)
+with BuildPart() as mp_bores:
+    for (dx, dy, dr, dd) in divots:
+        if (dx, dy) == (12.75, -2.55):
+            continue
+        with BuildSketch(Plane.XY.offset(H_MAIN - dd + 0.02)):
+            with Locations((dx, dy)):
+                Circle(dr * 0.96)
+        extrude(amount=0.14)
+save_part(mp_bores.part, "Mainplate_Bore_Shadows", "dark_race", group="mainplate")
+
 # Dark machined recessed pocket liners inside balance well & outer flange step (crisp visual depth!)
 with BuildPart() as bwl:
     with BuildSketch(Plane.XY.offset(H_MAIN - 0.58)):
@@ -389,20 +400,54 @@ btb = make_smooth_closed_solid(
         *[(sx, sy, 1.18, 0.36) for (sx, sy, _, _) in btb_screws],
         *[(jx, jy, 0.92, 0.24) for (jx, jy, _) in btb_jewels],
         (RX, RY, 2.86, 0.34),         # Stepped pocket for First Reduction Wheel (0511 010)
-        (4.8, -2.4, 0.85, 0.22),      # Divot / steady pin recess (Page 14)
-        (5.8, -8.2, 0.72, 0.22),      # Lower steady pin divot (Page 14)
-        (2.4,  9.2, 0.72, 0.24),      # Upper locating dimple (Page 14)
-        (9.2,  2.2, 0.72, 0.24),      # Outer locating dimple (Page 14)
+        (4.8, -2.4, 0.85, 0.26),      # Divot / steady pin recess (Page 14)
+        (5.8, -8.2, 0.72, 0.26),      # Lower steady pin divot (Page 14)
+        (2.4,  9.2, 0.72, 0.26),      # Upper locating dimple (Page 14)
+        (9.2,  2.2, 0.72, 0.26),      # Outer locating dimple (Page 14)
     ],
     bevel=0.14
 )
 save_part(btb, "Barrel_And_Train_Bridge_0114_283", "brushed_steel", group="btb", part_code="0114_283")
 
+# Upper sculpted stepped terrace on 0114 283 (creates authentic multi-layered horological depth!)
+btb_step_pts = [
+    ( 3.0,  9.8), ( 6.6,  8.8), ( 9.8,  5.6), (10.9,  1.4),
+    (10.6, -2.8), ( 9.2, -5.6), ( 6.4, -5.0), ( 4.8, -2.2),
+    ( 3.8,  1.8), ( 2.6,  5.4), ( 2.2,  8.2),
+]
+btb_terrace = make_smooth_closed_solid(
+    btb_step_pts, Z_BTB_TOP - 0.02, 0.16,
+    countersinks=[
+        (7.20, 7.60, 1.24, 0.18),
+        (6.20, -0.50, 1.28, 0.18),
+        (9.20, 2.20, 0.78, 0.18),
+        (4.80, -2.40, 0.88, 0.18),
+        (3.20, 5.00, 0.96, 0.18),
+    ],
+    bevel=0.06
+)
+save_part(btb_terrace, "Barrel_Bridge_Upper_Terrace", "brushed_steel_alt", group="btb", part_code="0114_283")
+
+# Dark machined counterbore shadow walls on all 3 screw pockets + 4 locating divots!
+with BuildPart() as btb_cb:
+    for (sx, sy, _, _) in btb_screws:
+        with BuildSketch(Plane.XY.offset(Z_BTB_TOP - 0.34)):
+            with Locations((sx, sy)):
+                Circle(1.16)
+                Circle(0.95, mode=Mode.SUBTRACT)
+        extrude(amount=0.33)
+    for (dvx, dvy, dvr) in [(4.8, -2.4, 0.83), (5.8, -8.2, 0.70), (2.4, 9.2, 0.70), (9.2, 2.2, 0.70)]:
+        with BuildSketch(Plane.XY.offset(Z_BTB_TOP - 0.25)):
+            with Locations((dvx, dvy)):
+                Circle(dvr)
+        extrude(amount=0.08)
+save_part(btb_cb.part, "Bridge_Counterbore_Liners", "dark_race", group="btb", part_code="0114_283")
+
 # Stepped milled cylindrical bearing bosses on top of 0114 283 (gives genuine sculpted 3D relief!)
 for (bx_j, by_j, r_o, r_i, h_t, nm) in [
     (0.0,  0.0, 1.72, 1.05, 0.24, "Bridge_Tower_Center"),
     (TX,   TY,  1.25, 0.78, 0.20, "Bridge_Tower_Third"),
-    (6.2, -0.5, 1.15, 0.72, 0.18, "Bridge_Tower_Upper"),
+    (6.2, -0.5, 1.15, 0.72, 0.22, "Bridge_Tower_Upper"),
 ]:
     with BuildPart() as tw:
         with BuildSketch(Plane.XY.offset(Z_BTB_TOP - 0.02)):
@@ -602,12 +647,9 @@ save_part(lyre.part, "Diashock_Spring_30_2", "polished_steel", group="balance_co
 add_slotted_screw(BSX, BSY, Z_BBC_TOP + 0.04, "Balance_Bridge_Screw_0012_100", head_r=0.96, head_h=0.44, slot_w=0.22, slot_rot=-38, group="balance_cock", part_code="0012_100")
 
 # ==============================================================================
-# 7. OFFICIAL NH35A SOLID HALF-MOON OSCILLATING WEIGHT (#23, Page 9 & Page 15!)
-#    - Solid brushed half-moon body (spans -92° .. +92° right half!)
-#    - Full central ball-bearing collar + dark race + 7 gleaming balls + split slotted hub
-#    - TWO EXACT curved kidney ventilation/machining slots (Page 15 x≈+3.8 mm!)
-#    - Stepped heavy outer counterweight rim (R = 11.45 .. 13.55 mm)
-#    - Small stamped rivet hole (Page 9!)
+# 7. SEMI-SKELETONIZED 3-SPOKE OSCILLATING WEIGHT (matches user's preferred
+#    cut-out style from hero_tmi_nh35a_ref.png so sculpted bridges, ratchet wheel,
+#    reduction gears & jewels stay visibly gleaming THROUGH the rotor windows!)
 # ==============================================================================
 with BuildPart() as rot_hub:
     with BuildSketch(Plane.XY.offset(Z_ROT_BOT - 0.16)):
@@ -634,36 +676,36 @@ with BuildPart() as rot_balls:
             Sphere(0.24)
 save_part(rot_balls.part, "Rotor_Bearing_Balls", "polished_steel", group="bearing", part_code="23")
 
-# Central split-slot rotor bearing retaining collar (Page 15 exact inner circle!)
+# Central split-slot rotor bearing retaining collar
 add_slotted_screw(0.0, 0.0, Z_ROT_BOT + 0.86, "Rotor_Center_Screw", head_r=1.82, head_h=0.46, slot_w=0.28, slot_rot=0, group="rotor_screw", part_code="23")
 
-# Solid half-moon main rotor plate w/ TWO exact curved kidney slots from grid_p15_full.png!
+# Sleek 3-spoke skeletonized oscillating weight spider (3 big open windows!)
 with BuildPart() as rot_body:
     with BuildSketch(Plane.XY.offset(Z_ROT_BOT)):
-        # Half-moon spanning right half (-94° .. +94°) + central boss circle (R=4.75)
-        Polygon(*add_sector_arc_pts(4.20, 11.55, -94, 94, 60), align=None)
-        Circle(4.85)
-        Circle(3.75, mode=Mode.SUBTRACT)
-        # Upper curved kidney slot (Page 15: ~+15° .. +55° at r=4.6 mm!)
-        Polygon(*add_curved_slot_pts(0.0, 0.0, 4.95, 10, 52, half_w=0.58, n_pts=18), align=None, mode=Mode.SUBTRACT)
-        # Lower curved kidney slot (Page 15: ~-52° .. -10° at r=4.95 mm!)
-        Polygon(*add_curved_slot_pts(0.0, 0.0, 4.95, -52, -10, half_w=0.58, n_pts=18), align=None, mode=Mode.SUBTRACT)
-        # Small stamped rivet/locator hole (Page 9!)
-        with Locations((3.10, -7.80)):
-            Circle(0.54, mode=Mode.SUBTRACT)
+        # Central collar ring (R = 3.70 .. 5.25 mm)
+        Circle(5.25)
+        # Inner structural web arc connecting the 3 radial spokes into the heavy outer rim
+        Polygon(*add_sector_arc_pts(10.55, 11.65, -90, 90, 60), align=None)
+        # 3 bold brushed radial spokes (-62°, +14°, +76° — crisp wide viewing windows!)
+        for spoke_deg, sp_w in [(-62.0, 2.05), (14.0, 2.15), (76.0, 2.05)]:
+            rad = math.radians(spoke_deg)
+            with Locations((7.85 * math.cos(rad), 7.85 * math.sin(rad))):
+                Rectangle(7.2, sp_w, rotation=spoke_deg)
+        # Subtract inner bearing seat hole cleanly through the center!
+        Circle(3.68, mode=Mode.SUBTRACT)
     extrude(amount=H_ROT_PLATE)
     te = [e for e in rot_body.edges() if abs(e.bounding_box().min.Z - Z_ROT_TOP) < 0.015]
     if te:
         try:
-            chamfer(te, length=0.08)
+            chamfer(te, length=0.09)
         except Exception:
             pass
-save_part(rot_body.part, "Oscillating_Weight_Body_23", "brushed_steel_rotor", group="rotor", uv_mode="radial", part_code="23")
+save_part(rot_body.part, "Oscillating_Weight_Body_23", "brushed_steel_rotor", group="rotor", uv_mode="planar", part_code="23")
 
-# Heavy stepped outer tungsten/steel counterweight rim (Page 9 cross-section!)
+# Heavy stepped outer tungsten/steel counterweight rim (wider radial band like hero ref!)
 with BuildPart() as rot_rim:
     with BuildSketch(Plane.XY.offset(Z_ROT_BOT - 0.14)):
-        Polygon(*add_sector_arc_pts(11.35, 13.52, -92, 92, 64), align=None)
+        Polygon(*add_sector_arc_pts(11.15, 13.52, -92, 92, 64), align=None)
     extrude(amount=0.84)
     te = [e for e in rot_rim.edges() if abs(e.bounding_box().min.Z - (Z_ROT_BOT + 0.70)) < 0.015]
     if te:

@@ -9,6 +9,8 @@ struct WatchGLBViewer: UIViewRepresentable {
     let modelFileName: String
     var explodeAmount: Double = 0.0
     var showRotor: Bool = true
+    var highlightSubAssembly: String? = nil
+    var preset: String = "overhead"
     var resetToken: Int = 0
     var onSelectPart: ((String?) -> Void)? = nil
 
@@ -61,7 +63,10 @@ struct WatchGLBViewer: UIViewRepresentable {
         context.coordinator.loadedModel = modelFileName
         context.coordinator.lastResetToken = resetToken
 
-        if let url = URL(string: "watchbench://app/viewer.html?model=./\(modelFileName)") {
+        let safeHighlight = (highlightSubAssembly ?? "").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        var qs = "model=./\(modelFileName)&preset=\(preset)&rotor=\(showRotor ? "1" : "0")&explode=\(String(format: "%.3f", explodeAmount))"
+        if !safeHighlight.isEmpty { qs += "&highlight=\(safeHighlight)" }
+        if let url = URL(string: "watchbench://app/viewer.html?\(qs)") {
             webView.load(URLRequest(url: url))
         }
         return webView
@@ -85,6 +90,17 @@ struct WatchGLBViewer: UIViewRepresentable {
             c.lastShowRotor = showRotor
             uiView.evaluateJavaScript("window.setRotorVisible(\(showRotor ? "true" : "false"));")
         }
+        let nextHighlight = highlightSubAssembly ?? ""
+        if c.lastHighlight != nextHighlight {
+            c.lastHighlight = nextHighlight
+            let escaped = nextHighlight.replacingOccurrences(of: "'", with: "")
+            uiView.evaluateJavaScript("window.setHighlightSubAssembly('\(escaped)');")
+        }
+        if c.lastPreset != preset {
+            c.lastPreset = preset
+            let safePreset = preset.replacingOccurrences(of: "'", with: "")
+            uiView.evaluateJavaScript("window.setPreset('\(safePreset)');")
+        }
         if c.lastResetToken != resetToken {
             c.lastResetToken = resetToken
             uiView.evaluateJavaScript("window.resetCamera();")
@@ -98,6 +114,8 @@ struct WatchGLBViewer: UIViewRepresentable {
         var loadedModel = ""
         var lastExplode: Double = -1
         var lastShowRotor: Bool = true
+        var lastHighlight: String = ""
+        var lastPreset: String = "overhead"
         var lastResetToken: Int = 0
 
         init(_ parent: WatchGLBViewer) { self.parent = parent }
@@ -108,7 +126,11 @@ struct WatchGLBViewer: UIViewRepresentable {
                 isReady = true
                 lastExplode = parent.explodeAmount
                 lastShowRotor = parent.showRotor
+                lastHighlight = parent.highlightSubAssembly ?? ""
+                lastPreset = parent.preset
+                let escaped = lastHighlight.replacingOccurrences(of: "'", with: "")
                 webView?.evaluateJavaScript("window.setRotorVisible(\(parent.showRotor ? "true" : "false"));")
+                webView?.evaluateJavaScript("window.setHighlightSubAssembly('\(escaped)');")
                 webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
             case "partSelected":
                 let name = (message.body as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""

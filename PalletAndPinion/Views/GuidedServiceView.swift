@@ -109,12 +109,24 @@ struct GuidedServiceView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // ALWAYS-ON Interactive 3D Movement highlighting the current step's sub-assembly!
                     VStack(spacing: 6) {
-                        MovementScene3DView(
-                            caliber: caliber,
-                            explodeAmount: $explodeAmount,
-                            selectedSubAssembly: .constant(currentStep.subAssembly),
-                            onTapSubAssembly: { _ in }
-                        )
+                        Group {
+                            if let glbFile = WatchGLBViewer.bundledGLBFileName(for: caliber.id) {
+                                WatchGLBViewer(
+                                    modelFileName: glbFile,
+                                    explodeAmount: explodeAmount,
+                                    showRotor: currentStep.subAssembly == .rotor,
+                                    highlightSubAssembly: currentStep.subAssembly.rawValue,
+                                    preset: "overhead"
+                                )
+                            } else {
+                                MovementScene3DView(
+                                    caliber: caliber,
+                                    explodeAmount: $explodeAmount,
+                                    selectedSubAssembly: .constant(currentStep.subAssembly),
+                                    onTapSubAssembly: { _ in }
+                                )
+                            }
+                        }
                         .frame(height: 230)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                         .overlay(
