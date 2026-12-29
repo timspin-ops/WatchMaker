@@ -10,8 +10,13 @@ struct CaliberDetailView: View {
     @State private var showRescue = false
     @State private var heroMode: HeroDisplayMode = .macro
 
+    private var bundledUSDZ: URL? {
+        USDZMovementView.bundledURL(for: caliber.id)
+    }
+
     enum HeroDisplayMode: String, CaseIterable, Identifiable {
         case macro = "Macro Studio"
+        case usdz = "Blender CAD"
         case model3D = "3D Explode"
         var id: String { rawValue }
     }
@@ -19,11 +24,13 @@ struct CaliberDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                // Sleek Macro Studio ↔ 3D Explode Hero Switcher
+                // Sleek Macro Studio ↔ Blender CAD (.usdz) ↔ 3D Explode Hero Switcher
                 Picker("Hero View", selection: $heroMode) {
-                    ForEach(HeroDisplayMode.allCases) { m in
-                        Text(m.rawValue).tag(m)
+                    Text(HeroDisplayMode.macro.rawValue).tag(HeroDisplayMode.macro)
+                    if bundledUSDZ != nil {
+                        Text(HeroDisplayMode.usdz.rawValue).tag(HeroDisplayMode.usdz)
                     }
+                    Text(HeroDisplayMode.model3D.rawValue).tag(HeroDisplayMode.model3D)
                 }
                 .pickerStyle(.segmented)
 
@@ -40,6 +47,23 @@ struct CaliberDetailView: View {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
+                } else if heroMode == .usdz, let usdzURL = bundledUSDZ {
+                    ZStack(alignment: .topLeading) {
+                        USDZMovementView(usdzURL: usdzURL)
+                            .frame(height: 360)
+                            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                    .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                            )
+                        Text("BLENDER CAD .USDZ · ORBIT 360° · PINCH ZOOM")
+                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                            .foregroundStyle(BenchTheme.pearl)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .padding(12)
+                    }
                 } else {
                 // Hero Interactive 3D Movement Viewer
                 ZStack(alignment: .bottom) {
