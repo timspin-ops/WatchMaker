@@ -451,17 +451,36 @@ enum HorologyShapes {
         return g
     }
 
-    /// Curved organic bridge (extruded UIBezierPath — replaces boxy SCNBox bridges!)
+    /// Bulletproof solid rounded Swiss bridge (native SCNBox + SCNCylinder end-caps).
+    /// NEVER uses SCNShape/UIBezierPath(roundedRect:) which silently fails to tessellate in SceneKit!
     static func makeCurvedBridge(length: CGFloat, width: CGFloat, thickness: CGFloat, mat: SCNMaterial) -> SCNNode {
-        // Smooth organic rounded Swiss watchmaking bridge silhouette (no pinched diamond tips!)
-        let p = UIBezierPath(roundedRect: CGRect(x: -length / 2, y: -width / 2, width: length, height: width), cornerRadius: min(width * 0.44, length * 0.28))
+        let safeW = max(width, 0.04)
+        let safeL = max(length, safeW)
+        let safeT = max(thickness, 0.02)
+        let capR = safeW * 0.5
+        let bodyLen = max(safeL - safeW, 0.01)
 
-        let shape = SCNShape(path: p, extrusionDepth: thickness)
-        shape.chamferRadius = min(thickness * 0.34, 0.032)
-        shape.materials = [mat]
-        let node = SCNNode(geometry: shape)
-        node.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
-        return node
+        let bridge = SCNNode()
+        let body = SCNNode(geometry: SCNBox(width: bodyLen, height: safeT, length: safeW, chamferRadius: min(safeT * 0.28, 0.018)))
+        body.geometry?.materials = [mat]
+        bridge.addChildNode(body)
+
+        let leftCap = SCNNode(geometry: SCNCylinder(radius: capR, height: safeT))
+        leftCap.geometry?.materials = [mat]
+        leftCap.position = SCNVector3(Float(-bodyLen * 0.5), 0, 0)
+        bridge.addChildNode(leftCap)
+
+        let rightCap = SCNNode(geometry: SCNCylinder(radius: capR, height: safeT))
+        rightCap.geometry?.materials = [mat]
+        rightCap.position = SCNVector3(Float(bodyLen * 0.5), 0, 0)
+        bridge.addChildNode(rightCap)
+
+        // Wrap so callers setting `node.eulerAngles = (-pi/2, yaw, 0)` keep the bridge perfectly flat in XZ!
+        let wrapper = SCNNode()
+        bridge.eulerAngles = SCNVector3(Float.pi / 2, 0, 0)
+        wrapper.addChildNode(bridge)
+        wrapper.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
+        return wrapper
     }
 
     /// True spoked wheel + OPTIONAL stacked steel pinion gear on the same arbor!

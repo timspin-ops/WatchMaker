@@ -63,7 +63,7 @@ struct USDZMovementView: UIViewRepresentable {
         v.backgroundColor = UIColor(red: 0.055, green: 0.062, blue: 0.078, alpha: 1.0)
         v.antialiasingMode = .multisampling4X
         v.allowsCameraControl = true
-        v.defaultCameraController.interactionMode = .orbitTurntable
+        v.defaultCameraController.interactionMode = .orbitArcball
         v.defaultCameraController.inertiaEnabled = true
         v.autoenablesDefaultLighting = false
 

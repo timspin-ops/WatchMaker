@@ -28,7 +28,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
         v.antialiasingMode = .multisampling4X
         v.autoenablesDefaultLighting = false
         v.allowsCameraControl = true
-        v.defaultCameraController.interactionMode = .orbitTurntable
+        v.defaultCameraController.interactionMode = .orbitArcball
         v.defaultCameraController.inertiaEnabled = true
 
         let built = CaliberSceneRouter.build(for: caliber, animated: true)
@@ -170,7 +170,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
                         let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.42)
                         lift.timingMode = .easeIn
                         let fade = SCNAction.fadeOut(duration: 0.30)
-                        if id == .windingStem {
+                        if id == .windingStem || id == .chronoPushers || id == .pusherSpringsAndClips {
                             let pullOut = SCNAction.moveBy(x: 3.0, y: 0, z: 0, duration: 0.42)
                             pullOut.timingMode = .easeIn
                             node.runAction(.sequence([.group([pullOut, fade])]))

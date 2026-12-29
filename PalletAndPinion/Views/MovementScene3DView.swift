@@ -17,7 +17,7 @@ struct MovementScene3DView: UIViewRepresentable {
         v.antialiasingMode = .multisampling4X
         v.autoenablesDefaultLighting = false
         v.allowsCameraControl = true
-        v.defaultCameraController.interactionMode = .orbitTurntable
+        v.defaultCameraController.interactionMode = .orbitArcball
         v.defaultCameraController.inertiaEnabled = true
         v.defaultCameraController.minimumVerticalAngle = -85
         v.defaultCameraController.maximumVerticalAngle = 85
