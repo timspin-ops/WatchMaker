@@ -129,8 +129,11 @@ def make_smooth_closed_solid(pts, z_bot, height, holes=(), countersinks=(), beve
                     pass
     return p.part
 
-def add_slotted_screw(x, y, z_top, name, head_r=0.92, head_h=0.44, slot_w=0.22, slot_rot=0.0, group="screw", part_code=""):
+def add_slotted_screw(x, y, z_top, name, head_r=0.92, head_h=0.44, slot_w=0.22, slot_rot=0.0, group="screw", part_code="", shank_len=0.95):
+    """Creates a realistic horological slotted screw WITH stepped cylindrical shank,
+    machined annular thread rings & chamfered tip so exploded views show REAL screws!"""
     with BuildPart() as sp:
+        # Chamfered cylindrical head
         with BuildSketch(Plane.XY.offset(z_top - head_h)):
             Circle(head_r)
         extrude(amount=head_h)
@@ -140,6 +143,28 @@ def add_slotted_screw(x, y, z_top, name, head_r=0.92, head_h=0.44, slot_w=0.22, 
                 chamfer(te, length=min(0.08, head_h * 0.24))
         except Exception:
             pass
+        # Full threaded cylindrical shank extending down from underside of head!
+        if shank_len > 0.15:
+            shank_r = max(0.18, head_r * 0.42)
+            z_shank_bot = z_top - head_h - shank_len
+            # Smooth unthreaded neck / core shaft
+            with BuildSketch(Plane.XY.offset(z_shank_bot + 0.10)):
+                Circle(shank_r * 0.86)
+            extrude(amount=shank_len - 0.06)
+            # Machined annular thread ridges for unmistakable realism in exploded close-ups!
+            n_threads = max(3, min(7, int(shank_len / 0.18)))
+            t_start = z_shank_bot + 0.14
+            t_end = z_top - head_h - 0.16
+            if t_end > t_start:
+                step_t = (t_end - t_start) / max(n_threads - 1, 1)
+                for ti in range(n_threads):
+                    with BuildSketch(Plane.XY.offset(t_start + ti * step_t)):
+                        Circle(shank_r * 1.04)
+                    extrude(amount=0.075)
+            # Chamfered pilot tip at bottom of screw
+            with BuildSketch(Plane.XY.offset(z_shank_bot)):
+                Circle(shank_r * 0.62)
+            extrude(amount=0.12)
         with BuildSketch(Plane.XY.offset(z_top - 0.18)):
             Rectangle(head_r * 2.20, slot_w, rotation=slot_rot)
         extrude(amount=0.28, mode=Mode.SUBTRACT)
@@ -402,7 +427,7 @@ make_pinion_arbor(EX, EY, 0.82, Z_BTB_TOP - 0.02, Z_TRAIN - 0.44, 0.38, 0.48, 0.
 cwb_pts = [(-1.4, 2.6), (1.8, 2.4), (2.2, 0.6), (1.2, -1.6), (-1.4, -1.4), (-2.1, 0.8)]
 cwb = make_smooth_closed_solid(cwb_pts, Z_TRAIN + 0.16, 0.20, holes=[(0.0, 0.0, 0.65)], countersinks=[(1.4, 1.8, 0.72, 0.12)], bevel=0.03)
 save_part(cwb, "Center_Wheel_Bridge_0122_302", "brushed_steel_alt", group="cwb", part_code="0122_302")
-add_slotted_screw(1.4, 1.8, Z_TRAIN + 0.36, "Center_Wheel_Bridge_Screw_0012_354", head_r=0.60, head_h=0.28, slot_w=0.15, slot_rot=32, group="cwb", part_code="0012_354")
+add_slotted_screw(1.4, 1.8, Z_TRAIN + 0.36, "Center_Wheel_Bridge_Screw_0012_354", head_r=0.60, head_h=0.28, slot_w=0.15, slot_rot=32, group="cwb", part_code="0012_354", shank_len=0.85)
 
 # Real winged Swiss-lever Pallet Fork (0301 383, Page 9 *2!) + arbor + 2 ruby pallet stones!
 with BuildPart() as pf:
@@ -452,8 +477,8 @@ pb = make_smooth_closed_solid(
     bevel=0.05
 )
 save_part(pb, "Pallet_Bridge_0161_300", "brushed_steel_alt", group="pallet", part_code="0161_300")
-add_slotted_screw(-6.2, -5.2, Z_TRAIN + 0.54, "Pallet_Bridge_Screw_1_0012_354", head_r=0.64, head_h=0.28, slot_w=0.16, slot_rot=-40, group="pallet", part_code="0012_354")
-add_slotted_screw(-3.8, -3.1, Z_TRAIN + 0.54, "Pallet_Bridge_Screw_2_0012_354", head_r=0.64, head_h=0.28, slot_w=0.16, slot_rot=18, group="pallet", part_code="0012_354")
+add_slotted_screw(-6.2, -5.2, Z_TRAIN + 0.54, "Pallet_Bridge_Screw_1_0012_354", head_r=0.64, head_h=0.28, slot_w=0.16, slot_rot=-40, group="pallet", part_code="0012_354", shank_len=0.92)
+add_slotted_screw(-3.8, -3.1, Z_TRAIN + 0.54, "Pallet_Bridge_Screw_2_0012_354", head_r=0.64, head_h=0.28, slot_w=0.16, slot_rot=18, group="pallet", part_code="0012_354", shank_len=0.92)
 add_jewel(PX, PY, Z_TRAIN + 0.54, "Pallet_Pivot_Jewel", outer_r=0.38, bore_r=0.12, h=0.24, group="pallet")
 
 # ==============================================================================
@@ -552,7 +577,7 @@ for (bx_j, by_j, r_o, r_i, h_t, nm) in [
     save_part(tw.part, nm, "brushed_steel_alt", group="btb", part_code="0114_283")
 
 for (sx, sy, rot, nm) in btb_screws:
-    add_slotted_screw(sx, sy, Z_BTB_TOP + 0.02, nm, head_r=0.92, head_h=0.40, slot_w=0.22, slot_rot=rot, group="btb_screw", part_code="0012_100")
+    add_slotted_screw(sx, sy, Z_BTB_TOP + 0.02, nm, head_r=0.92, head_h=0.40, slot_w=0.22, slot_rot=rot, group="btb_screw", part_code="0012_100", shank_len=1.32)
 
 for (jx, jy, nm) in btb_jewels:
     add_jewel(jx, jy, Z_BTB_TOP + 0.10, nm, outer_r=0.52, bore_r=0.16, h=0.28, group="btb_jewel")
@@ -584,13 +609,13 @@ with BuildPart() as rsws:
             Circle(0.24, mode=Mode.SUBTRACT)
     extrude(amount=0.14)
 save_part(rsws.part, "Ratchet_Sliding_Spring_0363_184", "polished_steel", group="clips", part_code="0363_184")
-add_slotted_screw(BARX + 5.75, BARY - 0.05, Z_BTB_TOP + 0.17, "Ratchet_Spring_Screw", head_r=0.38, head_h=0.16, slot_w=0.10, slot_rot=12, group="clips", part_code="0363_184")
+add_slotted_screw(BARX + 5.75, BARY - 0.05, Z_BTB_TOP + 0.17, "Ratchet_Spring_Screw", head_r=0.38, head_h=0.16, slot_w=0.10, slot_rot=12, group="clips", part_code="0363_184", shank_len=0.55)
 
 # Lower plate for barrel & train wheel bridge (0436 166, Page 14 green part!) + screw (0012 354)
 lp_pts = [(2.6, 1.8), (4.6, 2.2), (5.2, 0.4), (4.4, -1.6), (2.4, -1.2), (2.0, 0.6)]
 lp = make_smooth_closed_solid(lp_pts, Z_BTB_BOT - 0.18, 0.16, countersinks=[(3.8, -0.8, 0.68, 0.08)], bevel=0.02)
 save_part(lp, "Lower_Bridge_Plate_0436_166", "brushed_steel_alt", group="lower_plate", part_code="0436_166")
-add_slotted_screw(3.8, -0.8, Z_BTB_BOT + 0.02, "Lower_Plate_Screw_0012_354", head_r=0.56, head_h=0.24, slot_w=0.14, slot_rot=45, group="lower_plate", part_code="0012_354")
+add_slotted_screw(3.8, -0.8, Z_BTB_BOT + 0.02, "Lower_Plate_Screw_0012_354", head_r=0.56, head_h=0.24, slot_w=0.14, slot_rot=45, group="lower_plate", part_code="0012_354", shank_len=0.80)
 
 # Click (0381 004) hugging the ratchet wheel pocket rim w/ pivot screw
 with BuildPart() as clk:
@@ -599,7 +624,7 @@ with BuildPart() as clk:
             SlotOverall(3.2, 1.05, rotation=64)
     extrude(amount=0.20)
 save_part(clk.part, "Click_Pawl_0381_004", "brushed_steel_alt", group="winding", part_code="0381_004")
-add_slotted_screw(BARX + 5.45, BARY - 2.30, Z_BTB_TOP + 0.14, "Click_Pivot_Screw", head_r=0.46, head_h=0.20, slot_w=0.12, slot_rot=-25, group="winding", part_code="0381_004")
+add_slotted_screw(BARX + 5.45, BARY - 2.30, Z_BTB_TOP + 0.14, "Click_Pivot_Screw", head_r=0.46, head_h=0.20, slot_w=0.12, slot_rot=-25, group="winding", part_code="0381_004", shank_len=0.65)
 
 # ==============================================================================
 # 4. EXPOSED RATCHET WHEEL (0285 051), FIRST REDUCTION WHEEL (0511 010),
@@ -614,7 +639,7 @@ with BuildPart() as rgr:
             Circle(3.04, mode=Mode.SUBTRACT)
     extrude(amount=0.05)
 save_part(rgr.part, "Ratchet_Turned_Groove", "dark_race", group="winding")
-add_slotted_screw(BARX, BARY, Z_BTB_BOT + 0.98, "Ratchet_Wheel_Screw_0012_919", head_r=1.35, head_h=0.46, slot_w=0.30, slot_rot=48, group="winding", part_code="0012_919")
+add_slotted_screw(BARX, BARY, Z_BTB_BOT + 0.98, "Ratchet_Wheel_Screw_0012_919", head_r=1.35, head_h=0.46, slot_w=0.30, slot_rot=48, group="winding", part_code="0012_919", shank_len=1.08)
 
 # First Reduction Wheel (0511 010) cleanly pocketed at (-1.35, +6.65) + eccentric cam + long pinion shaft (Page 14 *4!)
 frw = make_gear(2.68, 2.38, 0.44, n_teeth=44, bore_r=0.62).moved(Location((RX, RY, Z_BTB_BOT + 0.48)))
@@ -674,7 +699,7 @@ atb = make_smooth_closed_solid(
 )
 save_part(atb, "Automatic_Train_Bridge_0191_183", "brushed_steel_alt", group="auto_bridge", part_code="0191_183")
 for (sx, sy, rot, nm) in atb_screws:
-    add_slotted_screw(sx, sy, Z_ATB_TOP + 0.04, nm, head_r=0.72, head_h=0.32, slot_w=0.18, slot_rot=rot, group="auto_bridge", part_code="0012_354")
+    add_slotted_screw(sx, sy, Z_ATB_TOP + 0.04, nm, head_r=0.72, head_h=0.32, slot_w=0.18, slot_rot=rot, group="auto_bridge", part_code="0012_354", shank_len=0.92)
 
 # ==============================================================================
 # 6. BALANCE COMPLETE (30-1 / 0310 183) + BALANCE BRIDGE (0173 353)
@@ -843,7 +868,7 @@ with BuildPart() as lyre:
                     Rectangle(tab_len, tab_w, rotation=tab_deg)
     extrude(amount=0.07)
 save_part(lyre.part, "Diashock_Lyre_Spring_30_2", "polished_steel", group="clips", part_code="30-2")
-add_slotted_screw(BSX, BSY, Z_BBC_TOP + 0.04, "Balance_Bridge_Screw_0012_100", head_r=0.96, head_h=0.44, slot_w=0.22, slot_rot=-38, group="balance_cock", part_code="0012_100")
+add_slotted_screw(BSX, BSY, Z_BBC_TOP + 0.04, "Balance_Bridge_Screw_0012_100", head_r=0.96, head_h=0.44, slot_w=0.22, slot_rot=-38, group="balance_cock", part_code="0012_100", shank_len=1.38)
 
 # ==============================================================================
 # 7. SEMI-SKELETONIZED 3-SPOKE OSCILLATING WEIGHT (matches user's preferred
@@ -876,7 +901,7 @@ with BuildPart() as rot_balls:
 save_part(rot_balls.part, "Rotor_Bearing_Balls", "polished_steel", group="bearing", part_code="23")
 
 # Central split-slot rotor bearing retaining collar
-add_slotted_screw(0.0, 0.0, Z_ROT_BOT + 0.86, "Rotor_Center_Screw", head_r=1.82, head_h=0.46, slot_w=0.28, slot_rot=0, group="rotor_screw", part_code="23")
+add_slotted_screw(0.0, 0.0, Z_ROT_BOT + 0.86, "Rotor_Center_Screw", head_r=1.82, head_h=0.46, slot_w=0.28, slot_rot=0, group="rotor_screw", part_code="23", shank_len=0.86)
 
 # Sleek 3-spoke skeletonized oscillating weight spider (3 big open windows!)
 with BuildPart() as rot_body:

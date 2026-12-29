@@ -7237,7 +7237,7 @@
         "id": "tmi-nh35a-pallet-bridge-screw",
         "name": "Pallet Bridge Screw",
         "subAssembly": "pallet",
-        "quantity": 1,
+        "quantity": 2,
         "referenceCode": "0012 354",
         "dimensions": null,
         "imageName": "PartScrew",
@@ -7880,6 +7880,20 @@
         "cleaningRule": "Ultrasonic Safe",
         "oilType": "Dry threads",
         "benchTip": "Standard right-hand thread; keep separate from `0012 354` date guard plate screws."
+      },
+      {
+        "id": "tmi-nh35a-lower-bridge-plate",
+        "name": "Lower Plate for Barrel & Train Bridge (0436 166)",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "notes": "Retained beneath 0114 283 bridge by one 0012 354 screw; oil pivot seats before reinstalling."
+      },
+      {
+        "id": "tmi-nh35a-cap-jewel-35-2",
+        "name": "Third Wheel Upper Cap Jewel (35-2) & Retaining Spring Clip (35-1)",
+        "subAssembly": "geartrain",
+        "quantity": 1,
+        "notes": "Shield spring clip 35-1 with film/Rodico when unlatching; clean cap jewel flat face & dot minimal Moebius 9010."
       }
     ],
     "steps": [
@@ -8079,7 +8093,7 @@
         "order": 10,
         "title": "Remove Magic Lever (Pawl Lever) & Reduction Wheels",
         "subAssembly": "rotor",
-        "instruction": "Remove the second reduction wheel, shield the reduction wheel retaining clip if lifting, then remove the forked pawl lever (Magic Lever) and first reduction wheel. Inspect the two pawl claws under 10x magnification for wear, burrs, or dried oil paste.",
+        "instruction": "Remove the `0514 183` second reduction wheel and pinion. Shield the tiny `0836 002` horseshoe C-clip with clear film or Rodico before snapping it off the first reduction shaft — it launches easily. Lift off the forked `0831 183` pawl lever (Magic Lever) and the `0511 010` first reduction wheel with its eccentric cam and stepped lower pinion. Inspect both pawl claws and pinion leaves under 10x magnification for burrs or dried oil.",
         "hints": [
           "Photograph the orientation of the Magic Lever claws around the first reduction wheel before removing.",
           "Note the first reduction wheel alignment hole relative to the balance bridge guide pin for rebuild."
@@ -8122,7 +8136,7 @@
         "order": 12,
         "title": "Remove Balance Cock & Balance Wheel Complete",
         "subAssembly": "balance",
-        "instruction": "Remove the single `0012 100` balance cock screw. Grip the cock near its steady pin with brass or anti-magnetic tweezers and lift straight upward vertically so the lower balance pivot and roller jewel exit cleanly without snagging the pallet fork horns. Rest the assembly hairspring-up on a cushioned pocket.",
+        "instruction": "Remove the single `0012 100` balance bridge screw (full threaded shank — inspect threads). Grip `0173 353` near its steady pin with brass or anti-magnetic tweezers and lift straight upward vertically so the lower balance staff pivot and ruby impulse jewel clear the `0301 383` pallet fork horns. Note: real NH35A uses a smooth beveled annular balance wheel (`0310 183`) with NO timing screws — beat error is adjusted via the stud support, rate via the regulator pin (rotate anticlockwise only per TMI Page 17). Rest hairspring-up on a cushioned pocket.",
         "hints": [
           "Support the balance rim lightly so it does not dangle aggressively by the hairspring.",
           "Never bring magnetized steel tweezers anywhere near the hairspring."
@@ -8166,7 +8180,7 @@
         "order": 14,
         "title": "Remove Pallet Fork & Pallet Bridge",
         "subAssembly": "pallet",
-        "instruction": "Loosen the single `0012 354` pallet bridge screw and lift the pallet bridge straight off its locating pins. Using fine anti-magnetic tweezers, grip the pallet fork across its central body and lift vertically clear of the escape wheel teeth.",
+        "instruction": "Loosen BOTH `0012 354` pallet bridge screws (two opposite ears on `0161 300`) and lift the pallet bridge straight off its locating pins. Using fine anti-magnetic tweezers, grip the winged `0301 383` pallet fork across its central body and lift vertically clear of the 15-tooth `0251 383` escape wheel teeth and both ruby pallet stones.",
         "hints": [
           "Inspect both ruby pallet stones and the guard pin under 10x magnification.",
           "Store the pallet fork alone in a padded hand-clean pocket."
@@ -8187,12 +8201,12 @@
         "order": 15,
         "title": "Remove Ratchet Wheel & Click Assembly",
         "subAssembly": "geartrain",
-        "instruction": "Confirm the mainspring is completely unwound, then unscrew the `0012 919` ratchet wheel screw by turning COUNTER-CLOCKWISE (standard right-hand thread on NH35A/4R35/7S26). Lift off the ratchet wheel, then remove the click pawl (`0383 030`) and control its return spring carefully.",
+        "instruction": "Confirm the mainspring is completely unwound, then unscrew the `0012 919` ratchet wheel screw by turning COUNTER-CLOCKWISE (standard right-hand thread on NH35A/4R35/7S26). Lift off the `0285 051` ratchet wheel. Shield and carefully remove the `0363 184` ratchet sliding wheel spring clip (and its small retaining screw), plus the `0381 004` click pawl and its return spring.",
         "hints": [
           "If the whole barrel arbor spins while loosening, hold the ratchet wheel gently with brass tweezers.",
           "Double-check slot fit with a freshly dressed screwdriver blade."
         ],
-        "caution": "Control the click spring with clear film or Rodico so it does not launch.",
+        "caution": "Control BOTH the click return spring and the `0363 184` ratchet sliding spring with clear film or Rodico so neither launches across the bench.",
         "tools": [
           "1.20 mm / 1.40 mm Screwdrivers",
           "Brass Tweezers (#3)",
@@ -8208,7 +8222,7 @@
         "order": 16,
         "title": "Lift Combined Barrel/Train Bridge, Center Bridge & Going Train",
         "subAssembly": "geartrain",
-        "instruction": "Remove the `0012 354` center wheel bridge screw and lift the `0122 302` center wheel bridge. Back out the three `0012 100` barrel/train bridge screws and `0012 354` lower plate screw alternately, then lift the combined `0114 183` bridge straight up vertically. Remove the direct-drive going train in order: Escape Wheel → elongated central Fourth Wheel → Third Wheel → Center Wheel, plus the `0282 020` winding transmission wheel.",
+        "instruction": "Remove the `0012 354` center wheel bridge screw and lift the `0122 302` center wheel bridge. Back out the three `0012 100` barrel/train bridge screws and the `0012 354` lower-plate screw (releasing `0436 166`) alternately, then lift the combined `0114 283` barrel & train wheel bridge straight vertically. Service the `35-1` omega cap-jewel spring clip and `35-2` cap jewel on top of the bridge under a loupe (shield `35-1`!). Remove the going train and inspect EVERY wheel's stepped steel pinion leaves & tapered pivots in order: 15T Escape (`0251 383`) → long sweep-seconds Fourth (`0144 184`) → Third (`0231 070`) → hollow-arbor Center (`0221 183`).",
         "hints": [
           "Do NOT search for an indirect sweep-seconds pinion or friction spring — NH35A drives the center seconds hand directly via the elongated fourth wheel.",
           "Photograph wheel overlaps before lifting."
@@ -8229,7 +8243,7 @@
         "order": 17,
         "title": "Remove & Service Mainspring Barrel Complete",
         "subAssembly": "geartrain",
-        "instruction": "Lift the complete mainspring barrel straight out. Open the barrel lid gently with a flat plastic or finger-protected edge (avoid distorting the lip), remove the barrel arbor, and carefully spiral the mainspring out if inspecting or replacing.",
+        "instruction": "Lift the complete `0201 083` mainspring barrel straight out. Open the barrel lid gently with a flat plastic or finger-protected edge (avoid distorting the lip), remove the stepped steel `0201 083` barrel arbor and square core, and carefully spiral the mainspring out if inspecting or replacing.",
         "hints": [
           "Inspect the automatic slipping bridle and inner barrel wall for old dried braking grease.",
           "Replace any coned, kinked, or fatigued mainspring with a fresh factory-spec NH35/4R35 spring."

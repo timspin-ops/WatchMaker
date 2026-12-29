@@ -79,7 +79,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 0.94;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     document.body.appendChild(renderer.domElement);
@@ -89,21 +89,20 @@
     scene.background = new THREE.Color(0x0b0d11);
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / Math.max(window.innerHeight, 1), 0.05, 100);
+    scene.add(camera);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.075;
     controls.enablePan = true;
     controls.rotateSpeed = 0.85;
     controls.zoomSpeed = 0.95;
-    controls.minDistance = 1.8;
-    controls.maxDistance = 30.0;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 32.0;
     controls.maxPolarAngle = Math.PI - 0.02;
 
     // -------------------------------------------------------------------------
-    // Procedural 1024×1024 Horological Macro PBR Texture Generator (100% Offline!)
-    // Gives EVERY flat steel bridge, gear, rotor arc & mainplate crisp directional
-    // machined grain, specular streak variation, and tactile micro-bump relief
-    // matching real Leica studio watchmaking photography (ZERO flat grey slabs!).
+    // Procedural 1024×1024 Horological Macro PBR Textures (100% Offline!)
+    // Shared cleanly across ALL 14 movement families (35 / 35 calibers!)
     // -------------------------------------------------------------------------
     function seededRand(seed) {
       let s = seed >>> 0;
@@ -113,62 +112,48 @@
       };
     }
 
-    function makeLinearBrushedMaps({ size = 1024, base = 186, contrast = 34, angleDeg = 22, seed = 17, warm = 0, cool = 4 }) {
+    function makeLinearBrushedMaps({ size = 1024, base = 192, contrast = 48, angleDeg = 20, seed = 17, warm = 0, cool = 4 }) {
       const aCanvas = document.createElement('canvas');
       const bCanvas = document.createElement('canvas');
       const rCanvas = document.createElement('canvas');
       aCanvas.width = bCanvas.width = rCanvas.width = size;
       aCanvas.height = bCanvas.height = rCanvas.height = size;
-
       const actx = aCanvas.getContext('2d');
       const bctx = bCanvas.getContext('2d');
       const rctx = rCanvas.getContext('2d');
-
       actx.fillStyle = `rgb(${base + warm},${base},${base + cool})`;
       actx.fillRect(0, 0, size, size);
       bctx.fillStyle = 'rgb(128,128,128)';
       bctx.fillRect(0, 0, size, size);
       rctx.fillStyle = 'rgb(74,74,74)';
       rctx.fillRect(0, 0, size, size);
-
       const rand = seededRand(seed);
       const rad = (angleDeg * Math.PI) / 180;
-      const drawRotated = (ctx) => {
-        ctx.save();
-        ctx.translate(size * 0.5, size * 0.5);
-        ctx.rotate(rad);
-        ctx.translate(-size * 0.5, -size * 0.5);
-      };
-      drawRotated(actx); drawRotated(bctx); drawRotated(rctx);
-
-      // Broad satin sheen bands + fine directional hairline micro-streaks
-      for (let i = 0; i < 4200; i++) {
+      for (const ctx of [actx, bctx, rctx]) {
+        ctx.save(); ctx.translate(size * 0.5, size * 0.5); ctx.rotate(rad); ctx.translate(-size * 0.5, -size * 0.5);
+      }
+      for (let i = 0; i < 3800; i++) {
         const y = (rand() - 0.15) * size * 1.3;
         const x = (rand() - 0.25) * size * 1.5;
         const len = 140 + rand() * size * 0.85;
-        const lw = i < 360 ? (1.2 + rand() * 3.8) : (0.5 + rand() * 1.2);
-        const delta = (rand() - 0.5) * 2.0 * (i < 360 ? contrast * 0.65 : contrast);
+        const lw = i < 320 ? (1.2 + rand() * 3.6) : (0.5 + rand() * 1.2);
+        const delta = (rand() - 0.5) * 2.0 * (i < 320 ? contrast * 0.65 : contrast);
         const v = Math.max(40, Math.min(242, Math.round(base + delta)));
-        const alpha = i < 360 ? 0.14 : 0.34;
+        const alpha = i < 320 ? 0.14 : 0.34;
         actx.strokeStyle = `rgba(${Math.min(255, v + warm)},${v},${Math.min(255, v + cool)},${alpha})`;
-        actx.lineWidth = lw;
-        actx.beginPath(); actx.moveTo(x, y); actx.lineTo(x + len, y); actx.stroke();
-
+        actx.lineWidth = lw; actx.beginPath(); actx.moveTo(x, y); actx.lineTo(x + len, y); actx.stroke();
         const bv = Math.max(20, Math.min(235, Math.round(128 + delta * 2.4)));
         bctx.strokeStyle = `rgba(${bv},${bv},${bv},${alpha * 0.9})`;
-        bctx.lineWidth = lw;
-        bctx.beginPath(); bctx.moveTo(x, y); bctx.lineTo(x + len, y); bctx.stroke();
-
+        bctx.lineWidth = lw; bctx.beginPath(); bctx.moveTo(x, y); bctx.lineTo(x + len, y); bctx.stroke();
         const rv = Math.max(38, Math.min(138, Math.round(76 - delta * 1.15)));
         rctx.strokeStyle = `rgba(${rv},${rv},${rv},${alpha})`;
-        rctx.lineWidth = lw;
-        rctx.beginPath(); rctx.moveTo(x, y); rctx.lineTo(x + len, y); rctx.stroke();
+        rctx.lineWidth = lw; rctx.beginPath(); rctx.moveTo(x, y); rctx.lineTo(x + len, y); rctx.stroke();
       }
-      actx.restore(); bctx.restore(); rctx.restore();
-
+      for (const ctx of [actx, bctx, rctx]) ctx.restore();
       const mkTex = (canvas, isSRGB) => {
         const tex = new THREE.CanvasTexture(canvas);
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1.6, 1.6);
         tex.anisotropy = maxAniso;
         tex.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
         return tex;
@@ -176,7 +161,7 @@
       return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
     }
 
-    function makeRadialSunburstMaps({ size = 1024, base = 178, contrast = 42, seed = 99 }) {
+    function makeRadialSunburstMaps({ size = 1024, base = 186, contrast = 48, seed = 99 }) {
       const aCanvas = document.createElement('canvas');
       const bCanvas = document.createElement('canvas');
       const rCanvas = document.createElement('canvas');
@@ -185,46 +170,33 @@
       const actx = aCanvas.getContext('2d');
       const bctx = bCanvas.getContext('2d');
       const rctx = rCanvas.getContext('2d');
-
       const c = size * 0.5;
-      actx.fillStyle = `rgb(${base},${base},${base + 3})`;
-      actx.fillRect(0, 0, size, size);
-      bctx.fillStyle = 'rgb(128,128,128)';
-      bctx.fillRect(0, 0, size, size);
-      rctx.fillStyle = 'rgb(70,70,70)';
-      rctx.fillRect(0, 0, size, size);
-
+      actx.fillStyle = `rgb(${base},${base},${base + 3})`; actx.fillRect(0, 0, size, size);
+      bctx.fillStyle = 'rgb(128,128,128)'; bctx.fillRect(0, 0, size, size);
+      rctx.fillStyle = 'rgb(70,70,70)'; rctx.fillRect(0, 0, size, size);
       const rand = seededRand(seed);
-      for (let i = 0; i < 640; i++) {
-        const r = 12 + (i / 640) * (c * 1.05);
+      for (let i = 0; i < 600; i++) {
+        const r = 12 + (i / 600) * (c * 1.05);
         const d = (rand() - 0.5) * 2.0 * contrast;
         const v = Math.max(55, Math.min(238, Math.round(base + d)));
         actx.strokeStyle = `rgba(${v},${v},${Math.min(255, v + 3)},0.55)`;
-        actx.lineWidth = 0.9 + rand() * 1.6;
-        actx.beginPath(); actx.arc(c, c, r, 0, Math.PI * 2); actx.stroke();
-
+        actx.lineWidth = 0.9 + rand() * 1.6; actx.beginPath(); actx.arc(c, c, r, 0, Math.PI * 2); actx.stroke();
         const bv = Math.max(25, Math.min(232, Math.round(128 + d * 2.3)));
         bctx.strokeStyle = `rgba(${bv},${bv},${bv},0.55)`;
-        bctx.lineWidth = 1.0 + rand() * 1.4;
-        bctx.beginPath(); bctx.arc(c, c, r, 0, Math.PI * 2); bctx.stroke();
-
+        bctx.lineWidth = 1.0 + rand() * 1.4; bctx.beginPath(); bctx.arc(c, c, r, 0, Math.PI * 2); bctx.stroke();
         const rv = Math.max(36, Math.min(130, Math.round(70 - d * 0.95)));
         rctx.strokeStyle = `rgba(${rv},${rv},${rv},0.5)`;
-        rctx.lineWidth = 1.1;
-        rctx.beginPath(); rctx.arc(c, c, r, 0, Math.PI * 2); rctx.stroke();
+        rctx.lineWidth = 1.1; rctx.beginPath(); rctx.arc(c, c, r, 0, Math.PI * 2); rctx.stroke();
       }
-      // Subtle classic diagonal radial anisotropic butterfly sheen on sunburst gears/rotor rim
-      const conic = actx.createConicGradient ? actx.createConicGradient(0.4, c, c) : null;
-      if (conic) {
+      if (actx.createConicGradient) {
+        const conic = actx.createConicGradient(0.4, c, c);
         conic.addColorStop(0.0, 'rgba(255,255,255,0.13)');
         conic.addColorStop(0.18, 'rgba(0,0,0,0.12)');
         conic.addColorStop(0.48, 'rgba(255,255,255,0.14)');
         conic.addColorStop(0.74, 'rgba(0,0,0,0.13)');
         conic.addColorStop(1.0, 'rgba(255,255,255,0.13)');
-        actx.fillStyle = conic;
-        actx.fillRect(0, 0, size, size);
+        actx.fillStyle = conic; actx.fillRect(0, 0, size, size);
       }
-
       const mkTex = (canvas, isSRGB) => {
         const tex = new THREE.CanvasTexture(canvas);
         tex.anisotropy = maxAniso;
@@ -234,7 +206,7 @@
       return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
     }
 
-    function makePerlageMaps({ size = 1024, base = 152, seed = 41 }) {
+    function makePerlageMaps({ size = 1024, base = 176, seed = 41 }) {
       const aCanvas = document.createElement('canvas');
       const bCanvas = document.createElement('canvas');
       const rCanvas = document.createElement('canvas');
@@ -243,17 +215,11 @@
       const actx = aCanvas.getContext('2d');
       const bctx = bCanvas.getContext('2d');
       const rctx = rCanvas.getContext('2d');
-
-      actx.fillStyle = `rgb(${base - 8},${base - 6},${base - 2})`;
-      actx.fillRect(0, 0, size, size);
-      bctx.fillStyle = 'rgb(122,122,122)';
-      bctx.fillRect(0, 0, size, size);
-      rctx.fillStyle = 'rgb(96,96,96)';
-      rctx.fillRect(0, 0, size, size);
-
+      actx.fillStyle = `rgb(${base - 8},${base - 6},${base - 2})`; actx.fillRect(0, 0, size, size);
+      bctx.fillStyle = 'rgb(122,122,122)'; bctx.fillRect(0, 0, size, size);
+      rctx.fillStyle = 'rgb(96,96,96)'; rctx.fillRect(0, 0, size, size);
       const rand = seededRand(seed);
-      const step = 48;
-      const rad = 34;
+      const step = 48, rad = 34;
       for (let row = -1; row < size / (step * 0.62) + 2; row++) {
         for (let col = -1; col < size / step + 2; col++) {
           const cx = col * step + (row % 2 ? step * 0.5 : 0);
@@ -264,20 +230,14 @@
           grad.addColorStop(0.45, `rgba(${126 + jitter},${128 + jitter},${134 + jitter},0.48)`);
           grad.addColorStop(0.75, `rgba(${208 + jitter},${208 + jitter},${212 + jitter},0.45)`);
           grad.addColorStop(1.0, 'rgba(92,94,102,0.0)');
-          actx.fillStyle = grad;
-          actx.beginPath(); actx.arc(cx, cy, rad, 0, Math.PI * 2); actx.fill();
-
+          actx.fillStyle = grad; actx.beginPath(); actx.arc(cx, cy, rad, 0, Math.PI * 2); actx.fill();
           const bgrad = bctx.createRadialGradient(cx, cy, 3, cx, cy, rad);
           bgrad.addColorStop(0.0, 'rgba(175,175,175,0.45)');
           bgrad.addColorStop(0.5, 'rgba(85,85,85,0.45)');
           bgrad.addColorStop(0.82, 'rgba(195,195,195,0.4)');
           bgrad.addColorStop(1.0, 'rgba(128,128,128,0.0)');
-          bctx.fillStyle = bgrad;
-          bctx.beginPath(); bctx.arc(cx, cy, rad, 0, Math.PI * 2); bctx.fill();
-
-          // Delicate concentric micro-rings inside each swirl
-          actx.strokeStyle = 'rgba(232,235,240,0.22)';
-          actx.lineWidth = 0.8;
+          bctx.fillStyle = bgrad; bctx.beginPath(); bctx.arc(cx, cy, rad, 0, Math.PI * 2); bctx.fill();
+          actx.strokeStyle = 'rgba(232,235,240,0.22)'; actx.lineWidth = 0.8;
           for (const sr of [10, 17, 24, 30]) {
             actx.beginPath(); actx.arc(cx, cy, sr, 0, Math.PI * 2); actx.stroke();
           }
@@ -286,6 +246,7 @@
       const mkTex = (canvas, isSRGB) => {
         const tex = new THREE.CanvasTexture(canvas);
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2.0, 2.0);
         tex.anisotropy = maxAniso;
         tex.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
         return tex;
@@ -302,23 +263,15 @@
       radialDark:    makeRadialSunburstMaps({ base: 172, contrast: 48, seed: 121 }),
       perlage:       makePerlageMaps({ base: 176, seed: 41 }),
     };
-    PBR_SETS.perlage.map.repeat.set(2.0, 2.0);
-    PBR_SETS.perlage.bumpMap.repeat.set(2.0, 2.0);
-    PBR_SETS.perlage.roughnessMap.repeat.set(2.0, 2.0);
-    for (const k of ['brushedBridge', 'brushedAlt', 'brushedCock', 'brushedRotor']) {
-      PBR_SETS[k].map.repeat.set(1.6, 1.6);
-      PBR_SETS[k].bumpMap.repeat.set(1.6, 1.6);
-      PBR_SETS[k].roughnessMap.repeat.set(1.6, 1.6);
-    }
 
     // -------------------------------------------------------------------------
-    // Leica-Macro Directional Softbox Studio Environment
-    // Contrasting warm/cool directional ribbons over dark velvet collar walls
-    // create crisp specular falloff across brushed bridges & beveled edges!
+    // Bright All-Angle Horology Light-Tent (ZERO dark exploded caves!)
+    // Includes strong soft bottom bounce + camera-mounted headlamp fill so every
+    // bridge underside, screw shank, thread ridge, pinion, and clip gleams!
     // -------------------------------------------------------------------------
     function buildStudioEnvironment() {
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x464e5c);
+      envScene.background = new THREE.Color(0x525b6b);
 
       const addPanel = (color, intensity, pos, rot, sx, sy) => {
         const mat = new THREE.MeshBasicMaterial({
@@ -331,21 +284,21 @@
         envScene.add(m);
       };
 
-      // Balanced diagonal studio softboxes + bright-silver diffused ceiling (zero blowout, zero charcoal!)
-      addPanel(0xfff1dd, 3.6, [6.0, 9.5, 4.5], [-1.05, 0.45, 0], 11, 8);
+      // Top & diagonal studio softboxes
+      addPanel(0xfff1dd, 3.4, [6.0, 9.5, 4.5], [-1.05, 0.45, 0], 11, 8);
       addPanel(0xd8e8ff, 2.7, [-7.5, 8.2, -3.5], [1.0, -0.55, 0], 12, 8);
-      addPanel(0xc8d2df, 1.85, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 18, 18);
-      // Narrow crisp side ribbon highlights for fluted crown teeth & chamfers
-      addPanel(0xfff8ee, 4.0, [0, 2.8, -9.5], [0, 0, 0], 14, 1.8);
-      addPanel(0xf0f5ff, 2.8, [9.5, 2.2, 2.0], [0, -Math.PI / 2, 0], 8, 2.8);
-      addPanel(0xc8dcf8, 1.9, [-9.5, 2.8, 3.0], [0, Math.PI / 2, 0], 9, 2.6);
-      // Dark velvet floor card so lower bevels & recesses stay crisp dark slate
-      addPanel(0x0d1016, 0.45, [0, -8, 0], [-Math.PI / 2, 0, 0], 26, 26);
-      addPanel(0x161b24, 0.70, [0, 0.2, 11.5], [0, Math.PI, 0], 18, 3.8);
+      addPanel(0xc8d2df, 1.80, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 18, 18);
+      // Side rim strips for fluted crown & chamfer edge contrast
+      addPanel(0xfff8ee, 3.6, [0, 2.8, -9.5], [0, 0, 0], 14, 2.2);
+      addPanel(0xf0f5ff, 2.8, [9.5, 2.2, 2.0], [0, -Math.PI / 2, 0], 8, 3.2);
+      addPanel(0xc8dcf8, 2.1, [-9.5, 2.8, 3.0], [0, Math.PI / 2, 0], 9, 3.0);
+      // BRIGHT soft underside floor card so exploded bridge interiors & dial-side faces never go dark!
+      addPanel(0x9aa4b4, 1.15, [0, -8, 0], [-Math.PI / 2, 0, 0], 28, 28);
+      addPanel(0x5a6373, 1.05, [0, 0.2, 11.5], [0, Math.PI, 0], 18, 4.8);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
       pmrem.compileEquirectangularShader();
-      const rt = pmrem.fromScene(envScene, 0.025);
+      const rt = pmrem.fromScene(envScene, 0.028);
       pmrem.dispose();
       envScene.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
@@ -356,31 +309,37 @@
 
     scene.environment = buildStudioEnvironment();
 
-    const hemiLight = new THREE.HemisphereLight(0xdce6f5, 0x1c2028, 0.42);
+    const hemiLight = new THREE.HemisphereLight(0xe4ecfa, 0x626c7c, 0.62);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff0d8, 2.55);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.95);
     keyLight.position.set(4.8, 6.2, 3.4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 0.5;
     keyLight.shadow.camera.far = 22;
-    const sc = 2.65;
+    const sc = 3.2;
     keyLight.shadow.camera.left = -sc;
     keyLight.shadow.camera.right = sc;
     keyLight.shadow.camera.top = sc;
     keyLight.shadow.camera.bottom = -sc;
-    keyLight.shadow.bias = -0.00035;
-    keyLight.shadow.normalBias = 0.009;
+    keyLight.shadow.bias = -0.00045;
+    keyLight.shadow.normalBias = 0.012;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xbcd8ff, 1.30);
+    const rimLight = new THREE.DirectionalLight(0xc2daff, 1.25);
     rimLight.position.set(-4.6, 3.2, -5.2);
     scene.add(rimLight);
 
-    const lowFill = new THREE.DirectionalLight(0xa4b8d4, 0.36);
-    lowFill.position.set(-1.5, -5.5, 3.0);
+    // Bright underside fill illuminates exploded interiors & lower mainplate / pinion cavities!
+    const lowFill = new THREE.DirectionalLight(0xd8e2f0, 1.15);
+    lowFill.position.set(-1.5, -6.0, 3.5);
     scene.add(lowFill);
+
+    // Gentle camera-attached headlamp keeps EVERY interior angle clear WITHOUT blowing out flat top plates!
+    const camFill = new THREE.DirectionalLight(0xf2f6ff, 0.38);
+    camFill.position.set(0.8, 0.6, 2.0);
+    camera.add(camFill);
 
     // State
     let modelRoot = null;
@@ -395,29 +354,36 @@
     let selectedEntry = null;
     let baseOverheadDist = 8.4;
 
-    const ROTOR_KEYS = ['oscillating_weight', 'rotor_bearing', 'rotor_center_screw'];
+    let currentModelURL = defaultModel;
+    const BLUED_SCREW_MODELS = ['eta-2824', 'eta-2892', 'eta-6497', 'eta-6498', 'eta-7001', 'seagull-st1901', 'valjoux-72'];
+    function useBluedScrews() {
+      const u = (currentModelURL || '').toLowerCase();
+      return BLUED_SCREW_MODELS.some((k) => u.includes(k));
+    }
+
+    const ROTOR_KEYS = ['oscillating_weight', 'rotor_bearing', 'rotor_center_screw', 'rotor_hub', 'rotor_blade', 'rotor_rim', 'rotor_arc', 'ball_bearing_hub', 'bearing_race'];
     const MODEL_SCALE = 100.0;
 
     function isRotorPart(name) {
       const lo = name.toLowerCase();
-      return ROTOR_KEYS.some((k) => lo.includes(k));
+      return ROTOR_KEYS.some((k) => lo.includes(k)) || (lo.includes('rotor') && !lo.includes('bridge'));
     }
 
     function prettyLabel(rawName) {
       return rawName.replace(/_Mesh$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim() || 'CAD Component';
     }
 
-    // Maps real TMI NH35A part names to WatchBench SubAssemblyID raw strings for Guided Teardown highlighting
     function subAssemblyForPart(rawName) {
       const lo = rawName.toLowerCase();
       if (isRotorPart(lo) || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') ||
-          lo.includes('reduction') || lo.includes('magic_lever')) {
+          lo.includes('reduction') || lo.includes('magic_lever') || lo.includes('reversing') || lo.includes('rev1') || lo.includes('rev2')) {
         return 'rotor';
       }
-      if (lo.includes('balance_wheel') || lo.includes('balance_staff') || lo.includes('balance_roller') ||
-          lo.includes('impulse_jewel') || lo.includes('hairspring') || lo.includes('balance_bridge') ||
-          lo.includes('regulator') || lo.includes('stud_support') || lo.includes('diashock') ||
-          lo.includes('balance_stop_lever')) {
+      if (lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('chrono') || lo.includes('hammer') || lo.includes('operating_lever') || lo.includes('pusher')) {
+        return 'chronograph';
+      }
+      if (lo.includes('balance') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('stud') ||
+          lo.includes('diashock') || lo.includes('incabloc') || lo.includes('kif') || lo.includes('timing_screw') || lo.includes('swan_neck')) {
         return 'balance';
       }
       if (lo.includes('pallet')) return 'pallet';
@@ -425,11 +391,11 @@
         return 'keylessCalendar';
       }
       if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor') || lo.includes('ratchet') || lo.includes('click') ||
+          lo.includes('crown_wheel') || lo.includes('crown_screw') || lo.includes('transmission') ||
           lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') ||
-          lo.includes('escape_wheel') || lo.includes('barrel_and_train_bridge') ||
-          lo.includes('barrel_bridge_upper_terrace') || lo.includes('bridge_tower') ||
-          lo.includes('bridge_counterbore') || lo.includes('bridge_screw') || lo.includes('cap_jewel_spring') ||
-          lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw') || lo.includes('train_jewel')) {
+          lo.includes('escape_wheel') || lo.includes('sweep_fourth') || lo.includes('bridge') ||
+          lo.includes('cap_jewel') || lo.includes('train_jewel') || lo.includes('pinion') ||
+          /^s\d|^bs\d|^os\d|^j\d|^cj|^tj|^fj/.test(lo)) {
         return 'geartrain';
       }
       return 'mainplate';
@@ -438,38 +404,49 @@
     function explodeVectorFor(rawName) {
       const lo = rawName.toLowerCase();
       const s = maxSpan / MODEL_SCALE;
-      if (lo.includes('winding_stem') || lo.includes('winding_crown')) return new THREE.Vector3(s * 0.28, 0, 0);
-      if (lo.includes('rotor_center_screw')) return new THREE.Vector3(0, s * 0.68, 0);
-      if (lo.includes('oscillating_weight')) return new THREE.Vector3(0, s * 0.56, 0);
-      if (lo.includes('rotor_bearing')) return new THREE.Vector3(0, s * 0.48, 0);
-      if (lo.includes('auto_bridge_screw')) return new THREE.Vector3(0, s * 0.44, 0);
-      if (lo.includes('automatic_train_bridge')) return new THREE.Vector3(0, s * 0.40, 0);
-      if (lo.includes('reduction_wheel_c_clip')) return new THREE.Vector3(0, s * 0.38, 0);
-      if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction')) return new THREE.Vector3(0, s * 0.34, 0);
-      if (lo.includes('diashock_lyre_spring')) return new THREE.Vector3(0, s * 0.46, 0);
-      if (lo.includes('balance_bridge_screw')) return new THREE.Vector3(0, s * 0.43, 0);
-      if (lo.includes('balance_bridge') || lo.includes('diashock') || lo.includes('regulator') || lo.includes('stud_support')) return new THREE.Vector3(0, s * 0.37, 0);
-      if (lo.includes('hairspring_stud') || lo.includes('hairspring_collet') || lo.includes('hairspring_terminal') || lo.includes('hairspring')) return new THREE.Vector3(0, s * 0.25, 0);
-      if (lo.includes('balance_wheel') || lo.includes('balance_staff')) return new THREE.Vector3(0, s * 0.22, 0);
+      if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(s * 0.28, 0, 0);
+      if (lo.includes('spacer')) return new THREE.Vector3(0, -s * 0.14, 0);
+      // Rotor assembly (topmost)
+      if (lo.includes('rotor_center_screw') || lo.includes('rotor_screw')) return new THREE.Vector3(0, s * 0.72, 0);
+      if (lo.includes('oscillating_weight') || lo.includes('rotor_blade') || lo.includes('rotor_rim') || lo.includes('rotor_arc')) return new THREE.Vector3(0, s * 0.60, 0);
+      if (lo.includes('rotor_bearing') || lo.includes('ball_bearing_hub') || lo.includes('rotor_hub') || lo.includes('bearing_race')) return new THREE.Vector3(0, s * 0.50, 0);
+      // Auto train & reversers
+      if (lo.includes('auto_bridge_screw')) return new THREE.Vector3(0, s * 0.46, 0);
+      if (lo.includes('automatic_train_bridge') || lo.includes('auto_bridge')) return new THREE.Vector3(0, s * 0.40, 0);
+      if (lo.includes('reduction_wheel_c_clip')) return new THREE.Vector3(0, s * 0.39, 0);
+      if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction') || lo.includes('reversing') || lo.includes('rev1') || lo.includes('rev2')) return new THREE.Vector3(0, s * 0.34, 0);
+      // Balance & shock-absorber clips
+      if (lo.includes('diashock_lyre_spring') || lo.includes('shock_lyre_spring') || lo.includes('incabloc_spring') || lo.includes('kif_spring')) return new THREE.Vector3(0, s * 0.47, 0);
+      if (lo.includes('balance_bridge_screw') || lo.includes('balance_cock_screw') || lo.includes('cock_screw')) return new THREE.Vector3(0, s * 0.44, 0);
+      if (lo.includes('balance_bridge') || lo.includes('balance_cock') || lo.includes('diashock') || lo.includes('incabloc') ||
+          lo.includes('regulator') || lo.includes('stud_support') || lo.includes('swan_neck')) return new THREE.Vector3(0, s * 0.37, 0);
+      if (lo.includes('hairspring') || lo.includes('collet')) return new THREE.Vector3(0, s * 0.25, 0);
+      if (lo.includes('balance_wheel') || lo.includes('balance_staff') || lo.includes('timing_screw')) return new THREE.Vector3(0, s * 0.22, 0);
       if (lo.includes('balance_roller') || lo.includes('impulse_jewel')) return new THREE.Vector3(0, s * 0.19, 0);
-      if (lo.includes('ratchet_spring_screw')) return new THREE.Vector3(0, s * 0.35, 0);
-      if (lo.includes('ratchet_sliding_spring')) return new THREE.Vector3(0, s * 0.30, 0);
-      if (lo.includes('ratchet_wheel_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.34, 0);
-      if (lo.includes('ratchet') || lo.includes('click_pawl')) return new THREE.Vector3(0, s * 0.28, 0);
-      if (lo.includes('cap_jewel_spring_clip')) return new THREE.Vector3(0, s * 0.30, 0);
-      if (lo.includes('bridge_screw')) return new THREE.Vector3(0, s * 0.31, 0);
-      if (lo.includes('jewel') && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.25, 0);
-      if (lo.includes('barrel_and_train_bridge') || lo.includes('barrel_bridge_upper_terrace') || lo.includes('bridge_tower') ||
+      // Chronograph levers / cams / column wheel
+      if (lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('chrono_lever') || lo.includes('operating_lever') || lo.includes('hammer')) return new THREE.Vector3(0, s * 0.38, 0);
+      // Ratchet, crown wheel & click
+      if (lo.includes('ratchet_spring_screw') || lo.includes('click_spring_screw')) return new THREE.Vector3(0, s * 0.36, 0);
+      if (lo.includes('ratchet_sliding_spring') || lo.includes('click_spring')) return new THREE.Vector3(0, s * 0.31, 0);
+      if (lo.includes('ratchet_wheel_screw') || lo.includes('ratchet_screw') || lo.includes('crown_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.35, 0);
+      if (lo.includes('ratchet') || lo.includes('crown_wheel') || lo.includes('crown_recess') || lo.includes('click_pawl')) return new THREE.Vector3(0, s * 0.28, 0);
+      // Bridges & screws (matches S1..S5, BS1..BS5, CS1..CS4, VS1..VS5, OS1..OS5, MS1..MS5, AS1..AS5, etc.!)
+      if (lo.includes('cap_jewel_spring_clip') || lo.includes('cap_jewel_clip')) return new THREE.Vector3(0, s * 0.32, 0);
+      if (lo.includes('bridge_screw') || /^[a-z]{0,2}s\d/.test(lo) || (lo.includes('screw') && !lo.includes('timing_screw') && !lo.includes('lower_plate') && !lo.includes('pallet'))) return new THREE.Vector3(0, s * 0.33, 0);
+      if ((lo.includes('jewel') || /^[a-z]{0,2}j\d*$|^cj|^tj|^fj/.test(lo)) && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.25, 0);
+      if (lo.includes('barrel_and_train_bridge') || lo.includes('barrel_bridge_upper_terrace') || lo.includes('full_bridge') ||
+          lo.includes('full_chrono_bridge') || lo.includes('rose_copper_bridge') || lo.includes('bridge_tower') ||
           lo.includes('bridge_counterbore')) return new THREE.Vector3(0, s * 0.23, 0);
       if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw')) return new THREE.Vector3(0, s * 0.16, 0);
       if (lo.includes('pallet_bridge_screw')) return new THREE.Vector3(0, s * 0.20, 0);
       if (lo.includes('pallet_bridge') || lo.includes('pallet_pivot_jewel')) return new THREE.Vector3(0, s * 0.17, 0);
       if (lo.includes('pallet_fork') || lo.includes('pallet_arbor') || lo.includes('pallet_entry') || lo.includes('pallet_exit')) return new THREE.Vector3(0, s * 0.13, 0);
       if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.12, 0);
-      if (lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') || lo.includes('escape_wheel')) return new THREE.Vector3(0, s * 0.08, 0);
+      if (lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') || lo.includes('sweep_fourth') || lo.includes('escape_wheel')) return new THREE.Vector3(0, s * 0.08, 0);
       if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.055, 0);
       if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.03, 0);
-      return new THREE.Vector3(0, 0, 0);
+      if (lo.includes('mainplate') || lo.includes('well_wall') || lo.includes('bore_shadows') || lo.includes('outer_flange')) return new THREE.Vector3(0, 0, 0);
+      return new THREE.Vector3(0, s * 0.22, 0);
     }
 
     function computeOverheadDistance(padding = 1.42) {
@@ -533,9 +510,7 @@
           m.depthWrite = active;
           m.needsUpdate = true;
         }
-        if (p.edgeLine) {
-          p.edgeLine.material.opacity = active ? p.edgeBaseOpacity : 0.06;
-        }
+        if (p.edgeLine) p.edgeLine.material.opacity = active ? p.edgeBaseOpacity : 0.06;
       }
       renderOnce();
     }
@@ -543,18 +518,13 @@
     function clearSelection() {
       if (!selectedEntry) return;
       for (const mat of selectedEntry.materials) {
-        if (mat.emissive) {
-          mat.emissive.copy(mat.__origEmissive);
-          mat.emissiveIntensity = mat.__origEmissiveIntensity;
-        }
+        if (mat.emissive) { mat.emissive.copy(mat.__origEmissive); mat.emissiveIntensity = mat.__origEmissiveIntensity; }
       }
       selectedEntry = null;
     }
 
     function postToSwift(handler, payload) {
-      try {
-        window.webkit?.messageHandlers?.[handler]?.postMessage(payload);
-      } catch (_) {}
+      try { window.webkit?.messageHandlers?.[handler]?.postMessage(payload); } catch (_) {}
     }
 
     function selectEntry(entry) {
@@ -568,101 +538,86 @@
       renderOnce();
     }
 
-    // Assign razor-sharp 1024×1024 horological brushed / radial / perlage maps + bump + roughness!
     function tuneMaterial(mesh, mat) {
       if (!mat.isMeshStandardMaterial) return;
       const nm = (mesh.name || '').toLowerCase();
       const mn = (mat.name || '').toLowerCase();
 
-      if (mn.includes('ruby') || nm.includes('impulse_jewel') || nm.includes('pallet_entry_stone') || nm.includes('pallet_exit_stone') || (nm.includes('jewel') && !nm.includes('chaton') && !nm.includes('spring'))) {
+      const isScrewMesh = !nm.includes('slot') && !nm.includes('timing_screw') && !nm.includes('click_spring_screw') &&
+        (nm.includes('screw') || /^[a-z]{0,2}s\d+$/.test(nm) || nm.includes('_s1') || nm.includes('_s2'));
+      const isJewelMesh = !nm.includes('chaton') && !nm.includes('spring') && !nm.includes('clip') &&
+        (mn.includes('ruby') || nm.includes('impulse_jewel') || nm.includes('pallet_entry_stone') || nm.includes('pallet_exit_stone') ||
+         nm.includes('jewel') || /^[a-z]{0,2}j\d*(_\d+)?$|^cj|^tj|^fj/.test(nm));
+
+      if (isJewelMesh) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.32, 0.008, 0.055);
-        mat.metalness = 0.08;
-        mat.roughness = 0.08;
-        mat.envMapIntensity = 0.95;
+        mat.color.setRGB(0.36, 0.008, 0.065);
+        mat.metalness = 0.08; mat.roughness = 0.08; mat.envMapIntensity = 0.95;
+      } else if (mn.includes('reverser') || nm.includes('reversing_wheel')) {
+        mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA Teflon-coated crimson reversing wheels!
+        mat.metalness = 0.35; mat.roughness = 0.34; mat.envMapIntensity = 0.90;
+      } else if (mn.includes('rosecopper') || mn.includes('copper') || nm.includes('rose_copper')) {
+        const set = PBR_SETS.brushedBridge;
+        mat.map = null; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00045; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.84, 0.50, 0.34); // Signature Omega 565 copper-plated bridges!
+        mat.metalness = 0.90; mat.roughness = 0.30; mat.envMapIntensity = 1.10;
       } else if (mn.includes('darkoxidized') || mn.includes('slot') || nm.includes('slot') || nm.includes('engraving')) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.025, 0.030, 0.040);
-        mat.metalness = 0.25;
-        mat.roughness = 0.68;
-        mat.envMapIntensity = 0.40;
-      } else if (mn.includes('darkbearingrace') || nm.includes('bearing_race') || nm.includes('wall') || nm.includes('groove') || nm.includes('bore_shadows') || nm.includes('counterbore')) {
+        mat.metalness = 0.25; mat.roughness = 0.68; mat.envMapIntensity = 0.40;
+      } else if (mn.includes('darkbearingrace') || nm.includes('bearing_race') || nm.includes('wall') || nm.includes('groove') || nm.includes('bore_shadows') || nm.includes('counterbore') || nm.includes('spacer')) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.09, 0.10, 0.125);
-        mat.metalness = 0.62;
-        mat.roughness = 0.48;
-        mat.envMapIntensity = 0.62;
-      } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet'))) {
+        mat.color.setRGB(0.11, 0.125, 0.15);
+        mat.metalness = 0.55; mat.roughness = 0.46; mat.envMapIntensity = 0.72;
+      } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet')) || (isScrewMesh && useBluedScrews())) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.04, 0.18, 0.78);
-        mat.metalness = 0.92;
-        mat.roughness = 0.18;
-        mat.envMapIntensity = 1.15;
-      } else if (mn.includes('gold') || mn.includes('brass')) {
+        mat.color.setRGB(0.05, 0.20, 0.80);
+        mat.metalness = 0.92; mat.roughness = 0.18; mat.envMapIntensity = 1.15;
+      } else if (mn.includes('gold') || mn.includes('brass') || nm.includes('timing_screw') || nm.includes('chaton_gold')) {
         const set = PBR_SETS.brushedAlt;
-        mat.map = null;
-        mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00018;
-        mat.roughnessMap = set.roughnessMap;
-        mat.color.setRGB(mn.includes('gold') ? 0.80 : 0.68, mn.includes('gold') ? 0.58 : 0.44, mn.includes('gold') ? 0.16 : 0.14);
-        mat.metalness = 0.95;
-        mat.roughness = 0.24;
-        mat.envMapIntensity = 1.18;
-      } else if (mn.includes('perlage') || nm.includes('mainplate_perlage')) {
+        mat.map = null; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00022; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(mn.includes('brass') ? 0.68 : 0.82, mn.includes('brass') ? 0.45 : 0.60, mn.includes('brass') ? 0.14 : 0.16);
+        mat.metalness = 0.94; mat.roughness = 0.24; mat.envMapIntensity = 1.18;
+      } else if (mn.includes('perlage') || nm.includes('mainplate')) {
         const set = PBR_SETS.perlage;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00055; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.95, 0.95, 0.97);
-        mat.metalness = 0.86;
-        mat.roughness = 0.78;
-        mat.envMapIntensity = 1.08;
-      } else if (mn.includes('sunburststeeldark') || nm.includes('oscillating_weight_rim') || nm.includes('second_reduction')) {
+        mat.metalness = 0.84; mat.roughness = 0.76; mat.envMapIntensity = 1.10;
+      } else if (mn.includes('sunburststeeldark') || nm.includes('oscillating_weight_rim') || nm.includes('second_reduction') || nm.includes('rotor_rim')) {
         const set = PBR_SETS.radialDark;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00055; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.96, 0.96, 0.98);
-        mat.metalness = 0.90;
-        mat.roughness = 0.72;
-        mat.envMapIntensity = 1.12;
-      } else if (mn.includes('sunburst') || nm.includes('ratchet_wheel') || nm.includes('first_reduction') || nm.includes('rotor_bearing_hub')) {
+        mat.metalness = 0.90; mat.roughness = 0.72; mat.envMapIntensity = 1.12;
+      } else if (mn.includes('sunburst') || nm.includes('ratchet_wheel') || nm.includes('crown_wheel') || nm.includes('first_reduction') || nm.includes('rotor_bearing_hub') || nm.includes('rotor_hub')) {
         const set = PBR_SETS.radialSun;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00052; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.98, 0.98, 1.0);
-        mat.metalness = 0.91;
-        mat.roughness = 0.68;
-        mat.envMapIntensity = 1.14;
-      } else if (nm.includes('oscillating_weight_body')) {
+        mat.metalness = 0.91; mat.roughness = 0.68; mat.envMapIntensity = 1.14;
+      } else if (nm.includes('oscillating_weight_body') || nm.includes('rotor_blade') || nm.includes('rotor_arc')) {
         const set = PBR_SETS.brushedRotor;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00055; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.98, 0.98, 1.0);
-        mat.metalness = 0.90;
-        mat.roughness = 0.70;
-        mat.envMapIntensity = 1.12;
-      } else if (nm.includes('balance_bridge_0173')) {
+        mat.metalness = 0.90; mat.roughness = 0.70; mat.envMapIntensity = 1.12;
+      } else if (nm.includes('balance_bridge') || nm.includes('balance_cock')) {
         const set = PBR_SETS.brushedCock;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.98, 0.98, 1.0);
-        mat.metalness = 0.90;
-        mat.roughness = 0.68;
-        mat.envMapIntensity = 1.14;
+        mat.metalness = 0.90; mat.roughness = 0.68; mat.envMapIntensity = 1.14;
       } else if (mn.includes('brushedsteelalt') || nm.includes('automatic_train_bridge') || nm.includes('pallet_bridge') || nm.includes('terrace') || nm.includes('crown')) {
         const set = PBR_SETS.brushedAlt;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00048; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.97, 0.98, 1.0);
-        mat.metalness = 0.90;
-        mat.roughness = 0.70;
-        mat.envMapIntensity = 1.12;
-      } else if (mn.includes('brushed') || nm.includes('barrel_and_train_bridge')) {
+        mat.metalness = 0.90; mat.roughness = 0.70; mat.envMapIntensity = 1.12;
+      } else if (mn.includes('brushed') || nm.includes('bridge')) {
         const set = PBR_SETS.brushedBridge;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00052; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.98, 0.98, 0.99);
-        mat.metalness = 0.90;
-        mat.roughness = 0.72;
-        mat.envMapIntensity = 1.12;
+        mat.metalness = 0.90; mat.roughness = 0.72; mat.envMapIntensity = 1.12;
       } else {
-        // Polished steel screws, chatons, stem & pins — bright specular bevel accents
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.76, 0.78, 0.82);
-        mat.metalness = 0.96;
-        mat.roughness = 0.16;
-        mat.envMapIntensity = 1.15;
+        mat.color.setRGB(0.78, 0.80, 0.84);
+        mat.metalness = 0.96; mat.roughness = 0.16; mat.envMapIntensity = 1.16;
       }
       mat.side = THREE.DoubleSide;
       if (!mat.__origEmissive) {
@@ -674,6 +629,7 @@
 
     const loader = new GLTFLoader();
     function loadModel(url) {
+      currentModelURL = url;
       const loadingEl = document.getElementById('loading');
       const errorEl = document.getElementById('error');
       loadingEl.style.opacity = '1';
@@ -705,16 +661,12 @@
             if (rawName.toLowerCase().includes('mainplate_outer_flange')) {
               mesh.position.y -= 0.00004;
             }
-            if (rawName.toLowerCase().includes('barrel_arbor')) {
-              mesh.position.y -= 0.00018;
-            }
             const mats = Array.isArray(mesh.material) ? mesh.material.map((m) => m.clone()) : [mesh.material.clone()];
             mats.forEach((m) => tuneMaterial(mesh, m));
             mesh.material = mats.length === 1 ? mats[0] : mats;
             mesh.castShadow = true;
             mesh.receiveShadow = true;
 
-            // Subtle dark-slate machined chamfer crease lines so stepped bridges, bores & spokes read razor-sharp!
             let edgeLine = null;
             const lo = rawName.toLowerCase();
             const edgeBaseOpacity = (lo.includes('slot') || lo.includes('hairspring') || lo.includes('balls')) ? 0.0 : 0.22;
@@ -731,8 +683,7 @@
             }
 
             const entry = {
-              mesh,
-              rawName,
+              mesh, rawName,
               label: prettyLabel(rawName),
               subAssembly: subAssemblyForPart(rawName),
               basePos: mesh.position.clone(),
@@ -776,9 +727,7 @@
     const pointer = new THREE.Vector2();
     let downX = 0, downY = 0, downTime = 0;
 
-    renderer.domElement.addEventListener('pointerdown', (e) => {
-      downX = e.clientX; downY = e.clientY; downTime = performance.now();
-    });
+    renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; downTime = performance.now(); });
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6 || performance.now() - downTime > 500) return;
       const rect = renderer.domElement.getBoundingClientRect();
@@ -787,11 +736,8 @@
       raycaster.setFromCamera(pointer, camera);
       const visibleMeshes = parts.filter((p) => p.mesh.visible).map((p) => p.mesh);
       const hits = raycaster.intersectObjects(visibleMeshes, false);
-      if (hits.length > 0 && hits[0].object.userData.__wbEntry) {
-        selectEntry(hits[0].object.userData.__wbEntry);
-      } else {
-        selectEntry(null);
-      }
+      if (hits.length > 0 && hits[0].object.userData.__wbEntry) selectEntry(hits[0].object.userData.__wbEntry);
+      else selectEntry(null);
     });
     renderer.domElement.addEventListener('dblclick', () => resetCamera(true));
 
@@ -803,14 +749,9 @@
     });
 
     function renderOnce() { renderer.render(scene, camera); }
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    }
+    function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
     animate();
 
-    // Public SwiftUI Bridge API
     window.setExplode = applyExplode;
     window.setRotorVisible = applyRotorVisible;
     window.setHighlightSubAssembly = applyHighlightSub;
@@ -827,9 +768,7 @@
       ready: Boolean(window.watchBenchReady),
       parts: parts.length,
       visibleParts: parts.filter((p) => p.mesh.visible).length,
-      rotorVisible,
-      explodeAmount,
-      highlightSub,
+      rotorVisible, explodeAmount, highlightSub,
       center: modelCenter.toArray().map((v) => Number(v.toFixed(3))),
       size: modelSize.toArray().map((v) => Number(v.toFixed(3))),
       cameraPos: camera.position.toArray().map((v) => Number(v.toFixed(3))),

@@ -14,13 +14,77 @@ struct WatchGLBViewer: UIViewRepresentable {
     var resetToken: Int = 0
     var onSelectPart: ((String?) -> Void)? = nil
 
-    /// Returns the bundled `.glb` filename for calibers that have an official-blueprint GLB.
+    /// Honest mapping of all 35 calibers to our 14 sculpted offline WebGL `.glb` family models.
+    private static let familyBaseMap: [String: String] = [
+        "eta-6497-1": "eta-6497-1", "seagull-st3600": "eta-6497-1",
+        "eta-6498-1": "eta-6498-1",
+        "eta-7001": "eta-7001",
+        "as-1130": "as-1130",
+        "tmi-nh35a": "tmi-nh35a", "tmi-nh36a": "tmi-nh35a", "tmi-nh34a": "tmi-nh35a",
+        "seiko-4r36": "tmi-nh35a", "seiko-6r15": "tmi-nh35a",
+        "seiko-7s26": "tmi-nh35a", "seiko-7s36": "tmi-nh35a",
+        "seiko-6309": "tmi-nh35a", "orient-f6922": "tmi-nh35a",
+        "eta-2824-sw200": "eta-2824-sw200", "eta-2836-2": "eta-2824-sw200", "pt5000": "eta-2824-sw200",
+        "eta-2892-a2": "eta-2892-a2", "eta-2893-2": "eta-2892-a2",
+        "ronda-r150": "eta-2892-a2", "soprod-m100": "eta-2892-a2",
+        "miyota-9015": "miyota-9015", "miyota-9039": "miyota-9015", "miyota-9075": "miyota-9015",
+        "miyota-8215": "miyota-8215", "miyota-8205": "miyota-8215", "miyota-8315": "miyota-8215",
+        "valjoux-7750": "valjoux-7750", "sellita-sw500": "valjoux-7750",
+        "seagull-st1901": "seagull-st1901", "landeron-48": "seagull-st1901",
+        "valjoux-72": "valjoux-72", "eta-2894-2": "valjoux-72",
+        "omega-565": "omega-565",
+        "vostok-2416b": "vostok-2416b",
+    ]
+
+    private static let manualWindBases: Set<String> = [
+        "eta-6497-1", "eta-6498-1", "eta-7001", "as-1130", "seagull-st1901", "valjoux-72"
+    ]
+
+    private static let screwedBalanceBases: Set<String> = [
+        "eta-6497-1", "eta-6498-1", "as-1130", "omega-565", "valjoux-72", "seagull-st1901"
+    ]
+
+    /// Returns the bundled `.glb` filename for any of the 35 calibers covered by our 14 offline family GLBs.
     static func bundledGLBFileName(for caliberID: String) -> String? {
-        let candidate = "\(caliberID).glb"
-        if resolvedBundleURL(for: candidate) != nil {
-            return candidate
+        let exact = "\(caliberID).glb"
+        if resolvedBundleURL(for: exact) != nil { return exact }
+        if let base = familyBaseMap[caliberID] {
+            let fam = "\(base).glb"
+            if resolvedBundleURL(for: fam) != nil { return fam }
         }
         return nil
+    }
+
+    static func hasAutomaticRotor(for caliberID: String) -> Bool {
+        let base = familyBaseMap[caliberID] ?? caliberID
+        return !manualWindBases.contains(base)
+    }
+
+    static func isOfficialBlueprint(for caliberID: String) -> Bool {
+        caliberID == "tmi-nh35a"
+    }
+
+    static func badgeTitle(for caliberID: String) -> String {
+        if caliberID == "tmi-nh35a" { return "TMI 25062025 BLUEPRINT · ORBIT · TAP" }
+        let base = familyBaseMap[caliberID] ?? caliberID
+        if base != caliberID {
+            return "FAMILY CAD (\(base.uppercased())) · ORBIT · TAP"
+        }
+        return "SCULPTED FAMILY CAD · ORBIT · TAP"
+    }
+
+    static func honestySubtitle(for caliberID: String) -> String {
+        let base = familyBaseMap[caliberID] ?? caliberID
+        if caliberID == "tmi-nh35a" {
+            return "15T escape exact · smooth balance · skeleton rotor option"
+        }
+        if base == "eta-6497-1" {
+            return "80/80/75/80/15T · screwed balance · verify sheet"
+        }
+        if screwedBalanceBases.contains(base) {
+            return "15T escape exact · screwed balance · verify sheet"
+        }
+        return "15T escape exact · pinions & clips · verify sheet"
     }
 
     static func resolvedBundleURL(for relativeName: String) -> URL? {

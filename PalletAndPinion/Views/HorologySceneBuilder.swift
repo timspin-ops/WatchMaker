@@ -16,10 +16,10 @@ enum HorologyTextures {
         return UIGraphicsImageRenderer(size: size).image { ctx in
             let cg = ctx.cgContext
             let c = CGPoint(x: 512, y: 512)
-            // Deep sunburst obsidian-slate dial gradient
+            // Balanced slate-charcoal sunburst dial gradient (hands always pop clearly!)
             let cols = [
-                UIColor(red: 0.16, green: 0.18, blue: 0.22, alpha: 1).cgColor,
-                UIColor(red: 0.07, green: 0.08, blue: 0.10, alpha: 1).cgColor
+                UIColor(red: 0.28, green: 0.31, blue: 0.37, alpha: 1).cgColor,
+                UIColor(red: 0.14, green: 0.16, blue: 0.20, alpha: 1).cgColor
             ] as CFArray
             if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: cols, locations: [0, 1]) {
                 cg.drawRadialGradient(g, startCenter: c, startRadius: 20, endCenter: c, endRadius: 512, options: [])
@@ -381,17 +381,23 @@ func addHorologyStudioLights(to scene: SCNScene) {
     rim.eulerAngles = SCNVector3(Float.pi / 5.5, -Float.pi * 0.78, 0)
     scene.rootNode.addChildNode(rim)
 
-    // Controlled Underside Studio Fill (dial side stays crisp without washing out rear shadows!)
+    // Bright Dial-Side / Underside Studio Fill (front face & hands gleam clearly in teardown & explode!)
     let bottom = SCNNode()
-    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 280
-    bottom.light?.color = UIColor(red: 0.92, green: 0.94, blue: 0.98, alpha: 1)
+    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 820
+    bottom.light?.color = UIColor(red: 0.96, green: 0.97, blue: 1.0, alpha: 1)
     bottom.eulerAngles = SCNVector3(Float.pi / 2.2, Float.pi / 3.5, 0)
     scene.rootNode.addChildNode(bottom)
 
-    // Controlled ambient so recessed wheel wells & screw slots keep real metallic contrast
+    let dialFill = SCNNode()
+    dialFill.light = SCNLight(); dialFill.light?.type = .directional; dialFill.light?.intensity = 420
+    dialFill.light?.color = UIColor(red: 1.0, green: 0.96, blue: 0.90, alpha: 1)
+    dialFill.eulerAngles = SCNVector3(Float.pi / 2.8, -Float.pi / 3.0, 0)
+    scene.rootNode.addChildNode(dialFill)
+
+    // Balanced ambient so exploded interiors & dial face stay bright and legible while keeping bevel contrast
     let ambient = SCNNode()
-    ambient.light = SCNLight(); ambient.light?.type = .ambient; ambient.light?.intensity = 135
-    ambient.light?.color = UIColor(red: 0.50, green: 0.53, blue: 0.60, alpha: 1)
+    ambient.light = SCNLight(); ambient.light?.type = .ambient; ambient.light?.intensity = 220
+    ambient.light?.color = UIColor(red: 0.62, green: 0.65, blue: 0.72, alpha: 1)
     scene.rootNode.addChildNode(ambient)
 }
 

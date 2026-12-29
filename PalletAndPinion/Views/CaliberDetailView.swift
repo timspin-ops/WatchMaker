@@ -83,14 +83,14 @@ struct CaliberDetailView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .top, spacing: 6) {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("TMI 25062025 BRIDGES · ORBIT · TAP")
+                                    Text(WatchGLBViewer.badgeTitle(for: caliber.id))
                                         .font(BenchTheme.monoSpec(8.8, weight: .bold))
                                         .foregroundStyle(BenchTheme.pearl)
                                         .padding(.horizontal, 10)
                                         .padding(.vertical, 5)
                                         .background(.ultraThinMaterial, in: Capsule())
 
-                                    Text("15T escape · smooth balance (no timing screws)")
+                                    Text(WatchGLBViewer.honestySubtitle(for: caliber.id))
                                         .font(BenchTheme.monoSpec(8.0, weight: .semibold))
                                         .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
                                         .padding(.horizontal, 9)
@@ -111,19 +111,21 @@ struct CaliberDetailView: View {
                                     .background(BenchTheme.brassBright, in: Capsule())
                                 }
 
-                                Button {
-                                    HapticsManager.shared.detent(intensity: 0.45)
-                                    showRotor.toggle()
-                                } label: {
-                                    Label(showRotor ? "Hide Rotor" : "Show Rotor",
-                                          systemImage: showRotor ? "eye.slash" : "eye")
-                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                                        .foregroundStyle(showRotor ? BenchTheme.obsidian : BenchTheme.pearl)
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 6)
-                                        .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                                if WatchGLBViewer.hasAutomaticRotor(for: caliber.id) {
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.45)
+                                        showRotor.toggle()
+                                    } label: {
+                                        Label(showRotor ? "Hide Rotor" : "Show Rotor",
+                                              systemImage: showRotor ? "eye.slash" : "eye")
+                                            .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                            .foregroundStyle(showRotor ? BenchTheme.obsidian : BenchTheme.pearl)
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 6)
+                                            .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
 
                                 Button {
                                     HapticsManager.shared.detent(intensity: 0.35)
