@@ -414,7 +414,8 @@
           lo.includes('reduction') || lo.includes('magic_lever')) {
         return 'rotor';
       }
-      if (lo.includes('balance_wheel') || lo.includes('hairspring') || lo.includes('balance_bridge') ||
+      if (lo.includes('balance_wheel') || lo.includes('balance_staff') || lo.includes('balance_roller') ||
+          lo.includes('impulse_jewel') || lo.includes('hairspring') || lo.includes('balance_bridge') ||
           lo.includes('regulator') || lo.includes('stud_support') || lo.includes('diashock') ||
           lo.includes('balance_stop_lever')) {
         return 'balance';
@@ -423,7 +424,7 @@
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('setting_lever')) {
         return 'keylessCalendar';
       }
-      if (lo.includes('mainspring_barrel') || lo.includes('ratchet') || lo.includes('click') ||
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor') || lo.includes('ratchet') || lo.includes('click') ||
           lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') ||
           lo.includes('escape_wheel') || lo.includes('barrel_and_train_bridge') ||
           lo.includes('barrel_bridge_upper_terrace') || lo.includes('bridge_tower') ||
@@ -443,23 +444,30 @@
       if (lo.includes('rotor_bearing')) return new THREE.Vector3(0, s * 0.48, 0);
       if (lo.includes('auto_bridge_screw')) return new THREE.Vector3(0, s * 0.44, 0);
       if (lo.includes('automatic_train_bridge')) return new THREE.Vector3(0, s * 0.40, 0);
+      if (lo.includes('reduction_wheel_c_clip')) return new THREE.Vector3(0, s * 0.38, 0);
       if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction')) return new THREE.Vector3(0, s * 0.34, 0);
+      if (lo.includes('diashock_lyre_spring')) return new THREE.Vector3(0, s * 0.46, 0);
       if (lo.includes('balance_bridge_screw')) return new THREE.Vector3(0, s * 0.43, 0);
       if (lo.includes('balance_bridge') || lo.includes('diashock') || lo.includes('regulator') || lo.includes('stud_support')) return new THREE.Vector3(0, s * 0.37, 0);
-      if (lo.includes('balance_wheel') || lo.includes('hairspring')) return new THREE.Vector3(0, s * 0.22, 0);
-      if (lo.includes('ratchet_wheel_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.32, 0);
+      if (lo.includes('hairspring_stud') || lo.includes('hairspring_collet') || lo.includes('hairspring_terminal') || lo.includes('hairspring')) return new THREE.Vector3(0, s * 0.25, 0);
+      if (lo.includes('balance_wheel') || lo.includes('balance_staff')) return new THREE.Vector3(0, s * 0.22, 0);
+      if (lo.includes('balance_roller') || lo.includes('impulse_jewel')) return new THREE.Vector3(0, s * 0.19, 0);
+      if (lo.includes('ratchet_spring_screw')) return new THREE.Vector3(0, s * 0.35, 0);
+      if (lo.includes('ratchet_sliding_spring')) return new THREE.Vector3(0, s * 0.30, 0);
+      if (lo.includes('ratchet_wheel_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.34, 0);
       if (lo.includes('ratchet') || lo.includes('click_pawl')) return new THREE.Vector3(0, s * 0.28, 0);
+      if (lo.includes('cap_jewel_spring_clip')) return new THREE.Vector3(0, s * 0.30, 0);
       if (lo.includes('bridge_screw')) return new THREE.Vector3(0, s * 0.31, 0);
-      if (lo.includes('jewel') && !lo.includes('pallet_pivot') && !lo.includes('diashock')) return new THREE.Vector3(0, s * 0.25, 0);
+      if (lo.includes('jewel') && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.25, 0);
       if (lo.includes('barrel_and_train_bridge') || lo.includes('barrel_bridge_upper_terrace') || lo.includes('bridge_tower') ||
-          lo.includes('bridge_counterbore') || lo.includes('cap_jewel_spring')) return new THREE.Vector3(0, s * 0.23, 0);
+          lo.includes('bridge_counterbore')) return new THREE.Vector3(0, s * 0.23, 0);
       if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw')) return new THREE.Vector3(0, s * 0.16, 0);
       if (lo.includes('pallet_bridge_screw')) return new THREE.Vector3(0, s * 0.20, 0);
       if (lo.includes('pallet_bridge') || lo.includes('pallet_pivot_jewel')) return new THREE.Vector3(0, s * 0.17, 0);
-      if (lo.includes('pallet_fork')) return new THREE.Vector3(0, s * 0.13, 0);
+      if (lo.includes('pallet_fork') || lo.includes('pallet_arbor') || lo.includes('pallet_entry') || lo.includes('pallet_exit')) return new THREE.Vector3(0, s * 0.13, 0);
       if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.12, 0);
       if (lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') || lo.includes('escape_wheel')) return new THREE.Vector3(0, s * 0.08, 0);
-      if (lo.includes('mainspring_barrel')) return new THREE.Vector3(0, s * 0.055, 0);
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.055, 0);
       if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.03, 0);
       return new THREE.Vector3(0, 0, 0);
     }
@@ -566,7 +574,7 @@
       const nm = (mesh.name || '').toLowerCase();
       const mn = (mat.name || '').toLowerCase();
 
-      if (mn.includes('ruby') || (nm.includes('jewel') && !nm.includes('chaton') && !nm.includes('spring'))) {
+      if (mn.includes('ruby') || nm.includes('impulse_jewel') || nm.includes('pallet_entry_stone') || nm.includes('pallet_exit_stone') || (nm.includes('jewel') && !nm.includes('chaton') && !nm.includes('spring'))) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.32, 0.008, 0.055);
         mat.metalness = 0.08;
@@ -584,7 +592,7 @@
         mat.metalness = 0.62;
         mat.roughness = 0.48;
         mat.envMapIntensity = 0.62;
-      } else if (mn.includes('blued') || nm.includes('hairspring')) {
+      } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet'))) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.04, 0.18, 0.78);
         mat.metalness = 0.92;
@@ -696,6 +704,9 @@
             const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
             if (rawName.toLowerCase().includes('mainplate_outer_flange')) {
               mesh.position.y -= 0.00004;
+            }
+            if (rawName.toLowerCase().includes('barrel_arbor')) {
+              mesh.position.y -= 0.00018;
             }
             const mats = Array.isArray(mesh.material) ? mesh.material.map((m) => m.clone()) : [mesh.material.clone()];
             mats.forEach((m) => tuneMaterial(mesh, m));

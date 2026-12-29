@@ -90,7 +90,7 @@ struct CaliberDetailView: View {
                                         .padding(.vertical, 5)
                                         .background(.ultraThinMaterial, in: Capsule())
 
-                                    Text("15T escape exact · skeleton rotor display option")
+                                    Text("15T escape · smooth balance (no timing screws)")
                                         .font(BenchTheme.monoSpec(8.0, weight: .semibold))
                                         .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
                                         .padding(.horizontal, 9)

@@ -201,7 +201,7 @@ def add_curved_slot_pts(cx, cy, r_mid, a0_deg, a1_deg, half_w=0.62, n_pts=18):
 
 def add_spiral_hairspring(x, y, z_bot, turns=5.0, r_start=1.08, r_end=2.68, ribbon_w=0.072, h=0.14):
     pts_o, pts_i = [], []
-    steps = 110
+    steps = max(120, int(turns * 36))
     for i in range(steps + 1):
         t = i / steps
         ang = t * turns * 2.0 * math.pi
@@ -323,20 +323,80 @@ save_part(stop_lever, "Balance_Stop_Lever_0601_183", "brushed_steel_alt", group=
 # ==============================================================================
 # 2. GOING TRAIN & BARREL (Exact NH35A layout, Escape wheel = 15T exact!)
 # ==============================================================================
+def make_pinion_arbor(x, y, z_bot, z_top, pinion_z_bot, pinion_h, pinion_r_out, pinion_r_root, n_leaves=10, shaft_r=0.22, pivot_r=0.11, name="", group="geartrain", part_code=""):
+    """Creates a realistic horological stepped steel pinion (fluted leaves) + arbor shaft + tapered upper/lower pivots."""
+    # Fluted steel pinion gear section
+    pin = make_gear(pinion_r_out, pinion_r_root, pinion_h, n_teeth=n_leaves, bore_r=0.04)
+    # Full vertical arbor shaft + collar + upper/lower pivot tips
+    with BuildPart() as arb:
+        total_h = max(z_top - z_bot, 0.4)
+        with BuildSketch(Plane.XY.offset(z_bot + 0.14)):
+            Circle(shaft_r)
+        extrude(amount=max(total_h - 0.28, 0.2))
+        # Lower tapered pivot tip
+        with BuildSketch(Plane.XY.offset(z_bot)):
+            Circle(pivot_r)
+        extrude(amount=0.18)
+        # Upper tapered pivot tip
+        with BuildSketch(Plane.XY.offset(z_top - 0.18)):
+            Circle(pivot_r)
+        extrude(amount=0.18)
+        # Pinion collar shoulder
+        with BuildSketch(Plane.XY.offset(pinion_z_bot + pinion_h)):
+            Circle(pinion_r_root * 0.92)
+        extrude(amount=0.10)
+    combined = arb.part + pin.moved(Location((0, 0, pinion_z_bot)))
+    save_part(combined.moved(Location((x, y, 0))), name, "polished_steel", group=group, part_code=part_code)
+
+def add_c_clip(x, y, z_bot, outer_r, inner_r, thickness, gap_deg=66, rot_deg=0, name="", group="clips", part_code=""):
+    """Creates a realistic open horseshoe retaining C-clip (e.g. 0836 002) with tiny gripping ears."""
+    a0 = rot_deg + gap_deg * 0.5
+    a1 = rot_deg + 360.0 - gap_deg * 0.5
+    with BuildPart() as cp:
+        with BuildSketch(Plane.XY.offset(z_bot)):
+            Polygon(*add_sector_arc_pts(inner_r, outer_r, a0, a1, 36), align=None)
+            # Subtle ear notches at clip opening ends for tweezer removal!
+            for ea in (a0, a1):
+                rad = math.radians(ea)
+                with Locations(((outer_r + inner_r) * 0.52 * math.cos(rad), (outer_r + inner_r) * 0.52 * math.sin(rad))):
+                    Circle((outer_r - inner_r) * 0.62)
+        extrude(amount=thickness)
+    save_part(cp.part.moved(Location((x, y, 0))), name, "polished_steel", group=group, part_code=part_code)
+
+def add_barrel_arbor(x, y, z_bot, z_top):
+    with BuildPart() as ba:
+        with BuildSketch(Plane.XY.offset(z_bot)):
+            Circle(0.70)
+        extrude(amount=z_top - z_bot)
+        with BuildSketch(Plane.XY.offset(z_bot + 0.15)):
+            Circle(1.06)
+        extrude(amount=0.58)
+        # Square upper ratchet winding core
+        with BuildSketch(Plane.XY.offset(z_top - 0.35)):
+            Rectangle(1.02, 1.02)
+        extrude(amount=0.35)
+    save_part(ba.part.moved(Location((x, y, 0))), "Barrel_Arbor_0201_083", "polished_steel", group="barrel", part_code="0201_083")
+
 barrel = make_gear(4.86, 4.62, 0.90, n_teeth=78, bore_r=1.05).moved(Location((BARX, BARY, H_MAIN - 0.54)))
 save_part(barrel, "Mainspring_Barrel_0201_083", "warm_brass", group="barrel", part_code="0201_083")
+add_barrel_arbor(BARX, BARY, H_MAIN - 0.72, Z_BTB_BOT + 0.84)
 
 center_w = make_gear(3.35, 3.06, 0.30, n_teeth=60, bore_r=0.68, spokes=5, rim_w=0.34, hub_r=0.92).moved(Location((0.0, 0.0, Z_TRAIN - 0.12)))
 save_part(center_w, "Center_Wheel_0221_183", "warm_gold", group="geartrain", part_code="0221_183")
+make_pinion_arbor(0.0, 0.0, 0.25, Z_BTB_TOP + 0.18, Z_TRAIN - 0.55, 0.42, 0.94, 0.72, n_leaves=12, shaft_r=0.40, pivot_r=0.22, name="Center_Wheel_Pinion_Arbor", group="geartrain", part_code="0221_183")
 
 third_w = make_gear(2.45, 2.22, 0.26, n_teeth=48, bore_r=0.45, spokes=5, rim_w=0.28, hub_r=0.70).moved(Location((TX, TY, Z_TRAIN - 0.08)))
 save_part(third_w, "Third_Wheel_0231_070", "warm_gold", group="geartrain", part_code="0231_070")
+make_pinion_arbor(TX, TY, 0.85, Z_BTB_TOP + 0.16, Z_TRAIN - 0.48, 0.38, 0.62, 0.46, n_leaves=10, shaft_r=0.22, pivot_r=0.11, name="Third_Wheel_Pinion_Arbor", group="geartrain", part_code="0231_070")
 
 fourth_w = make_gear(2.05, 1.84, 0.26, n_teeth=42, bore_r=0.38, spokes=5, rim_w=0.24, hub_r=0.58).moved(Location((FX, FY, Z_TRAIN - 0.06)))
 save_part(fourth_w, "Fourth_Wheel_0144_184", "warm_brass", group="geartrain", part_code="0144_184")
+# Extra-long lower sweep-seconds pivot shaft (Page 10 *1!)
+make_pinion_arbor(FX, FY, -0.42, Z_BTB_TOP + 0.10, Z_TRAIN - 0.46, 0.38, 0.56, 0.40, n_leaves=8, shaft_r=0.20, pivot_r=0.10, name="Fourth_Wheel_Sweep_Pinion", group="geartrain", part_code="0144_184")
 
 escape_w = make_gear(2.15, 1.76, 0.26, n_teeth=15, bore_r=0.34, spokes=3, rim_w=0.26, hub_r=0.56).moved(Location((EX, EY, Z_TRAIN - 0.04)))
 save_part(escape_w, "Escape_Wheel_15T_0251_383", "warm_gold", group="geartrain", part_code="0251_383")
+make_pinion_arbor(EX, EY, 0.82, Z_BTB_TOP - 0.02, Z_TRAIN - 0.44, 0.38, 0.48, 0.34, n_leaves=7, shaft_r=0.17, pivot_r=0.09, name="Escape_Wheel_Pinion_Arbor", group="geartrain", part_code="0251_383")
 
 # Center Wheel Bridge (0122 302, Page 11 shield shape + 1x 0012 354 screw!)
 cwb_pts = [(-1.4, 2.6), (1.8, 2.4), (2.2, 0.6), (1.2, -1.6), (-1.4, -1.4), (-2.1, 0.8)]
@@ -344,15 +404,43 @@ cwb = make_smooth_closed_solid(cwb_pts, Z_TRAIN + 0.16, 0.20, holes=[(0.0, 0.0, 
 save_part(cwb, "Center_Wheel_Bridge_0122_302", "brushed_steel_alt", group="cwb", part_code="0122_302")
 add_slotted_screw(1.4, 1.8, Z_TRAIN + 0.36, "Center_Wheel_Bridge_Screw_0012_354", head_r=0.60, head_h=0.28, slot_w=0.15, slot_rot=32, group="cwb", part_code="0012_354")
 
-# Pallet Fork (0301 383, Page 9 *2) + Kidney Pallet Bridge (0161 300) + 2x 0012 354 screws!
+# Real winged Swiss-lever Pallet Fork (0301 383, Page 9 *2!) + arbor + 2 ruby pallet stones!
 with BuildPart() as pf:
     with BuildSketch(Plane.XY.offset(Z_TRAIN + 0.06)):
+        # Central beam
         with Locations((PX, PY)):
-            SlotOverall(3.6, 0.55, rotation=24)
-        with Locations((EX + 0.55, EY + 1.05)):
-            Rectangle(1.4, 0.38, rotation=-64)
-    extrude(amount=0.18)
+            SlotOverall(3.6, 0.42, rotation=24)
+            Circle(0.46)
+        # Fork horns + guard pin facing balance roller
+        with Locations((PX - 1.55, PY + 0.55)):
+            Rectangle(0.65, 0.16, rotation=46)
+        with Locations((PX - 1.65, PY + 0.18)):
+            Rectangle(0.65, 0.16, rotation=4)
+        # Curved winged anchor arms embracing escape wheel
+        with Locations((EX + 0.42, EY + 1.05)):
+            Rectangle(1.75, 0.28, rotation=-58)
+        with Locations((EX + 0.85, EY + 0.35)):
+            Rectangle(1.55, 0.26, rotation=-105)
+    extrude(amount=0.16)
 save_part(pf.part, "Pallet_Fork_0301_383", "polished_steel", group="pallet", part_code="0301_383")
+
+with BuildPart() as p_arb:
+    with BuildSketch(Plane.XY.offset(Z_TRAIN - 0.36)):
+        with Locations((PX, PY)):
+            Circle(0.14)
+    extrude(amount=0.92)
+save_part(p_arb.part, "Pallet_Arbor_Pivot", "polished_steel", group="pallet", part_code="0301_383")
+
+for st_nm, sx_off, sy_off, s_rot in [
+    ("Pallet_Entry_Stone_Ruby", EX + 0.10, EY + 1.65, -42),
+    ("Pallet_Exit_Stone_Ruby",  EX + 1.08, EY - 0.22, -98),
+]:
+    with BuildPart() as pst:
+        with BuildSketch(Plane.XY.offset(Z_TRAIN + 0.05)):
+            with Locations((sx_off, sy_off)):
+                Rectangle(0.56, 0.19, rotation=s_rot)
+        extrude(amount=0.19)
+    save_part(pst.part, st_nm, "ruby_jewel", group="pallet", part_code="0301_383")
 
 pb_pts = [
     (-7.2, -4.6), (-6.2, -6.2), (-4.0, -5.8), (-2.9, -4.2),
@@ -469,13 +557,34 @@ for (sx, sy, rot, nm) in btb_screws:
 for (jx, jy, nm) in btb_jewels:
     add_jewel(jx, jy, Z_BTB_TOP + 0.10, nm, outer_r=0.52, bore_r=0.16, h=0.28, group="btb_jewel")
 
-# Cap-jewel spring clip (35-1) + Cap jewel (35-2) from Page 10!
+# Real Cap-jewel retaining spring clip (35-1, Page 10 omega/split-arm clip!) above Third_Wheel_Jewel
 with BuildPart() as cjs:
-    with BuildSketch(Plane.XY.offset(Z_BTB_TOP + 0.18)):
+    with BuildSketch(Plane.XY.offset(Z_BTB_TOP + 0.19)):
         with Locations((TX, TY)):
-            SlotOverall(2.5, 0.52, rotation=28)
-    extrude(amount=0.08)
-save_part(cjs.part, "Cap_Jewel_Spring_35_1", "polished_steel", group="btb", part_code="0114_283")
+            Polygon(*add_sector_arc_pts(0.60, 0.88, -145, 145, 32), align=None)
+        with Locations((TX + 0.92, TY + 0.30)):
+            SlotOverall(0.95, 0.28, rotation=20)
+        with Locations((TX + 0.92, TY - 0.30)):
+            SlotOverall(0.95, 0.28, rotation=-20)
+        with Locations((TX - 0.90, TY)):
+            Rectangle(0.65, 0.42)
+    extrude(amount=0.075)
+save_part(cjs.part, "Cap_Jewel_Spring_Clip_35_1", "polished_steel", group="clips", part_code="35-1")
+
+# Real Ratchet Sliding Wheel Spring (0363 184, Page 10 L-shaped leaf spring clip beside ratchet!)
+with BuildPart() as rsws:
+    with BuildSketch(Plane.XY.offset(Z_BTB_TOP + 0.01)):
+        with Locations((BARX + 5.75, BARY + 1.30)):
+            SlotOverall(3.6, 0.54, rotation=74)
+            with Locations((0.0, -1.35)):
+                Circle(0.55)
+        with Locations((BARX + 4.95, BARY + 2.75)):
+            SlotOverall(1.8, 0.34, rotation=16)
+        with Locations((BARX + 5.75, BARY - 0.05)):
+            Circle(0.24, mode=Mode.SUBTRACT)
+    extrude(amount=0.14)
+save_part(rsws.part, "Ratchet_Sliding_Spring_0363_184", "polished_steel", group="clips", part_code="0363_184")
+add_slotted_screw(BARX + 5.75, BARY - 0.05, Z_BTB_TOP + 0.17, "Ratchet_Spring_Screw", head_r=0.38, head_h=0.16, slot_w=0.10, slot_rot=12, group="clips", part_code="0363_184")
 
 # Lower plate for barrel & train wheel bridge (0436 166, Page 14 green part!) + screw (0012 354)
 lp_pts = [(2.6, 1.8), (4.6, 2.2), (5.2, 0.4), (4.4, -1.6), (2.4, -1.2), (2.0, 0.6)]
@@ -507,10 +616,18 @@ with BuildPart() as rgr:
 save_part(rgr.part, "Ratchet_Turned_Groove", "dark_race", group="winding")
 add_slotted_screw(BARX, BARY, Z_BTB_BOT + 0.98, "Ratchet_Wheel_Screw_0012_919", head_r=1.35, head_h=0.46, slot_w=0.30, slot_rot=48, group="winding", part_code="0012_919")
 
-# First Reduction Wheel (0511 010) cleanly pocketed at (-1.35, +6.65)
+# First Reduction Wheel (0511 010) cleanly pocketed at (-1.35, +6.65) + eccentric cam + long pinion shaft (Page 14 *4!)
 frw = make_gear(2.68, 2.38, 0.44, n_teeth=44, bore_r=0.62).moved(Location((RX, RY, Z_BTB_BOT + 0.48)))
 save_part(frw, "First_Reduction_Wheel_0511_010", "sunburst_steel", group="auto_train", uv_mode="radial", part_code="0511_010")
-add_slotted_screw(RX, RY, Z_BTB_BOT + 0.95, "First_Reduction_Pivot_Pin", head_r=0.58, head_h=0.22, slot_w=0.14, slot_rot=15, group="auto_train", part_code="0511_010")
+make_pinion_arbor(RX, RY, Z_BTB_BOT - 0.65, Z_BTB_BOT + 1.24, Z_BTB_BOT + 0.02, 0.44, 0.72, 0.54, n_leaves=10, shaft_r=0.34, pivot_r=0.16, name="First_Reduction_Eccentric_Pinion", group="auto_train", part_code="0511_010")
+# Eccentric drive cam boss on top of 0511 010 that drives Magic Lever Pawl (0831 183)!
+with BuildPart() as ecc:
+    with BuildSketch(Plane.XY.offset(Z_BTB_BOT + 0.90)):
+        with Locations((RX + 0.42, RY - 0.28)):
+            Circle(0.64)
+            Circle(0.22, mode=Mode.SUBTRACT)
+    extrude(amount=0.22)
+save_part(ecc.part, "First_Reduction_Eccentric_Cam", "polished_steel", group="auto_train", part_code="0511_010")
 
 # Seiko Magic Lever / Pawl Lever (0831 183 — authentic twin-prong V-fork from Page 10 & 14!)
 with BuildPart() as pawl:
@@ -524,9 +641,13 @@ with BuildPart() as pawl:
     extrude(amount=0.18)
 save_part(pawl.part, "Magic_Lever_Pawl_0831_183", "brushed_steel_alt", group="auto_train", part_code="0831_183")
 
-# Second Reduction Wheel & Pinion (0514 183, Page 9!)
+# REAL tiny Reduction Wheel Holder C-Clip (0836 002, Page 10 & Page 14 *4 — snaps onto 0511 010 shaft!)
+add_c_clip(RX, RY, Z_BTB_BOT + 1.15, outer_r=0.88, inner_r=0.40, thickness=0.12, gap_deg=72, rot_deg=35, name="Reduction_Wheel_C_Clip_0836_002", group="clips", part_code="0836_002")
+
+# Second Reduction Wheel & Pinion (0514 183, Page 9!) + concentric steel pinion!
 srw = make_gear(2.48, 2.18, 0.36, n_teeth=36, bore_r=0.50).moved(Location((SR2X, SR2Y, Z_BTB_TOP + 0.04)))
 save_part(srw, "Second_Reduction_Wheel_0514_183", "sunburst_steel_dark", group="auto_train", uv_mode="radial", part_code="0514_183")
+make_pinion_arbor(SR2X, SR2Y, Z_BTB_BOT + 0.30, Z_ATB_TOP + 0.04, Z_BTB_TOP - 0.30, 0.34, 0.66, 0.48, n_leaves=9, shaft_r=0.28, pivot_r=0.14, name="Second_Reduction_Pinion_Arbor", group="auto_train", part_code="0514_183")
 
 # ==============================================================================
 # 5. AUTOMATIC TRAIN BRIDGE (0191 183) — EXACT BOOMERANG/SADDLE SHAPE
@@ -556,22 +677,89 @@ for (sx, sy, rot, nm) in atb_screws:
     add_slotted_screw(sx, sy, Z_ATB_TOP + 0.04, nm, head_r=0.72, head_h=0.32, slot_w=0.18, slot_rot=rot, group="auto_bridge", part_code="0012_354")
 
 # ==============================================================================
-# 6. BALANCE COMPLETE (0310 183) + BALANCE BRIDGE (0173 353)
-#    EXACT FLARED CURVE, +/- ENGRAVING, 3 TICKS, NOTCHED REGULATOR, STUD
-#    SUPPORT & GOLD REGULATOR PIN FROM TMI PAGE 15 & PAGE 17!
+# 6. BALANCE COMPLETE (30-1 / 0310 183) + BALANCE BRIDGE (0173 353)
+#    HONEST NH35A: smooth beveled annular glucydur-style rim (NO timing screws!)
+#    + stepped underside poising shelf, staff arbor, roller table + ruby impulse
+#    pin, collet, 10-turn delicate blued hairspring + outer stud leg + curb pins,
+#    and REAL 3-tab open Diashock retaining lyre spring clip (30-2)!
 # ==============================================================================
 with BuildPart() as bw:
     with BuildSketch(Plane.XY.offset(H_MAIN - 0.18)):
         with Locations((BX, BY)):
             Circle(4.65)
-            Circle(3.98, mode=Mode.SUBTRACT)
+            Circle(3.92, mode=Mode.SUBTRACT)
             for s in range(3):
-                Rectangle(8.2, 0.42, rotation=s * 120.0 + 18.0)
-            Circle(0.92)
+                Rectangle(8.2, 0.38, rotation=s * 120.0 + 18.0)
+            Circle(0.86)
     extrude(amount=0.46)
+    # Stepped chamfered outer/inner poise bevel ledge on top face of rim
+    with BuildSketch(Plane.XY.offset(H_MAIN + 0.22)):
+        with Locations((BX, BY)):
+            Circle(4.48)
+            Circle(4.06, mode=Mode.SUBTRACT)
+    extrude(amount=0.06)
+    te = [e for e in bw.edges() if abs(e.bounding_box().min.Z - (H_MAIN + 0.28)) < 0.02]
+    if te:
+        try:
+            chamfer(te, length=0.04)
+        except Exception:
+            pass
 save_part(bw.part, "Balance_Wheel_Gold_0310_183", "warm_gold", group="balance", part_code="0310_183")
 
-add_spiral_hairspring(BX, BY, H_MAIN + 0.30, turns=5.0, r_start=1.08, r_end=2.68, ribbon_w=0.072, h=0.15)
+# Full vertical balance staff arbor + tapered pivots (connects dial-side shock setting -> Diashock cap jewel!)
+with BuildPart() as b_staff:
+    with BuildSketch(Plane.XY.offset(H_MAIN - 0.72)):
+        with Locations((BX, BY)):
+            Circle(0.16)
+    extrude(amount=2.66)
+    with BuildSketch(Plane.XY.offset(H_MAIN - 0.28)):
+        with Locations((BX, BY)):
+            Circle(0.46)
+    extrude(amount=0.72)
+save_part(b_staff.part, "Balance_Staff_Arbor", "polished_steel", group="balance", part_code="30-1")
+
+# Lower impulse roller table + crimson ruby impulse pin!
+with BuildPart() as b_roll:
+    with BuildSketch(Plane.XY.offset(H_MAIN - 0.48)):
+        with Locations((BX, BY)):
+            Circle(0.95)
+            Circle(0.32, mode=Mode.SUBTRACT)
+    extrude(amount=0.22)
+save_part(b_roll.part, "Balance_Roller_Table", "polished_steel", group="balance", part_code="30-1")
+with BuildPart() as imp_pin:
+    with BuildSketch(Plane.XY.offset(H_MAIN - 0.54)):
+        with Locations((BX + 0.62, BY - 0.34)):
+            Circle(0.14)
+    extrude(amount=0.22)
+save_part(imp_pin.part, "Balance_Impulse_Jewel_Ruby", "ruby_jewel", group="balance", part_code="30-1")
+
+# Hairspring Collet (split steel collar pinning inner coil to balance staff!)
+with BuildPart() as collet:
+    with BuildSketch(Plane.XY.offset(H_MAIN + 0.28)):
+        with Locations((BX, BY)):
+            Circle(0.90)
+            Circle(0.44, mode=Mode.SUBTRACT)
+    extrude(amount=0.20)
+save_part(collet.part, "Hairspring_Collet_Steel", "polished_steel", group="balance", part_code="30-1")
+
+# Delicate 10-turn flat spiral blued hairspring + outer terminal leg sweeping to stud block!
+add_spiral_hairspring(BX, BY, H_MAIN + 0.32, turns=10.0, r_start=0.88, r_end=2.76, ribbon_w=0.056, h=0.14)
+with BuildPart() as hs_leg:
+    with BuildSketch(Plane.XY.offset(H_MAIN + 0.32)):
+        with Locations((BX - 1.72, BY - 2.95)):
+            SlotOverall(1.35, 0.08, rotation=60)
+        with Locations((BX - 2.40, BY - 0.02)):
+            SlotOverall(1.45, 0.08, rotation=0)
+    extrude(amount=0.14)
+save_part(hs_leg.part, "Hairspring_Terminal_Leg", "blued_steel", group="balance", part_code="30-1")
+
+# Steel Hairspring Stud Block pinned cleanly under Stud_Support_Arm!
+with BuildPart() as hs_stud:
+    with BuildSketch(Plane.XY.offset(H_MAIN + 0.30)):
+        with Locations((BX - 3.05, BY)):
+            Rectangle(0.46, 0.42)
+    extrude(amount=0.42)
+save_part(hs_stud.part, "Hairspring_Stud_Block", "polished_steel", group="balance_cock", part_code="30-1")
 
 # Exact flared NH35A Balance Bridge (0173 353) traced from grid_p15_full.png & crop_p17_balance.png!
 bbc_pts = [
@@ -627,23 +815,34 @@ with BuildPart() as stud_arm:
     extrude(amount=0.16)
 save_part(stud_arm.part, "Stud_Support_Arm", "brushed_steel_alt", group="balance_cock", part_code="0173_353")
 
-# Brass regulator pin tip (Page 17 yellow part!)
+# Brass regulator pin tip (Page 17 yellow part!) + twin tiny steel curb pins clamping hairspring!
 with BuildPart() as reg_pin:
     with BuildSketch(Plane.XY.offset(Z_BBC_TOP + 0.14)):
         with Locations((BX - 1.72, BY - 3.00)):
             Circle(0.36)
     extrude(amount=0.12)
 save_part(reg_pin.part, "Regulator_Pin_Brass", "warm_gold", group="balance_cock", part_code="0173_353")
+with BuildPart() as curb:
+    for dx_p, dy_p in [(-0.08, 0.08), (0.08, -0.08)]:
+        with BuildSketch(Plane.XY.offset(H_MAIN + 0.28)):
+            with Locations((BX - 1.72 + dx_p, BY - 3.00 + dy_p)):
+                Circle(0.055)
+        extrude(amount=Z_BBC_TOP - H_MAIN - 0.12)
+save_part(curb.part, "Regulator_Curb_Pins", "polished_steel", group="balance_cock", part_code="0173_353")
 
-# Authentic Diashock ruby + gold chaton + silver absorbing lyre spring (30-2/30-3/30-4)!
+# Authentic Diashock ruby + gold chaton + REAL 3-tab open horseshoe retaining lyre spring clip (30-2)!
 add_jewel(BX, BY, Z_BBC_TOP + 0.24, "Diashock_Cap_Jewel_30_3", outer_r=0.92, bore_r=0.18, h=0.38, chaton_mat="warm_gold", group="balance_cock", part_code="30-3")
 with BuildPart() as lyre:
     with BuildSketch(Plane.XY.offset(Z_BBC_TOP + 0.26)):
         with Locations((BX, BY)):
-            Circle(1.26)
-            Circle(0.96, mode=Mode.SUBTRACT)
-    extrude(amount=0.06)
-save_part(lyre.part, "Diashock_Spring_30_2", "polished_steel", group="balance_cock", part_code="30-2")
+            Polygon(*add_sector_arc_pts(0.95, 1.24, -148, 148, 42), align=None)
+            # 3 authentic radial Seiko Diashock retention ears (hinge + twin lock prongs!)
+            for tab_deg, tab_len, tab_w in [(0.0, 0.56, 0.34), (118.0, 0.44, 0.28), (-118.0, 0.44, 0.28)]:
+                rad = math.radians(tab_deg)
+                with Locations((1.22 * math.cos(rad), 1.22 * math.sin(rad))):
+                    Rectangle(tab_len, tab_w, rotation=tab_deg)
+    extrude(amount=0.07)
+save_part(lyre.part, "Diashock_Lyre_Spring_30_2", "polished_steel", group="clips", part_code="30-2")
 add_slotted_screw(BSX, BSY, Z_BBC_TOP + 0.04, "Balance_Bridge_Screw_0012_100", head_r=0.96, head_h=0.44, slot_w=0.22, slot_rot=-38, group="balance_cock", part_code="0012_100")
 
 # ==============================================================================
