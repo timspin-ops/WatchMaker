@@ -371,11 +371,11 @@ enum WatchmakerSceneBuilder {
 
         let cam = SCNNode()
         cam.camera = SCNCamera()
-        cam.camera?.fieldOfView = 35
+        cam.camera?.fieldOfView = 40
         cam.camera?.zNear = 0.05
         cam.camera?.zFar = 100
-        cam.position = SCNVector3(0, 4.3, 6.2)
-        cam.look(at: SCNVector3(0, 0.18, 0))
+        cam.position = SCNVector3(0.18, 9.6, 0.01)
+        cam.look(at: SCNVector3(0.18, 0.15, 0))
         scene.rootNode.addChildNode(cam)
 
         var pieceNodes: [MovementPieceID: SCNNode] = [:]

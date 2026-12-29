@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WatchBench Offline WebGL CAD</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0e1015;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Mono", Menlo, monospace;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c8aa6e;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #error {
+      position: fixed;
+      inset: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ff9c9c;
+      background: rgba(20, 12, 14, 0.92);
+      border: 1px solid rgba(255, 110, 110, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading precision CAD…</div>
+  <div id="error"></div>
+
+  <script type="module">
+    import * as THREE from './three.module.min.js';
+    import { OrbitControls } from './OrbitControls.js';
+    import { GLTFLoader } from './GLTFLoader.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const defaultModel = params.get('model') || './tmi-nh35a.glb';
+    const initialRotor = params.get('rotor') !== '0';
+    const initialExplode = params.has('explode') ? Number(params.get('explode')) : 0.0;
+    const initialCam = params.get('cam') ? params.get('cam').split(',').map(Number) : null;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0e1015);
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / Math.max(window.innerHeight, 1), 0.05, 100);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.075;
+    controls.enablePan = true;
+    controls.rotateSpeed = 0.85;
+    controls.zoomSpeed = 0.95;
+    controls.minDistance = 2.0;
+    controls.maxDistance = 30.0;
+    controls.maxPolarAngle = Math.PI - 0.02;
+
+    // -------------------------------------------------------------------------
+    // Calibrated Offline Horology Dark-Tent Environment (ZERO pure-white blowout!)
+    // Emulates overhead dark-tent studio strip softboxes so brushed steel shows
+    // rich silver-to-graphite metallic contrast on flat bridges AND crisp bevels.
+    // -------------------------------------------------------------------------
+    function buildDarkTentEnvironment() {
+      const envScene = new THREE.Scene();
+      // Mid-slate horology light-tent walls so brushed steel reads GLEAMING SILVER
+      // (never matte charcoal AND never clipping to #FFFFFF!)
+      envScene.background = new THREE.Color(0x4a5260);
+
+      const addPanel = (color, intensity, pos, rot, sx, sy) => {
+        const mat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(color).multiplyScalar(intensity),
+          side: THREE.DoubleSide,
+        });
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy), mat);
+        m.position.set(pos[0], pos[1], pos[2]);
+        m.rotation.set(rot[0], rot[1], rot[2]);
+        envScene.add(m);
+      };
+
+      // Broad overhead diffused light-tent ceiling card (gives flat stainless bridges rich silver midtone!)
+      addPanel(0xe6ebf2, 2.35, [0, 10, 0], [Math.PI / 2, 0, 0], 18, 18);
+      // Warm key strip upper-right/front
+      addPanel(0xfff1dc, 3.6, [6.5, 7.5, 5], [-0.9, 0.55, 0], 11, 5.0);
+      // Cool broad fill strip left/back
+      addPanel(0xd4e5ff, 2.5, [-7.5, 6.5, -4], [0.85, -0.7, 0], 13, 6.5);
+      // Narrow crisp rim highlight strip behind movement
+      addPanel(0xfff7eb, 3.2, [0, 2.5, -9], [0, 0, 0], 14, 1.8);
+      // Dark graphite floor & low collar cards for sharp chamfer edge contrast
+      addPanel(0x141820, 0.65, [0, -8, 0], [-Math.PI / 2, 0, 0], 24, 24);
+      addPanel(0x1e2430, 0.85, [0, 0.6, 11], [0, Math.PI, 0], 18, 3.2);
+      // Crisp side catchlight for fluted crown teeth
+      addPanel(0xf0f5ff, 2.2, [9.5, 1.8, 2.0], [0, -Math.PI / 2, 0], 8, 2.5);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const rt = pmrem.fromScene(envScene, 0.032);
+      pmrem.dispose();
+      envScene.traverse((o) => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) o.material.dispose();
+      });
+      return rt.texture;
+    }
+
+    scene.environment = buildDarkTentEnvironment();
+
+    // Lighting rig tuned specifically for brushed horological steel & crimson rubies
+    const hemiLight = new THREE.HemisphereLight(0xdce6f5, 0x262c38, 0.68);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff3e2, 2.20);
+    keyLight.position.set(4.5, 7.8, 3.8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 25;
+    const sc = 3.2;
+    keyLight.shadow.camera.left = -sc;
+    keyLight.shadow.camera.right = sc;
+    keyLight.shadow.camera.top = sc;
+    keyLight.shadow.camera.bottom = -sc;
+    keyLight.shadow.bias = -0.00075;
+    keyLight.shadow.normalBias = 0.028;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xc2daff, 1.15);
+    rimLight.position.set(-4.2, 3.6, -5.8);
+    scene.add(rimLight);
+
+    const lowFill = new THREE.DirectionalLight(0xb2c4de, 0.48);
+    lowFill.position.set(-2.0, -5.5, 3.5);
+    scene.add(lowFill);
+
+    // State
+    let modelRoot = null;
+    let parts = []; // { mesh, label, basePos, explodeVec, isRotorGroup, origEmissive, origEmissiveInt }
+    let modelBox = new THREE.Box3();
+    let modelCenter = new THREE.Vector3();
+    let modelSize = new THREE.Vector3(3.3, 0.6, 2.8);
+    let maxSpan = 3.3;
+    let explodeAmount = Number.isFinite(initialExplode) ? initialExplode : 0.0;
+    let rotorVisible = initialRotor;
+    let selectedEntry = null;
+    let baseOverheadDist = 8.2;
+
+    const ROTOR_KEYS = ['oscillating_weight', 'rotor_bearing', 'rotor_center_screw'];
+
+    function isRotorPart(name) {
+      const lo = name.toLowerCase();
+      return ROTOR_KEYS.some((k) => lo.includes(k));
+    }
+
+    function prettyLabel(rawName) {
+      const cleaned = rawName.replace(/_Mesh$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+      return cleaned || 'CAD Component';
+    }
+
+    const MODEL_SCALE = 100.0;
+
+    function explodeVectorFor(rawName) {
+      const lo = rawName.toLowerCase();
+      // Local mesh coordinates live inside `modelRoot` (scaled by MODEL_SCALE),
+      // so divide world `maxSpan` by MODEL_SCALE to keep offsets exact in meters!
+      const s = maxSpan / MODEL_SCALE;
+      // Stem & fluted crown slide sideways OUT (+X / 3 o'clock)!
+      if (lo.includes('winding_stem') || lo.includes('winding_crown')) {
+        return new THREE.Vector3(s * 0.28, 0, 0);
+      }
+      // Rotor assembly (topmost)
+      if (lo.includes('rotor_center_screw')) return new THREE.Vector3(0, s * 0.68, 0);
+      if (lo.includes('oscillating_weight')) return new THREE.Vector3(0, s * 0.56, 0);
+      if (lo.includes('rotor_bearing')) return new THREE.Vector3(0, s * 0.48, 0);
+      // Automatic train bridge & reduction wheels
+      if (lo.includes('auto_bridge_screw')) return new THREE.Vector3(0, s * 0.44, 0);
+      if (lo.includes('automatic_train_bridge')) return new THREE.Vector3(0, s * 0.40, 0);
+      if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction')) {
+        return new THREE.Vector3(0, s * 0.34, 0);
+      }
+      // Balance bridge, Diashock & regulator stack
+      if (lo.includes('balance_bridge_screw')) return new THREE.Vector3(0, s * 0.43, 0);
+      if (lo.includes('balance_bridge') || lo.includes('diashock') || lo.includes('regulator') || lo.includes('stud_support')) {
+        return new THREE.Vector3(0, s * 0.37, 0);
+      }
+      if (lo.includes('balance_wheel') || lo.includes('hairspring')) {
+        return new THREE.Vector3(0, s * 0.22, 0);
+      }
+      // Ratchet & Click
+      if (lo.includes('ratchet_wheel_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.32, 0);
+      if (lo.includes('ratchet') || lo.includes('click_pawl')) return new THREE.Vector3(0, s * 0.28, 0);
+      // Main Barrel & Train Bridge (0114 283)
+      if (lo.includes('bridge_screw')) return new THREE.Vector3(0, s * 0.31, 0);
+      if (lo.includes('jewel') && !lo.includes('pallet_pivot') && !lo.includes('diashock')) {
+        return new THREE.Vector3(0, s * 0.25, 0);
+      }
+      if (lo.includes('barrel_and_train_bridge') || lo.includes('bridge_tower') || lo.includes('cap_jewel_spring')) {
+        return new THREE.Vector3(0, s * 0.23, 0);
+      }
+      // Lower bridge plate & pallet
+      if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw')) return new THREE.Vector3(0, s * 0.16, 0);
+      if (lo.includes('pallet_bridge_screw')) return new THREE.Vector3(0, s * 0.20, 0);
+      if (lo.includes('pallet_bridge') || lo.includes('pallet_pivot_jewel')) return new THREE.Vector3(0, s * 0.17, 0);
+      if (lo.includes('pallet_fork')) return new THREE.Vector3(0, s * 0.13, 0);
+      // Center wheel bridge & going train
+      if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.12, 0);
+      if (lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') || lo.includes('escape_wheel')) {
+        return new THREE.Vector3(0, s * 0.08, 0);
+      }
+      if (lo.includes('mainspring_barrel')) return new THREE.Vector3(0, s * 0.055, 0);
+      if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.03, 0);
+      // Mainplate chassis anchored at 0!
+      return new THREE.Vector3(0, 0, 0);
+    }
+
+    function computeOverheadDistance(padding = 1.42) {
+      const aspect = Math.max(window.innerWidth / Math.max(window.innerHeight, 1), 0.35);
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const tanV = Math.tan(vFov / 2);
+      const tanH = tanV * aspect;
+      const halfW = (modelSize.x * 0.5) * padding;
+      const halfD = (modelSize.z * 0.5) * padding;
+      const distV = halfD / tanV;
+      const distH = halfW / tanH;
+      return Math.max(distV, distH, 5.8);
+    }
+
+    function resetCamera(instant = true) {
+      if (!modelRoot) return;
+      // Generous horizontal breathing room for movement + winding stem + fluted crown + explode slide!
+      const extraPad = 1.42 + explodeAmount * 0.28;
+      baseOverheadDist = computeOverheadDistance(extraPad);
+      const tx = modelCenter.x + explodeAmount * maxSpan * 0.14;
+      const ty = modelCenter.y + explodeAmount * maxSpan * 0.18;
+      const tz = modelCenter.z;
+
+      // Strict STRAIGHT-DOWN overhead plan view!
+      // Tiny +Z offset guarantees 12 o'clock is UP (-Z) & 3 o'clock crown is RIGHT (+X),
+      // while keeping OrbitControls.up = (0, 1, 0) for natural turntable orbiting!
+      controls.target.set(tx, ty, tz);
+      camera.up.set(0, 1, 0);
+      camera.position.set(tx, ty + baseOverheadDist, tz + baseOverheadDist * 0.0012);
+      controls.update();
+      if (instant) renderOnce();
+    }
+
+    function applyExplode(t) {
+      explodeAmount = Math.min(Math.max(Number(t) || 0, 0), 1);
+      for (const p of parts) {
+        p.mesh.position.set(
+          p.basePos.x + p.explodeVec.x * explodeAmount,
+          p.basePos.y + p.explodeVec.y * explodeAmount,
+          p.basePos.z + p.explodeVec.z * explodeAmount
+        );
+      }
+      renderOnce();
+    }
+
+    function applyRotorVisible(flag) {
+      rotorVisible = Boolean(flag);
+      for (const p of parts) {
+        if (p.isRotorGroup) p.mesh.visible = rotorVisible;
+      }
+      if (!rotorVisible && selectedEntry && selectedEntry.isRotorGroup) {
+        clearSelection();
+      }
+      renderOnce();
+    }
+
+    function clearSelection() {
+      if (!selectedEntry) return;
+      for (const mat of selectedEntry.materials) {
+        if (mat.emissive) {
+          mat.emissive.copy(mat.__origEmissive);
+          mat.emissiveIntensity = mat.__origEmissiveIntensity;
+        }
+      }
+      selectedEntry = null;
+    }
+
+    function postToSwift(handler, payload) {
+      try {
+        window.webkit?.messageHandlers?.[handler]?.postMessage(payload);
+      } catch (_) {}
+    }
+
+    function selectEntry(entry) {
+      clearSelection();
+      if (!entry) {
+        postToSwift('partSelected', '');
+        renderOnce();
+        return;
+      }
+      selectedEntry = entry;
+      for (const mat of entry.materials) {
+        if (mat.emissive) {
+          mat.emissive.setHex(0xc88d18);
+          mat.emissiveIntensity = 0.55;
+        }
+      }
+      postToSwift('partSelected', entry.label);
+      renderOnce();
+    }
+
+    // Refine PBR materials for crisp WebGL fidelity without white blowout or pink rubies
+    function tuneMaterial(mesh, mat) {
+      const nm = (mesh.name || '').toLowerCase();
+      const mn = (mat.name || '').toLowerCase();
+
+      if (mat.isMeshStandardMaterial) {
+        if (mn.includes('ruby') || (nm.includes('jewel') && !nm.includes('chaton') && !nm.includes('spring'))) {
+          mat.color.setRGB(0.28, 0.006, 0.045);
+          mat.metalness = 0.04;
+          mat.roughness = 0.10;
+          mat.envMapIntensity = 0.70;
+        } else if (mn.includes('darkoxidized') || mn.includes('slot') || nm.includes('slot') || nm.includes('engraving')) {
+          mat.color.setRGB(0.03, 0.035, 0.045);
+          mat.metalness = 0.25;
+          mat.roughness = 0.65;
+          mat.envMapIntensity = 0.45;
+        } else if (mn.includes('darkbearingrace') || nm.includes('race') || nm.includes('wall') || nm.includes('groove')) {
+          mat.color.setRGB(0.08, 0.09, 0.11);
+          mat.metalness = 0.65;
+          mat.roughness = 0.45;
+          mat.envMapIntensity = 0.65;
+        } else if (mn.includes('blued') || nm.includes('hairspring')) {
+          mat.color.setRGB(0.04, 0.18, 0.72);
+          mat.metalness = 0.90;
+          mat.roughness = 0.22;
+          mat.envMapIntensity = 0.95;
+        } else if (mn.includes('gold') || mn.includes('brass')) {
+          mat.envMapIntensity = 1.12;
+          mat.roughness = Math.max(mat.roughness, 0.22);
+        } else {
+          // Gleaming machined stainless steel — rich silver midtones without #FFFFFF clipping!
+          mat.envMapIntensity = 1.10;
+          mat.roughness = Math.max(mat.roughness, 0.24);
+        }
+        mat.side = THREE.DoubleSide;
+        if (!mat.__origEmissive) {
+          mat.__origEmissive = mat.emissive ? mat.emissive.clone() : new THREE.Color(0x000000);
+          mat.__origEmissiveIntensity = mat.emissiveIntensity ?? 0;
+        }
+        mat.needsUpdate = true;
+      }
+    }
+
+    const loader = new GLTFLoader();
+    function loadModel(url) {
+      const loadingEl = document.getElementById('loading');
+      const errorEl = document.getElementById('error');
+      loadingEl.style.opacity = '1';
+      errorEl.style.display = 'none';
+      window.watchBenchReady = false;
+
+      if (modelRoot) {
+        scene.remove(modelRoot);
+        modelRoot = null;
+      }
+      parts = [];
+      selectedEntry = null;
+
+      loader.load(
+        url,
+        (gltf) => {
+          modelRoot = gltf.scene;
+          // Convert meters (~0.033m) -> centimeters (~3.3 units) for razor-sharp WebGL depth/shadows
+          modelRoot.scale.setScalar(MODEL_SCALE);
+          scene.add(modelRoot);
+          modelRoot.updateMatrixWorld(true);
+
+          modelBox.setFromObject(modelRoot);
+          modelBox.getCenter(modelCenter);
+          modelBox.getSize(modelSize);
+          maxSpan = Math.max(modelSize.x, modelSize.y, modelSize.z, 1.0);
+
+          const rawMeshes = [];
+          modelRoot.traverse((obj) => {
+            if (obj.isMesh) rawMeshes.push(obj);
+          });
+
+          for (const mesh of rawMeshes) {
+            const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
+            // Prevent coplanar Z-fighting speckles between Mainplate_Outer_Flange & Mainplate_Perlage step!
+            if (rawName.toLowerCase().includes('mainplate_outer_flange')) {
+              mesh.position.y -= 0.00004;
+            }
+            const mats = Array.isArray(mesh.material) ? mesh.material.map((m) => m.clone()) : [mesh.material.clone()];
+            mats.forEach((m) => tuneMaterial(mesh, m));
+            mesh.material = mats.length === 1 ? mats[0] : mats;
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+
+            const entry = {
+              mesh,
+              rawName,
+              label: prettyLabel(rawName),
+              basePos: mesh.position.clone(),
+              explodeVec: explodeVectorFor(rawName),
+              isRotorGroup: isRotorPart(rawName),
+              materials: mats,
+            };
+            mesh.userData.__wbEntry = entry;
+            parts.push(entry);
+          }
+
+          applyRotorVisible(rotorVisible);
+          applyExplode(explodeAmount);
+          if (initialCam && initialCam.length === 6 && initialCam.every(Number.isFinite)) {
+            controls.target.set(initialCam[3], initialCam[4], initialCam[5]);
+            camera.position.set(initialCam[0], initialCam[1], initialCam[2]);
+            controls.update();
+            renderOnce();
+          } else {
+            resetCamera(true);
+          }
+
+          loadingEl.style.opacity = '0';
+          window.watchBenchReady = true;
+          postToSwift('viewerReady', { parts: parts.length, span: Number(maxSpan.toFixed(3)) });
+        },
+        undefined,
+        (err) => {
+          loadingEl.style.opacity = '0';
+          errorEl.style.display = 'flex';
+          errorEl.textContent = 'Failed to load CAD model: ' + (err?.message || String(err));
+          postToSwift('viewerError', errorEl.textContent);
+        }
+      );
+    }
+
+    // Raycast tap vs orbit drag
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downX = 0, downY = 0, downTime = 0;
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+      downTime = performance.now();
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - downX;
+      const dy = e.clientY - downY;
+      if (Math.hypot(dx, dy) > 6 || performance.now() - downTime > 500) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+
+      const visibleMeshes = parts.filter((p) => p.mesh.visible).map((p) => p.mesh);
+      const hits = raycaster.intersectObjects(visibleMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.__wbEntry) {
+        selectEntry(hits[0].object.userData.__wbEntry);
+      } else {
+        selectEntry(null);
+      }
+    });
+
+    renderer.domElement.addEventListener('dblclick', () => resetCamera(true));
+
+    function handleResize() {
+      const w = window.innerWidth;
+      const h = Math.max(window.innerHeight, 1);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      renderOnce();
+    }
+    window.addEventListener('resize', handleResize);
+
+    let rafId = 0;
+    function renderOnce() {
+      renderer.render(scene, camera);
+    }
+    function animate() {
+      rafId = requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Public SwiftUI Bridge API
+    window.setExplode = applyExplode;
+    window.setRotorVisible = applyRotorVisible;
+    window.resetCamera = () => resetCamera(true);
+    window.loadModel = loadModel;
+    window.setCameraView = (px, py, pz, tx, ty, tz) => {
+      controls.target.set(tx, ty, tz);
+      camera.position.set(px, py, pz);
+      controls.update();
+      renderOnce();
+    };
+    window.getDebugInfo = () => ({
+      ready: Boolean(window.watchBenchReady),
+      parts: parts.length,
+      visibleParts: parts.filter((p) => p.mesh.visible).length,
+      rotorVisible,
+      explodeAmount,
+      center: modelCenter.toArray().map((v) => Number(v.toFixed(3))),
+      size: modelSize.toArray().map((v) => Number(v.toFixed(3))),
+      cameraPos: camera.position.toArray().map((v) => Number(v.toFixed(3))),
+      target: controls.target.toArray().map((v) => Number(v.toFixed(3))),
+    });
+
+    loadModel(defaultModel);
+  </script>
+</body>
+</html>

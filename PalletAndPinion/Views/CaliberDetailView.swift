@@ -10,6 +10,12 @@ struct CaliberDetailView: View {
     @State private var showRescue = false
     @State private var heroMode: HeroDisplayMode = .usdz
     @State private var selectedUSDZPart: String? = nil
+    @State private var showRotor: Bool = true
+    @State private var webResetToken: Int = 0
+
+    private var bundledGLB: String? {
+        WatchGLBViewer.bundledGLBFileName(for: caliber.id)
+    }
 
     private var bundledUSDZ: URL? {
         USDZMovementView.bundledURL(for: caliber.id)
@@ -28,7 +34,7 @@ struct CaliberDetailView: View {
                 // Sleek Macro Studio ↔ Blender CAD (.usdz) ↔ 3D Explode Hero Switcher
                 Picker("Hero View", selection: $heroMode) {
                     Text(HeroDisplayMode.macro.rawValue).tag(HeroDisplayMode.macro)
-                    if bundledUSDZ != nil {
+                    if bundledGLB != nil || bundledUSDZ != nil {
                         Text(HeroDisplayMode.usdz.rawValue).tag(HeroDisplayMode.usdz)
                     }
                     Text(HeroDisplayMode.model3D.rawValue).tag(HeroDisplayMode.model3D)
@@ -48,6 +54,99 @@ struct CaliberDetailView: View {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
+                } else if heroMode == .usdz, let glbFile = bundledGLB {
+                    ZStack(alignment: .bottom) {
+                        WatchGLBViewer(
+                            modelFileName: glbFile,
+                            explodeAmount: explodeAmount,
+                            showRotor: showRotor,
+                            resetToken: webResetToken,
+                            onSelectPart: { partName in
+                                selectedUSDZPart = partName
+                            }
+                        )
+                        .frame(height: 360)
+                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                        )
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(alignment: .top, spacing: 6) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("TMI 25062025 BLUEPRINT · ORBIT · TAP")
+                                        .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 5)
+                                        .background(.ultraThinMaterial, in: Capsule())
+
+                                    Text("Escape wheel 15T exact · other gear teeth visual approx")
+                                        .font(BenchTheme.monoSpec(8.0, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                        .padding(.horizontal, 9)
+                                        .padding(.vertical, 4)
+                                        .background(BenchTheme.obsidian.opacity(0.78), in: Capsule())
+                                }
+                                Spacer()
+
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.45)
+                                    showRotor.toggle()
+                                } label: {
+                                    Label(showRotor ? "Hide Rotor" : "Show Rotor",
+                                          systemImage: showRotor ? "eye.slash" : "eye")
+                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                        .foregroundStyle(showRotor ? BenchTheme.obsidian : BenchTheme.pearl)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 6)
+                                        .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.35)
+                                    webResetToken += 1
+                                } label: {
+                                    Image(systemName: "arrow.counterclockwise")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                        .padding(7)
+                                        .background(.ultraThinMaterial, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Reset overhead view")
+                            }
+                            Spacer()
+
+                            if let part = selectedUSDZPart {
+                                Text("SELECTED: \(part.uppercased())")
+                                    .font(BenchTheme.monoSpec(10, weight: .bold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 5)
+                                    .background(BenchTheme.brass, in: Capsule())
+                            }
+
+                            HStack(spacing: 12) {
+                                Image(systemName: "square.stack.3d.down.right")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BenchTheme.brass)
+                                Slider(value: $explodeAmount, in: 0...1)
+                                    .tint(BenchTheme.brass)
+                                Text("\(Int(explodeAmount * 100))%")
+                                    .font(BenchTheme.monoSpec(11, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                    .frame(width: 38, alignment: .trailing)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(BenchTheme.obsidian.opacity(0.80), in: Capsule())
+                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.8))
+                        }
+                        .padding(12)
+                    }
                 } else if heroMode == .usdz, let usdzInfo = USDZMovementView.resolvedModelInfo(for: caliber.id) {
                     ZStack(alignment: .bottom) {
                         USDZMovementView(

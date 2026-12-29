@@ -300,8 +300,8 @@ struct PieceByPiece3DView: UIViewRepresentable {
             let showDialSide = activeForSide.map { Self.dialSidePieces.contains($0) } ?? false
             if let cam = scnView?.pointOfView, (!animated || lastSideFlipVersion != sideFlipVersion) {
                 lastSideFlipVersion = sideFlipVersion
-                let targetPos = showDialSide ? SCNVector3(0, -7.8, 2.2) : SCNVector3(0, 7.6, 2.2)
-                let lookTarget = showDialSide ? SCNVector3(0, -0.1, 0) : SCNVector3(0, 0.15, 0)
+                let targetPos = showDialSide ? SCNVector3(0.18, -11.4, 0.02) : SCNVector3(0.18, 11.4, 0.02)
+                let lookTarget = showDialSide ? SCNVector3(0.18, -0.05, 0) : SCNVector3(0.18, 0.15, 0)
                 if animated {
                     SCNTransaction.begin()
                     SCNTransaction.animationDuration = 0.65

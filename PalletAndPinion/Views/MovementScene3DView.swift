@@ -19,8 +19,8 @@ struct MovementScene3DView: UIViewRepresentable {
         v.allowsCameraControl = true
         v.defaultCameraController.interactionMode = .orbitArcball
         v.defaultCameraController.inertiaEnabled = true
-        v.defaultCameraController.minimumVerticalAngle = -85
-        v.defaultCameraController.maximumVerticalAngle = 85
+        v.defaultCameraController.minimumVerticalAngle = -89.5
+        v.defaultCameraController.maximumVerticalAngle = 89.5
 
         let built = CaliberSceneRouter.build(for: caliber, animated: true)
         Self.attachCloseUpFillLight(to: built.scene)

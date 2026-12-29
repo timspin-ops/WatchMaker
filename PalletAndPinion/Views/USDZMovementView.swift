@@ -183,11 +183,11 @@ struct USDZMovementView: UIViewRepresentable {
             cam.camera?.contrast = 0.14
             cam.camera?.bloomIntensity = 0.0
 
-            // Crisp slight-3/4 overhead framing showing sculpted bridges, rotor, jewels & fluted crown
+            // Default straight-down overhead plan view, zoomed out to show full movement + stem + crown
             if isYUpThinAxis {
-                cam.position = SCNVector3(center.x + safeSpan * 0.06, center.y + safeSpan * 1.92, center.z + safeSpan * 0.34)
+                cam.position = SCNVector3(center.x, center.y + safeSpan * 2.55, center.z + safeSpan * 0.002)
             } else {
-                cam.position = SCNVector3(center.x + safeSpan * 0.06, center.y - safeSpan * 0.34, center.z + safeSpan * 1.92)
+                cam.position = SCNVector3(center.x, center.y - safeSpan * 0.002, center.z + safeSpan * 2.55)
             }
             cam.look(at: center)
 

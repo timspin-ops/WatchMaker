@@ -652,11 +652,11 @@ enum HorologySceneBuilder {
 
         let camera = SCNNode()
         camera.camera = SCNCamera()
-        camera.camera?.fieldOfView = 35
+        camera.camera?.fieldOfView = 40
         camera.camera?.zNear = 0.05
         camera.camera?.zFar = 100
-        camera.position = SCNVector3(0, 4.4, 6.7)
-        camera.look(at: SCNVector3(0, 0.22, 0))
+        camera.position = SCNVector3(0.18, 9.8, 0.01)
+        camera.look(at: SCNVector3(0.18, 0.15, 0))
         scene.rootNode.addChildNode(camera)
 
         let rf = caliber.layer3D.radiusScale
