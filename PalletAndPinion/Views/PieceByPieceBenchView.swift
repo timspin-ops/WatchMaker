@@ -16,6 +16,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
     let hoveringPiece: MovementPieceID?
     let activeHighlight: MovementPieceID?
     let blockedFlash: MovementPieceID?
+    let sideFlipVersion: Int
     let onTapPiece: (MovementPieceID) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -41,7 +42,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
         v.addGestureRecognizer(tap)
 
         context.coordinator.scnView = v
-        context.coordinator.sync(removed: removedPieces, hovering: hoveringPiece, highlight: activeHighlight, blocked: blockedFlash, animated: false)
+        context.coordinator.sync(removed: removedPieces, hovering: hoveringPiece, highlight: activeHighlight, blocked: blockedFlash, sideFlipVersion: sideFlipVersion, animated: false)
         return v
     }
 
@@ -55,7 +56,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
             context.coordinator.nodePieceMap = built.nodePieceMap
             context.coordinator.currentCaliberID = caliber.id
         }
-        context.coordinator.sync(removed: removedPieces, hovering: hoveringPiece, highlight: activeHighlight, blocked: blockedFlash, animated: true)
+        context.coordinator.sync(removed: removedPieces, hovering: hoveringPiece, highlight: activeHighlight, blocked: blockedFlash, sideFlipVersion: sideFlipVersion, animated: true)
     }
 
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
@@ -67,8 +68,9 @@ struct PieceByPiece3DView: UIViewRepresentable {
         var nodePieceMap: [ObjectIdentifier: MovementPieceID] = [:]
         private var lastRemovedSet: Set<MovementPieceID> = []
         private var beaconNode: SCNNode?
+        private var arrowNode: SCNNode?
         private var hoverGuideNode: SCNNode?
-        private var lastShowingDialSide: Bool?
+        private var lastSideFlipVersion: Int = -1
         private var highlightedNodes: [SCNNode] = []
 
         private static let dialSidePieces: Set<MovementPieceID> = [
@@ -98,12 +100,11 @@ struct PieceByPiece3DView: UIViewRepresentable {
             }
         }
 
-        func sync(removed: Set<MovementPieceID>, hovering: MovementPieceID?, highlight: MovementPieceID?, blocked: MovementPieceID?, animated: Bool) {
+        func sync(removed: Set<MovementPieceID>, hovering: MovementPieceID?, highlight: MovementPieceID?, blocked: MovementPieceID?, sideFlipVersion: Int, animated: Bool) {
             let newlyRemoved = removed.subtracting(lastRemovedSet)
             let newlyAdded = lastRemovedSet.subtracting(removed)
             lastRemovedSet = removed
 
-            // Clear previous emission highlights cleanly
             for prev in highlightedNodes {
                 setEmission(prev, color: .black)
             }
@@ -113,47 +114,48 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 let by = baseY[id] ?? 0
                 let isDialSide = Self.dialSidePieces.contains(id)
                 if hovering == id {
-                    // HOLD CLEARLY in air right next to its exact seat with a soft gold glow until next piece is removed!
+                    // Gently bob IN & OUT of its exact seat so user sees clearly WHAT it is & WHERE it fits!
                     node.removeAction(forKey: "pulse")
-                    let hoverY = by + (isDialSide ? -0.92 : 0.92)
-                    SCNTransaction.begin()
-                    SCNTransaction.animationDuration = 0.45
-                    SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-                    if id == .windingStem {
-                        node.position.x = 1.65
-                        node.position.y = by
-                    } else {
-                        node.position.y = hoverY
-                    }
                     node.opacity = 1.0
-                    SCNTransaction.commit()
-                    setEmission(node, color: UIColor(red: 0.42, green: 0.31, blue: 0.06, alpha: 1.0))
+                    let targetOut = isDialSide ? CGFloat(-0.98) : CGFloat(0.98)
+                    let targetNear = isDialSide ? CGFloat(-0.22) : CGFloat(0.22)
+                    if id == .windingStem {
+                        let out = SCNAction.move(to: SCNVector3(1.85, by, node.position.z), duration: 0.65); out.timingMode = .easeInEaseOut
+                        let back = SCNAction.move(to: SCNVector3(0.45, by, node.position.z), duration: 0.65); back.timingMode = .easeInEaseOut
+                        node.runAction(.repeatForever(.sequence([out, back])), forKey: "pulse")
+                    } else {
+                        let out = SCNAction.move(to: SCNVector3(node.position.x, by + Float(targetOut), node.position.z), duration: 0.68); out.timingMode = .easeInEaseOut
+                        let back = SCNAction.move(to: SCNVector3(node.position.x, by + Float(targetNear), node.position.z), duration: 0.68); back.timingMode = .easeInEaseOut
+                        node.runAction(.repeatForever(.sequence([out, back])), forKey: "pulse")
+                    }
+                    setEmission(node, color: UIColor(red: 0.48, green: 0.36, blue: 0.06, alpha: 1.0))
                     highlightedNodes.append(node)
                     continue
                 }
                 if removed.contains(id) {
-                    let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
-                    if animated && newlyRemoved.contains(id) {
-                        node.removeAction(forKey: "pulse")
-                        let liftDelta: CGFloat = isDialSide ? -2.2 : 2.5
-                        let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.65)
-                        lift.timingMode = .easeInEaseOut
-                        let fade = SCNAction.fadeOut(duration: 0.35)
+                    node.removeAction(forKey: "pulse")
+                    // SWISH previous hovered pieces smoothly away into the basket when user advances to the next piece!
+                    if animated && node.opacity > 0.05 {
+                        let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
+                        let liftDelta: CGFloat = isDialSide ? -2.4 : 2.6
+                        let lift = SCNAction.moveBy(x: 0, y: liftDelta, z: 0, duration: 0.42)
+                        lift.timingMode = .easeIn
+                        let fade = SCNAction.fadeOut(duration: 0.30)
                         if id == .windingStem {
-                            let pullOut = SCNAction.moveBy(x: 2.8, y: 0, z: 0, duration: 0.65)
-                            pullOut.timingMode = .easeInEaseOut
-                            node.runAction(.sequence([pullOut, fade]))
+                            let pullOut = SCNAction.moveBy(x: 3.0, y: 0, z: 0, duration: 0.42)
+                            pullOut.timingMode = .easeIn
+                            node.runAction(.sequence([.group([pullOut, fade])]))
                         } else if isThreadedScrew || id == .caseBackPlate {
-                            let unscrew = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 0.55)
-                            unscrew.timingMode = .easeInEaseOut
-                            node.runAction(.sequence([.group([unscrew, lift]), fade]))
+                            let unscrew = SCNAction.rotateBy(x: 0, y: CGFloat.pi * 2, z: 0, duration: 0.42)
+                            node.runAction(.group([unscrew, lift, fade]))
                         } else {
-                            node.runAction(.sequence([lift, fade]))
+                            node.runAction(.group([lift, fade]))
                         }
                     } else if !animated {
-                        node.position.y = by + (isDialSide ? -2.2 : 2.5)
+                        node.position.y = by + (isDialSide ? -2.4 : 2.6)
                         node.opacity = 0.0
                     }
+                    _ = newlyRemoved // silence unused warning
                 } else {
                     node.removeAction(forKey: "pulse")
                     if animated && newlyAdded.contains(id) {
@@ -179,25 +181,46 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 }
             }
 
-            // Highlight active target with glowing gold emission + bold pulsing halo beacon ring!
+            // Highlight active target with bold gold emission, pulsing halo ring + BOBBING 3D POINTER ARROW!
             beaconNode?.removeFromParentNode()
+            arrowNode?.removeFromParentNode()
             if let focus = highlight, let target = pieceNodes[focus], let scene = scnView?.scene {
+                let isDial = Self.dialSidePieces.contains(focus)
                 if !removed.contains(focus) {
-                    setEmission(target, color: UIColor(red: 0.55, green: 0.40, blue: 0.06, alpha: 1.0))
+                    setEmission(target, color: UIColor(red: 0.72, green: 0.52, blue: 0.08, alpha: 1.0))
                     highlightedNodes.append(target)
                 }
-                let halo = SCNNode(geometry: SCNTorus(ringRadius: focus.isScrew ? 0.24 : 0.60, pipeRadius: 0.038))
+                let halo = SCNNode(geometry: SCNTorus(ringRadius: focus.isScrew ? 0.28 : 0.64, pipeRadius: 0.045))
                 let hMat = SCNMaterial()
                 hMat.lightingModel = .constant
-                hMat.diffuse.contents = UIColor(red: 1.0, green: 0.86, blue: 0.30, alpha: 0.98)
+                hMat.diffuse.contents = UIColor(red: 1.0, green: 0.88, blue: 0.26, alpha: 0.99)
                 halo.geometry?.materials = [hMat]
                 let wp = target.worldPosition
-                halo.position = SCNVector3(wp.x, baseY[focus] ?? wp.y, wp.z)
-                let pUp = SCNAction.scale(to: 1.24, duration: 0.50); pUp.timingMode = .easeInEaseOut
-                let pDn = SCNAction.scale(to: 0.92, duration: 0.50); pDn.timingMode = .easeInEaseOut
+                let seatY = baseY[focus] ?? wp.y
+                halo.position = SCNVector3(wp.x, seatY, wp.z)
+                let pUp = SCNAction.scale(to: 1.28, duration: 0.48); pUp.timingMode = .easeInEaseOut
+                let pDn = SCNAction.scale(to: 0.90, duration: 0.48); pDn.timingMode = .easeInEaseOut
                 halo.runAction(.repeatForever(.sequence([pUp, pDn])))
                 scene.rootNode.addChildNode(halo)
                 beaconNode = halo
+
+                // Bold 3D gold pointer arrow bobbing straight onto the exact next piece/screw!
+                let arrow = SCNNode()
+                let cone = SCNNode(geometry: SCNCone(topRadius: 0.0, bottomRadius: 0.16, height: 0.34))
+                cone.geometry?.materials = [hMat]
+                cone.eulerAngles = SCNVector3(isDial ? 0 : Float.pi, 0, 0)
+                let shaft = SCNNode(geometry: SCNCylinder(radius: 0.055, height: 0.42))
+                shaft.geometry?.materials = [hMat]
+                shaft.position.y = isDial ? -0.34 : 0.34
+                arrow.addChildNode(cone)
+                arrow.addChildNode(shaft)
+                let aBaseY = seatY + (isDial ? -0.55 : 0.55)
+                arrow.position = SCNVector3(wp.x, aBaseY, wp.z)
+                let bUp = SCNAction.moveBy(x: 0, y: isDial ? -0.32 : 0.32, z: 0, duration: 0.45); bUp.timingMode = .easeInEaseOut
+                let bDn = SCNAction.moveBy(x: 0, y: isDial ? 0.32 : -0.32, z: 0, duration: 0.45); bDn.timingMode = .easeInEaseOut
+                arrow.runAction(.repeatForever(.sequence([bUp, bDn])))
+                scene.rootNode.addChildNode(arrow)
+                arrowNode = arrow
             }
 
             // Glowing vertical alignment tether connecting hovering removed part directly back to its seat!
@@ -205,28 +228,27 @@ struct PieceByPiece3DView: UIViewRepresentable {
             if let hov = hovering, let target = pieceNodes[hov], let scene = scnView?.scene, hov != .windingStem {
                 let by = baseY[hov] ?? 0
                 let isDial = Self.dialSidePieces.contains(hov)
-                let guide = SCNNode(geometry: SCNCylinder(radius: 0.022, height: 0.92))
+                let guide = SCNNode(geometry: SCNCylinder(radius: 0.025, height: 1.05))
                 let gMat = SCNMaterial()
                 gMat.lightingModel = .constant
-                gMat.diffuse.contents = UIColor(red: 0.25, green: 0.92, blue: 0.68, alpha: 0.85)
+                gMat.diffuse.contents = UIColor(red: 0.20, green: 0.96, blue: 0.70, alpha: 0.9)
                 guide.geometry?.materials = [gMat]
                 let wp = target.worldPosition
-                guide.position = SCNVector3(wp.x, by + (isDial ? -0.46 : 0.46), wp.z)
+                guide.position = SCNVector3(wp.x, by + (isDial ? -0.52 : 0.52), wp.z)
                 scene.rootNode.addChildNode(guide)
                 hoverGuideNode = guide
             }
 
-            // Auto-flip camera smoothly between Movement Side (back) and Dial / Face Side (front)!
-            // Also zoomed OUT further (7.6 / -7.8) so the entire watch + lugs + hovering part sit clearly in view.
+            // ALWAYS rotate back to the active working side whenever sideFlipVersion advances — even if user spun the camera manually!
             let activeForSide = highlight ?? hovering
             let showDialSide = activeForSide.map { Self.dialSidePieces.contains($0) } ?? false
-            if let cam = scnView?.pointOfView, (!animated || lastShowingDialSide != showDialSide) {
-                lastShowingDialSide = showDialSide
+            if let cam = scnView?.pointOfView, (!animated || lastSideFlipVersion != sideFlipVersion) {
+                lastSideFlipVersion = sideFlipVersion
                 let targetPos = showDialSide ? SCNVector3(0, -7.8, 2.2) : SCNVector3(0, 7.6, 2.2)
                 let lookTarget = showDialSide ? SCNVector3(0, -0.1, 0) : SCNVector3(0, 0.15, 0)
                 if animated {
                     SCNTransaction.begin()
-                    SCNTransaction.animationDuration = 0.72
+                    SCNTransaction.animationDuration = 0.65
                     SCNTransaction.animationTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
                     cam.position = targetPos
                     cam.look(at: lookTarget)
@@ -279,6 +301,7 @@ struct PieceByPieceBenchView: View {
     @State private var selectedBasketTab: CleaningBasket = .platesBridges
     @State private var showFullBOMSheet = false
     @State private var checkedBOMIDs: Set<String> = []
+    @State private var sideFlipVersion: Int = 0
 
     private var activePieces: [MovementPieceID] {
         MovementPieceID.allCases.filter { p in
@@ -374,6 +397,7 @@ struct PieceByPieceBenchView: View {
                             hoveringPiece: mode == .teardown ? lastActionPiece : nil,
                             activeHighlight: currentActiveTarget,
                             blockedFlash: blockedFlash,
+                            sideFlipVersion: sideFlipVersion,
                             onTapPiece: { piece in
                                 if mode == .teardown { attemptRemove(piece) }
                             }
@@ -685,6 +709,7 @@ struct PieceByPieceBenchView: View {
         removedHistory.append(piece)
         lastActionPiece = piece
         selectedBasketTab = piece.basket
+        sideFlipVersion += 1
         messageColor = BenchTheme.emerald
         message = "Removed \(piece.displayName(for: caliber)) → tap it in the carousel below anytime for full-screen 3D!"
     }
@@ -704,6 +729,7 @@ struct PieceByPieceBenchView: View {
         removed.remove(piece)
         lastActionPiece = piece
         hintLevel = 0
+        sideFlipVersion += 1
         messageColor = BenchTheme.emerald
         if nextRebuildPiece == nil {
             message = "Complete! \(caliber.name) fully rebuilt with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"
