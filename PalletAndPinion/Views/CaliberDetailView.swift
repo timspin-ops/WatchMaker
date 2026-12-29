@@ -8,7 +8,8 @@ struct CaliberDetailView: View {
     @State private var selectedSubAssembly: SubAssemblyID?
     @State private var inspectedPart: PartItem?
     @State private var showRescue = false
-    @State private var heroMode: HeroDisplayMode = .model3D
+    @State private var heroMode: HeroDisplayMode = .usdz
+    @State private var selectedUSDZPart: String? = nil
 
     private var bundledUSDZ: URL? {
         USDZMovementView.bundledURL(for: caliber.id)
@@ -48,30 +49,68 @@ struct CaliberDetailView: View {
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
                 } else if heroMode == .usdz, let usdzInfo = USDZMovementView.resolvedModelInfo(for: caliber.id) {
-                    ZStack(alignment: .topLeading) {
-                        USDZMovementView(usdzURL: usdzInfo.url)
-                            .frame(height: 360)
-                            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                                    .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
-                            )
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(usdzInfo.isFamilyBase
-                                 ? "FAMILY BASE CAD (\(usdzInfo.baseID.uppercased())) · ORBIT 360°"
-                                 : "BLENDER CAD .USDZ · ORBIT 360° · PINCH ZOOM")
-                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                .foregroundStyle(BenchTheme.pearl)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(.ultraThinMaterial, in: Capsule())
+                    ZStack(alignment: .bottom) {
+                        USDZMovementView(
+                            usdzURL: usdzInfo.url,
+                            explodeAmount: explodeAmount,
+                            onSelectPart: { partName in
+                                selectedUSDZPart = partName
+                            }
+                        )
+                        .frame(height: 360)
+                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                        )
 
-                            Text(USDZMovementView.toothCountHonestyNote(for: caliber.id))
-                                .font(BenchTheme.monoSpec(8.5, weight: .semibold))
-                                .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(BenchTheme.obsidian.opacity(0.76), in: Capsule())
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(usdzInfo.isFamilyBase
+                                         ? "FAMILY BASE CAD (\(usdzInfo.baseID.uppercased())) · ORBIT · TAP PART"
+                                         : "SCULPTED BLENDER CAD · ORBIT · TAP PART")
+                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 5)
+                                        .background(.ultraThinMaterial, in: Capsule())
+
+                                    Text(USDZMovementView.toothCountHonestyNote(for: caliber.id))
+                                        .font(BenchTheme.monoSpec(8.2, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 4)
+                                        .background(BenchTheme.obsidian.opacity(0.78), in: Capsule())
+                                }
+                                Spacer()
+                            }
+                            Spacer()
+
+                            if let part = selectedUSDZPart {
+                                Text("SELECTED: \(part.uppercased())")
+                                    .font(BenchTheme.monoSpec(10, weight: .bold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 5)
+                                    .background(BenchTheme.brass, in: Capsule())
+                            }
+
+                            HStack(spacing: 12) {
+                                Image(systemName: "square.stack.3d.down.right")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BenchTheme.brass)
+                                Slider(value: $explodeAmount, in: 0...1)
+                                    .tint(BenchTheme.brass)
+                                Text("\(Int(explodeAmount * 100))%")
+                                    .font(BenchTheme.monoSpec(11, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                    .frame(width: 38, alignment: .trailing)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9)
+                            .background(BenchTheme.obsidian.opacity(0.80), in: Capsule())
+                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.8))
                         }
                         .padding(12)
                     }
