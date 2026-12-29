@@ -23,6 +23,7 @@ struct MovementScene3DView: UIViewRepresentable {
         v.defaultCameraController.maximumVerticalAngle = 85
 
         let built = CaliberSceneRouter.build(for: caliber, animated: true)
+        Self.attachCloseUpFillLight(to: built.scene)
         v.scene = built.scene
         context.coordinator.pieceNodes = built.pieceNodes
         context.coordinator.baseY = built.baseY
@@ -37,10 +38,25 @@ struct MovementScene3DView: UIViewRepresentable {
         return v
     }
 
+    /// Attaches a gentle omni headlamp right onto the camera so close-up views between exploded layers are never dark!
+    private static func attachCloseUpFillLight(to scene: SCNScene) {
+        if let camNode = scene.rootNode.childNodes.first(where: { $0.camera != nil }) {
+            let fill = SCNNode()
+            fill.light = SCNLight()
+            fill.light?.type = .omni
+            fill.light?.intensity = 460
+            fill.light?.color = UIColor(red: 0.96, green: 0.97, blue: 1.0, alpha: 1.0)
+            fill.light?.attenuationStartDistance = 2.0
+            fill.light?.attenuationEndDistance = 18.0
+            camNode.addChildNode(fill)
+        }
+    }
+
     func updateUIView(_ uiView: SCNView, context: Context) {
         context.coordinator.parent = self
         if context.coordinator.currentCaliberID != caliber.id {
             let built = CaliberSceneRouter.build(for: caliber, animated: true)
+            Self.attachCloseUpFillLight(to: built.scene)
             uiView.scene = built.scene
             context.coordinator.pieceNodes = built.pieceNodes
             context.coordinator.baseY = built.baseY

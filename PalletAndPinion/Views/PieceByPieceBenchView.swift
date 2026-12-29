@@ -228,29 +228,38 @@ struct PieceByPiece3DView: UIViewRepresentable {
                     highlightedNodes.append(target)
                 }
 
-                // Compute real bounding-box center & outer rim radius so rings point to the EDGE, never empty center!
+                // Compute real bounding-box center & outer rim radius so rings point to the EDGE and stem points to the CROWN!
                 let (minB, maxB) = target.boundingBox
                 let spanX = abs(maxB.x - minB.x)
                 let spanZ = abs(maxB.z - minB.z)
                 let outerR = max(0.28, max(spanX, spanZ) * 0.5)
                 let wp = target.worldPosition
                 let seatY = baseY[focus] ?? wp.y
-                let haloR: CGFloat = isRing ? CGFloat(max(outerR * 0.94, 0.45)) : (focus.isScrew ? 0.26 : 0.52)
+                let haloR: CGFloat = isRing ? CGFloat(max(outerR * 0.94, 0.45)) : (focus.isScrew ? 0.26 : (focus == .windingStem ? 0.36 : 0.52))
+                // Point directly at the outer crown where you grab it for .windingStem!
+                let targetX: Float = {
+                    if focus == .windingStem { return maxB.x - 0.16 + lift * 1.95 }
+                    if focus == .chronoPushers { return maxB.x - 0.14 + lift * 1.95 }
+                    return wp.x
+                }()
 
                 let halo = SCNNode(geometry: SCNTorus(ringRadius: haloR, pipeRadius: 0.036))
                 let hMat = SCNMaterial()
                 hMat.lightingModel = .constant
                 hMat.diffuse.contents = UIColor(red: 1.0, green: 0.86, blue: 0.24, alpha: 0.98)
                 halo.geometry?.materials = [hMat]
-                halo.position = SCNVector3(wp.x, seatY, wp.z)
+                halo.position = SCNVector3(targetX, seatY, wp.z)
                 let pUp = SCNAction.scale(to: 1.06, duration: 0.55); pUp.timingMode = .easeInEaseOut
                 let pDn = SCNAction.scale(to: 0.97, duration: 0.55); pDn.timingMode = .easeInEaseOut
                 halo.runAction(.repeatForever(.sequence([pUp, pDn])))
                 scene.rootNode.addChildNode(halo)
                 beaconNode = halo
 
-                // Bold 3D gold pointer arrow: points straight onto the RIM EDGE for rings, or directly at the piece/screw!
-                let arrowX = isRing ? (wp.x + Float(outerR) * 0.88) : wp.x
+                // Bold 3D gold pointer arrow: points straight onto the RIM EDGE for rings, CROWN for stem, or directly at the piece/screw!
+                let arrowX: Float = {
+                    if isRing { return wp.x + Float(max(outerR * 0.92, 1.85)) }
+                    return targetX
+                }()
                 let arrow = SCNNode()
                 let cone = SCNNode(geometry: SCNCone(topRadius: 0.0, bottomRadius: 0.14, height: 0.30))
                 cone.geometry?.materials = [hMat]
@@ -260,7 +269,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 shaft.position.y = isDial ? -0.30 : 0.30
                 arrow.addChildNode(cone)
                 arrow.addChildNode(shaft)
-                let liftedOffset = (isDial ? -lift : lift) * 1.75
+                let liftedOffset = (focus == .windingStem || focus == .chronoPushers) ? 0.0 : ((isDial ? -lift : lift) * 1.75)
                 let aBaseY = seatY + liftedOffset + (isDial ? -0.52 : 0.52)
                 arrow.position = SCNVector3(arrowX, aBaseY, wp.z)
                 let bUp = SCNAction.moveBy(x: 0, y: isDial ? -0.22 : 0.22, z: 0, duration: 0.50); bUp.timingMode = .easeInEaseOut
