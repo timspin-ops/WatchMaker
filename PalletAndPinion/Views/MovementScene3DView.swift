@@ -44,7 +44,7 @@ struct MovementScene3DView: UIViewRepresentable {
             let fill = SCNNode()
             fill.light = SCNLight()
             fill.light?.type = .omni
-            fill.light?.intensity = 460
+            fill.light?.intensity = 180
             fill.light?.color = UIColor(red: 0.96, green: 0.97, blue: 1.0, alpha: 1.0)
             fill.light?.attenuationStartDistance = 2.0
             fill.light?.attenuationEndDistance = 18.0

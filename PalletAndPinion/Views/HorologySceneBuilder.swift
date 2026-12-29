@@ -357,41 +357,41 @@ enum HorologyMaterials {
 
 func addHorologyStudioLights(to scene: SCNScene) {
     scene.lightingEnvironment.contents = HorologyTextures.studioEnvironment()
-    scene.lightingEnvironment.intensity = 1.15
+    scene.lightingEnvironment.intensity = 0.92
 
     // Key Top-Front Warm WITH CRISP, READABLE contact shadows (makes stacked bridges clearly float ABOVE gears!)
     let key = SCNNode()
     key.light = SCNLight()
     key.light?.type = .directional
-    key.light?.intensity = 1350
+    key.light?.intensity = 820
     key.light?.color = UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 1)
     key.light?.castsShadow = true
     key.light?.shadowMode = .deferred
     key.light?.shadowRadius = 3.5
     key.light?.shadowSampleCount = 16
-    key.light?.shadowColor = UIColor(white: 0.0, alpha: 0.52)
+    key.light?.shadowColor = UIColor(white: 0.0, alpha: 0.62)
     key.light?.shadowBias = 0.015
     key.eulerAngles = SCNVector3(-Float.pi / 2.6, Float.pi / 4.0, 0)
     scene.rootNode.addChildNode(key)
 
     // Cool Side Rim (sharp gleaming bevel edge highlights!)
     let rim = SCNNode()
-    rim.light = SCNLight(); rim.light?.type = .directional; rim.light?.intensity = 700
+    rim.light = SCNLight(); rim.light?.type = .directional; rim.light?.intensity = 440
     rim.light?.color = UIColor(red: 0.78, green: 0.88, blue: 1.0, alpha: 1)
     rim.eulerAngles = SCNVector3(Float.pi / 5.5, -Float.pi * 0.78, 0)
     scene.rootNode.addChildNode(rim)
 
     // Controlled Underside Studio Fill (dial side stays crisp without washing out rear shadows!)
     let bottom = SCNNode()
-    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 520
+    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 280
     bottom.light?.color = UIColor(red: 0.92, green: 0.94, blue: 0.98, alpha: 1)
     bottom.eulerAngles = SCNVector3(Float.pi / 2.2, Float.pi / 3.5, 0)
     scene.rootNode.addChildNode(bottom)
 
-    // Generous clean watchmaker bench ambient so NOTHING hides in dark shadows
+    // Controlled ambient so recessed wheel wells & screw slots keep real metallic contrast
     let ambient = SCNNode()
-    ambient.light = SCNLight(); ambient.light?.type = .ambient; ambient.light?.intensity = 260
-    ambient.light?.color = UIColor(red: 0.56, green: 0.59, blue: 0.65, alpha: 1)
+    ambient.light = SCNLight(); ambient.light?.type = .ambient; ambient.light?.intensity = 135
+    ambient.light?.color = UIColor(red: 0.50, green: 0.53, blue: 0.60, alpha: 1)
     scene.rootNode.addChildNode(ambient)
 }
 

@@ -138,7 +138,6 @@ struct USDZMovementView: UIViewRepresentable {
             selectedNode = nil
 
             guard let scene = try? SCNScene(url: url, options: [.checkConsistency: false]) else { return }
-            addHorologyStudioLights(to: scene)
 
             // Collect top-level named CAD solids for smooth per-part explosion & tap inspection
             func collect(_ node: SCNNode) {
@@ -164,6 +163,10 @@ struct USDZMovementView: UIViewRepresentable {
             let span = max(sizeX, max(sizeY, sizeZ))
             safeSpan = max(span, 0.01)
 
+            // Calibrated dark-tent metallic lighting rig sized specifically to physical USDZ scale (meters)
+            // so brushed stainless steel gleams silver with crisp contact shadows — NEVER clips to #FFFFFF!
+            addUSDZStudioLights(to: scene, span: safeSpan)
+
             // Dynamically detect the thin flat-disc axis so camera & explode ALWAYS face the sculpted bridges
             // (never staring edge-on at the solid spacer wall, whether USD exports Y-up or Z-up!)
             isYUpThinAxis = (sizeY <= sizeZ)
@@ -173,19 +176,29 @@ struct USDZMovementView: UIViewRepresentable {
             cam.camera?.fieldOfView = 34
             cam.camera?.zNear = Double(safeSpan * 0.02)
             cam.camera?.zFar = Double(safeSpan * 40.0)
+            // Prevent harsh specular bloom & pure-white blowout on brushed metals
+            cam.camera?.wantsHDR = true
+            cam.camera?.wantsExposureAdaptation = false
+            cam.camera?.exposureOffset = -0.30
+            cam.camera?.contrast = 0.14
+            cam.camera?.bloomIntensity = 0.0
+
+            // Crisp slight-3/4 overhead framing showing sculpted bridges, rotor, jewels & fluted crown
             if isYUpThinAxis {
-                cam.position = SCNVector3(center.x + safeSpan * 0.08, center.y + safeSpan * 1.98, center.z + safeSpan * 0.42)
+                cam.position = SCNVector3(center.x + safeSpan * 0.06, center.y + safeSpan * 1.92, center.z + safeSpan * 0.34)
             } else {
-                cam.position = SCNVector3(center.x + safeSpan * 0.08, center.y - safeSpan * 0.42, center.z + safeSpan * 1.98)
+                cam.position = SCNVector3(center.x + safeSpan * 0.06, center.y - safeSpan * 0.34, center.z + safeSpan * 1.92)
             }
             cam.look(at: center)
 
-            // Camera-mounted gentle headlamp so exploded CAD interiors are never dark!
+            // Gentle attenuated camera fill (reveals exploded interiors WITHOUT blowing out bridge faces!)
             let fill = SCNNode()
             fill.light = SCNLight()
             fill.light?.type = .omni
-            fill.light?.intensity = 520
-            fill.light?.color = UIColor(red: 0.96, green: 0.97, blue: 1.0, alpha: 1.0)
+            fill.light?.intensity = 140
+            fill.light?.color = UIColor(red: 0.94, green: 0.96, blue: 1.0, alpha: 1.0)
+            fill.light?.attenuationStartDistance = CGFloat(safeSpan * 1.6)
+            fill.light?.attenuationEndDistance = CGFloat(safeSpan * 5.0)
             cam.addChildNode(fill)
 
             scene.rootNode.addChildNode(cam)
@@ -193,11 +206,57 @@ struct USDZMovementView: UIViewRepresentable {
             v.scene = scene
         }
 
+        private func addUSDZStudioLights(to scene: SCNScene, span: Float) {
+            scene.lightingEnvironment.contents = HorologyTextures.studioEnvironment()
+            scene.lightingEnvironment.intensity = 0.85
+
+            // Key light with physical-scale shadowBias (0.015 m would be 15 mm on a 27 mm watch!)
+            let key = SCNNode()
+            key.light = SCNLight()
+            key.light?.type = .directional
+            key.light?.intensity = 580
+            key.light?.color = UIColor(red: 1.0, green: 0.96, blue: 0.90, alpha: 1)
+            key.light?.castsShadow = true
+            key.light?.shadowMode = .deferred
+            key.light?.shadowRadius = 4.0
+            key.light?.shadowSampleCount = 16
+            key.light?.shadowColor = UIColor(white: 0.0, alpha: 0.65)
+            key.light?.shadowBias = CGFloat(span * 0.008)
+            key.eulerAngles = SCNVector3(-Float.pi / 2.6, Float.pi / 4.2, 0)
+            scene.rootNode.addChildNode(key)
+
+            let rim = SCNNode()
+            rim.light = SCNLight()
+            rim.light?.type = .directional
+            rim.light?.intensity = 320
+            rim.light?.color = UIColor(red: 0.82, green: 0.90, blue: 1.0, alpha: 1)
+            rim.eulerAngles = SCNVector3(Float.pi / 5.5, -Float.pi * 0.78, 0)
+            scene.rootNode.addChildNode(rim)
+
+            let bottom = SCNNode()
+            bottom.light = SCNLight()
+            bottom.light?.type = .directional
+            bottom.light?.intensity = 160
+            bottom.light?.color = UIColor(red: 0.90, green: 0.93, blue: 0.98, alpha: 1)
+            bottom.eulerAngles = SCNVector3(Float.pi / 2.2, Float.pi / 3.5, 0)
+            scene.rootNode.addChildNode(bottom)
+
+            let ambient = SCNNode()
+            ambient.light = SCNLight()
+            ambient.light?.type = .ambient
+            ambient.light?.intensity = 90
+            ambient.light?.color = UIColor(red: 0.45, green: 0.48, blue: 0.54, alpha: 1)
+            scene.rootNode.addChildNode(ambient)
+        }
+
         private func semanticLabel(for node: SCNNode) -> String {
             var cur: SCNNode? = node
             while let n = cur {
-                if let nm = n.name, !nm.isEmpty, nm != "Root", nm != "Scene" {
-                    return nm.replacingOccurrences(of: "_", with: " ")
+                if let nm = n.name, !nm.isEmpty, nm != "Root", nm != "Scene", !nm.hasPrefix("Geom") {
+                    let cleaned = nm.hasSuffix("_Mesh") ? String(nm.dropLast(5)) : nm
+                    if !cleaned.isEmpty {
+                        return cleaned.replacingOccurrences(of: "_", with: " ")
+                    }
                 }
                 cur = n.parent
             }
@@ -211,44 +270,51 @@ struct USDZMovementView: UIViewRepresentable {
         private func explodeVector(for label: String) -> SCNVector3 {
             let lo = label.lowercased()
             let s = safeSpan
-            // Winding stem & pushers slide sideways OUT!
+            // Winding stem & fluted crown slide sideways OUT (+X)!
             if lo.contains("stem") || (lo.contains("crown") && !lo.contains("wheel")) {
                 return SCNVector3(s * 0.34, 0, 0)
             }
             if lo.contains("pusher") {
                 return SCNVector3(s * 0.28, 0, 0)
             }
-            if lo.contains("spacer") { return axisLift(-s * 0.18) }
-            if lo.contains("mainplate") { return SCNVector3(0, 0, 0) }
-            if lo.contains("barrel") && !lo.contains("bridge") { return axisLift(s * 0.10) }
-            if lo.contains("escape") || lo.contains("center") || lo.contains("third") || lo.contains("fourth") {
-                return axisLift(s * 0.14)
+            if lo.contains("spacer") { return axisLift(-s * 0.16) }
+            if lo.contains("mainplate") || lo.contains("well liner") { return SCNVector3(0, 0, 0) }
+            if lo.contains("barrel") && !lo.contains("bridge") { return axisLift(s * 0.08) }
+            if lo.contains("escape") || lo.contains("center wheel") || lo.contains("third") || lo.contains("fourth") {
+                return axisLift(s * 0.11)
             }
-            if lo.contains("full bridge") || lo.contains("chrono bridge") || lo.contains("copper bridge") {
-                return axisLift(s * 0.28)
+            if lo.contains("train bridge") || lo.contains("full bridge") || lo.contains("chrono bridge") || lo.contains("copper bridge") {
+                return axisLift(s * 0.20)
             }
-            if (lo.contains("ratchet") && !lo.contains("screw")) || lo.contains("crown wheel") || lo.contains("reversing") {
-                return axisLift(s * 0.42)
+            if lo.contains("magic lever") || lo.contains("auto bridge") {
+                return axisLift(s * 0.27)
             }
-            if lo.contains("balance wheel") || lo.contains("hairspring") {
-                return axisLift(s * 0.36)
-            }
-            if lo.contains("balance cock") || lo.contains("balance bridge") {
-                return axisLift(s * 0.48)
+            if lo.contains("ratchet") && !lo.contains("screw") { return axisLift(s * 0.30) }
+            if lo.contains("transmission") && !lo.contains("screw") { return axisLift(s * 0.30) }
+            if lo.contains("crown wheel") || lo.contains("reversing") { return axisLift(s * 0.30) }
+            if lo.contains("balance wheel") || lo.contains("hairspring") { return axisLift(s * 0.24) }
+            if lo.contains("balance cock") || lo.contains("balance bridge") || lo.contains("regulator") || lo.contains("diashock") {
+                return axisLift(lo.contains("screw") ? s * 0.42 : s * 0.36)
             }
             if lo.contains("column") || lo.contains("cam") || lo.contains("lever") || lo.contains("hammer") {
-                return axisLift(s * 0.44)
+                return axisLift(s * 0.36)
             }
-            if lo.contains("hub") || lo.contains("bearing") {
-                return axisLift(s * 0.62)
+            if lo.contains("bearing") || lo.contains("hub") {
+                return axisLift(s * 0.46)
             }
-            if lo.contains("screw") || lo.contains("s1") || lo.contains("s2") || lo.contains("s3") || lo.contains("s4") || lo.contains("s5") {
+            if lo.contains("rotor center screw") {
+                return axisLift(s * 0.68)
+            }
+            if lo.contains("rotor") {
                 return axisLift(s * 0.56)
             }
-            if lo.contains("jewel") || lo.contains("chaton") {
+            if lo.contains("screw") || lo.contains("s1") || lo.contains("s2") || lo.contains("s3") || lo.contains("s4") || lo.contains("s5") {
                 return axisLift(s * 0.38)
             }
-            return axisLift(s * 0.24)
+            if lo.contains("jewel") || lo.contains("chaton") {
+                return axisLift(s * 0.25)
+            }
+            return axisLift(s * 0.20)
         }
 
         func applyExplode(_ amount: Double, animated: Bool) {
