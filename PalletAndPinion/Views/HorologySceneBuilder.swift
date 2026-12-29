@@ -458,7 +458,6 @@ enum HorologyShapes {
 
         let shape = SCNShape(path: p, extrusionDepth: thickness)
         shape.chamferRadius = min(thickness * 0.34, 0.032)
-        shape.chamferSegmentCount = 6
         shape.materials = [mat]
         let node = SCNNode(geometry: shape)
         node.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
