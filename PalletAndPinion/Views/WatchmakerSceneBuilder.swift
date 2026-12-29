@@ -128,10 +128,10 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .autoBridgeScrew1: return "Auto Bridge Screw #1"
         case .autoBridgeScrew2: return "Auto Bridge Screw #2"
         case .autoBridge: return "Automatic Winding Bridge"
-        case .shockLyreSpring: return "Shock Absorber Lyre Spring (Hinge)"
-        case .capJewelEndstone: return "Balance Cap Jewel (Endstone)"
+        case .shockLyreSpring: return "Shock Lyre Spring (Bench Service — Off Watch)"
+        case .capJewelEndstone: return "Balance Cap Jewel / Endstone (Bench Service — Off Watch)"
         case .balanceCockScrew: return "Balance Cock Screw"
-        case .balanceComplete: return "Balance Cock, Wheel & Hairspring"
+        case .balanceComplete: return "Balance Complete (Lift as 1 Unit)"
         case .palletBridgeScrew1: return "Pallet Bridge Screw #1"
         case .palletBridgeScrew2: return "Pallet Bridge Screw #2"
         case .palletBridge: return "Pallet Fork Bridge"
@@ -154,8 +154,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .barrelBridgeScrew1: return "Barrel Bridge Screw #1"
         case .barrelBridgeScrew2: return "Barrel Bridge Screw #2"
         case .barrelBridge: return "Barrel Bridge"
-        case .mainspringBarrel: return "Mainspring Barrel Drum"
-        case .barrelLidAndMainspring: return "Barrel Lid & Coiled Mainspring"
+        case .mainspringBarrel: return "Closed Mainspring Barrel Drum (Lift as 1 Unit)"
+        case .barrelLidAndMainspring: return "Open Barrel & Rewind Mainspring (Bench Service — Winder)"
         case .handsStack: return "Hour / Minute / Seconds Hands"
         case .dialFootScrews: return "Dial Foot Screws / Tabs (×2)"
         case .watchDial: return "Watch Dial Face"
@@ -307,11 +307,9 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
             if hasChronograph { return [.chronoBrakeAndJumper] }
             return hasCalendar ? [.dateRing] : [.cannonPinionAndMinute]
         case .balanceComplete: return [.balanceCockScrew]
-        // REAL WATCHMAKING ORDER: Remove Balance Complete FIRST, THEN unlatch Incabloc/Diashock lyre spring & lift flat endstone!
-        case .shockLyreSpring: return [.balanceComplete]
-        case .capJewelEndstone: return [.shockLyreSpring]
-
-        case .palletBridgeScrew1, .palletBridgeScrew2: return [.capJewelEndstone]
+        // REAL WATCHMAKING ORDER: Lift Balance Complete AS ONE UNIT, move straight to Pallet Fork & Train!
+        // Shock jewels & mainspring barrel opening happen OFF-WATCH at the end as separate bench service steps.
+        case .palletBridgeScrew1, .palletBridgeScrew2: return [.balanceComplete]
         case .palletBridge: return [.palletBridgeScrew1, .palletBridgeScrew2]
         case .palletFork: return [.palletBridge]
 
@@ -330,9 +328,13 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .barrelBridgeScrew1, .barrelBridgeScrew2: return [.ratchetWheel, .crownWheel, .clickReturnSpring]
         case .barrelBridge: return [.barrelBridgeScrew1, .barrelBridgeScrew2]
         case .mainspringBarrel: return [.barrelBridge]
-        case .barrelLidAndMainspring: return [.mainspringBarrel]
 
-        case .mainplate: return [.barrelLidAndMainspring, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel]
+        case .mainplate: return [.mainspringBarrel, .escapeWheel, .fourthWheel, .thirdWheel, .centerWheel]
+
+        // OFF-WATCH BENCH SUB-ASSEMBLY SERVICING (after main movement teardown is complete!):
+        case .shockLyreSpring: return [.mainplate]
+        case .capJewelEndstone: return [.shockLyreSpring]
+        case .barrelLidAndMainspring: return [.mainplate]
         }
     }
 }

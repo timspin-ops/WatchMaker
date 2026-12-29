@@ -204,7 +204,9 @@ struct PieceByPiece3DView: UIViewRepresentable {
                         SCNTransaction.begin()
                         SCNTransaction.animationDuration = animated ? 0.32 : 0.0
                         node.position.y = by
-                        node.opacity = (blocked == id) ? 0.42 : 1.0
+                        // Keep the heavy rotor ghosted (translucent) whenever you're trying to see screws/arrows underneath it!
+                        let rotorBlockingView = (id == .rotor && highlight != .rotor && highlight != .rotorScrew && highlight != .caseBackPlate && highlight != .casebackGasket)
+                        node.opacity = (blocked == id) ? 0.42 : (rotorBlockingView ? 0.24 : 1.0)
                         SCNTransaction.commit()
                     }
                 }
