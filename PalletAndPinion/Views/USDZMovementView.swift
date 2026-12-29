@@ -122,6 +122,7 @@ struct USDZMovementView: UIViewRepresentable {
         var partNodes: [SCNNode] = []
         var basePositions: [ObjectIdentifier: SCNVector3] = [:]
         var safeSpan: Float = 0.03
+        var isYUpThinAxis: Bool = true
         weak var selectedNode: SCNNode?
 
         init(_ parent: USDZMovementView) { self.parent = parent }
@@ -141,7 +142,8 @@ struct USDZMovementView: UIViewRepresentable {
 
             // Collect top-level named CAD solids for smooth per-part explosion & tap inspection
             func collect(_ node: SCNNode) {
-                if node.geometry != nil {
+                if let geo = node.geometry {
+                    geo.materials.forEach { $0.isDoubleSided = true }
                     partNodes.append(node)
                     basePositions[ObjectIdentifier(node)] = node.position
                     return
@@ -156,22 +158,33 @@ struct USDZMovementView: UIViewRepresentable {
                 (minB.y + maxB.y) * 0.5,
                 (minB.z + maxB.z) * 0.5
             )
-            let span = max(maxB.x - minB.x, max(maxB.y - minB.y, maxB.z - minB.z))
+            let sizeX = maxB.x - minB.x
+            let sizeY = maxB.y - minB.y
+            let sizeZ = maxB.z - minB.z
+            let span = max(sizeX, max(sizeY, sizeZ))
             safeSpan = max(span, 0.01)
+
+            // Dynamically detect the thin flat-disc axis so camera & explode ALWAYS face the sculpted bridges
+            // (never staring edge-on at the solid spacer wall, whether USD exports Y-up or Z-up!)
+            isYUpThinAxis = (sizeY <= sizeZ)
 
             let cam = SCNNode()
             cam.camera = SCNCamera()
-            cam.camera?.fieldOfView = 35
+            cam.camera?.fieldOfView = 34
             cam.camera?.zNear = Double(safeSpan * 0.02)
             cam.camera?.zFar = Double(safeSpan * 40.0)
-            cam.position = SCNVector3(center.x + safeSpan * 0.16, center.y - safeSpan * 0.72, center.z + safeSpan * 1.95)
+            if isYUpThinAxis {
+                cam.position = SCNVector3(center.x + safeSpan * 0.08, center.y + safeSpan * 1.98, center.z + safeSpan * 0.42)
+            } else {
+                cam.position = SCNVector3(center.x + safeSpan * 0.08, center.y - safeSpan * 0.42, center.z + safeSpan * 1.98)
+            }
             cam.look(at: center)
 
             // Camera-mounted gentle headlamp so exploded CAD interiors are never dark!
             let fill = SCNNode()
             fill.light = SCNLight()
             fill.light?.type = .omni
-            fill.light?.intensity = 420
+            fill.light?.intensity = 520
             fill.light?.color = UIColor(red: 0.96, green: 0.97, blue: 1.0, alpha: 1.0)
             cam.addChildNode(fill)
 
@@ -191,47 +204,51 @@ struct USDZMovementView: UIViewRepresentable {
             return "CAD Component"
         }
 
+        private func axisLift(_ delta: Float) -> SCNVector3 {
+            isYUpThinAxis ? SCNVector3(0, delta, 0) : SCNVector3(0, 0, delta)
+        }
+
         private func explodeVector(for label: String) -> SCNVector3 {
             let lo = label.lowercased()
             let s = safeSpan
             // Winding stem & pushers slide sideways OUT!
-            if lo.contains("stem") || lo.contains("crown") && !lo.contains("wheel") {
+            if lo.contains("stem") || (lo.contains("crown") && !lo.contains("wheel")) {
                 return SCNVector3(s * 0.34, 0, 0)
             }
             if lo.contains("pusher") {
                 return SCNVector3(s * 0.28, 0, 0)
             }
-            if lo.contains("spacer") { return SCNVector3(0, 0, -s * 0.18) }
+            if lo.contains("spacer") { return axisLift(-s * 0.18) }
             if lo.contains("mainplate") { return SCNVector3(0, 0, 0) }
-            if lo.contains("barrel") && !lo.contains("bridge") { return SCNVector3(0, 0, s * 0.10) }
+            if lo.contains("barrel") && !lo.contains("bridge") { return axisLift(s * 0.10) }
             if lo.contains("escape") || lo.contains("center") || lo.contains("third") || lo.contains("fourth") {
-                return SCNVector3(0, 0, s * 0.14)
+                return axisLift(s * 0.14)
             }
             if lo.contains("full bridge") || lo.contains("chrono bridge") || lo.contains("copper bridge") {
-                return SCNVector3(0, 0, s * 0.28)
+                return axisLift(s * 0.28)
             }
-            if lo.contains("ratchet") && !lo.contains("screw") || lo.contains("crown wheel") || lo.contains("reversing") {
-                return SCNVector3(0, 0, s * 0.42)
+            if (lo.contains("ratchet") && !lo.contains("screw")) || lo.contains("crown wheel") || lo.contains("reversing") {
+                return axisLift(s * 0.42)
             }
             if lo.contains("balance wheel") || lo.contains("hairspring") {
-                return SCNVector3(0, 0, s * 0.36)
+                return axisLift(s * 0.36)
             }
             if lo.contains("balance cock") || lo.contains("balance bridge") {
-                return SCNVector3(0, 0, s * 0.48)
+                return axisLift(s * 0.48)
             }
             if lo.contains("column") || lo.contains("cam") || lo.contains("lever") || lo.contains("hammer") {
-                return SCNVector3(0, 0, s * 0.44)
+                return axisLift(s * 0.44)
             }
             if lo.contains("hub") || lo.contains("bearing") {
-                return SCNVector3(0, 0, s * 0.62)
+                return axisLift(s * 0.62)
             }
             if lo.contains("screw") || lo.contains("s1") || lo.contains("s2") || lo.contains("s3") || lo.contains("s4") || lo.contains("s5") {
-                return SCNVector3(0, 0, s * 0.56)
+                return axisLift(s * 0.56)
             }
             if lo.contains("jewel") || lo.contains("chaton") {
-                return SCNVector3(0, 0, s * 0.38)
+                return axisLift(s * 0.38)
             }
-            return SCNVector3(0, 0, s * 0.24)
+            return axisLift(s * 0.24)
         }
 
         func applyExplode(_ amount: Double, animated: Bool) {
