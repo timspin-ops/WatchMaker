@@ -116,7 +116,7 @@ struct MovementScene3DView: UIViewRepresentable {
                 .barrelBridgeScrew1: 0.18, .barrelBridgeScrew2: 0.18,
                 .trainBridge: 0.08, .barrelBridge: 0.08,
                 .escapeWheel: -0.18, .fourthWheel: -0.18, .thirdWheel: -0.18, .centerWheel: -0.18,
-                .mainspringBarrel: -0.18, .barrelLidAndMainspring: -0.34,
+                .mainspringBarrel: -0.24, .barrelLidAndMainspring: 0.02,
                 .mainplate: -0.65,
                 .yokeAndYokeSpring: -0.82,
                 .settingLeverScrew: -0.96, .windingStem: -0.90,

@@ -355,12 +355,28 @@ enum CaliberSceneRouter {
         orderedPieces.append(.clickReturnSpring)
         tag(cSpring, .clickReturnSpring)
 
-        // 9) Barrel Lid & Coiled Steel Mainspring (all calibers!)
-        let msNode = HorologyShapes.makeSpiralHairspring(turns: 5.0, startR: 0.14, endR: 0.56, mat: HorologyMaterials.bluedSteel)
-        msNode.position = SCNVector3(barX, 0.20, barZ)
+        // 9) Coiled Steel Mainspring Ribbon + Barrel Arbor (thick, unmistakable 3D coils clearly visible when barrel lifts or explodes!)
+        let msNode = SCNNode()
+        for k in 0..<6 {
+            let innerR = CGFloat(0.14 + Float(k) * 0.068)
+            let coil = SCNNode(geometry: SCNTube(innerRadius: innerR, outerRadius: innerR + 0.028, height: 0.115))
+            coil.geometry?.materials = [HorologyMaterials.bluedSteel]
+            msNode.addChildNode(coil)
+        }
+        // Central steel barrel arbor shaft
+        let arbor = SCNNode(geometry: SCNCylinder(radius: 0.095, height: 0.16))
+        arbor.geometry?.materials = [HorologyMaterials.polishedSteel]
+        msNode.addChildNode(arbor)
+        // Outer barrel lid rim ring (shows clearly separate from the copper drum!)
+        let lidRim = SCNNode(geometry: SCNTorus(ringRadius: 0.56, pipeRadius: 0.018))
+        lidRim.geometry?.materials = [HorologyMaterials.polishedSteel]
+        lidRim.position.y = 0.055
+        msNode.addChildNode(lidRim)
+
+        msNode.position = SCNVector3(barX, 0.26, barZ)
         base.scene.rootNode.addChildNode(msNode)
         pieceNodes[.barrelLidAndMainspring] = msNode
-        baseY[.barrelLidAndMainspring] = 0.20
+        baseY[.barrelLidAndMainspring] = 0.26
         orderedPieces.append(.barrelLidAndMainspring)
         tag(msNode, .barrelLidAndMainspring)
 
