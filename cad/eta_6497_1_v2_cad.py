@@ -113,24 +113,25 @@ mainplate.label = "Mainplate"
 mainplate.color = Color(0.76, 0.74, 0.68)
 solids.append(mainplate)
 
-# 2. MAINSPRING BARREL (fine 92-tooth drum at 12 o'clock)
-barrel = make_gear(7.95, 7.58, 1.32, n_teeth=92, bore_r=1.55, spokes=0).moved(Location((0.0, 9.2, H_PLATE - 0.42)))
+# 2. MAINSPRING BARREL (published classic 18,000 vph train: 80 teeth at 12 o'clock)
+# Train ratio verification: (80/10) * (75/10) = 60 rev/hr (4th wheel = 1 rpm); (80/8)*60*15*2 = 18,000 vph (2.5 Hz)
+barrel = make_gear(7.95, 7.58, 1.32, n_teeth=80, bore_r=1.55, spokes=0).moved(Location((0.0, 9.2, H_PLATE - 0.42)))
 barrel.label = "Mainspring_Barrel"
 barrel.color = Color(0.84, 0.56, 0.28)
 solids.append(barrel)
 
-# 3. FINE-TOOTH GOING TRAIN WHEELS
+# 3. GOING TRAIN WHEELS (published ETA 6497-1 18,000 vph tooth counts: 80 / 75 / 80 / 15)
 center_w = make_gear(4.95, 4.65, 0.42, n_teeth=80, bore_r=0.90, spokes=5, rim_w=0.48, hub_r=1.35).moved(Location((0.0, 0.0, H_PLATE - 0.12)))
 center_w.label = "Center_Wheel"
 center_w.color = Color(0.90, 0.73, 0.30)
 solids.append(center_w)
 
-third_w = make_gear(3.45, 3.22, 0.36, n_teeth=64, bore_r=0.60, spokes=5, rim_w=0.38, hub_r=0.95).moved(Location((-4.2, -5.8, H_PLATE - 0.10)))
+third_w = make_gear(3.45, 3.22, 0.36, n_teeth=75, bore_r=0.60, spokes=5, rim_w=0.38, hub_r=0.95).moved(Location((-4.2, -5.8, H_PLATE - 0.10)))
 third_w.label = "Third_Wheel"
 third_w.color = Color(0.90, 0.73, 0.30)
 solids.append(third_w)
 
-fourth_w = make_gear(3.95, 3.70, 0.38, n_teeth=70, bore_r=0.65, spokes=5, rim_w=0.42, hub_r=1.05).moved(Location((-9.2, 0.0, H_PLATE - 0.08)))
+fourth_w = make_gear(3.95, 3.70, 0.38, n_teeth=80, bore_r=0.65, spokes=5, rim_w=0.42, hub_r=1.05).moved(Location((-9.2, 0.0, H_PLATE - 0.08)))
 fourth_w.label = "Fourth_Wheel_9h"
 fourth_w.color = Color(0.86, 0.63, 0.32)
 solids.append(fourth_w)

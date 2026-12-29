@@ -1,13 +1,26 @@
 import SwiftUI
 
-/// Selects the matching Nano Banana photorealistic studio macro hero image for any of the 35 calibers!
+/// Selects the closest verified Nano Banana photorealistic studio macro hero image for any of the 35 calibers.
+/// Now 11 distinct studio macro PNGs (6 family + 5 architecture-matched hero renders).
 enum CaliberHeroArt {
     static func imageName(for caliber: Caliber) -> String {
+        switch caliber.id {
+        case "tmi-nh35a", "tmi-nh36a", "seiko-4r36", "seiko-6r15", "seiko-7s26", "seiko-7s36", "seiko-6309", "orient-f6922":
+            return "HeroTmiNh35a"
+        case "miyota-8215", "miyota-8205", "miyota-8315":
+            return "HeroMiyota8215"
+        case "miyota-9015", "miyota-9039":
+            return "HeroMiyota9015"
+        case "valjoux-7750", "sellita-sw500":
+            return "HeroValjoux7750"
+        case "seagull-st1901", "valjoux-72":
+            return "HeroSeagullSt1901"
+        default:
+            break
+        }
         if caliber.layer3D.hasChronograph { return "HeroChronograph" }
         if caliber.layer3D.hasGMTHand { return "HeroGMT" }
-        if caliber.id == "omega-565" || caliber.id == "miyota-8215" || caliber.id == "miyota-8205" {
-            return "HeroVintageCopper"
-        }
+        if caliber.id == "omega-565" { return "HeroVintageCopper" }
         if !caliber.layer3D.hasRotor { return "HeroManualDress" }
         if caliber.id.hasPrefix("tmi-") || caliber.id.hasPrefix("seiko-") || caliber.id.hasPrefix("orient-") {
             return "HeroAutoJapanese"

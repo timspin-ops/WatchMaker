@@ -47,22 +47,33 @@ struct CaliberDetailView: View {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
-                } else if heroMode == .usdz, let usdzURL = bundledUSDZ {
+                } else if heroMode == .usdz, let usdzInfo = USDZMovementView.resolvedModelInfo(for: caliber.id) {
                     ZStack(alignment: .topLeading) {
-                        USDZMovementView(usdzURL: usdzURL)
+                        USDZMovementView(usdzURL: usdzInfo.url)
                             .frame(height: 360)
                             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                                     .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
                             )
-                        Text("BLENDER CAD .USDZ · ORBIT 360° · PINCH ZOOM")
-                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(.ultraThinMaterial, in: Capsule())
-                            .padding(12)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(usdzInfo.isFamilyBase
+                                 ? "FAMILY BASE CAD (\(usdzInfo.baseID.uppercased())) · ORBIT 360°"
+                                 : "BLENDER CAD .USDZ · ORBIT 360° · PINCH ZOOM")
+                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                .foregroundStyle(BenchTheme.pearl)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(.ultraThinMaterial, in: Capsule())
+
+                            Text(USDZMovementView.toothCountHonestyNote(for: caliber.id))
+                                .font(BenchTheme.monoSpec(8.5, weight: .semibold))
+                                .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(BenchTheme.obsidian.opacity(0.76), in: Capsule())
+                        }
+                        .padding(12)
                     }
                 } else {
                 // Hero Interactive 3D Movement Viewer

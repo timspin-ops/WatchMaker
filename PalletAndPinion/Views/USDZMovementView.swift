@@ -3,15 +3,51 @@ import SceneKit
 import UIKit
 
 /// Native SceneKit viewer for bundled Blender 5.3.1 Cycles-shaded `.usdz` CAD movements!
-/// Looks up `<caliber.id>.usdz` automatically inside the app bundle (Resources/USDZ/).
+/// Looks up an exact `<caliber.id>.usdz` first, then falls back cleanly to its honest shared
+/// mechanical family base (matching `cad/blender_watch_library.py`) inside `Resources/USDZ/`.
 struct USDZMovementView: UIViewRepresentable {
     let usdzURL: URL
 
-    static func bundledURL(for caliberID: String) -> URL? {
-        if let url = Bundle.main.url(forResource: caliberID, withExtension: "usdz", subdirectory: "USDZ") {
-            return url
+    /// Maps sibling movements only where the core gear-train / bridge architecture is truly shared.
+    private static let familyBaseMap: [String: String] = [
+        "eta-6497-1": "eta-6497-1",
+        "seagull-st3600": "eta-6497-1",
+        "tmi-nh35a": "tmi-nh35a",
+        "tmi-nh36a": "tmi-nh35a",
+        "tmi-nh34a": "tmi-nh35a",
+        "seiko-4r36": "tmi-nh35a",
+        "seiko-6r15": "tmi-nh35a",
+        "seiko-7s26": "tmi-nh35a",
+        "seiko-7s36": "tmi-nh35a",
+        "seiko-6309": "tmi-nh35a",
+        "orient-f6922": "tmi-nh35a",
+        "eta-2824-sw200": "eta-2824-sw200",
+        "eta-2836-2": "eta-2824-sw200",
+        "pt5000": "eta-2824-sw200",
+    ]
+
+    static func resolvedModelInfo(for caliberID: String) -> (url: URL, isFamilyBase: Bool, baseID: String)? {
+        if let url = Bundle.main.url(forResource: caliberID, withExtension: "usdz", subdirectory: "USDZ")
+            ?? Bundle.main.url(forResource: caliberID, withExtension: "usdz") {
+            return (url, false, caliberID)
         }
-        return Bundle.main.url(forResource: caliberID, withExtension: "usdz")
+        if let base = familyBaseMap[caliberID],
+           let url = Bundle.main.url(forResource: base, withExtension: "usdz", subdirectory: "USDZ")
+            ?? Bundle.main.url(forResource: base, withExtension: "usdz") {
+            return (url, true, base)
+        }
+        return nil
+    }
+
+    static func bundledURL(for caliberID: String) -> URL? {
+        resolvedModelInfo(for: caliberID)?.url
+    }
+
+    static func toothCountHonestyNote(for caliberID: String) -> String {
+        if caliberID == "eta-6497-1" {
+            return "Published 18,000 vph train: 80 / 80 / 75 / 80 / 15T"
+        }
+        return "Escape wheel 15T exact · other gear teeth visual approx"
     }
 
     func makeUIView(context: Context) -> SCNView {
