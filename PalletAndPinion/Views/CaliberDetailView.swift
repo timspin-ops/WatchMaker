@@ -158,6 +158,16 @@ struct CaliberDetailView: View {
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(BenchTheme.slateSurface, in: Capsule())
+
+                        let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
+                        if arch.isSharedBase {
+                            Text("FAMILY BASE · \(arch.familyName.uppercased())")
+                                .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                                .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(BenchTheme.brass.opacity(0.14), in: Capsule())
+                        }
                     }
 
                     Text(caliber.name)

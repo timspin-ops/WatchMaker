@@ -437,6 +437,22 @@ struct PieceByPieceBenchView: View {
                             }
                         }
 
+                        let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
+                        if arch.isSharedBase {
+                            HStack(spacing: 6) {
+                                Image(systemName: "info.circle")
+                                    .font(.caption2)
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                Text("Family Base Architecture (\(arch.familyName)) — shared 3D bridge contour")
+                                    .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                Spacer()
+                            }
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(BenchTheme.brass.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
+                        }
+
                         PieceByPiece3DView(
                             caliber: caliber,
                             removedPieces: removed,

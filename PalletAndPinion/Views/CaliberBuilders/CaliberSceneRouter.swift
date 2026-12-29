@@ -5,6 +5,39 @@ import SceneKit
 /// and encloses every movement inside a solid Case Spacer Ring & Screw-Down Exhibition Backplate
 /// so NOTHING ever appears to hang in mid-air!
 enum CaliberSceneRouter {
+    /// Honest disclosure of which calibers use a shared procedural family builder
+    /// versus their own primary architecture layout.
+    static func familyArchitectureInfo(for caliberID: String) -> (familyName: String, isSharedBase: Bool) {
+        switch caliberID {
+        case "valjoux-7750":
+            return ("Valjoux 7750", false)
+        case "sellita-sw500", "eta-2894-2", "seagull-st1901", "landeron-48", "valjoux-72":
+            return ("Valjoux 7750", true)
+        case "miyota-8215":
+            return ("Miyota 82xx", false)
+        case "miyota-8205", "miyota-8315", "vostok-2416b":
+            return ("Miyota 82xx", true)
+        case "miyota-9015":
+            return ("Miyota 90xx", false)
+        case "miyota-9039", "miyota-9075":
+            return ("Miyota 90xx", true)
+        case "eta-2824-sw200":
+            return ("ETA 2824-2", false)
+        case "eta-2836-2", "eta-2892-a2", "eta-2893-2", "pt5000", "ronda-r150", "soprod-m100", "omega-565":
+            return ("ETA 2824-2", true)
+        case "eta-6497-1":
+            return ("Unitas 6497-1", false)
+        case "eta-6498-1", "eta-7001", "seagull-st3600", "as-1130":
+            return ("Unitas 6497-1", true)
+        case "tmi-nh35a":
+            return ("NH35A / 4R", false)
+        case "tmi-nh36a", "tmi-nh34a", "seiko-7s26", "seiko-7s36", "seiko-4r36", "seiko-6r15", "seiko-6309", "orient-f6922":
+            return ("NH35A / 4R", true)
+        default:
+            return ("Generic", true)
+        }
+    }
+
     static func build(for caliber: Caliber, animated: Bool = true) -> WatchmakerSceneBuilder.BuiltWatch {
         let base: WatchmakerSceneBuilder.BuiltWatch = {
             switch caliber.id {

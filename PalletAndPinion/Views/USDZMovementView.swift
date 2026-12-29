@@ -24,6 +24,14 @@ struct USDZMovementView: UIViewRepresentable {
         "eta-2824-sw200": "eta-2824-sw200",
         "eta-2836-2": "eta-2824-sw200",
         "pt5000": "eta-2824-sw200",
+        "miyota-9015": "miyota-9015",
+        "miyota-9039": "miyota-9015",
+        "miyota-9075": "miyota-9015",
+        "miyota-8215": "miyota-8215",
+        "miyota-8205": "miyota-8215",
+        "miyota-8315": "miyota-8215",
+        "valjoux-7750": "valjoux-7750",
+        "sellita-sw500": "valjoux-7750",
     ]
 
     static func resolvedModelInfo(for caliberID: String) -> (url: URL, isFamilyBase: Bool, baseID: String)? {
