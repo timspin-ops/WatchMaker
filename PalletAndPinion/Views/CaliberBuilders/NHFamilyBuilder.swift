@@ -132,7 +132,7 @@ enum NHFamilyBuilder {
         // Bridges (Satin industrial NH finish!)
         let bBot: Float = 0.26; let bTop: Float = 0.345
         let bb = SCNNode()
-        let bbS = HorologyShapes.makeCurvedBridge(length: 1.52, width: 1.00, thickness: 0.085, mat: HorologyMaterials.nickelPerlage)
+        let bbS = HorologyShapes.makeCurvedBridge(length: 1.94, width: 1.38, thickness: 0.11, mat: HorologyMaterials.nickelPerlage)
         bbS.position = SCNVector3(bx + 0.10, 0, bz); bb.addChildNode(bbS)
         CaliberPrimitives.addPillar(to: bb, x: bx - 0.54, z: bz + 0.25, bottomY: plateTop - bBot, topY: 0)
         CaliberPrimitives.addPillar(to: bb, x: bx + 0.58, z: bz - 0.25, bottomY: plateTop - bBot, topY: 0)
@@ -160,7 +160,7 @@ enum NHFamilyBuilder {
         register(.clickScrew, clSc, y: bTop + 0.075)
 
         let tb = SCNNode()
-        let tbS = HorologyShapes.makeCurvedBridge(length: 1.52, width: 0.70, thickness: 0.085, mat: HorologyMaterials.nickelPerlage)
+        let tbS = HorologyShapes.makeCurvedBridge(length: 1.92, width: 1.12, thickness: 0.11, mat: HorologyMaterials.nickelPerlage)
         tbS.position = SCNVector3(0.16, 0, 0.30); tbS.eulerAngles = SCNVector3(-Float.pi / 2, 0.54, 0); tb.addChildNode(tbS)
         for (px, pz) in [(-0.32, 0.58), (0.60, 0.14), (0.26, 0.70)] { CaliberPrimitives.addPillar(to: tb, x: Float(px), z: Float(pz), bottomY: plateTop - bBot, topY: 0) }
         for (jx, jz) in [(0.0, 0.0), (0.54, 0.40), (-0.08, 0.80)] {

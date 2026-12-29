@@ -87,7 +87,7 @@ enum MiyotaBuilder {
         let bBot: Float = wy + 0.07 * tMul
         let bTop: Float = bBot + 0.075 * tMul
         let bb = SCNNode()
-        let bbS = HorologyShapes.makeCurvedBridge(length: 1.46, width: 0.94, thickness: CGFloat(0.075 * tMul), mat: HorologyMaterials.rhodiumGeneva)
+        let bbS = HorologyShapes.makeCurvedBridge(length: 1.88, width: 1.32, thickness: CGFloat(0.105 * tMul), mat: HorologyMaterials.rhodiumGeneva)
         bbS.position = SCNVector3(bx + 0.10, 0, bz); bb.addChildNode(bbS)
         CaliberPrimitives.addPillar(to: bb, x: bx - 0.50, z: bz + 0.24, bottomY: plateTop - bBot, topY: 0)
         CaliberPrimitives.addPillar(to: bb, x: bx + 0.54, z: bz - 0.24, bottomY: plateTop - bBot, topY: 0)
@@ -114,7 +114,7 @@ enum MiyotaBuilder {
         register(.clickScrew, clSc, y: bTop + 0.068)
 
         let tb = SCNNode()
-        let tbS = HorologyShapes.makeCurvedBridge(length: 1.46, width: 0.66, thickness: CGFloat(0.075 * tMul), mat: HorologyMaterials.rhodiumGeneva)
+        let tbS = HorologyShapes.makeCurvedBridge(length: 1.86, width: 1.06, thickness: CGFloat(0.105 * tMul), mat: HorologyMaterials.rhodiumGeneva)
         tbS.position = SCNVector3(0.14, 0, 0.28); tbS.eulerAngles = SCNVector3(-Float.pi / 2, 0.54, 0); tb.addChildNode(tbS)
         // Miyota 8215 distinctive indirect seconds tension friction spring!
         if !is9015 {

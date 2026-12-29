@@ -82,7 +82,7 @@ enum ETA2824Builder {
 
         let bBot: Float = 0.255; let bTop: Float = 0.335
         let bb = SCNNode()
-        let bbS = HorologyShapes.makeCurvedBridge(length: 1.44, width: 0.94, thickness: 0.08, mat: HorologyMaterials.rhodiumGeneva)
+        let bbS = HorologyShapes.makeCurvedBridge(length: 1.86, width: 1.32, thickness: 0.105, mat: HorologyMaterials.rhodiumGeneva)
         bbS.position = SCNVector3(bx + 0.10, 0, bz); bb.addChildNode(bbS)
         CaliberPrimitives.addPillar(to: bb, x: bx - 0.50, z: bz + 0.24, bottomY: plateTop - bBot, topY: 0)
         CaliberPrimitives.addPillar(to: bb, x: bx + 0.54, z: bz - 0.24, bottomY: plateTop - bBot, topY: 0)
@@ -109,7 +109,7 @@ enum ETA2824Builder {
         register(.clickScrew, clSc, y: bTop + 0.068)
 
         let tb = SCNNode()
-        let tbS = HorologyShapes.makeCurvedBridge(length: 1.44, width: 0.66, thickness: 0.08, mat: HorologyMaterials.rhodiumGeneva)
+        let tbS = HorologyShapes.makeCurvedBridge(length: 1.84, width: 1.06, thickness: 0.105, mat: HorologyMaterials.rhodiumGeneva)
         tbS.position = SCNVector3(0.14, 0, 0.28); tbS.eulerAngles = SCNVector3(-Float.pi / 2, 0.54, 0); tb.addChildNode(tbS)
         for (px, pz) in [(-0.30, 0.54), (0.56, 0.12), (0.24, 0.66)] { CaliberPrimitives.addPillar(to: tb, x: Float(px), z: Float(pz), bottomY: plateTop - bBot, topY: 0) }
         register(.trainBridge, tb, y: bBot)

@@ -111,7 +111,7 @@ enum Unitas6497Builder {
         // Iconic broad Geneva-striped Barrel Bridge & Sweeping Train Bridge (solid coverage, NOT skinny strips!)
         let bBot: Float = 0.265; let bTop: Float = 0.355
         let bb = SCNNode()
-        let bbShape = HorologyShapes.makeCurvedBridge(length: 2.38, width: 1.56, thickness: 0.095, mat: HorologyMaterials.rhodiumGeneva)
+        let bbShape = HorologyShapes.makeCurvedBridge(length: 2.78, width: 1.88, thickness: 0.125, mat: HorologyMaterials.rhodiumGeneva)
         bbShape.position = SCNVector3(bx + 0.18, 0, bz); bb.addChildNode(bbShape)
         CaliberPrimitives.addPillar(to: bb, x: bx - 0.66, z: bz + 0.32, bottomY: plateTop - bBot, topY: 0)
         CaliberPrimitives.addPillar(to: bb, x: bx + 0.78, z: bz - 0.32, bottomY: plateTop - bBot, topY: 0)
@@ -143,7 +143,7 @@ enum Unitas6497Builder {
 
         // Sweeping WIDE Train Bridge covering Center, Third, Small-Seconds & Escape
         let tb = SCNNode()
-        let tbShape = HorologyShapes.makeCurvedBridge(length: 2.52, width: 1.18, thickness: 0.095, mat: HorologyMaterials.rhodiumGeneva)
+        let tbShape = HorologyShapes.makeCurvedBridge(length: 2.84, width: 1.54, thickness: 0.125, mat: HorologyMaterials.rhodiumGeneva)
         tbShape.position = SCNVector3(-0.18, 0, 0.38); tbShape.eulerAngles = SCNVector3(-Float.pi / 2, -0.22, 0); tb.addChildNode(tbShape)
         for (px, pz) in [(-0.88, 0.58), (0.64, 0.24), (0.04, 0.68)] { CaliberPrimitives.addPillar(to: tb, x: Float(px), z: Float(pz), bottomY: plateTop - bBot, topY: 0) }
         for (jx, jz) in [(0.0, 0.0), (0.62, 0.44), (-1.10, 0.68)] {

@@ -92,6 +92,15 @@ struct PieceByPiece3DView: UIViewRepresentable {
         private func setEmission(_ node: SCNNode, color: UIColor) {
             if let mats = node.geometry?.materials {
                 for m in mats {
+                    // NEVER glow transparent glass/crystals (turns the entire display caseback into yellow fog!)
+                    if m.transparency < 0.85 {
+                        m.emission.contents = UIColor.black
+                        continue
+                    }
+                    if let c = m.diffuse.contents as? UIColor, c.cgColor.alpha < 0.85 {
+                        m.emission.contents = UIColor.black
+                        continue
+                    }
                     m.emission.contents = color
                 }
             }

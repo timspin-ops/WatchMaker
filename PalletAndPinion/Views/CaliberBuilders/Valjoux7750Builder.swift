@@ -118,7 +118,7 @@ enum CaliberPrimitives {
     static func makeBalanceSubAssembly(x: Float, z: Float, radius: Float, bridgeY: Float, mainplateTopY: Float, animated: Bool, withBreguetOvercoil: Bool = false) -> SCNNode {
         let balNode = SCNNode()
         let wheelGrp = SCNNode()
-        wheelGrp.position = SCNVector3(x, bridgeY - 0.14, z)
+        wheelGrp.position = SCNVector3(x, bridgeY - 0.22, z)
 
         let rim = SCNNode(geometry: SCNTorus(ringRadius: CGFloat(radius), pipeRadius: CGFloat(radius * 0.075)))
         rim.geometry?.materials = [HorologyMaterials.goldWheel]
@@ -156,23 +156,33 @@ enum CaliberPrimitives {
         }
         balNode.addChildNode(wheelGrp)
 
-        // Curved beveled Balance Cock + solid pillar to mainplate
-        let cock = HorologyShapes.makeCurvedBridge(length: CGFloat(radius * 1.65), width: CGFloat(radius * 0.56), thickness: 0.09, mat: HorologyMaterials.rhodiumGeneva)
-        cock.position = SCNVector3(x + radius * 0.34, bridgeY, z)
+        // Shaped beveled Balance Cock clearly elevated ABOVE the balance wheel + vertical jewel boss + solid pillar to mainplate
+        let cock = HorologyShapes.makeCurvedBridge(length: CGFloat(radius * 1.88), width: CGFloat(radius * 0.72), thickness: 0.12, mat: HorologyMaterials.rhodiumGeneva)
+        cock.position = SCNVector3(x + radius * 0.36, bridgeY, z)
         balNode.addChildNode(cock)
-        addPillar(to: balNode, x: x + radius * 0.92, z: z, bottomY: mainplateTopY, topY: bridgeY)
+        // Central downward pivot-jewel housing boss connecting the raised balance cock down to the balance staff!
+        let boss = SCNNode(geometry: SCNCylinder(radius: CGFloat(radius * 0.24), height: 0.20))
+        boss.geometry?.materials = [HorologyMaterials.rhodiumGeneva]
+        boss.position = SCNVector3(x, bridgeY - 0.08, z)
+        balNode.addChildNode(boss)
+        addPillar(to: balNode, x: x + radius * 0.96, z: z, bottomY: mainplateTopY, topY: bridgeY - 0.02)
+        // Outer mounting foot pad anchoring the cock flat onto the mainplate
+        let foot = SCNNode(geometry: SCNCylinder(radius: CGFloat(radius * 0.22), height: 0.08))
+        foot.geometry?.materials = [HorologyMaterials.rhodiumGeneva]
+        foot.position = SCNVector3(x + radius * 0.96, mainplateTopY + 0.04, z)
+        balNode.addChildNode(foot)
 
         // Incabloc / Diashock ruby chaton + endstone + steel lyre shock spring
-        let shock = HorologyShapes.makeJewel(radius: CGFloat(radius * 0.21), rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
-        shock.position = SCNVector3(x, bridgeY + 0.085, z)
+        let shock = HorologyShapes.makeJewel(radius: CGFloat(radius * 0.22), rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
+        shock.position = SCNVector3(x, bridgeY + 0.095, z)
         balNode.addChildNode(shock)
-        let lyre = SCNNode(geometry: SCNTorus(ringRadius: CGFloat(radius * 0.175), pipeRadius: 0.015))
+        let lyre = SCNNode(geometry: SCNTorus(ringRadius: CGFloat(radius * 0.185), pipeRadius: 0.016))
         lyre.geometry?.materials = [HorologyMaterials.polishedSteel]
-        lyre.position = SCNVector3(x, bridgeY + 0.118, z)
+        lyre.position = SCNVector3(x, bridgeY + 0.128, z)
         balNode.addChildNode(lyre)
 
         // Regulator lever + beat-error stud carrier
-        balNode.addChildNode(makeRegulatorArmAndStud(balanceCenter: SCNVector3(x, bridgeY + 0.06, z), radius: radius))
+        balNode.addChildNode(makeRegulatorArmAndStud(balanceCenter: SCNVector3(x, bridgeY + 0.075, z), radius: radius))
         return balNode
     }
 
@@ -330,7 +340,7 @@ enum Valjoux7750Builder {
         let bBot: Float = 0.30
         let bTop: Float = 0.385
         let bb = SCNNode()
-        let bbPlate = HorologyShapes.makeCurvedBridge(length: 1.58, width: 1.04, thickness: 0.085, mat: HorologyMaterials.rhodiumGeneva)
+        let bbPlate = HorologyShapes.makeCurvedBridge(length: 1.98, width: 1.42, thickness: 0.11, mat: HorologyMaterials.rhodiumGeneva)
         bbPlate.position = SCNVector3(bx + 0.12, 0, bz); bb.addChildNode(bbPlate)
         CaliberPrimitives.addPillar(to: bb, x: bx - 0.56, z: bz + 0.26, bottomY: plateTop - bBot, topY: 0)
         CaliberPrimitives.addPillar(to: bb, x: bx + 0.62, z: bz - 0.26, bottomY: plateTop - bBot, topY: 0)
@@ -361,7 +371,7 @@ enum Valjoux7750Builder {
 
         // Train Bridge
         let tb = SCNNode()
-        let tbPlate = HorologyShapes.makeCurvedBridge(length: 1.56, width: 0.72, thickness: 0.085, mat: HorologyMaterials.rhodiumGeneva)
+        let tbPlate = HorologyShapes.makeCurvedBridge(length: 1.96, width: 1.12, thickness: 0.11, mat: HorologyMaterials.rhodiumGeneva)
         tbPlate.position = SCNVector3(0.18, 0, 0.32); tbPlate.eulerAngles = SCNVector3(-Float.pi / 2, 0.54, 0); tb.addChildNode(tbPlate)
         for (px, pz) in [(-0.32, 0.62), (0.64, 0.14), (0.28, 0.74)] { CaliberPrimitives.addPillar(to: tb, x: Float(px), z: Float(pz), bottomY: plateTop - bBot, topY: 0) }
         for (jx, jz) in [(0.0, 0.0), (0.54, 0.42), (-0.06, 0.84)] {
