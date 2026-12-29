@@ -61,6 +61,17 @@ enum CaliberSceneRouter {
         var nodePieceMap = base.nodePieceMap
         var orderedPieces = base.orderedPieces
 
+        // Never leave a phantom automatic rotor/autoBridge on manual-wind chronographs (e.g. Valjoux 72, ST1901, Landeron 48)
+        if !caliber.layer3D.hasRotor {
+            for rPiece in [MovementPieceID.rotor, .rotorScrew, .autoBridge, .autoBridgeScrew1, .autoBridgeScrew2] {
+                if let rn = pieceNodes.removeValue(forKey: rPiece) {
+                    rn.removeFromParentNode()
+                }
+                baseY.removeValue(forKey: rPiece)
+                orderedPieces.removeAll { $0 == rPiece }
+            }
+        }
+
         let rf = caliber.layer3D.radiusScale
         let caseR = CGFloat(2.18 * rf)
         let is6497 = (caliber.id == "eta-6497-1" || caliber.id == "eta-6498-1" || caliber.id == "eta-7001" || caliber.id == "seagull-st3600" || caliber.id == "as-1130")

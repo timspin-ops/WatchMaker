@@ -292,10 +292,13 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
 
         case .rotorScrew: return hasCalendar ? [.dateRing] : [.cannonPinionAndMinute]
         case .rotor: return hasRotor ? [.rotorScrew] : []
-        case .chronoShoulderScrews: return hasChronograph ? (hasRotor ? [.rotor] : []) : []
+        case .chronoShoulderScrews:
+            if !hasChronograph { return [] }
+            if hasRotor { return [.rotor] }
+            return hasCalendar ? [.dateRing] : [.cannonPinionAndMinute]
         case .chronoBrakeAndJumper: return hasChronograph ? [.chronoShoulderScrews] : []
         case .autoBridgeScrew1, .autoBridgeScrew2:
-            if hasChronograph { return [.chronoBrakeAndJumper] }
+            if hasChronograph && hasRotor { return [.chronoBrakeAndJumper] }
             return hasRotor ? [.rotor] : []
         case .autoBridge: return hasRotor ? [.autoBridgeScrew1, .autoBridgeScrew2] : []
 

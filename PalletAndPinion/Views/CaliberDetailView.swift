@@ -8,7 +8,7 @@ struct CaliberDetailView: View {
     @State private var selectedSubAssembly: SubAssemblyID?
     @State private var inspectedPart: PartItem?
     @State private var showRescue = false
-    @State private var heroMode: HeroDisplayMode = .macro
+    @State private var heroMode: HeroDisplayMode = .model3D
 
     private var bundledUSDZ: URL? {
         USDZMovementView.bundledURL(for: caliber.id)
