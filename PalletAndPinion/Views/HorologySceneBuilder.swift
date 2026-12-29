@@ -315,10 +315,10 @@ enum HorologyMaterials {
         return m
     }
 
-    static var nickelPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.48, green: 0.52, blue: 0.57, alpha: 1), metal: 0.85, roughness: 0.32, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.14) }
-    static var brassPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.66, green: 0.52, blue: 0.28, alpha: 1), metal: 0.87, roughness: 0.30, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.14) }
-    static var slatePerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.28, green: 0.31, blue: 0.37, alpha: 1), metal: 0.84, roughness: 0.32, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.14) }
-    static var rhodiumGeneva: SCNMaterial { pbr(diffuse: UIColor(red: 0.72, green: 0.76, blue: 0.81, alpha: 1), metal: 0.90, roughness: 0.22, bump: HorologyTextures.genevaStripes(), bumpIntensity: 0.16) }
+    static var nickelPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.68, green: 0.70, blue: 0.74, alpha: 1), metal: 0.86, roughness: 0.30, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.16) }
+    static var brassPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.76, green: 0.62, blue: 0.34, alpha: 1), metal: 0.87, roughness: 0.28, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.16) }
+    static var slatePerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.60, green: 0.63, blue: 0.69, alpha: 1), metal: 0.86, roughness: 0.30, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.18) }
+    static var rhodiumGeneva: SCNMaterial { pbr(diffuse: UIColor(red: 0.84, green: 0.87, blue: 0.91, alpha: 1), metal: 0.91, roughness: 0.20, bump: HorologyTextures.genevaStripes(), bumpIntensity: 0.18) }
     static var gunmetal: SCNMaterial { pbr(diffuse: UIColor(red: 0.20, green: 0.23, blue: 0.28, alpha: 1), metal: 0.84, roughness: 0.28, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.16) }
     static var goldWheel: SCNMaterial { pbr(diffuse: UIColor(red: 0.92, green: 0.74, blue: 0.30, alpha: 1), metal: 0.93, roughness: 0.18, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.08) }
     static var roseCopper: SCNMaterial { pbr(diffuse: UIColor(red: 0.82, green: 0.48, blue: 0.28, alpha: 1), metal: 0.91, roughness: 0.24, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.14) }
