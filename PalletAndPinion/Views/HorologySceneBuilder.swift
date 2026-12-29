@@ -103,31 +103,33 @@ enum HorologyTextures {
     /// Balanced bright studio reflection map (clear gleaming metals — never dark, never washed out!)
     static func studioEnvironment() -> UIImage {
         if let cachedEnv { return cachedEnv }
-        let size = CGSize(width: 512, height: 256)
+        let size = CGSize(width: 1024, height: 512)
         let renderer = UIGraphicsImageRenderer(size: size)
         let img = renderer.image { ctx in
             let cg = ctx.cgContext
+            // Deep luxury watchmaker light-tent (dark walls + sharp specular softboxes = real gleaming metal!)
             let colors = [
-                UIColor(red: 0.68, green: 0.66, blue: 0.62, alpha: 1).cgColor,
-                UIColor(red: 0.28, green: 0.30, blue: 0.35, alpha: 1).cgColor,
-                UIColor(red: 0.14, green: 0.16, blue: 0.20, alpha: 1).cgColor,
-                UIColor(red: 0.28, green: 0.30, blue: 0.35, alpha: 1).cgColor,
-                UIColor(red: 0.62, green: 0.60, blue: 0.56, alpha: 1).cgColor
+                UIColor(red: 0.24, green: 0.25, blue: 0.28, alpha: 1).cgColor,
+                UIColor(red: 0.08, green: 0.09, blue: 0.12, alpha: 1).cgColor,
+                UIColor(red: 0.04, green: 0.05, blue: 0.07, alpha: 1).cgColor,
+                UIColor(red: 0.09, green: 0.10, blue: 0.13, alpha: 1).cgColor,
+                UIColor(red: 0.22, green: 0.21, blue: 0.20, alpha: 1).cgColor
             ] as CFArray
             let locs: [CGFloat] = [0.0, 0.24, 0.50, 0.78, 1.0]
             if let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: locs) {
                 cg.drawLinearGradient(grad, start: .zero, end: CGPoint(x: 0, y: size.height), options: [])
             }
-            // Crisp narrow softbox strips (gives luxury watch photography specular streaks!)
+            // Razor-sharp warm & cool softbox strips (gives gleaming brushed-steel & gold bevel reflections!)
             let boxes: [(CGRect, UIColor)] = [
-                (CGRect(x: 42, y: 24, width: 130, height: 20), UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 0.95)),
-                (CGRect(x: 278, y: 28, width: 145, height: 16), UIColor(red: 0.84, green: 0.90, blue: 1.0, alpha: 0.88)),
-                (CGRect(x: 110, y: 196, width: 140, height: 18), UIColor(red: 0.94, green: 0.88, blue: 0.76, alpha: 0.78)),
-                (CGRect(x: 320, y: 192, width: 130, height: 16), UIColor(red: 0.76, green: 0.84, blue: 0.96, alpha: 0.72))
+                (CGRect(x: 70, y: 42, width: 290, height: 42), UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 1.0)),
+                (CGRect(x: 540, y: 48, width: 320, height: 34), UIColor(red: 0.84, green: 0.91, blue: 1.0, alpha: 0.96)),
+                (CGRect(x: 190, y: 175, width: 120, height: 14), UIColor(red: 1.0, green: 0.90, blue: 0.72, alpha: 0.90)),
+                (CGRect(x: 210, y: 392, width: 300, height: 36), UIColor(red: 0.96, green: 0.88, blue: 0.76, alpha: 0.85)),
+                (CGRect(x: 640, y: 384, width: 270, height: 32), UIColor(red: 0.78, green: 0.86, blue: 1.0, alpha: 0.80))
             ]
             for (rect, color) in boxes {
                 cg.setFillColor(color.cgColor)
-                cg.addPath(UIBezierPath(roundedRect: rect, cornerRadius: 6).cgPath)
+                cg.addPath(UIBezierPath(roundedRect: rect, cornerRadius: 10).cgPath)
                 cg.fillPath()
             }
         }
@@ -315,10 +317,10 @@ enum HorologyMaterials {
         return m
     }
 
-    static var nickelPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.68, green: 0.70, blue: 0.74, alpha: 1), metal: 0.86, roughness: 0.30, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.16) }
-    static var brassPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.76, green: 0.62, blue: 0.34, alpha: 1), metal: 0.87, roughness: 0.28, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.16) }
-    static var slatePerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.60, green: 0.63, blue: 0.69, alpha: 1), metal: 0.86, roughness: 0.30, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.18) }
-    static var rhodiumGeneva: SCNMaterial { pbr(diffuse: UIColor(red: 0.84, green: 0.87, blue: 0.91, alpha: 1), metal: 0.91, roughness: 0.20, bump: HorologyTextures.genevaStripes(), bumpIntensity: 0.18) }
+    static var nickelPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.58, green: 0.61, blue: 0.66, alpha: 1), metal: 0.89, roughness: 0.28, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.20) }
+    static var brassPerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.72, green: 0.58, blue: 0.30, alpha: 1), metal: 0.90, roughness: 0.26, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.20) }
+    static var slatePerlage: SCNMaterial { pbr(diffuse: UIColor(red: 0.48, green: 0.51, blue: 0.57, alpha: 1), metal: 0.89, roughness: 0.28, bump: HorologyTextures.perlageNormal(), bumpIntensity: 0.22) }
+    static var rhodiumGeneva: SCNMaterial { pbr(diffuse: UIColor(red: 0.84, green: 0.87, blue: 0.91, alpha: 1), metal: 0.93, roughness: 0.18, bump: HorologyTextures.genevaStripes(), bumpIntensity: 0.20) }
     static var gunmetal: SCNMaterial { pbr(diffuse: UIColor(red: 0.20, green: 0.23, blue: 0.28, alpha: 1), metal: 0.84, roughness: 0.28, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.16) }
     static var goldWheel: SCNMaterial { pbr(diffuse: UIColor(red: 0.92, green: 0.74, blue: 0.30, alpha: 1), metal: 0.93, roughness: 0.18, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.08) }
     static var roseCopper: SCNMaterial { pbr(diffuse: UIColor(red: 0.82, green: 0.48, blue: 0.28, alpha: 1), metal: 0.91, roughness: 0.24, bump: HorologyTextures.brushedGrain(), bumpIntensity: 0.14) }
@@ -355,33 +357,33 @@ enum HorologyMaterials {
 
 func addHorologyStudioLights(to scene: SCNScene) {
     scene.lightingEnvironment.contents = HorologyTextures.studioEnvironment()
-    scene.lightingEnvironment.intensity = 1.45
+    scene.lightingEnvironment.intensity = 1.15
 
-    // Key Top-Front Warm WITH SOFT, READABLE contact shadows (never crushes internals into darkness!)
+    // Key Top-Front Warm WITH CRISP, READABLE contact shadows (makes stacked bridges clearly float ABOVE gears!)
     let key = SCNNode()
     key.light = SCNLight()
     key.light?.type = .directional
-    key.light?.intensity = 1200
+    key.light?.intensity = 1350
     key.light?.color = UIColor(red: 1.0, green: 0.96, blue: 0.88, alpha: 1)
     key.light?.castsShadow = true
     key.light?.shadowMode = .deferred
-    key.light?.shadowRadius = 4.0
+    key.light?.shadowRadius = 3.5
     key.light?.shadowSampleCount = 16
-    key.light?.shadowColor = UIColor(white: 0.0, alpha: 0.28)
-    key.light?.shadowBias = 0.02
-    key.eulerAngles = SCNVector3(-Float.pi / 2.7, Float.pi / 4.2, 0)
+    key.light?.shadowColor = UIColor(white: 0.0, alpha: 0.52)
+    key.light?.shadowBias = 0.015
+    key.eulerAngles = SCNVector3(-Float.pi / 2.6, Float.pi / 4.0, 0)
     scene.rootNode.addChildNode(key)
 
-    // Cool Side Rim (lights every gear flank & bridge bevel cleanly)
+    // Cool Side Rim (sharp gleaming bevel edge highlights!)
     let rim = SCNNode()
-    rim.light = SCNLight(); rim.light?.type = .directional; rim.light?.intensity = 820
-    rim.light?.color = UIColor(red: 0.76, green: 0.86, blue: 1.0, alpha: 1)
+    rim.light = SCNLight(); rim.light?.type = .directional; rim.light?.intensity = 700
+    rim.light?.color = UIColor(red: 0.78, green: 0.88, blue: 1.0, alpha: 1)
     rim.eulerAngles = SCNVector3(Float.pi / 5.5, -Float.pi * 0.78, 0)
     scene.rootNode.addChildNode(rim)
 
-    // Bright Underside Studio Fill (shows dial face, hands & keyless works crystal clear!)
+    // Controlled Underside Studio Fill (dial side stays crisp without washing out rear shadows!)
     let bottom = SCNNode()
-    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 860
+    bottom.light = SCNLight(); bottom.light?.type = .directional; bottom.light?.intensity = 520
     bottom.light?.color = UIColor(red: 0.92, green: 0.94, blue: 0.98, alpha: 1)
     bottom.eulerAngles = SCNVector3(Float.pi / 2.2, Float.pi / 3.5, 0)
     scene.rootNode.addChildNode(bottom)
@@ -451,18 +453,12 @@ enum HorologyShapes {
 
     /// Curved organic bridge (extruded UIBezierPath — replaces boxy SCNBox bridges!)
     static func makeCurvedBridge(length: CGFloat, width: CGFloat, thickness: CGFloat, mat: SCNMaterial) -> SCNNode {
-        let p = UIBezierPath()
-        let hw = width / 2
-        let hl = length / 2
-        p.move(to: CGPoint(x: -hl, y: -hw * 0.55))
-        p.addQuadCurve(to: CGPoint(x: hl, y: -hw * 0.42), controlPoint: CGPoint(x: 0, y: -hw * 1.35))
-        p.addArc(withCenter: CGPoint(x: hl, y: 0), radius: hw * 0.42, startAngle: -CGFloat.pi / 2, endAngle: CGFloat.pi / 2, clockwise: true)
-        p.addQuadCurve(to: CGPoint(x: -hl, y: hw * 0.55), controlPoint: CGPoint(x: 0.15 * hl, y: hw * 1.15))
-        p.addArc(withCenter: CGPoint(x: -hl, y: 0), radius: hw * 0.55, startAngle: CGFloat.pi / 2, endAngle: 3 * CGFloat.pi / 2, clockwise: true)
-        p.close()
+        // Smooth organic rounded Swiss watchmaking bridge silhouette (no pinched diamond tips!)
+        let p = UIBezierPath(roundedRect: CGRect(x: -length / 2, y: -width / 2, width: length, height: width), cornerRadius: min(width * 0.44, length * 0.28))
 
         let shape = SCNShape(path: p, extrusionDepth: thickness)
-        shape.chamferRadius = min(thickness * 0.28, 0.025)
+        shape.chamferRadius = min(thickness * 0.34, 0.032)
+        shape.chamferSegmentCount = 6
         shape.materials = [mat]
         let node = SCNNode(geometry: shape)
         node.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
