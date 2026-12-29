@@ -552,8 +552,8 @@ enum HorologyShapes {
         shaft.position = SCNVector3(0, Float(-shaftLen / 2 - radius * 0.20), 0)
         g.addChildNode(shaft)
 
-        // Thread ridges
-        let rings = max(3, Int(shaftLen / (radius * 0.35)))
+        // Thread ridges (short stubby 2-turn threads on 1/4-turn setting-lever & clamp screws, finer pitch on long bridge screws!)
+        let rings = shaftLen <= 0.14 ? 2 : max(3, Int(shaftLen / (radius * 0.35)))
         for i in 0..<rings {
             let r = SCNNode(geometry: SCNTorus(ringRadius: radius * 0.50, pipeRadius: radius * 0.08))
             r.geometry?.materials = [mat]

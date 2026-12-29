@@ -264,19 +264,22 @@ enum CaliberSceneRouter {
                 s.position = SCNVector3(Float(sx), 0, Float(sz))
                 shScrews.addChildNode(s)
             }
-            shScrews.position.y = 0.78
+            // Seat cleanly on autoBridge (0.78) when automatic, or directly on train/barrel bridge (0.375) when manual-wind!
+            let shY: Float = caliber.layer3D.hasRotor ? 0.78 : 0.375
+            shScrews.position.y = shY
             base.scene.rootNode.addChildNode(shScrews)
             pieceNodes[.chronoShoulderScrews] = shScrews
-            baseY[.chronoShoulderScrews] = 0.78
+            baseY[.chronoShoulderScrews] = shY
             orderedPieces.append(.chronoShoulderScrews)
             tag(shScrews, .chronoShoulderScrews)
 
             // Chronograph brake lever & minute recording jumper (7750)
+            let brY: Float = caliber.layer3D.hasRotor ? 0.74 : 0.365
             let brake = CaliberPrimitives.makeJumperSpring(length: 0.58, mat: HorologyMaterials.bluedSteel)
-            brake.position = SCNVector3(0.18, 0.74, -0.32)
+            brake.position = SCNVector3(0.18, brY, -0.32)
             base.scene.rootNode.addChildNode(brake)
             pieceNodes[.chronoBrakeAndJumper] = brake
-            baseY[.chronoBrakeAndJumper] = 0.74
+            baseY[.chronoBrakeAndJumper] = brY
             orderedPieces.append(.chronoBrakeAndJumper)
             tag(brake, .chronoBrakeAndJumper)
         }
