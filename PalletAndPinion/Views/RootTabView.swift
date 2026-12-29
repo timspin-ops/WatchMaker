@@ -222,6 +222,22 @@ struct CaliberLibraryView: View {
                         .padding(.horizontal, 16)
                     }
 
+                    // Surface any JSON decode error loudly instead of rendering a blank catalog
+                    if let err = store.loadError {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label("Catalog Load Error", systemImage: "exclamationmark.triangle.fill")
+                                .font(.headline)
+                                .foregroundStyle(BenchTheme.ruby)
+                            Text(err)
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.pearl)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .benchCard(cornerRadius: 14, border: BenchTheme.ruby.opacity(0.6))
+                        .padding(.horizontal, 16)
+                    }
+
                     // Caliber Cards
                     VStack(spacing: 12) {
                         ForEach(filteredCalibers) { cal in
