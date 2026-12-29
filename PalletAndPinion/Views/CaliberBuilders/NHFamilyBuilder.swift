@@ -166,7 +166,7 @@ enum NHFamilyBuilder {
         for (jx, jz) in [(0.0, 0.0), (0.54, 0.40), (-0.08, 0.80)] {
             let j = HorologyShapes.makeJewel(radius: 0.085, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel); j.position = SCNVector3(Float(jx), 0.08, Float(jz)); tb.addChildNode(j)
         }
-        register(.trainBridge, tb, y: bBot)
+        register(.trainBridge, tb, y: bBot - 0.012)
 
         for (id, sx, sz) in [(MovementPieceID.trainBridgeScrew1, Float(-0.32), Float(0.58)), (.trainBridgeScrew2, 0.60, 0.14), (.trainBridgeScrew3, 0.26, 0.70)] {
             let s = HorologyShapes.makeSlottedScrew(radius: 0.066, shaftLen: 0.18, mat: HorologyMaterials.polishedSteel); s.position = SCNVector3(sx, 0, sz)

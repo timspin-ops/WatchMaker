@@ -378,7 +378,7 @@ enum Valjoux7750Builder {
             let j = HorologyShapes.makeJewel(radius: 0.088, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel)
             j.position = SCNVector3(Float(jx), 0.08, Float(jz)); tb.addChildNode(j)
         }
-        register(.trainBridge, tb, y: bBot)
+        register(.trainBridge, tb, y: bBot - 0.012)
 
         for (id, sx, sz) in [(MovementPieceID.trainBridgeScrew1, Float(-0.32), Float(0.62)), (.trainBridgeScrew2, 0.64, 0.14), (.trainBridgeScrew3, 0.28, 0.74)] {
             let s = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel); s.position = SCNVector3(sx, 0, sz)

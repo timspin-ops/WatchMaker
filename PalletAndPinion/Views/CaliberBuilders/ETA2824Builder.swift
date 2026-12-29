@@ -112,7 +112,7 @@ enum ETA2824Builder {
         let tbS = HorologyShapes.makeCurvedBridge(length: 1.84, width: 1.06, thickness: 0.105, mat: HorologyMaterials.rhodiumGeneva)
         tbS.position = SCNVector3(0.14, 0, 0.28); tbS.eulerAngles = SCNVector3(-Float.pi / 2, 0.54, 0); tb.addChildNode(tbS)
         for (px, pz) in [(-0.30, 0.54), (0.56, 0.12), (0.24, 0.66)] { CaliberPrimitives.addPillar(to: tb, x: Float(px), z: Float(pz), bottomY: plateTop - bBot, topY: 0) }
-        register(.trainBridge, tb, y: bBot)
+        register(.trainBridge, tb, y: bBot - 0.012)
 
         for (id, sx, sz) in [(MovementPieceID.trainBridgeScrew1, Float(-0.30), Float(0.54)), (.trainBridgeScrew2, 0.56, 0.12), (.trainBridgeScrew3, 0.24, 0.66)] {
             let s = HorologyShapes.makeSlottedScrew(radius: 0.062, shaftLen: 0.15, mat: HorologyMaterials.bluedSteel); s.position = SCNVector3(sx, 0, sz)

@@ -149,7 +149,7 @@ enum Unitas6497Builder {
         for (jx, jz) in [(0.0, 0.0), (0.62, 0.44), (-1.10, 0.68)] {
             let j = HorologyShapes.makeJewel(radius: 0.095, rubyMat: HorologyMaterials.ruby, chatonMat: HorologyMaterials.goldWheel); j.position = SCNVector3(Float(jx), 0.085, Float(jz)); tb.addChildNode(j)
         }
-        register(.trainBridge, tb, y: bBot)
+        register(.trainBridge, tb, y: bBot - 0.012)
 
         for (id, sx, sz) in [(MovementPieceID.trainBridgeScrew1, Float(-0.88), Float(0.58)), (.trainBridgeScrew2, 0.64, 0.24), (.trainBridgeScrew3, 0.04, 0.68)] {
             let sc = HorologyShapes.makeSlottedScrew(radius: 0.078, shaftLen: 0.18, mat: HorologyMaterials.bluedSteel); sc.position = SCNVector3(sx, 0, sz)

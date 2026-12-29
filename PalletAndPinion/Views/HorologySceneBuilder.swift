@@ -465,12 +465,12 @@ enum HorologyShapes {
         body.geometry?.materials = [mat]
         bridge.addChildNode(body)
 
-        let leftCap = SCNNode(geometry: SCNCylinder(radius: capR, height: safeT))
+        let leftCap = SCNNode(geometry: SCNCylinder(radius: capR, height: safeT - 0.002))
         leftCap.geometry?.materials = [mat]
         leftCap.position = SCNVector3(Float(-bodyLen * 0.5), 0, 0)
         bridge.addChildNode(leftCap)
 
-        let rightCap = SCNNode(geometry: SCNCylinder(radius: capR, height: safeT))
+        let rightCap = SCNNode(geometry: SCNCylinder(radius: capR, height: safeT - 0.002))
         rightCap.geometry?.materials = [mat]
         rightCap.position = SCNVector3(Float(bodyLen * 0.5), 0, 0)
         bridge.addChildNode(rightCap)
