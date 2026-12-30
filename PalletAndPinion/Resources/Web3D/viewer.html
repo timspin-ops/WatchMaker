@@ -1875,11 +1875,92 @@
             g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
           };
 
+          const splitDialFrontBackGroups = (mesh, loName) => {
+            // Convert extruded dial / date ring / day disc slabs so ONLY the front (-Y) face
+            // carries printed numerals & markings; the back (+Y) and edges are blank metal!
+            let g = mesh.geometry;
+            if (!g?.attributes?.position) return false;
+            if (g.index) g = g.toNonIndexed();
+            const pos = g.attributes.position;
+            const norm = g.attributes.normal;
+            const uv = g.attributes.uv;
+            const scY = mesh.scale.y || 1.0;
+            let yMin = Infinity, yMax = -Infinity;
+            for (let i = 0; i < pos.count; i++) {
+              const wy = pos.getY(i) * scY;
+              if (wy < yMin) yMin = wy;
+              if (wy > yMax) yMax = wy;
+            }
+            const thresh = yMin + Math.max(yMax - yMin, 1e-6) * 0.12;
+            const triCount = Math.floor(pos.count / 3);
+            const frontTris = [];
+            const backTris = [];
+            for (let t = 0; t < triCount; t++) {
+              const i0 = t * 3;
+              const y0 = pos.getY(i0) * scY;
+              const y1 = pos.getY(i0 + 1) * scY;
+              const y2 = pos.getY(i0 + 2) * scY;
+              if (y0 <= thresh && y1 <= thresh && y2 <= thresh) frontTris.push(t);
+              else backTris.push(t);
+            }
+            if (!frontTris.length || !backTris.length) return false;
+            const ordered = frontTris.concat(backTris);
+            const newPos = new Float32Array(ordered.length * 9);
+            const newNorm = norm ? new Float32Array(ordered.length * 9) : null;
+            const newUV = uv ? new Float32Array(ordered.length * 6) : null;
+            for (let k = 0; k < ordered.length; k++) {
+              const src = ordered[k] * 3;
+              const dst = k * 3;
+              for (let v = 0; v < 3; v++) {
+                const s = src + v, d = dst + v;
+                newPos[d * 3] = pos.getX(s); newPos[d * 3 + 1] = pos.getY(s); newPos[d * 3 + 2] = pos.getZ(s);
+                if (newNorm) { newNorm[d * 3] = norm.getX(s); newNorm[d * 3 + 1] = norm.getY(s); newNorm[d * 3 + 2] = norm.getZ(s); }
+                if (newUV) { newUV[d * 2] = uv.getX(s); newUV[d * 2 + 1] = uv.getY(s); }
+              }
+            }
+            const outG = new THREE.BufferGeometry();
+            outG.setAttribute('position', new THREE.BufferAttribute(newPos, 3));
+            if (newNorm) outG.setAttribute('normal', new THREE.BufferAttribute(newNorm, 3));
+            else outG.computeVertexNormals();
+            if (newUV) outG.setAttribute('uv', new THREE.BufferAttribute(newUV, 2));
+            outG.addGroup(0, frontTris.length * 3, 0);
+            outG.addGroup(frontTris.length * 3, backTris.length * 3, 1);
+            mesh.geometry = outG;
+            return true;
+          };
+
+          const makeBlankBackMaterial = (loName) => {
+            const isDial = loName.includes('watch_dial');
+            const m = isDial
+              ? new THREE.MeshStandardMaterial({
+                  color: 0xaab0b9,
+                  metalness: 0.78,
+                  roughness: 0.44,
+                  bumpMap: PBR_SETS.brushedBridge.bumpMap,
+                  bumpScale: 0.00032,
+                  roughnessMap: PBR_SETS.brushedBridge.roughnessMap,
+                  envMapIntensity: 0.95,
+                  side: THREE.DoubleSide,
+                })
+              : new THREE.MeshStandardMaterial({
+                  color: 0xd9d8d2,
+                  metalness: 0.22,
+                  roughness: 0.50,
+                  envMapIntensity: 0.65,
+                  side: THREE.DoubleSide,
+                });
+            m.__origEmissive = new THREE.Color(0x000000);
+            m.__origEmissiveIntensity = 0;
+            return m;
+          };
+
           for (const mesh of rawMeshes) {
             const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
             const loName = rawName.toLowerCase();
+            let isOneSidedDial = false;
             if (loName.includes('watch_dial') || loName.includes('date_ring') || loName.includes('day_disc')) {
               ensureDialUVs(mesh);
+              isOneSidedDial = splitDialFrontBackGroups(mesh, loName);
             } else if (loName.includes('oscillating_weight_body') || loName.includes('oscillating_weight_rim') || loName.includes('oscillating_weight_collar')) {
               ensureRotorUVs(mesh);
             } else if (loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
@@ -1894,6 +1975,11 @@
             }
             const mats = Array.isArray(mesh.material) ? mesh.material.map((m) => m.clone()) : [mesh.material.clone()];
             mats.forEach((m) => tuneMaterial(mesh, m));
+            if (isOneSidedDial) {
+              mats.length = 1;
+              mats[0].side = THREE.FrontSide;
+              mats.push(makeBlankBackMaterial(loName));
+            }
             mesh.material = mats.length === 1 ? mats[0] : mats;
             mesh.castShadow = true;
             mesh.receiveShadow = true;
