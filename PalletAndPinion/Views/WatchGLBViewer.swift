@@ -13,11 +13,15 @@ struct WatchGLBViewer: UIViewRepresentable {
     var highlightSubAssembly: String? = nil
     var preset: String = "overhead"
     var resetToken: Int = 0
+    var zoomInToken: Int = 0
+    var zoomOutToken: Int = 0
+    var pdfCaptureToken: Int = 0
     var rotorAngleRad: Double? = nil
     var hiddenPieceKeys: [String]? = nil
     var targetPieceKey: String? = nil
     var onSelectPart: ((String?) -> Void)? = nil
     var onTapPieceKey: ((String) -> Void)? = nil
+    var onCapturedPDFImage: ((UIImage?) -> Void)? = nil
 
     /// Honest mapping of all 35 calibers to our 14 sculpted offline WebGL `.glb` family models.
     private static let familyBaseMap: [String: String] = [
@@ -217,6 +221,29 @@ struct WatchGLBViewer: UIViewRepresentable {
             c.lastResetToken = resetToken
             uiView.evaluateJavaScript("window.resetCamera();")
         }
+        if c.lastZoomInToken != zoomInToken {
+            c.lastZoomInToken = zoomInToken
+            uiView.evaluateJavaScript("window.zoomBy(0.80);")
+        }
+        if c.lastZoomOutToken != zoomOutToken {
+            c.lastZoomOutToken = zoomOutToken
+            uiView.evaluateJavaScript("window.zoomBy(1.25);")
+        }
+        if c.lastPDFCaptureToken != pdfCaptureToken {
+            c.lastPDFCaptureToken = pdfCaptureToken
+            let cb = onCapturedPDFImage
+            uiView.evaluateJavaScript("window.grabSpecSheetPNG();") { result, _ in
+                var img: UIImage? = nil
+                if let dataURL = result as? String,
+                   let comma = dataURL.firstIndex(of: ",") {
+                    let b64 = String(dataURL[dataURL.index(after: comma)...])
+                    if let d = Data(base64Encoded: b64) {
+                        img = UIImage(data: d)
+                    }
+                }
+                DispatchQueue.main.async { cb?(img) }
+            }
+        }
         if let ang = rotorAngleRad, abs(c.lastRotorAngle - ang) > 0.008 {
             c.lastRotorAngle = ang
             uiView.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f, true);", ang))
@@ -247,6 +274,9 @@ struct WatchGLBViewer: UIViewRepresentable {
         var lastHighlight: String = ""
         var lastPreset: String = "overhead"
         var lastResetToken: Int = 0
+        var lastZoomInToken: Int = 0
+        var lastZoomOutToken: Int = 0
+        var lastPDFCaptureToken: Int = 0
         var lastRotorAngle: Double = -999
         var lastHiddenCSV: String = "__NIL__"
         var lastTargetKey: String = ""

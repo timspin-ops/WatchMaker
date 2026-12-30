@@ -2,34 +2,31 @@ import SwiftUI
 import CoreHaptics
 
 enum BenchTheme {
-    // Classic Swiss Watchmaker's Bench Palette
-    // Warm parchment drafting paper, ivory index cards, antique brass,
-    // Bergeon #6808 green bench mat, heat-blued steel & ruby jewel accents.
-    static let obsidian = Color(red: 0.945, green: 0.918, blue: 0.863)      // Warm parchment bench canvas (#F1EADC)
-    static let slateDeep = Color(red: 0.980, green: 0.969, blue: 0.941)     // Crisp ivory technical card (#FAF7F0)
-    static let slateSurface = Color(red: 0.898, green: 0.863, blue: 0.796)  // Warm linen tray/pill fill (#E5DCCB)
-    static let slateBorder = Color(red: 0.44, green: 0.36, blue: 0.25).opacity(0.28) // Engraved hairline rule
+    // Heritage Atelier Palette (Bergeon #6808 green felt + antique brass + warm ivory)
+    static let obsidian = Color(red: 0.086, green: 0.137, blue: 0.114)      // #16231D deep Bergeon felt
+    static let slateDeep = Color(red: 0.122, green: 0.188, blue: 0.157)     // #1F3028 elevated mat card
+    static let slateSurface = Color(red: 0.161, green: 0.243, blue: 0.204)  // #293E34 recessed tool tray
+    static let slateBorder = Color(red: 0.773, green: 0.635, blue: 0.365).opacity(0.30) // Antique brass hairline
 
-    // Primary & Secondary Inks (high contrast on parchment)
-    static let pearl = Color(red: 0.114, green: 0.098, blue: 0.078)         // Deep espresso ink (#1D1914)
-    static let pewter = Color(red: 0.349, green: 0.314, blue: 0.263)        // Warm slate-graphite (#595043)
+    // Crisp Warm Ivory & Sage-Pewter Inks (14.1:1 & 7.2:1 contrast)
+    static let pearl = Color(red: 0.961, green: 0.937, blue: 0.886)         // #F5EFE2 warm ivory
+    static let pewter = Color(red: 0.706, green: 0.737, blue: 0.675)        // #B4BCAC sage-pewter
 
-    // Warm Ivory Ink for text sitting ON solid brass / green / ruby / blued-steel fills
-    static let onAccent = Color(red: 0.988, green: 0.976, blue: 0.949)
+    // Dark Espresso-Pine Ink for text sitting ON bright brass / emerald / ruby buttons (7.0:1 contrast)
+    static let onAccent = Color(red: 0.078, green: 0.122, blue: 0.102)      // #141F1A
 
-    // Watchmaker Bench Mat (dark sage-slate backdrop strictly behind gleaming 3D steel movements!)
-    static let benchMat = Color(red: 0.149, green: 0.204, blue: 0.180)      // #26342E Bergeon mat green-slate
+    // WebGL 3D Bench Mat Backdrop
+    static let benchMat = Color(red: 0.118, green: 0.188, blue: 0.157)      // #1E3028
 
-    // Burnished Antique Brass & Horology Accents
-    static let brass = Color(red: 0.561, green: 0.400, blue: 0.145)         // Antique brass (#8F6625)
-    static let brassBright = Color(red: 0.690, green: 0.510, blue: 0.196)   // Brushed gold-brass (#B08232)
-    static let brassDim = Color(red: 0.412, green: 0.294, blue: 0.106)      // Deep bronze (#694B1B)
+    // Antique Brass & Horological Accents
+    static let brass = Color(red: 0.773, green: 0.635, blue: 0.365)         // #C5A25D
+    static let brassBright = Color(red: 0.875, green: 0.761, blue: 0.498)   // #DFC27F
+    static let brassDim = Color(red: 0.561, green: 0.431, blue: 0.196)      // #8F6E32
 
-    // Authentic Semantic Horology Colors
-    static let ruby = Color(red: 0.620, green: 0.118, blue: 0.196)          // Synthetic corundum ruby (#9E1E32)
-    static let bluedSteel = Color(red: 0.106, green: 0.259, blue: 0.471)    // Heat-blued screw steel (#1B4278)
-    static let emerald = Color(red: 0.141, green: 0.325, blue: 0.251)       // Bergeon bench-mat green (#245340)
-    static let amberWarn = Color(red: 0.651, green: 0.369, blue: 0.078)     // Moebius oil amber (#A65E14)
+    static let ruby = Color(red: 0.898, green: 0.478, blue: 0.525)          // #E57A86
+    static let bluedSteel = Color(red: 0.478, green: 0.635, blue: 0.831)    // #7AA2D4
+    static let emerald = Color(red: 0.345, green: 0.659, blue: 0.510)       // #58A882
+    static let amberWarn = Color(red: 0.894, green: 0.663, blue: 0.322)     // #E4A952
 
     static let brassGradient = LinearGradient(
         colors: [brassBright, brass, brassDim],
@@ -39,8 +36,8 @@ enum BenchTheme {
 
     static let cardFill = LinearGradient(
         colors: [
-            Color.white.opacity(0.65),
-            Color.white.opacity(0.20)
+            Color.white.opacity(0.055),
+            Color.black.opacity(0.12)
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
@@ -70,33 +67,33 @@ struct GlassCardModifier: ViewModifier {
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .stroke(borderColor, lineWidth: 0.9)
+                            .stroke(borderColor, lineWidth: 0.8)
                     )
             )
-            .shadow(color: Color(red: 0.20, green: 0.15, blue: 0.09).opacity(0.06), radius: 5, y: 2)
+            .shadow(color: Color.black.opacity(0.24), radius: 6, y: 3)
     }
 }
 
-/// Tactile warm watchmaker drafting-paper & subtle millimeter-rule mat backdrop.
+/// Deep Bergeon #6808 green felt bench-mat backdrop with subtle vignette & drafting rules.
 struct BenchBackdropModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
             .background {
                 ZStack {
-                    LinearGradient(
+                    RadialGradient(
                         colors: [
-                            Color(red: 0.957, green: 0.933, blue: 0.886),
+                            Color(red: 0.133, green: 0.212, blue: 0.176),
                             BenchTheme.obsidian,
-                            Color(red: 0.918, green: 0.882, blue: 0.816)
+                            Color(red: 0.059, green: 0.094, blue: 0.078)
                         ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+                        center: .init(x: 0.5, y: 0.28),
+                        startRadius: 20,
+                        endRadius: 560
                     )
-                    // Subtle drafting-mat millimeter grid lines (authentic watchmaker bench feel!)
                     Canvas { ctx, size in
-                        let step: CGFloat = 28
-                        let lineCol = Color(red: 0.42, green: 0.35, blue: 0.24).opacity(0.065)
+                        let step: CGFloat = 32
+                        let lineCol = BenchTheme.brass.opacity(0.045)
                         var path = Path()
                         var x: CGFloat = 0
                         while x <= size.width {
@@ -110,7 +107,7 @@ struct BenchBackdropModifier: ViewModifier {
                             path.addLine(to: CGPoint(x: size.width, y: y))
                             y += step
                         }
-                        ctx.stroke(path, with: .color(lineCol), lineWidth: 0.6)
+                        ctx.stroke(path, with: .color(lineCol), lineWidth: 0.5)
                     }
                 }
                 .ignoresSafeArea()

@@ -11,7 +11,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #26342e;
+      background: #1e3028;
       touch-action: none;
       -webkit-user-select: none;
       user-select: none;
@@ -121,14 +121,14 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     document.body.appendChild(renderer.domElement);
 
     const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x26342e); // Classic Bergeon #6808 green bench mat
+    scene.background = new THREE.Color(0x1e3028); // Heritage Atelier Bergeon #6808 green felt mat
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / Math.max(window.innerHeight, 1), 0.05, 100);
     scene.add(camera);
@@ -791,48 +791,61 @@
     // Includes strong soft bottom bounce + camera-mounted headlamp fill so every
     // bridge underside, screw shank, thread ridge, pinion, and clip gleams!
     // -------------------------------------------------------------------------
+    // Continuous 360° Studio Softbox Equirectangular Dome — ZERO black gaps anywhere
+    // on the reflection sphere so polished steel, brass gears, barrel lids & underside
+    // bridges reflect crisp satin studio light instead of solid black!
     function buildStudioEnvironment() {
-      const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x525f5a);
+      const w = 1024, h = 512;
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
 
-      const addPanel = (color, intensity, pos, rot, sx, sy) => {
-        const mat = new THREE.MeshBasicMaterial({
-          color: new THREE.Color(color).multiplyScalar(intensity),
-          side: THREE.DoubleSide,
-        });
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy), mat);
-        m.position.set(pos[0], pos[1], pos[2]);
-        m.rotation.set(rot[0], rot[1], rot[2]);
-        envScene.add(m);
+      // Base continuous studio dome gradient (zenith -> horizon -> bright nadir bounce)
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0.00, '#fffdf7');
+      bg.addColorStop(0.26, '#e6ebef');
+      bg.addColorStop(0.48, '#ccd5d4');
+      bg.addColorStop(0.55, '#d6dedb');
+      bg.addColorStop(0.78, '#c5cfcc');
+      bg.addColorStop(1.00, '#bcc7c3');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Painted studio softboxes (soft feathered radial highlights for authentic steel sheen)
+      const addSoftbox = (ux, uy, rx, ry, inner, outer) => {
+        ctx.save();
+        ctx.translate(ux * w, uy * h);
+        ctx.scale(rx * w, ry * h);
+        const g = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1.0);
+        g.addColorStop(0.0, inner);
+        g.addColorStop(1.0, outer);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, 0, 1.0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       };
+      addSoftbox(0.20, 0.22, 0.24, 0.16, 'rgba(255,248,228,0.92)', 'rgba(255,248,228,0)');
+      addSoftbox(0.72, 0.20, 0.26, 0.18, 'rgba(224,238,255,0.88)', 'rgba(224,238,255,0)');
+      addSoftbox(0.48, 0.44, 0.34, 0.10, 'rgba(255,255,255,0.75)', 'rgba(255,255,255,0)');
+      addSoftbox(0.92, 0.46, 0.18, 0.12, 'rgba(255,244,218,0.65)', 'rgba(255,244,218,0)');
+      addSoftbox(0.35, 0.80, 0.40, 0.20, 'rgba(240,246,243,0.70)', 'rgba(240,246,243,0)');
 
-      addPanel(0xfff4e0, 2.8, [6.5, 9.5, 4.5], [-1.05, 0.45, 0], 10.0, 7.0);
-      addPanel(0xe2eeff, 2.4, [-7.5, 8.2, -3.5], [1.0, -0.55, 0], 10.0, 7.0);
-      addPanel(0xcfd8dc, 1.35, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 16, 16);
-      addPanel(0xfff8ee, 3.8, [0, 2.8, -9.5], [0, 0, 0], 16, 2.8);
-      addPanel(0xf0f5ff, 3.2, [9.5, 1.2, 2.0], [0, -Math.PI / 2, 0], 12, 4.5);
-      addPanel(0xc8dcf8, 2.8, [-9.5, 1.2, 3.0], [0, Math.PI / 2, 0], 12, 4.5);
-      // Strong bright underside bounce so exploded bridges, gear faces & screws NEVER go dark!
-      addPanel(0xd8e0dc, 2.2, [0, -8, 0], [-Math.PI / 2, 0, 0], 28, 28);
-      addPanel(0x9aa8a4, 1.5, [0, -1.0, 11.5], [0, Math.PI, 0], 20, 6.0);
-
+      const eqTex = new THREE.CanvasTexture(cv);
+      eqTex.mapping = THREE.EquirectangularReflectionMapping;
+      eqTex.colorSpace = THREE.SRGBColorSpace;
       const pmrem = new THREE.PMREMGenerator(renderer);
       pmrem.compileEquirectangularShader();
-      const rt = pmrem.fromScene(envScene, 0.025);
+      const rt = pmrem.fromEquirectangular(eqTex);
       pmrem.dispose();
-      envScene.traverse((o) => {
-        if (o.geometry) o.geometry.dispose();
-        if (o.material) o.material.dispose();
-      });
+      eqTex.dispose();
       return rt.texture;
     }
 
     scene.environment = buildStudioEnvironment();
 
-    const hemiLight = new THREE.HemisphereLight(0xf4f7fa, 0x8e9d96, 0.92);
+    const hemiLight = new THREE.HemisphereLight(0xfbfaf4, 0xc2cbc6, 0.88);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4df, 2.55);
+    const keyLight = new THREE.DirectionalLight(0xfff4dd, 2.15);
     keyLight.position.set(5.4, 6.0, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -847,15 +860,15 @@
     keyLight.shadow.normalBias = 0.010;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd0e2ff, 1.55);
+    const rimLight = new THREE.DirectionalLight(0xd4e5ff, 1.35);
     rimLight.position.set(-4.8, 3.0, -5.4);
     scene.add(rimLight);
 
-    const lowFill = new THREE.DirectionalLight(0xe4ece8, 1.55);
+    const lowFill = new THREE.DirectionalLight(0xeef3f0, 1.45);
     lowFill.position.set(-1.5, -6.5, 4.0);
     scene.add(lowFill);
 
-    const camFill = new THREE.DirectionalLight(0xf8faf9, 0.72);
+    const camFill = new THREE.DirectionalLight(0xffffff, 0.65);
     camFill.position.set(0.8, 0.6, 2.0);
     camera.add(camFill);
 
@@ -1109,6 +1122,7 @@
     function applyRotorVisible(flag) {
       rotorVisible = Boolean(flag);
       for (const p of parts) {
+        if (p.isLegacyCollar) { p.mesh.visible = false; continue; }
         if (p.isRotorGroup) p.mesh.visible = rotorVisible;
       }
       if (!rotorVisible && selectedEntry && selectedEntry.isRotorGroup) clearSelection();
@@ -1577,6 +1591,7 @@
       const hiddenSet = new Set(currentHiddenKeys || []);
       const targetMeshes = [];
       for (const p of parts) {
+        if (p.isLegacyCollar) { p.mesh.visible = false; continue; }
         const keys = pieceKeysForMesh(p.rawName);
         if (p.isCasePart && !caseEnabled) {
           p.mesh.visible = false;
@@ -1629,6 +1644,7 @@
     function applyCaseVisible(flag) {
       caseEnabled = Boolean(flag);
       for (const p of parts) {
+        if (p.isLegacyCollar) { p.mesh.visible = false; continue; }
         if (p.isCasePart) p.mesh.visible = caseEnabled && !(currentHiddenKeys && pieceKeysForMesh(p.rawName).every((k) => currentHiddenKeys.includes(k)));
       }
       if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey);
@@ -1803,8 +1819,8 @@
         mat.metalness = 0.88; mat.roughness = 0.84; mat.envMapIntensity = 1.06;
       } else {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.78, 0.80, 0.84);
-        mat.metalness = 0.96; mat.roughness = 0.16; mat.envMapIntensity = 1.16;
+        mat.color.setRGB(0.84, 0.86, 0.89);
+        mat.metalness = 0.90; mat.roughness = 0.24; mat.envMapIntensity = 1.15;
       }
       mat.side = THREE.DoubleSide;
       if (!mat.__origEmissive) {
@@ -2011,7 +2027,11 @@
 
             let edgeLine = null;
             const lo = rawName.toLowerCase();
-            const edgeBaseOpacity = (lo.includes('slot') || lo.includes('hairspring') || lo.includes('balls') || lo.includes('counterbore') || lo.includes('dimple')) ? 0.0 : 0.26;
+            // Hide legacy baked-in *_Outer_Ring wide collar on all 14 GLBs!
+            // Real watch case housing lives strictly inside buildProceduralWatchCase() (Tear Down / Build Up only).
+            const isLegacyCollar = lo.includes('outer_ring');
+            if (isLegacyCollar) mesh.visible = false;
+            const edgeBaseOpacity = (isLegacyCollar || lo.includes('slot') || lo.includes('hairspring') || lo.includes('balls') || lo.includes('counterbore') || lo.includes('dimple')) ? 0.0 : 0.24;
             if (edgeBaseOpacity > 0 && mesh.geometry) {
               const eGeo = new THREE.EdgesGeometry(mesh.geometry, 34);
               const eMat = new THREE.LineBasicMaterial({
@@ -2031,6 +2051,7 @@
               basePos: mesh.position.clone(),
               explodeVec: explodeVectorFor(rawName),
               isRotorGroup: isRotorPart(rawName),
+              isLegacyCollar,
               materials: mats,
               edgeLine,
               edgeBaseOpacity,
@@ -2191,6 +2212,44 @@
     window.setSide = (sd) => { currentSide = (sd === 'dial') ? 'dial' : 'caseback'; resetCamera(true); };
     window.resetCamera = () => resetCamera(true);
     window.grabCanvasPNG = () => { renderOnce(); return renderer.domElement.toDataURL('image/png'); };
+    window.grabSpecSheetPNG = () => {
+      // Capture crisp white-paper exploded 3/4 CAD diagram for printable Manufacturer Spec PDF
+      if (!modelRoot) return '';
+      const prevBg = scene.background ? scene.background.clone() : new THREE.Color(0x1e3028);
+      const prevExplode = explodeAmount;
+      const prevPos = camera.position.clone();
+      const prevTarget = controls.target.clone();
+      const prevUp = camera.up.clone();
+      const prevPreset = currentPreset;
+      const prevDamp = controls.enableDamping;
+      controls.enableDamping = false;
+      scene.background = new THREE.Color(0xffffff);
+      applyExplode(0.85);
+      currentPreset = 'hero34';
+      const d = computeOverheadDistance(1.62);
+      const tx = modelCenter.x + 0.08 * maxSpan;
+      const ty = modelCenter.y + 0.14 * maxSpan;
+      const tz = modelCenter.z;
+      camera.up.set(0, 1, 0);
+      controls.target.set(tx, ty, tz);
+      camera.position.set(tx + d * 0.44, ty + d * 0.48, tz + d * 0.72);
+      camera.lookAt(controls.target);
+      controls.update();
+      renderOnce();
+      const png = renderer.domElement.toDataURL('image/png');
+      // Restore live viewport cleanly
+      scene.background = prevBg;
+      currentPreset = prevPreset;
+      applyExplode(prevExplode);
+      camera.up.copy(prevUp);
+      controls.target.copy(prevTarget);
+      camera.position.copy(prevPos);
+      camera.lookAt(controls.target);
+      controls.update();
+      controls.enableDamping = prevDamp;
+      renderOnce();
+      return png;
+    };
     window.loadModel = loadModel;
     window.setCameraView = (px, py, pz, tx, ty, tz) => {
       controls.target.set(tx, ty, tz);

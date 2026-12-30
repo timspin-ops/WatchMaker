@@ -24,7 +24,7 @@ struct PalletAndPinionApp: App {
             ZStack {
                 RootTabView()
                     .environmentObject(store)
-                    .preferredColorScheme(.light)
+                    .preferredColorScheme(.dark)
                     .tint(BenchTheme.brass)
 
                 if showSplash {

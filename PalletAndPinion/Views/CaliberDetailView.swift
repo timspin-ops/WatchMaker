@@ -12,6 +12,8 @@ struct CaliberDetailView: View {
     @State private var selectedUSDZPart: String? = nil
     @State private var showRotor: Bool = true
     @State private var webResetToken: Int = 0
+    @State private var pdfCaptureToken: Int = 0
+    @State private var exportedPDFURL: CaliberLibraryView.IdentifiablePDF? = nil
     @State private var showFullScreenCAD: Bool = false
     @StateObject private var gravity = RotorGravityMonitor()
 
@@ -54,24 +56,36 @@ struct CaliberDetailView: View {
                     )
                 } else if heroMode == .cad, let glbFile = bundledGLB {
                     ZStack(alignment: .bottom) {
-                        WatchGLBViewer(
-                            modelFileName: glbFile,
-                            explodeAmount: explodeAmount,
-                            showRotor: showRotor,
-                            highlightSubAssembly: selectedSubAssembly?.rawValue,
-                            preset: "overhead",
-                            resetToken: webResetToken,
-                            rotorAngleRad: (WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled && showRotor) ? gravity.angleRadians : nil,
-                            onSelectPart: { partName in
-                                selectedUSDZPart = partName
-                            }
-                        )
-                        .frame(height: 360)
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                        .overlay(
+                        if !showFullScreenCAD {
+                            WatchGLBViewer(
+                                modelFileName: glbFile,
+                                explodeAmount: explodeAmount,
+                                showRotor: showRotor,
+                                highlightSubAssembly: selectedSubAssembly?.rawValue,
+                                preset: "overhead",
+                                resetToken: webResetToken,
+                                pdfCaptureToken: pdfCaptureToken,
+                                rotorAngleRad: (WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled && showRotor) ? gravity.angleRadians : nil,
+                                onSelectPart: { partName in
+                                    selectedUSDZPart = partName
+                                },
+                                onCapturedPDFImage: { img in
+                                    if let url = SpecSheetPDFRenderer.render(caliber: caliber, explodedImage: img) {
+                                        exportedPDFURL = CaliberLibraryView.IdentifiablePDF(url: url)
+                                    }
+                                }
+                            )
+                            .frame(height: 360)
+                            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                    .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                            )
+                        } else {
                             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                                .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
-                        )
+                                .fill(BenchTheme.benchMat)
+                                .frame(height: 360)
+                        }
 
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .top, spacing: 6) {
@@ -553,6 +567,25 @@ struct CaliberDetailView: View {
         }
         .benchBackdrop()
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.4)
+                    if heroMode == .cad && bundledGLB != nil && !showFullScreenCAD {
+                        pdfCaptureToken += 1
+                    } else if let url = SpecSheetPDFRenderer.render(caliber: caliber, explodedImage: nil) {
+                        exportedPDFURL = CaliberLibraryView.IdentifiablePDF(url: url)
+                    }
+                } label: {
+                    Label("PDF", systemImage: "printer")
+                        .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                        .foregroundStyle(BenchTheme.brassBright)
+                }
+            }
+        }
+        .sheet(item: $exportedPDFURL) { item in
+            PDFShareSheet(url: item.url)
+        }
         .sheet(item: $inspectedPart) { part in
             PartDetailSheet(part: part)
         }
