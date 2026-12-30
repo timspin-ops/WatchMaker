@@ -69,7 +69,7 @@ struct SettingsView: View {
                             icon: "cube.transparent",
                             color: BenchTheme.bluedSteel,
                             title: "3D Model Accuracy",
-                            body: "35 calibers are mapped onto 14 offline 3D CAD family models. Six families (Valjoux 7750, ETA 2824-2/SW200, 2892-A2, 6497-1, 6498-1, and 7001) are traced from official technical drawings; the other eight are spec-based parametric models and shared bases. Always verify exact bridge, jewel, and screw specs on your physical movement."
+                            body: "35 calibers are mapped onto 14 offline 3D CAD family models. Seven families (Valjoux 7750, ETA 2824-2/SW200, 2892-A2, 6497-1, 6498-1, 7001, and TMI NH35A) are traced from official technical drawings; the other seven are spec-based parametric models and shared bases. Always verify exact bridge, jewel, and screw specs on your physical movement."
                         )
 
                         Divider().overlay(BenchTheme.slateBorder)
