@@ -1382,10 +1382,10 @@
         mat.color.setRGB(0.96, 0.97, 0.99);
         mat.metalness = 0.88; mat.roughness = 0.84; mat.envMapIntensity = 1.06;
       } else if (nm.includes('balance_bridge') || nm.includes('balance_cock')) {
-        const set = PBR_SETS.brushedCock;
-        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
-        mat.color.setRGB(0.98, 0.98, 1.0);
-        mat.metalness = 0.90; mat.roughness = 0.68; mat.envMapIntensity = 1.14;
+        const set = (useGenevaStripes() && ['eta-6498', 'eta-6497', 'eta-7001'].some((k) => (currentModelURL || '').toLowerCase().includes(k))) ? PBR_SETS.genevaStripes : PBR_SETS.brushedCock;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00078; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.96, 0.97, 0.99);
+        mat.metalness = 0.88; mat.roughness = 0.84; mat.envMapIntensity = 1.06;
       } else if (mn.includes('brushedsteelalt') || nm.includes('automatic_train_bridge') || nm.includes('automatic_device_bridge') || nm.includes('pallet_bridge') || nm.includes('terrace') || nm.includes('crown') || nm.includes('lever') || nm.includes('hammer') || nm.includes('clutch') || nm.includes('cam') || nm.includes('jumper') || nm.includes('etachron')) {
         const set = (useGenevaStripes() && nm.includes('automatic_device_bridge')) ? PBR_SETS.genevaStripes : PBR_SETS.brushedAlt;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00068; mat.roughnessMap = set.roughnessMap;
@@ -1502,7 +1502,7 @@
             } else if (loName.includes('oscillating_weight_body') || loName.includes('oscillating_weight_rim') || loName.includes('oscillating_weight_collar')) {
               ensureRotorUVs(mesh);
             } else if (loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
-                loName.includes('bridge') || loName.includes('mainplate') || loName.includes('lever') || loName.includes('hammer') || loName.includes('cam')) {
+                loName.includes('bridge') || loName.includes('balance_cock') || loName.includes('mainplate') || loName.includes('lever') || loName.includes('hammer') || loName.includes('cam')) {
               ensurePlanarUVs(mesh);
             }
             if (isSwingingRotorPart(rawName)) {
