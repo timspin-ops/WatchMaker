@@ -112,6 +112,7 @@
     let currentPreset = initialPreset;
     const initialHighlight = params.get('highlight') || '';
     const initialCam = params.get('cam') ? params.get('cam').split(',').map(Number) : null;
+    const initialRotorAngle = params.has('angle') ? Number(params.get('angle')) : 0.0;
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -340,11 +341,61 @@
       return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
     }
 
+    function makeGenevaStripeMaps({ size = 1024, stripes = 14, base = 196, seed = 67 }) {
+      const aCanvas = document.createElement('canvas');
+      const bCanvas = document.createElement('canvas');
+      const rCanvas = document.createElement('canvas');
+      aCanvas.width = bCanvas.width = rCanvas.width = size;
+      aCanvas.height = bCanvas.height = rCanvas.height = size;
+      const actx = aCanvas.getContext('2d');
+      const bctx = bCanvas.getContext('2d');
+      const rctx = rCanvas.getContext('2d');
+      const sw = size / stripes;
+      for (let i = 0; i < stripes; i++) {
+        const x0 = i * sw;
+        const ag = actx.createLinearGradient(x0, 0, x0 + sw, 0);
+        ag.addColorStop(0.0, `rgb(${base - 52},${base - 50},${base - 44})`);
+        ag.addColorStop(0.22, `rgb(${base + 24},${base + 25},${base + 28})`);
+        ag.addColorStop(0.55, `rgb(${base - 2},${base},${base + 4})`);
+        ag.addColorStop(0.86, `rgb(${base - 36},${base - 34},${base - 28})`);
+        ag.addColorStop(1.0, `rgb(${base - 58},${base - 56},${base - 50})`);
+        actx.fillStyle = ag; actx.fillRect(x0, 0, sw + 1, size);
+        const bg = bctx.createLinearGradient(x0, 0, x0 + sw, 0);
+        bg.addColorStop(0.0, 'rgb(72,72,72)');
+        bg.addColorStop(0.45, 'rgb(184,184,184)');
+        bg.addColorStop(1.0, 'rgb(64,64,64)');
+        bctx.fillStyle = bg; bctx.fillRect(x0, 0, sw + 1, size);
+        const rg = rctx.createLinearGradient(x0, 0, x0 + sw, 0);
+        rg.addColorStop(0.0, 'rgb(128,128,128)');
+        rg.addColorStop(0.45, 'rgb(84,84,84)');
+        rg.addColorStop(1.0, 'rgb(138,138,138)');
+        rctx.fillStyle = rg; rctx.fillRect(x0, 0, sw + 1, size);
+        // Subtle sweeping arc abrasion lines inside each Geneva stripe!
+        actx.strokeStyle = 'rgba(255,255,255,0.13)';
+        actx.lineWidth = 1.0;
+        for (let y = -sw; y < size + sw; y += 8) {
+          actx.beginPath();
+          actx.arc(x0 + sw * 0.5, y + sw * 1.1, sw * 0.95, Math.PI * 1.18, Math.PI * 1.82);
+          actx.stroke();
+        }
+      }
+      const mkTex = (canvas, isSRGB) => {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1.0, 1.0);
+        tex.anisotropy = maxAniso;
+        tex.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+        return tex;
+      };
+      return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
+    }
+
     const PBR_SETS = {
       brushedBridge: makeLinearBrushedMaps({ base: 196, contrast: 50, angleDeg: 18, seed: 11, warm: 3, cool: 4 }),
       brushedAlt:    makeLinearBrushedMaps({ base: 182, contrast: 52, angleDeg: -34, seed: 29, warm: 0, cool: 6 }),
       brushedCock:   makeLinearBrushedMaps({ base: 204, contrast: 48, angleDeg: 62, seed: 53, warm: 4, cool: 2 }),
       brushedRotor:  makeLinearBrushedMaps({ base: 198, contrast: 54, angleDeg: -14, seed: 77, warm: 3, cool: 3 }),
+      genevaStripes: makeGenevaStripeMaps({ stripes: 14, base: 196, seed: 67 }),
       radialSun:     makeRadialSunburstMaps({ base: 192, contrast: 52, seed: 99 }),
       radialDark:    makeRadialSunburstMaps({ base: 172, contrast: 48, seed: 121 }),
       perlage:       makePerlageMaps({ base: 176, seed: 41 }),
@@ -370,10 +421,10 @@
         envScene.add(m);
       };
 
-      // Top & diagonal studio softboxes
-      addPanel(0xfff1dd, 3.4, [6.0, 9.5, 4.5], [-1.05, 0.45, 0], 11, 8);
-      addPanel(0xd8e8ff, 2.7, [-7.5, 8.2, -3.5], [1.0, -0.55, 0], 12, 8);
-      addPanel(0xc8d2df, 1.80, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 18, 18);
+      // Top & diagonal studio softboxes (balanced so satin rotors & copper plates never blow out!)
+      addPanel(0xfff1dd, 2.55, [6.0, 9.5, 4.5], [-1.05, 0.45, 0], 11, 8);
+      addPanel(0xd8e8ff, 2.25, [-7.5, 8.2, -3.5], [1.0, -0.55, 0], 12, 8);
+      addPanel(0xc8d2df, 1.45, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 18, 18);
       // Side rim strips for fluted crown & chamfer edge contrast
       addPanel(0xfff8ee, 3.6, [0, 2.8, -9.5], [0, 0, 0], 14, 2.2);
       addPanel(0xf0f5ff, 2.8, [9.5, 2.2, 2.0], [0, -Math.PI / 2, 0], 8, 3.2);
@@ -429,6 +480,8 @@
 
     // State
     let modelRoot = null;
+    let rotorPivot = null;
+    let currentRotorAngle = Number.isFinite(initialRotorAngle) ? initialRotorAngle : 0.0;
     let parts = [];
     let modelBox = new THREE.Box3();
     let modelCenter = new THREE.Vector3();
@@ -455,8 +508,21 @@
       return BLUED_HAIRSPRING_MODELS.some((k) => u.includes(k));
     }
 
+    // Classic Swiss calibers showcase crisp Côtes de Genève striping on rotors & bridges!
+    const GENEVA_MODELS = ['valjoux-7750', 'eta-2824', 'eta-2892', 'eta-6497', 'eta-6498', 'eta-7001', 'valjoux-72', 'seagull-st1901'];
+    function useGenevaStripes() {
+      const u = (currentModelURL || '').toLowerCase();
+      return GENEVA_MODELS.some((k) => u.includes(k));
+    }
+
     const ROTOR_KEYS = ['oscillating_weight', 'rotor_bearing', 'rotor_center_screw', 'rotor_mount_screw', 'rotor_hub', 'rotor_blade', 'rotor_rim', 'rotor_arc', 'ball_bearing_hub', 'bearing_race'];
+    const SWINGING_ROTOR_KEYS = ['oscillating_weight', 'rotor_blade', 'rotor_rim', 'rotor_arc'];
     const MODEL_SCALE = 100.0;
+
+    function isSwingingRotorPart(name) {
+      const lo = name.toLowerCase();
+      return SWINGING_ROTOR_KEYS.some((k) => lo.includes(k));
+    }
 
     function isRotorPart(name) {
       const lo = name.toLowerCase();
@@ -573,6 +639,15 @@
       if (instant) renderOnce();
     }
 
+    function applyRotorAngle(rad) {
+      const a = Number(rad) || 0;
+      currentRotorAngle = a;
+      if (rotorPivot) {
+        rotorPivot.rotation.y = a;
+        renderOnce();
+      }
+    }
+
     function applyExplode(t) {
       explodeAmount = Math.min(Math.max(Number(t) || 0, 0), 1);
       for (const p of parts) {
@@ -653,9 +728,9 @@
         mat.metalness = 0.35; mat.roughness = 0.34; mat.envMapIntensity = 0.90;
       } else if (mn.includes('rosecopper') || mn.includes('copper') || nm.includes('rose_copper')) {
         const set = PBR_SETS.brushedBridge;
-        mat.map = null; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00045; mat.roughnessMap = set.roughnessMap;
-        mat.color.setRGB(0.84, 0.50, 0.34); // Signature Omega 565 copper-plated bridges!
-        mat.metalness = 0.90; mat.roughness = 0.30; mat.envMapIntensity = 1.10;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00055; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.92, 0.58, 0.40); // Signature Omega 565 satin copper-plated bridges & rotor!
+        mat.metalness = 0.88; mat.roughness = 0.72; mat.envMapIntensity = 1.05;
       } else if (mn.includes('darkoxidized') || mn.includes('slot') || nm.includes('slot') || nm.includes('engraving')) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.025, 0.030, 0.040);
@@ -694,25 +769,25 @@
         mat.color.setRGB(0.98, 0.98, 1.0);
         mat.metalness = 0.91; mat.roughness = 0.68; mat.envMapIntensity = 1.14;
       } else if (nm.includes('oscillating_weight_body') || nm.includes('rotor_blade') || nm.includes('rotor_arc')) {
-        const set = PBR_SETS.brushedRotor;
-        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00055; mat.roughnessMap = set.roughnessMap;
-        mat.color.setRGB(0.98, 0.98, 1.0);
-        mat.metalness = 0.90; mat.roughness = 0.70; mat.envMapIntensity = 1.12;
+        const set = useGenevaStripes() ? PBR_SETS.genevaStripes : PBR_SETS.brushedRotor;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00080; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.96, 0.97, 0.99);
+        mat.metalness = 0.88; mat.roughness = 0.84; mat.envMapIntensity = 1.06;
       } else if (nm.includes('balance_bridge') || nm.includes('balance_cock')) {
         const set = PBR_SETS.brushedCock;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.98, 0.98, 1.0);
         mat.metalness = 0.90; mat.roughness = 0.68; mat.envMapIntensity = 1.14;
-      } else if (mn.includes('brushedsteelalt') || nm.includes('automatic_train_bridge') || nm.includes('pallet_bridge') || nm.includes('terrace') || nm.includes('crown')) {
-        const set = PBR_SETS.brushedAlt;
-        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00048; mat.roughnessMap = set.roughnessMap;
-        mat.color.setRGB(0.97, 0.98, 1.0);
-        mat.metalness = 0.90; mat.roughness = 0.70; mat.envMapIntensity = 1.12;
+      } else if (mn.includes('brushedsteelalt') || nm.includes('automatic_train_bridge') || nm.includes('automatic_device_bridge') || nm.includes('pallet_bridge') || nm.includes('terrace') || nm.includes('crown')) {
+        const set = (useGenevaStripes() && nm.includes('automatic_device_bridge')) ? PBR_SETS.genevaStripes : PBR_SETS.brushedAlt;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00068; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.96, 0.97, 0.99);
+        mat.metalness = 0.88; mat.roughness = 0.82; mat.envMapIntensity = 1.06;
       } else if (mn.includes('brushed') || nm.includes('bridge')) {
-        const set = PBR_SETS.brushedBridge;
-        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00052; mat.roughnessMap = set.roughnessMap;
-        mat.color.setRGB(0.98, 0.98, 0.99);
-        mat.metalness = 0.90; mat.roughness = 0.72; mat.envMapIntensity = 1.12;
+        const set = useGenevaStripes() ? PBR_SETS.genevaStripes : PBR_SETS.brushedBridge;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00078; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.96, 0.97, 0.99);
+        mat.metalness = 0.88; mat.roughness = 0.84; mat.envMapIntensity = 1.06;
       } else {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.78, 0.80, 0.84);
@@ -754,9 +829,39 @@
 
           const rawMeshes = [];
           modelRoot.traverse((obj) => { if (obj.isMesh) rawMeshes.push(obj); });
+          rotorPivot = new THREE.Group();
+          rotorPivot.name = 'RotorSwingPivot';
+          modelRoot.add(rotorPivot);
+
+          const localSpan = Math.max(modelSize.x, modelSize.z, 1.0) / MODEL_SCALE;
+          const localCX = modelCenter.x / MODEL_SCALE;
+          const localCZ = modelCenter.z / MODEL_SCALE;
+          const ensurePlanarUVs = (mesh) => {
+            const g = mesh.geometry;
+            const pos = g?.attributes?.position;
+            if (!pos) return;
+            const scX = Math.abs(mesh.scale.x) || 1.0;
+            const scZ = Math.abs(mesh.scale.z) || 1.0;
+            const uvs = new Float32Array(pos.count * 2);
+            for (let i = 0; i < pos.count; i++) {
+              const vx = pos.getX(i) * scX + mesh.position.x;
+              const vz = pos.getZ(i) * scZ + mesh.position.z;
+              uvs[i * 2] = (vx - localCX) / localSpan + 0.5;
+              uvs[i * 2 + 1] = (vz - localCZ) / localSpan + 0.5;
+            }
+            g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+          };
 
           for (const mesh of rawMeshes) {
             const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
+            const loName = rawName.toLowerCase();
+            if (loName.includes('oscillating_weight_body') || loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
+                loName.includes('bridge') || loName.includes('mainplate')) {
+              ensurePlanarUVs(mesh);
+            }
+            if (isSwingingRotorPart(rawName)) {
+              rotorPivot.attach(mesh);
+            }
             if (rawName.toLowerCase().includes('mainplate_outer_flange')) {
               mesh.position.y -= 0.00004;
             }
@@ -798,6 +903,7 @@
 
           applyRotorVisible(rotorVisible);
           applyExplode(explodeAmount);
+          if (currentRotorAngle !== 0) applyRotorAngle(currentRotorAngle);
           if (highlightSub) applyHighlightSub(highlightSub);
           if (initialCam && initialCam.length === 6 && initialCam.every(Number.isFinite)) {
             controls.target.set(initialCam[3], initialCam[4], initialCam[5]);
@@ -826,7 +932,18 @@
     const pointer = new THREE.Vector2();
     let downX = 0, downY = 0, downTime = 0;
 
-    renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; downTime = performance.now(); });
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downX = e.clientX; downY = e.clientY; downTime = performance.now();
+      postToSwift('dragState', true);
+    });
+    const endDrag = () => postToSwift('dragState', false);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('touchend', endDrag, { passive: true });
+    window.addEventListener('touchcancel', endDrag, { passive: true });
+    renderer.domElement.addEventListener('touchstart', (e) => { e.stopPropagation(); postToSwift('dragState', true); }, { passive: true });
+    renderer.domElement.addEventListener('touchend', endDrag, { passive: true });
+    renderer.domElement.addEventListener('touchcancel', endDrag, { passive: true });
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6 || performance.now() - downTime > 500) return;
       const rect = renderer.domElement.getBoundingClientRect();
@@ -853,6 +970,7 @@
 
     window.setExplode = applyExplode;
     window.setRotorVisible = applyRotorVisible;
+    window.setRotorAngle = applyRotorAngle;
     window.setHighlightSubAssembly = applyHighlightSub;
     window.setInteractionMode = setInteractionMode;
     window.zoomBy = zoomBy;

@@ -30,6 +30,27 @@ struct GuidedServiceView: View {
     @State private var showCameraSheet = false
     @State private var showLibrarySheet = false
     @State private var showGhostCamera = false
+    @State private var showFullScreenCAD = false
+    @State private var inspectedPart: PartItem?
+
+    private var currentStepParts: [PartItem] {
+        let stopWords: Set<String> = ["remove", "install", "check", "clean", "lift", "the", "and", "for", "with", "from", "into", "step", "side"]
+        let keywords = Set(
+            (currentStep.title + " " + currentStep.instruction)
+                .lowercased()
+                .components(separatedBy: CharacterSet.alphanumerics.inverted)
+                .filter { $0.count >= 4 && !stopWords.contains($0) }
+        )
+        let candidates = caliber.parts.filter { $0.subAssembly == currentStep.subAssembly }
+        let scored = candidates.map { part -> (PartItem, Int) in
+            let nameTokens = Set(part.name.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted))
+            return (part, nameTokens.intersection(keywords).count)
+        }
+        return scored
+            .sorted { $0.1 == $1.1 ? $0.0.name < $1.0.name : $0.1 > $1.1 }
+            .prefix(12)
+            .map(\.0)
+    }
 
     private let trayPockets = [
         "A1", "A2", "A3", "A4",
@@ -109,30 +130,48 @@ struct GuidedServiceView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // ALWAYS-ON Interactive 3D Movement highlighting the current step's sub-assembly!
                     VStack(spacing: 6) {
-                        Group {
-                            if let glbFile = WatchGLBViewer.bundledGLBFileName(for: caliber.id) {
-                                WatchGLBViewer(
-                                    modelFileName: glbFile,
-                                    explodeAmount: explodeAmount,
-                                    showRotor: currentStep.subAssembly == .rotor,
-                                    highlightSubAssembly: currentStep.subAssembly.rawValue,
-                                    preset: "overhead"
-                                )
-                            } else {
-                                MovementScene3DView(
-                                    caliber: caliber,
-                                    explodeAmount: $explodeAmount,
-                                    selectedSubAssembly: .constant(currentStep.subAssembly),
-                                    onTapSubAssembly: { _ in }
-                                )
+                        ZStack(alignment: .topTrailing) {
+                            Group {
+                                if let glbFile = WatchGLBViewer.bundledGLBFileName(for: caliber.id) {
+                                    WatchGLBViewer(
+                                        modelFileName: glbFile,
+                                        explodeAmount: explodeAmount,
+                                        showRotor: currentStep.subAssembly == .rotor,
+                                        highlightSubAssembly: currentStep.subAssembly.rawValue,
+                                        preset: "overhead"
+                                    )
+                                } else {
+                                    MovementScene3DView(
+                                        caliber: caliber,
+                                        explodeAmount: $explodeAmount,
+                                        selectedSubAssembly: .constant(currentStep.subAssembly),
+                                        onTapSubAssembly: { _ in }
+                                    )
+                                }
+                            }
+                            .frame(height: 230)
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                    .stroke(mode.accent.opacity(0.38), lineWidth: 1)
+                            )
+
+                            if WatchGLBViewer.bundledGLBFileName(for: caliber.id) != nil {
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.4)
+                                    showFullScreenCAD = true
+                                } label: {
+                                    Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
+                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .padding(.horizontal, 9)
+                                        .padding(.vertical, 6)
+                                        .background(BenchTheme.brassBright, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .padding(10)
                             }
                         }
-                        .frame(height: 230)
-                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                .stroke(mode.accent.opacity(0.38), lineWidth: 1)
-                        )
                         HStack(spacing: 8) {
                             Text("EXPLODE")
                                 .font(BenchTheme.monoSpec(9.5, weight: .bold))
@@ -206,6 +245,41 @@ struct GuidedServiceView: View {
                         Text(mode == .teardown ? currentStep.instruction : "Reverse the teardown order carefully for \(currentStep.subAssembly.shortName). Seat locating pins squarely before applying light, alternating screw pressure.")
                             .font(.body)
                             .foregroundStyle(BenchTheme.pearl)
+
+                        if !currentStepParts.isEmpty {
+                            Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
+                            Text("MANUFACTURER PART NUMBERS (TAP FOR CARD)")
+                                .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 7) {
+                                    ForEach(currentStepParts) { part in
+                                        Button {
+                                            HapticsManager.shared.detent(intensity: 0.35)
+                                            inspectedPart = part
+                                        } label: {
+                                            VStack(alignment: .leading, spacing: 2) {
+                                                Text("REF: \(part.referenceCode)")
+                                                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                                    .foregroundStyle(BenchTheme.brassBright)
+                                                Text(part.name)
+                                                    .font(.system(size: 10.5, weight: .medium))
+                                                    .foregroundStyle(BenchTheme.pearl)
+                                                    .lineLimit(1)
+                                            }
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 6)
+                                            .background(BenchTheme.slateSurface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                                    .stroke(BenchTheme.brass.opacity(0.35), lineWidth: 0.8)
+                                            )
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(14)
@@ -486,6 +560,21 @@ struct GuidedServiceView: View {
         }
         .sheet(isPresented: $showGhostCamera) {
             ImagePickerSheet(sourceType: .camera, ghostImage: store.loadMacroPhoto(filename: currentRecord.macroPhotoFilename)) { _ in }
+        }
+        .sheet(item: $inspectedPart) { part in
+            PartDetailSheet(part: part)
+        }
+        .fullScreenCover(isPresented: $showFullScreenCAD) {
+            if let glbFile = WatchGLBViewer.bundledGLBFileName(for: caliber.id) {
+                FullScreenCADExplorerView(
+                    caliber: caliber,
+                    modelFileName: glbFile,
+                    explodeAmount: explodeAmount,
+                    showRotor: currentStep.subAssembly == .rotor,
+                    highlightSubAssembly: currentStep.subAssembly.rawValue,
+                    preset: "overhead"
+                )
+            }
         }
     }
 }

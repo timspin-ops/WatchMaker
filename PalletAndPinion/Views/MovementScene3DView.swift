@@ -12,7 +12,7 @@ struct MovementScene3DView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> SCNView {
-        let v = SCNView()
+        let v = TouchLockingSCNView()
         v.backgroundColor = UIColor(red: 0.055, green: 0.062, blue: 0.074, alpha: 1.0)
         v.antialiasingMode = .multisampling4X
         v.autoenablesDefaultLighting = false
@@ -189,5 +189,47 @@ struct MovementScene3DView: UIViewRepresentable {
                 cursor = node.parent
             }
         }
+    }
+}
+
+/// Synchronously locks every enclosing UIKit UIScrollView while the user interacts
+/// with a SceneKit 3D viewport so vertical drags rotate the watch instead of scrolling the page.
+final class TouchLockingSCNView: SCNView {
+    private static func setEnclosingScrollEnabled(_ enabled: Bool, from view: UIView?) {
+        var cursor = view?.superview
+        while let v = cursor {
+            if let sv = v as? UIScrollView {
+                sv.isScrollEnabled = enabled
+            }
+            cursor = v.superview
+        }
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        Self.setEnclosingScrollEnabled(hit == nil, from: self)
+        return hit
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        Self.setEnclosingScrollEnabled(false, from: self)
+        super.touchesBegan(touches, with: event)
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesEnded(touches, with: event)
+        Self.setEnclosingScrollEnabled(true, from: self)
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesCancelled(touches, with: event)
+        Self.setEnclosingScrollEnabled(true, from: self)
+    }
+
+    override func willMove(toSuperview newSuperview: UIView?) {
+        if newSuperview == nil {
+            Self.setEnclosingScrollEnabled(true, from: self)
+        }
+        super.willMove(toSuperview: newSuperview)
     }
 }

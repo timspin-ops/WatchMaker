@@ -12,6 +12,8 @@ struct CaliberDetailView: View {
     @State private var selectedUSDZPart: String? = nil
     @State private var showRotor: Bool = true
     @State private var webResetToken: Int = 0
+    @State private var showFullScreenCAD: Bool = false
+    @StateObject private var gravity = RotorGravityMonitor()
 
     private var bundledGLB: String? {
         WatchGLBViewer.bundledGLBFileName(for: caliber.id)
@@ -69,6 +71,7 @@ struct CaliberDetailView: View {
                             highlightSubAssembly: selectedSubAssembly?.rawValue,
                             preset: heroMode == .model3D ? "hero34" : "overhead",
                             resetToken: webResetToken,
+                            rotorAngleRad: (WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled && showRotor) ? gravity.angleRadians : nil,
                             onSelectPart: { partName in
                                 selectedUSDZPart = partName
                             }
@@ -116,16 +119,42 @@ struct CaliberDetailView: View {
                                         HapticsManager.shared.detent(intensity: 0.45)
                                         showRotor.toggle()
                                     } label: {
-                                        Label(showRotor ? "Hide Rotor" : "Show Rotor",
+                                        Label(showRotor ? "Hide Weight" : "Show Weight",
                                               systemImage: showRotor ? "eye.slash" : "eye")
-                                            .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                            .font(BenchTheme.monoSpec(8.6, weight: .bold))
                                             .foregroundStyle(showRotor ? BenchTheme.obsidian : BenchTheme.pearl)
-                                            .padding(.horizontal, 10)
+                                            .padding(.horizontal, 9)
                                             .padding(.vertical, 6)
                                             .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
                                     }
                                     .buttonStyle(.plain)
+
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.4)
+                                        gravity.setEnabled(!gravity.isEnabled)
+                                    } label: {
+                                        Image(systemName: "gyroscope")
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(gravity.isEnabled ? BenchTheme.obsidian : BenchTheme.pearl)
+                                            .padding(7)
+                                            .background(gravity.isEnabled ? BenchTheme.emerald : BenchTheme.slateSurface, in: Circle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(gravity.isEnabled ? "Disable tilt swing" : "Enable tilt swing")
                                 }
+
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.4)
+                                    showFullScreenCAD = true
+                                } label: {
+                                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .padding(7)
+                                        .background(BenchTheme.brassBright, in: Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Expand full-screen 3D explorer")
 
                                 Button {
                                     HapticsManager.shared.detent(intensity: 0.35)
@@ -539,6 +568,33 @@ struct CaliberDetailView: View {
         }
         .sheet(isPresented: $showRescue) {
             RescueModeView(preselectedCaliber: caliber)
+        }
+        .fullScreenCover(isPresented: $showFullScreenCAD) {
+            if let glbFile = bundledGLB {
+                FullScreenCADExplorerView(
+                    caliber: caliber,
+                    modelFileName: glbFile,
+                    explodeAmount: explodeAmount,
+                    showRotor: showRotor,
+                    highlightSubAssembly: selectedSubAssembly?.rawValue,
+                    preset: heroMode == .model3D ? "hero34" : "overhead"
+                )
+            }
+        }
+        .onAppear {
+            if WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled {
+                gravity.start()
+            }
+        }
+        .onDisappear {
+            gravity.stop()
+        }
+        .onChange(of: showFullScreenCAD) { _, open in
+            if open {
+                gravity.stop()
+            } else if WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled {
+                gravity.start()
+            }
         }
     }
 

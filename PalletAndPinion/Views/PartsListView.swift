@@ -220,6 +220,11 @@ struct PartsListView: View {
                                             .foregroundStyle(BenchTheme.pearl)
                                             .multilineTextAlignment(.leading)
 
+                                        Text("REF: \(item.referenceCode)")
+                                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                                            .foregroundStyle(BenchTheme.brassBright)
+                                            .lineLimit(1)
+
                                         Text("Oil: \(item.oilType)")
                                             .font(.caption)
                                             .foregroundStyle(BenchTheme.pewter)

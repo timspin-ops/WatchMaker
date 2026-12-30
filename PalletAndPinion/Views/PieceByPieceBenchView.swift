@@ -23,7 +23,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> SCNView {
-        let v = SCNView()
+        let v = TouchLockingSCNView()
         v.backgroundColor = UIColor(red: 0.055, green: 0.062, blue: 0.074, alpha: 1.0)
         v.antialiasingMode = .multisampling4X
         v.autoenablesDefaultLighting = false
@@ -383,6 +383,7 @@ struct PieceByPieceBenchView: View {
     @State private var useCADViewer: Bool = true
     @State private var cadExplodeAmount: Double = 0.28
     @State private var selectedCADPart: String? = nil
+    @State private var showFullScreenCAD: Bool = false
 
     private var bundledGLB: String? {
         WatchGLBViewer.bundledGLBFileName(for: caliber.id)
@@ -497,20 +498,36 @@ struct PieceByPieceBenchView: View {
                         }
 
                         if useCADViewer, let glbFile = bundledGLB {
-                            WatchGLBViewer(
-                                modelFileName: glbFile,
-                                explodeAmount: cadExplodeAmount,
-                                showRotor: cadShowRotor,
-                                highlightSubAssembly: cadHighlightSub,
-                                preset: cadExplodeAmount > 0.35 ? "hero34" : "overhead",
-                                onSelectPart: { partName in selectedCADPart = partName }
-                            )
-                            .frame(height: 335)
-                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                                    .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
-                            )
+                            ZStack(alignment: .topTrailing) {
+                                WatchGLBViewer(
+                                    modelFileName: glbFile,
+                                    explodeAmount: cadExplodeAmount,
+                                    showRotor: cadShowRotor,
+                                    highlightSubAssembly: cadHighlightSub,
+                                    preset: "overhead",
+                                    onSelectPart: { partName in selectedCADPart = partName }
+                                )
+                                .frame(height: 335)
+                                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                        .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                                )
+
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.4)
+                                    showFullScreenCAD = true
+                                } label: {
+                                    Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
+                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .padding(.horizontal, 9)
+                                        .padding(.vertical, 6)
+                                        .background(BenchTheme.brassBright, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .padding(10)
+                            }
 
                             if let part = selectedCADPart {
                                 Text("SELECTED: \(part.uppercased())")
@@ -742,10 +759,16 @@ struct PieceByPieceBenchView: View {
                             .foregroundStyle(BenchTheme.pearl)
 
                         if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
+                            let matched = Self.matchingPart(for: piece, in: caliber)
                             Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
                             Text("PART: \(piece.displayName(for: caliber))")
                                 .font(BenchTheme.monoSpec(10.5, weight: .bold))
                                 .foregroundStyle(BenchTheme.pearl)
+                            if let ref = matched?.referenceCode, !ref.isEmpty {
+                                Text("MFG REF: \(ref)")
+                                    .font(BenchTheme.monoSpec(10.5, weight: .bold))
+                                    .foregroundStyle(BenchTheme.brassBright)
+                            }
                             Text("TOOL: \(piece.toolSpec(for: caliber))")
                                 .font(BenchTheme.monoSpec(10.5, weight: .semibold))
                                 .foregroundStyle(BenchTheme.brass)
@@ -809,6 +832,12 @@ struct PieceByPieceBenchView: View {
                                                 Text(item.displayName(for: caliber))
                                                     .font(.subheadline.weight(.semibold))
                                                     .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
+                                                if let ref = Self.matchingPart(for: item, in: caliber)?.referenceCode, !ref.isEmpty {
+                                                    Text("REF: \(ref)")
+                                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                                        .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.85) : BenchTheme.brassBright)
+                                                        .lineLimit(1)
+                                                }
                                                 Text(item.toolSpec(for: caliber))
                                                     .font(.caption2)
                                                     .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.8) : BenchTheme.pewter)
@@ -880,6 +909,18 @@ struct PieceByPieceBenchView: View {
         }
         .sheet(isPresented: $showFullBOMSheet) {
             FullBOMChecklistSheet(caliber: caliber, checkedIDs: $checkedBOMIDs)
+        }
+        .fullScreenCover(isPresented: $showFullScreenCAD) {
+            if let glbFile = bundledGLB {
+                FullScreenCADExplorerView(
+                    caliber: caliber,
+                    modelFileName: glbFile,
+                    explodeAmount: cadExplodeAmount,
+                    showRotor: cadShowRotor,
+                    highlightSubAssembly: cadHighlightSub,
+                    preset: "overhead"
+                )
+            }
         }
     }
 
@@ -1010,18 +1051,50 @@ struct PieceByPieceBenchView: View {
         .overlay(RoundedRectangle(cornerRadius: 10).stroke(color.opacity(items.isEmpty ? 0.25 : 0.6), lineWidth: 0.9))
     }
 
+    /// Finds the closest real manufacturer BOM entry (`PartItem`) for a 3D teardown piece,
+    /// strictly enforcing screw-vs-non-screw polarity so bridge screws never match their bridge!
+    static func matchingPart(for piece: MovementPieceID, in caliber: Caliber) -> PartItem? {
+        let targetName = piece.displayName(for: caliber).lowercased()
+        let sub = MovementScene3DView.subAssembly(for: piece)
+        let stop: Set<String> = ["the", "and", "for", "with", "left", "right", "upper", "lower", "top", "bottom", "assembly", "complete", "mount", "side"]
+        let isTargetScrew = piece.isScrew && !piece.isPushDetent(for: caliber)
+        let tokens = Set(
+            targetName
+                .components(separatedBy: CharacterSet.alphanumerics.inverted)
+                .filter { $0.count >= 3 && !stop.contains($0) && Int($0) == nil }
+        )
+        let pool = caliber.parts.filter { p in
+            let pIsScrew = p.name.lowercased().contains("screw")
+            return pIsScrew == isTargetScrew
+        }
+        let scoped = pool.filter { $0.subAssembly == sub }
+        let searchList = scoped.isEmpty ? pool : scoped
+        var best: (PartItem, Int)? = nil
+        for part in searchList {
+            let pTokens = Set(part.name.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted))
+            var score = pTokens.intersection(tokens).count * 2
+            if part.subAssembly == sub { score += 1 }
+            if part.name.lowercased() == targetName { score += 20 }
+            if score >= 3, (best == nil || score > best!.1) {
+                best = (part, score)
+            }
+        }
+        return best?.0
+    }
+
     private func proxyPart(for piece: MovementPieceID) -> PartItem {
-        PartItem(
+        let matched = Self.matchingPart(for: piece, in: caliber)
+        return PartItem(
             id: piece.rawValue,
             name: piece.displayName(for: caliber),
             subAssembly: MovementScene3DView.subAssembly(for: piece),
             quantity: 1,
-            referenceCode: caliber.name,
-            dimensions: piece.toolSpec(for: caliber),
-            imageName: "PartScrew",
+            referenceCode: matched?.referenceCode ?? caliber.name,
+            dimensions: matched?.dimensions ?? piece.toolSpec(for: caliber),
+            imageName: piece.isScrew && !piece.isPushDetent(for: caliber) ? "PartScrew" : "PartWheelPinion",
             cleaningRule: piece.basket == .handCleanOnly ? .handCleanOnly : (piece.basket == .wheelsPinions ? .fineMeshBasket : .ultrasonicSafe),
-            oilType: piece.oilCue,
-            benchTip: piece.torqueCue
+            oilType: matched?.oilType ?? piece.oilCue,
+            benchTip: matched?.benchTip ?? piece.torqueCue
         )
     }
 
@@ -1046,19 +1119,23 @@ struct InspectMovementPieceSheet: View {
     let caliber: Caliber
     @Environment(\.dismiss) private var dismiss
 
+    private var matchedPart: PartItem? {
+        PieceByPieceBenchView.matchingPart(for: piece, in: caliber)
+    }
+
     private var proxyPart: PartItem {
-        // EXACT name match — never fuzzy-match first word (which turned "Auto Bridge Screw" into "Auto Bridge"!)
+        // EXACT screw-polarity-safe match — never turns "Auto Bridge Screw" into "Auto Bridge"!
         PartItem(
             id: piece.rawValue,
             name: piece.displayName(for: caliber),
             subAssembly: MovementScene3DView.subAssembly(for: piece),
             quantity: 1,
-            referenceCode: caliber.name,
-            dimensions: piece.toolSpec(for: caliber),
+            referenceCode: matchedPart?.referenceCode ?? caliber.name,
+            dimensions: matchedPart?.dimensions ?? piece.toolSpec(for: caliber),
             imageName: piece.isScrew && !piece.isPushDetent(for: caliber) ? "PartScrew" : "PartWheelPinion",
             cleaningRule: piece.basket == .handCleanOnly ? .handCleanOnly : (piece.basket == .wheelsPinions ? .fineMeshBasket : .ultrasonicSafe),
-            oilType: piece.oilCue,
-            benchTip: piece.torqueCue
+            oilType: matchedPart?.oilType ?? piece.oilCue,
+            benchTip: matchedPart?.benchTip ?? piece.torqueCue
         )
     }
 
@@ -1092,6 +1169,14 @@ struct InspectMovementPieceSheet: View {
                         Text(piece.displayName(for: caliber))
                             .font(BenchTheme.displayTitle(26))
                             .foregroundStyle(BenchTheme.pearl)
+                        if let ref = matchedPart?.referenceCode, !ref.isEmpty {
+                            Text("MFG PART #: \(ref)")
+                                .font(BenchTheme.monoSpec(11, weight: .bold))
+                                .foregroundStyle(BenchTheme.obsidian)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(BenchTheme.brassBright, in: Capsule())
+                        }
                     }
 
                     VStack(alignment: .leading, spacing: 8) {

@@ -12,6 +12,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     var highlightSubAssembly: String? = nil
     var preset: String = "overhead"
     var resetToken: Int = 0
+    var rotorAngleRad: Double? = nil
     var onSelectPart: ((String?) -> Void)? = nil
 
     /// Honest mapping of all 35 calibers to our 14 sculpted offline WebGL `.glb` family models.
@@ -144,9 +145,10 @@ struct WatchGLBViewer: UIViewRepresentable {
         contentController.add(proxy, name: "partSelected")
         contentController.add(proxy, name: "viewerReady")
         contentController.add(proxy, name: "viewerError")
+        contentController.add(proxy, name: "dragState")
         config.userContentController = contentController
 
-        let webView = WKWebView(frame: .zero, configuration: config)
+        let webView = TouchLockingWKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
         webView.backgroundColor = UIColor(red: 0.055, green: 0.063, blue: 0.082, alpha: 1.0)
         webView.scrollView.isScrollEnabled = false
@@ -206,6 +208,10 @@ struct WatchGLBViewer: UIViewRepresentable {
             c.lastResetToken = resetToken
             uiView.evaluateJavaScript("window.resetCamera();")
         }
+        if let ang = rotorAngleRad, abs(c.lastRotorAngle - ang) > 0.01 {
+            c.lastRotorAngle = ang
+            uiView.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f);", ang))
+        }
     }
 
     final class Coordinator: NSObject, WKScriptMessageHandler {
@@ -218,11 +224,17 @@ struct WatchGLBViewer: UIViewRepresentable {
         var lastHighlight: String = ""
         var lastPreset: String = "overhead"
         var lastResetToken: Int = 0
+        var lastRotorAngle: Double = -999
 
         init(_ parent: WatchGLBViewer) { self.parent = parent }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             switch message.name {
+            case "dragState":
+                let dragging = (message.body as? Bool) ?? false
+                DispatchQueue.main.async {
+                    TouchLockingWKWebView.setEnclosingScrollEnabled(!dragging, from: self.webView)
+                }
             case "viewerReady":
                 isReady = true
                 lastExplode = parent.explodeAmount
@@ -232,6 +244,10 @@ struct WatchGLBViewer: UIViewRepresentable {
                 let escaped = lastHighlight.replacingOccurrences(of: "'", with: "")
                 webView?.evaluateJavaScript("window.setRotorVisible(\(parent.showRotor ? "true" : "false"));")
                 webView?.evaluateJavaScript("window.setHighlightSubAssembly('\(escaped)');")
+                if let ang = parent.rotorAngleRad {
+                    lastRotorAngle = ang
+                    webView?.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f);", ang))
+                }
                 webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
             case "partSelected":
                 let name = (message.body as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -247,6 +263,48 @@ struct WatchGLBViewer: UIViewRepresentable {
                 break
             }
         }
+    }
+}
+
+/// Synchronously locks every enclosing UIKit UIScrollView while the user touches inside
+/// the 3D CAD canvas so vertical drags ALWAYS rotate/pan the watch instead of scrolling the page!
+private final class TouchLockingWKWebView: WKWebView {
+    static func setEnclosingScrollEnabled(_ enabled: Bool, from view: UIView?) {
+        var cursor = view?.superview
+        while let v = cursor {
+            if let sv = v as? UIScrollView {
+                sv.isScrollEnabled = enabled
+            }
+            cursor = v.superview
+        }
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        Self.setEnclosingScrollEnabled(hit == nil, from: self)
+        return hit
+    }
+
+    override func willMove(toSuperview newSuperview: UIView?) {
+        if newSuperview == nil {
+            Self.setEnclosingScrollEnabled(true, from: self)
+        }
+        super.willMove(toSuperview: newSuperview)
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        Self.setEnclosingScrollEnabled(false, from: self)
+        super.touchesBegan(touches, with: event)
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesEnded(touches, with: event)
+        Self.setEnclosingScrollEnabled(true, from: self)
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesCancelled(touches, with: event)
+        Self.setEnclosingScrollEnabled(true, from: self)
     }
 }
 
