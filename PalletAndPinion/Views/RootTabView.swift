@@ -44,12 +44,9 @@ struct CaliberLibraryView: View {
     @State private var heroExplode: Double = 0.0
     @State private var heroHighlight: String? = nil
     @State private var heroResetToken: Int = 0
-    @State private var heroZoomInToken: Int = 0
-    @State private var heroZoomOutToken: Int = 0
-    @State private var heroPDFToken: Int = 0
-    @State private var exportedPDFURL: IdentifiablePDF? = nil
     @State private var showMovementID = false
     @State private var showCameraController = false
+    @State private var showSettings = false
     @State private var showFullScreenHeroCAD = false
     @StateObject private var gravity = RotorGravityMonitor()
 
@@ -113,6 +110,7 @@ struct CaliberLibraryView: View {
 
                     if let hero = activeHeroCaliber {
                         heroStageOnMat(for: hero)
+                        heroExplodeBar
                         switcherAndSpecs(for: hero)
                         assemblyTextStrip(for: hero)
                         primaryActions(for: hero)
@@ -169,8 +167,8 @@ struct CaliberLibraryView: View {
             .onChange(of: selectedHeroID) { _, _ in
                 resetHeroControls()
             }
-            .sheet(item: $exportedPDFURL) { item in
-                PDFShareSheet(url: item.url)
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
             }
             .sheet(isPresented: $showCameraController) {
                 CameraControllerView()
@@ -229,11 +227,11 @@ struct CaliberLibraryView: View {
                 Spacer()
 
                 VStack(spacing: 1) {
-                    Text("The Heritage Atelier")
-                        .font(BenchTheme.displayTitle(23, weight: .regular))
+                    Text("WatchBench")
+                        .font(BenchTheme.displayTitle(25, weight: .regular))
                         .foregroundStyle(BenchTheme.pearl)
-                    Text("VIRTUAL WATCHMAKER'S BENCH")
-                        .font(BenchTheme.monoSpec(7.0, weight: .medium))
+                    Text("OFFLINE HOROLOGY REFERENCE")
+                        .font(BenchTheme.monoSpec(6.8, weight: .medium))
                         .foregroundStyle(BenchTheme.brass.opacity(0.9))
                         .tracking(2.0)
                 }
@@ -246,14 +244,28 @@ struct CaliberLibraryView: View {
                         withAnimation(.easeInOut(duration: 0.2)) { showSearchBar.toggle() }
                     } label: {
                         Image(systemName: showSearchBar ? "xmark" : "magnifyingglass")
-                            .font(.system(size: 13.5, weight: .medium))
+                            .font(.system(size: 13.0, weight: .medium))
                             .foregroundStyle(BenchTheme.brassBright)
-                            .frame(width: 34, height: 34)
-                            .background(Color.black.opacity(0.28), in: Circle())
+                            .frame(width: 32, height: 32)
+                            .background(Color.black.opacity(0.32), in: Circle())
                             .overlay(Circle().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Search movements")
+
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.35)
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 13.0, weight: .medium))
+                            .foregroundStyle(BenchTheme.brassBright)
+                            .frame(width: 32, height: 32)
+                            .background(Color.black.opacity(0.32), in: Circle())
+                            .overlay(Circle().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Settings and disclaimer")
                 }
             }
 
@@ -337,17 +349,9 @@ struct CaliberLibraryView: View {
                     showCase: false,
                     transparentBackground: true,
                     highlightSubAssembly: heroHighlight,
-                    preset: heroExplode > 0.25 ? "hero34" : "overhead",
+                    preset: heroExplode > 0.08 ? "hero34" : "overhead",
                     resetToken: heroResetToken,
-                    zoomInToken: heroZoomInToken,
-                    zoomOutToken: heroZoomOutToken,
-                    pdfCaptureToken: heroPDFToken,
-                    rotorAngleRad: (hasRotor && gravity.isEnabled && showHeroRotor) ? gravity.angleRadians : nil,
-                    onCapturedPDFImage: { img in
-                        if let url = SpecSheetPDFRenderer.render(caliber: hero, explodedImage: img) {
-                            exportedPDFURL = IdentifiablePDF(url: url)
-                        }
-                    }
+                    rotorAngleRad: (hasRotor && gravity.isEnabled && showHeroRotor) ? gravity.angleRadians : nil
                 )
             } else {
                 Image(CaliberHeroArt.imageName(for: hero))
@@ -356,39 +360,55 @@ struct CaliberLibraryView: View {
                     .padding(24)
             }
 
-            // Delicate right-edge antique-brass circular rail (exact Heritage Atelier aesthetic!)
-            HStack {
+            // Minimal bottom-right corner controls (keeps top walnut tools + oil cup unobstructed!)
+            VStack {
                 Spacer()
-                VStack(spacing: 8) {
-                    railIcon("arrow.counterclockwise", active: false, label: "Reset") {
-                        heroResetToken += 1
-                    }
-                    railIcon("plus", active: false, label: "Zoom in") {
-                        heroZoomInToken += 1
-                    }
-                    railIcon("minus", active: false, label: "Zoom out") {
-                        heroZoomOutToken += 1
-                    }
-                    railIcon("square.3.layers.3d", active: heroExplode > 0.1, label: "Explode") {
-                        heroExplode = (heroExplode > 0.1) ? 0.0 : 0.85
-                    }
-                    if hasRotor {
-                        railIcon(showHeroRotor ? "eye.slash" : "eye", active: !showHeroRotor, label: "Weight") {
-                            showHeroRotor.toggle()
-                        }
-                    }
-                    railIcon("printer", active: false, label: "Print PDF") {
+                HStack {
+                    Spacer()
+                    VStack(spacing: 8) {
                         if glbFile != nil {
-                            heroPDFToken += 1
-                        } else if let url = SpecSheetPDFRenderer.render(caliber: hero, explodedImage: nil) {
-                            exportedPDFURL = IdentifiablePDF(url: url)
+                            railIcon("arrow.up.left.and.arrow.down.right", active: false, label: "Full-screen 3D") {
+                                showFullScreenHeroCAD = true
+                            }
+                        }
+                        if hasRotor {
+                            railIcon(showHeroRotor ? "eye.slash" : "eye", active: !showHeroRotor, label: showHeroRotor ? "Hide weight" : "Show weight") {
+                                showHeroRotor.toggle()
+                            }
+                        }
+                        railIcon("arrow.counterclockwise", active: false, label: "Reset view") {
+                            heroResetToken += 1
                         }
                     }
+                    .padding(.bottom, 12)
+                    .padding(.trailing, 14)
                 }
-                .padding(.trailing, 14)
             }
         }
-        .frame(height: 356)
+        .frame(height: 320)
+    }
+
+    private var heroExplodeBar: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "square.3.layers.3d")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(BenchTheme.brassBright)
+            Text("EXPLODE")
+                .font(BenchTheme.monoSpec(8.6, weight: .semibold))
+                .foregroundStyle(BenchTheme.pearl.opacity(0.90))
+                .tracking(0.8)
+            Slider(value: $heroExplode, in: 0...1)
+                .tint(BenchTheme.brass)
+            Text("\(Int(heroExplode * 100))%")
+                .font(BenchTheme.monoSpec(9.5, weight: .medium))
+                .foregroundStyle(BenchTheme.brassBright)
+                .frame(width: 34, alignment: .trailing)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 7)
+        .background(Color.black.opacity(0.32), in: Capsule())
+        .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.42), lineWidth: 0.75))
+        .padding(.horizontal, 24)
     }
 
     private func railIcon(_ systemName: String, active: Bool, label: String, action: @escaping () -> Void) -> some View {

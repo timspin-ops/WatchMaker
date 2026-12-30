@@ -65,8 +65,12 @@ struct WatchGLBViewer: UIViewRepresentable {
         return nil
     }
 
+    static func baseFamilyID(for caliberID: String) -> String {
+        familyBaseMap[caliberID] ?? caliberID
+    }
+
     static func hasAutomaticRotor(for caliberID: String) -> Bool {
-        let base = familyBaseMap[caliberID] ?? caliberID
+        let base = baseFamilyID(for: caliberID)
         return !manualWindBases.contains(base)
     }
 

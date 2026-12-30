@@ -1,0 +1,1650 @@
+{
+  "as-1130": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.86,
+      "heightMM": 1.02,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.86,
+      "heightMM": 1.02,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.54,
+      "heightMM": 1.29,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.76,
+      "heightMM": 1.47,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.94,
+      "heightMM": 1.39,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "eta-2824-sw200": [
+    {
+      "id": "Screw_901_Pallet_1",
+      "label": "Screw 901 Pallet 1",
+      "ref": "901",
+      "pieceKey": "otherScrew",
+      "diameterMM": 0.8,
+      "heightMM": 1.0,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Pallet_2",
+      "label": "Screw 901 Pallet 2",
+      "ref": "901",
+      "pieceKey": "otherScrew",
+      "diameterMM": 0.8,
+      "heightMM": 1.0,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.36,
+      "heightMM": 1.16,
+      "finish": "blued",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_904_Auto_Lower",
+      "label": "Screw 904 Auto Lower",
+      "ref": "904",
+      "pieceKey": "autoBridgeScrew1",
+      "diameterMM": 1.44,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_905_Auto_Frame",
+      "label": "Screw 905 Auto Frame",
+      "ref": "905",
+      "pieceKey": "autoBridgeScrew2",
+      "diameterMM": 1.44,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_Bot",
+      "label": "Screw 901 Barrel Bot",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_Left",
+      "label": "Screw 901 Barrel Left",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew1",
+      "diameterMM": 1.48,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_Mid",
+      "label": "Screw 901 Barrel Mid",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_Bot",
+      "label": "Screw 901 Train Bot",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew2",
+      "diameterMM": 1.52,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_Right",
+      "label": "Screw 901 Train Right",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew1",
+      "diameterMM": 1.52,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.64,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_906",
+      "label": "Rotor Center Screw 906",
+      "ref": "906",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 2.04,
+      "heightMM": 1.39,
+      "finish": "blued",
+      "leftHand": false
+    }
+  ],
+  "eta-2892-a2": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.76,
+      "heightMM": 0.9,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.76,
+      "heightMM": 0.9,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5423_Crown",
+      "label": "Screw 5423 Crown",
+      "ref": "5423",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.32,
+      "heightMM": 1.09,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_51134_Auto_Left",
+      "label": "Screw 51134 Auto Left",
+      "ref": "51134",
+      "pieceKey": "autoBridgeScrew1",
+      "diameterMM": 1.44,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_51134_Auto_Right",
+      "label": "Screw 51134 Auto Right",
+      "ref": "51134",
+      "pieceKey": "autoBridgeScrew2",
+      "diameterMM": 1.44,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_Bot",
+      "label": "Screw 901 Barrel Bot",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_Left",
+      "label": "Screw 901 Barrel Left",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew1",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_Mid",
+      "label": "Screw 901 Barrel Mid",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5121_Balance_Cock",
+      "label": "Screw 5121 Balance Cock",
+      "ref": "5121",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_Bot",
+      "label": "Screw 901 Train Bot",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew2",
+      "diameterMM": 1.52,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_Right",
+      "label": "Screw 901 Train Right",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew1",
+      "diameterMM": 1.52,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5415_Ratchet",
+      "label": "Screw 5415 Ratchet",
+      "ref": "5415",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.14,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "eta-6497-1": [
+    {
+      "id": "Screw_906_Pallet_1",
+      "label": "Screw 906 Pallet 1",
+      "ref": "906",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 1.04,
+      "heightMM": 1.17,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_906_Pallet_2",
+      "label": "Screw 906 Pallet 2",
+      "ref": "906",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 1.04,
+      "heightMM": 1.17,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_RimEdge",
+      "label": "Screw 902 Barrel RimEdge",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.36,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_904_Click",
+      "label": "Screw 904 Click",
+      "ref": "904",
+      "pieceKey": "clickScrew",
+      "diameterMM": 1.84,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Crown",
+      "label": "Screw 903 Crown",
+      "ref": "903",
+      "pieceKey": "crownScrew",
+      "diameterMM": 2.56,
+      "heightMM": 1.58,
+      "finish": "steel-lh",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_902_Barrel_BotLeft",
+      "label": "Screw 902 Barrel BotLeft",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_Right",
+      "label": "Screw 902 Barrel Right",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_TopLeft",
+      "label": "Screw 902 Barrel TopLeft",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew1",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Train_Lower",
+      "label": "Screw 902 Train Lower",
+      "ref": "902",
+      "pieceKey": "trainBridgeScrew2",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Train_Upper",
+      "label": "Screw 902 Train Upper",
+      "ref": "902",
+      "pieceKey": "trainBridgeScrew1",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Balance_Cock",
+      "label": "Screw 902 Balance Cock",
+      "ref": "902",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 2.8,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_905_Ratchet",
+      "label": "Screw 905 Ratchet",
+      "ref": "905",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 3.48,
+      "heightMM": 1.65,
+      "finish": "blued",
+      "leftHand": false
+    }
+  ],
+  "eta-6498-1": [
+    {
+      "id": "Screw_906_Pallet_1",
+      "label": "Screw 906 Pallet 1",
+      "ref": "906",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 1.04,
+      "heightMM": 1.17,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_906_Pallet_2",
+      "label": "Screw 906 Pallet 2",
+      "ref": "906",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 1.04,
+      "heightMM": 1.17,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_RimEdge",
+      "label": "Screw 902 Barrel RimEdge",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.36,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_904_Click",
+      "label": "Screw 904 Click",
+      "ref": "904",
+      "pieceKey": "clickScrew",
+      "diameterMM": 1.84,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Crown",
+      "label": "Screw 903 Crown",
+      "ref": "903",
+      "pieceKey": "crownScrew",
+      "diameterMM": 2.56,
+      "heightMM": 1.58,
+      "finish": "steel-lh",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_902_Barrel_BotLeft",
+      "label": "Screw 902 Barrel BotLeft",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_Right",
+      "label": "Screw 902 Barrel Right",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_TopLeft",
+      "label": "Screw 902 Barrel TopLeft",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew1",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Train_Lower",
+      "label": "Screw 902 Train Lower",
+      "ref": "902",
+      "pieceKey": "trainBridgeScrew2",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Train_Upper",
+      "label": "Screw 902 Train Upper",
+      "ref": "902",
+      "pieceKey": "trainBridgeScrew1",
+      "diameterMM": 2.6,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Balance_Cock",
+      "label": "Screw 902 Balance Cock",
+      "ref": "902",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 2.8,
+      "heightMM": 1.8,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_905_Ratchet",
+      "label": "Screw 905 Ratchet",
+      "ref": "905",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 3.48,
+      "heightMM": 1.65,
+      "finish": "blued",
+      "leftHand": false
+    }
+  ],
+  "eta-7001": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.68,
+      "heightMM": 0.76,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.68,
+      "heightMM": 0.76,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5423_Crown_1",
+      "label": "Screw 5423 Crown 1",
+      "ref": "5423",
+      "pieceKey": "crownScrew",
+      "diameterMM": 0.8,
+      "heightMM": 0.9,
+      "finish": "blued",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_5423_Crown_2",
+      "label": "Screw 5423 Crown 2",
+      "ref": "5423",
+      "pieceKey": "crownScrew",
+      "diameterMM": 0.8,
+      "heightMM": 0.9,
+      "finish": "blued",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_902_Barrel_BotLeft",
+      "label": "Screw 902 Barrel BotLeft",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_Right",
+      "label": "Screw 902 Barrel Right",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Barrel_TopLeft",
+      "label": "Screw 902 Barrel TopLeft",
+      "ref": "902",
+      "pieceKey": "barrelBridgeScrew1",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Train_Lower",
+      "label": "Screw 902 Train Lower",
+      "ref": "902",
+      "pieceKey": "trainBridgeScrew2",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Train_Upper",
+      "label": "Screw 902 Train Upper",
+      "ref": "902",
+      "pieceKey": "trainBridgeScrew1",
+      "diameterMM": 1.48,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Balance_Cock",
+      "label": "Screw 902 Balance Cock",
+      "ref": "902",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.56,
+      "heightMM": 1.23,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5415_Ratchet",
+      "label": "Screw 5415 Ratchet",
+      "ref": "5415",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 2.16,
+      "heightMM": 1.18,
+      "finish": "blued",
+      "leftHand": false
+    }
+  ],
+  "miyota-8215": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.76,
+      "heightMM": 0.9,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.76,
+      "heightMM": 0.9,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.36,
+      "heightMM": 1.14,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.56,
+      "heightMM": 1.3,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_906",
+      "label": "Rotor Center Screw 906",
+      "ref": "906",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 2,
+      "heightMM": 1.27,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "miyota-9015": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.76,
+      "heightMM": 0.9,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.76,
+      "heightMM": 0.9,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.36,
+      "heightMM": 1.14,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.52,
+      "heightMM": 1.28,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.56,
+      "heightMM": 1.3,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.23,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_906",
+      "label": "Rotor Center Screw 906",
+      "ref": "906",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 2,
+      "heightMM": 1.27,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "omega-565": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.82,
+      "heightMM": 0.97,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.82,
+      "heightMM": 0.97,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.46,
+      "heightMM": 1.22,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.63,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.63,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.63,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.63,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.63,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.67,
+      "heightMM": 1.39,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.85,
+      "heightMM": 1.32,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_906",
+      "label": "Rotor Center Screw 906",
+      "ref": "906",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 2.15,
+      "heightMM": 1.36,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "seagull-st1901": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.91,
+      "heightMM": 1.08,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.91,
+      "heightMM": 1.08,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.64,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_Column_Wheel",
+      "label": "Screw Column Wheel",
+      "ref": "",
+      "pieceKey": "chronoShoulderScrews",
+      "diameterMM": 1.73,
+      "heightMM": 1.16,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.83,
+      "heightMM": 1.54,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.83,
+      "heightMM": 1.54,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.83,
+      "heightMM": 1.54,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.83,
+      "heightMM": 1.54,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.83,
+      "heightMM": 1.54,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.88,
+      "heightMM": 1.57,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 2.07,
+      "heightMM": 1.48,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "tmi-nh35a": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.8,
+      "heightMM": 0.95,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.8,
+      "heightMM": 0.95,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.43,
+      "heightMM": 1.2,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.35,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.35,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.35,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.35,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.35,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.64,
+      "heightMM": 1.37,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.81,
+      "heightMM": 1.3,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_906",
+      "label": "Rotor Center Screw 906",
+      "ref": "906",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 2.11,
+      "heightMM": 1.34,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "valjoux-72": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.86,
+      "heightMM": 1.02,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.86,
+      "heightMM": 1.02,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.54,
+      "heightMM": 1.29,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_Column_Wheel",
+      "label": "Screw Column Wheel",
+      "ref": "",
+      "pieceKey": "chronoShoulderScrews",
+      "diameterMM": 1.63,
+      "heightMM": 1.09,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.72,
+      "heightMM": 1.45,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.77,
+      "heightMM": 1.48,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.95,
+      "heightMM": 1.4,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ],
+  "valjoux-7750": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.92,
+      "heightMM": 1.17,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.92,
+      "heightMM": 1.17,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5121_Balance",
+      "label": "Screw 5121 Balance",
+      "ref": "5121",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.56,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5121_Balance_Outer",
+      "label": "Screw 5121 Balance Outer",
+      "ref": "5121",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.6,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_58171_Cam_Pivot",
+      "label": "Screw 58171 Cam Pivot",
+      "ref": "58171",
+      "pieceKey": "chronoShoulderScrews",
+      "diameterMM": 1.6,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_51142_Auto_Top",
+      "label": "Screw 51142 Auto Top",
+      "ref": "51142",
+      "pieceKey": "autoBridgeScrew1",
+      "diameterMM": 1.64,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5106_Train_Right",
+      "label": "Screw 5106 Train Right",
+      "ref": "5106",
+      "pieceKey": "trainBridgeScrew3",
+      "diameterMM": 1.72,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5106_Top_Plate",
+      "label": "Screw 5106 Top Plate",
+      "ref": "5106",
+      "pieceKey": "trainBridgeScrew1",
+      "diameterMM": 1.76,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5106_Train_Left",
+      "label": "Screw 5106 Train Left",
+      "ref": "5106",
+      "pieceKey": "trainBridgeScrew2",
+      "diameterMM": 1.76,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_58200_Hammer_Lock",
+      "label": "Screw 58200 Hammer Lock",
+      "ref": "58200",
+      "pieceKey": "chronoShoulderScrews",
+      "diameterMM": 1.8,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5415_Ratchet",
+      "label": "Screw 5415 Ratchet",
+      "ref": "5415",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.84,
+      "heightMM": 1.35,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_51142_Auto_Bot",
+      "label": "Screw 51142 Auto Bot",
+      "ref": "51142",
+      "pieceKey": "autoBridgeScrew2",
+      "diameterMM": 1.84,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_58500_Chrono_Top",
+      "label": "Screw 58500 Chrono Top",
+      "ref": "58500",
+      "pieceKey": "chronoShoulderScrews",
+      "diameterMM": 1.84,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_58139_Operating_Lever",
+      "label": "Screw 58139 Operating Lever",
+      "ref": "58139",
+      "pieceKey": "chronoShoulderScrews",
+      "diameterMM": 1.88,
+      "heightMM": 1.71,
+      "finish": "blued",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_51143",
+      "label": "Rotor Center Screw 51143",
+      "ref": "51143",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 2.36,
+      "heightMM": 1.6,
+      "finish": "blued",
+      "leftHand": false
+    }
+  ],
+  "vostok-2416b": [
+    {
+      "id": "Screw_5125_Pallet_1",
+      "label": "Screw 5125 Pallet 1",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.7,
+      "heightMM": 0.83,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_5125_Pallet_2",
+      "label": "Screw 5125 Pallet 2",
+      "ref": "5125",
+      "pieceKey": "palletBridgeScrew",
+      "diameterMM": 0.7,
+      "heightMM": 0.83,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_902_Crown",
+      "label": "Screw 902 Crown",
+      "ref": "902",
+      "pieceKey": "crownScrew",
+      "diameterMM": 1.26,
+      "heightMM": 1.05,
+      "finish": "steel",
+      "leftHand": true
+    },
+    {
+      "id": "Screw_901_Barrel_1",
+      "label": "Screw 901 Barrel 1",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.4,
+      "heightMM": 1.18,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_2",
+      "label": "Screw 901 Barrel 2",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.4,
+      "heightMM": 1.18,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Barrel_3",
+      "label": "Screw 901 Barrel 3",
+      "ref": "901",
+      "pieceKey": "barrelBridgeScrew",
+      "diameterMM": 1.4,
+      "heightMM": 1.18,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_1",
+      "label": "Screw 901 Train 1",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.4,
+      "heightMM": 1.18,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Train_2",
+      "label": "Screw 901 Train 2",
+      "ref": "901",
+      "pieceKey": "trainBridgeScrew",
+      "diameterMM": 1.4,
+      "heightMM": 1.18,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_901_Balance_Cock",
+      "label": "Screw 901 Balance Cock",
+      "ref": "901",
+      "pieceKey": "balanceCockScrew",
+      "diameterMM": 1.44,
+      "heightMM": 1.2,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Screw_903_Ratchet",
+      "label": "Screw 903 Ratchet",
+      "ref": "903",
+      "pieceKey": "ratchetScrew",
+      "diameterMM": 1.59,
+      "heightMM": 1.14,
+      "finish": "steel",
+      "leftHand": false
+    },
+    {
+      "id": "Rotor_Center_Screw_906",
+      "label": "Rotor Center Screw 906",
+      "ref": "906",
+      "pieceKey": "rotorScrew",
+      "diameterMM": 1.85,
+      "heightMM": 1.17,
+      "finish": "steel",
+      "leftHand": false
+    }
+  ]
+}

@@ -89,21 +89,13 @@ struct CaliberDetailView: View {
 
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .top, spacing: 6) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(WatchGLBViewer.badgeTitle(for: caliber.id))
-                                        .font(BenchTheme.monoSpec(8.8, weight: .bold))
-                                        .foregroundStyle(BenchTheme.pearl)
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 5)
-                                        .background(.ultraThinMaterial, in: Capsule())
-
-                                    Text(WatchGLBViewer.honestySubtitle(for: caliber.id))
-                                        .font(BenchTheme.monoSpec(8.0, weight: .semibold))
-                                        .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
-                                        .padding(.horizontal, 9)
-                                        .padding(.vertical, 4)
-                                        .background(BenchTheme.obsidian.opacity(0.78), in: Capsule())
-                                }
+                                Text(WatchGLBViewer.photoTracedCalibers.contains(caliber.id) ? "VECTOR-TRACED CAD" : "PARAMETRIC CAD")
+                                    .font(BenchTheme.monoSpec(8.2, weight: .bold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                    .padding(.horizontal, 9)
+                                    .padding(.vertical, 5)
+                                    .background(Color.black.opacity(0.45), in: Capsule())
+                                    .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.35), lineWidth: 0.6))
                                 Spacer()
 
                                 if selectedSubAssembly != nil {
@@ -123,28 +115,15 @@ struct CaliberDetailView: View {
                                         HapticsManager.shared.detent(intensity: 0.45)
                                         showRotor.toggle()
                                     } label: {
-                                        Label(showRotor ? "Hide Weight" : "Show Weight",
-                                              systemImage: showRotor ? "eye.slash" : "eye")
-                                            .font(BenchTheme.monoSpec(8.6, weight: .bold))
-                                            .foregroundStyle(showRotor ? BenchTheme.onAccent : BenchTheme.pearl)
-                                            .padding(.horizontal, 9)
-                                            .padding(.vertical, 6)
-                                            .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                                        Image(systemName: showRotor ? "eye.slash" : "eye")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(showRotor ? BenchTheme.pearl : BenchTheme.onAccent)
+                                            .frame(width: 30, height: 30)
+                                            .background(showRotor ? Color.black.opacity(0.45) : BenchTheme.brass, in: Circle())
+                                            .overlay(Circle().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
                                     }
                                     .buttonStyle(.plain)
-
-                                    Button {
-                                        HapticsManager.shared.detent(intensity: 0.4)
-                                        gravity.setEnabled(!gravity.isEnabled)
-                                    } label: {
-                                        Image(systemName: "gyroscope")
-                                            .font(.caption.weight(.bold))
-                                            .foregroundStyle(gravity.isEnabled ? BenchTheme.onAccent : BenchTheme.pearl)
-                                            .padding(7)
-                                            .background(gravity.isEnabled ? BenchTheme.emerald : BenchTheme.slateSurface, in: Circle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(gravity.isEnabled ? "Disable tilt swing" : "Enable tilt swing")
+                                    .accessibilityLabel(showRotor ? "Hide weight" : "Show weight")
                                 }
 
                                 Button {
@@ -152,9 +131,9 @@ struct CaliberDetailView: View {
                                     showFullScreenCAD = true
                                 } label: {
                                     Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                        .font(.caption.weight(.bold))
+                                        .font(.caption.weight(.semibold))
                                         .foregroundStyle(BenchTheme.onAccent)
-                                        .padding(7)
+                                        .frame(width: 30, height: 30)
                                         .background(BenchTheme.brassBright, in: Circle())
                                 }
                                 .buttonStyle(.plain)
@@ -165,10 +144,11 @@ struct CaliberDetailView: View {
                                     webResetToken += 1
                                 } label: {
                                     Image(systemName: "arrow.counterclockwise")
-                                        .font(.caption.weight(.bold))
+                                        .font(.caption.weight(.semibold))
                                         .foregroundStyle(BenchTheme.pearl)
-                                        .padding(7)
-                                        .background(.ultraThinMaterial, in: Circle())
+                                        .frame(width: 30, height: 30)
+                                        .background(Color.black.opacity(0.45), in: Circle())
+                                        .overlay(Circle().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityLabel("Reset view")
@@ -509,6 +489,41 @@ struct CaliberDetailView: View {
                     }
                     .padding(14)
                     .benchCard(cornerRadius: 16, border: BenchTheme.emerald.opacity(0.42))
+                }
+                .buttonStyle(.plain)
+
+                // Export Printable Manufacturer Spec Sheet (PDF) — lives here, off the 3D overlay!
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.4)
+                    if heroMode == .cad && bundledGLB != nil && !showFullScreenCAD {
+                        pdfCaptureToken += 1
+                    } else if let url = SpecSheetPDFRenderer.render(caliber: caliber, explodedImage: nil) {
+                        exportedPDFURL = CaliberLibraryView.IdentifiablePDF(url: url)
+                    }
+                } label: {
+                    HStack(spacing: 14) {
+                        ZStack {
+                            Circle()
+                                .fill(BenchTheme.bluedSteel.opacity(0.18))
+                                .frame(width: 44, height: 44)
+                            Image(systemName: "printer.fill")
+                                .font(.title3)
+                                .foregroundStyle(BenchTheme.bluedSteel)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Export Spec Sheet (PDF)")
+                                .font(.headline)
+                                .foregroundStyle(BenchTheme.pearl)
+                            Text("Printable white-paper exploded diagram, labels & parts list")
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.pewter)
+                        }
+                        Spacer()
+                        Image(systemName: "square.and.arrow.up")
+                            .foregroundStyle(BenchTheme.brass)
+                    }
+                    .padding(14)
+                    .benchCard(cornerRadius: 16, border: BenchTheme.bluedSteel.opacity(0.38))
                 }
                 .buttonStyle(.plain)
 

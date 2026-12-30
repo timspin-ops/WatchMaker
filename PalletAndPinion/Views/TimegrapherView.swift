@@ -15,7 +15,7 @@ struct TimegrapherView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Picker("View", selection: $selectedTab) {
                     Text("Mic Timegrapher").tag(0)
-                    Text("Tuning & Repairs").tag(1)
+                    Text("Tuning Guide").tag(1)
                 }
                 .pickerStyle(.segmented)
 

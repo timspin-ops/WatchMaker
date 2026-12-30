@@ -2,7 +2,7 @@ import SwiftUI
 import CoreHaptics
 
 enum BenchTheme {
-    // Heritage Atelier Palette (Bergeon #6808 green felt + antique brass + warm ivory)
+    // WatchBench Palette (Deep green leather felt + antique brass + warm ivory)
     static let obsidian = Color(red: 0.086, green: 0.137, blue: 0.114)      // #16231D deep Bergeon felt
     static let slateDeep = Color(red: 0.122, green: 0.188, blue: 0.157)     // #1F3028 elevated mat card
     static let slateSurface = Color(red: 0.161, green: 0.243, blue: 0.204)  // #293E34 recessed tool tray
@@ -74,8 +74,8 @@ struct GlassCardModifier: ViewModifier {
     }
 }
 
-/// Authentic Heritage Atelier backdrop: real stitched forest-green leather watchmaker mat
-/// resting on oiled dark walnut wood with warm incandescent lamp pool & brass bench bokeh.
+/// WatchBench workbench backdrop: stitched forest-green leather mat on dark oiled walnut
+/// with shallow-DOF vintage brass watchmaker tools framing the upper margins.
 struct BenchBackdropModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
@@ -88,9 +88,9 @@ struct BenchBackdropModifier: ViewModifier {
                         .scaledToFill()
                     LinearGradient(
                         colors: [
-                            Color.black.opacity(0.28),
-                            Color.black.opacity(0.06),
-                            Color.black.opacity(0.42)
+                            Color.black.opacity(0.22),
+                            Color.black.opacity(0.02),
+                            Color.black.opacity(0.46)
                         ],
                         startPoint: .top,
                         endPoint: .bottom

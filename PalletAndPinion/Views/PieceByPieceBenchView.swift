@@ -391,6 +391,9 @@ struct PieceByPieceBenchView: View {
     @State private var cadExplodeAmount: Double = 0.0
     @State private var selectedCADPart: String? = nil
     @State private var showFullScreenCAD: Bool = false
+    @State private var showScrewTraySheet: Bool = false
+    @State private var showSettingsSheet: Bool = false
+    @AppStorage("wb_hide_safety_banner") private var hideSafetyBanner = false
 
     private var bundledGLB: String? {
         WatchGLBViewer.bundledGLBFileName(for: caliber.id)
@@ -457,6 +460,34 @@ struct PieceByPieceBenchView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    if !hideSafetyBanner {
+                        HStack(spacing: 8) {
+                            Image(systemName: "info.circle")
+                                .font(.caption)
+                                .foregroundStyle(BenchTheme.brass)
+                            Text("Educational reference only — verify vs. factory sheet.")
+                                .font(.caption2)
+                                .foregroundStyle(BenchTheme.pearl.opacity(0.88))
+                                .lineLimit(1)
+                            Spacer()
+                            Button("Disclaimer") { showSettingsSheet = true }
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                            Button {
+                                hideSafetyBanner = true
+                            } label: {
+                                Image(systemName: "xmark")
+                                    .font(.caption2)
+                                    .foregroundStyle(BenchTheme.pewter)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 8))
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(BenchTheme.brass.opacity(0.28), lineWidth: 0.6))
+                    }
+
                     // Compact Top Progress Pill Row (frees maximum screen height for the 3D watch!)
                     HStack(spacing: 8) {
                         statBox(mode == .teardown ? "REMOVED" : "INSTALLED",
@@ -761,6 +792,47 @@ struct PieceByPieceBenchView: View {
                         }
                         .buttonStyle(.plain)
 
+                    // Relative-Size Screw Tray Picker (Build Up / Challenge!)
+                    if mode != .teardown {
+                        let remainingScrews = ScrewTrayCatalog.remainingScrews(for: caliber, removed: removed)
+                        if let active = currentActiveTarget, active.isScrew && !active.isPushDetent(for: caliber) {
+                            ScrewInlineStrip(
+                                caliber: caliber,
+                                targetPiece: active,
+                                removed: removed,
+                                onOpenFullTray: {
+                                    HapticsManager.shared.detent(intensity: 0.35)
+                                    showScrewTraySheet = true
+                                }
+                            )
+                        } else if !remainingScrews.isEmpty {
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.35)
+                                showScrewTraySheet = true
+                            } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "scope")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                    Text("Compare Remaining Screws (\(remainingScrews.count) left)")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                    Spacer()
+                                    Text("Smallest → Largest")
+                                        .font(BenchTheme.monoSpec(8.5))
+                                        .foregroundStyle(BenchTheme.pewter)
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption2.weight(.bold))
+                                        .foregroundStyle(BenchTheme.brass)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 10)
+                                .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.32))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
                     // Bench Cue HUD (Exact Tool, Blade Grade, Torque & Oil!)
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
@@ -925,6 +997,16 @@ struct PieceByPieceBenchView: View {
         }
         .sheet(isPresented: $showFullBOMSheet) {
             FullBOMChecklistSheet(caliber: caliber, checkedIDs: $checkedBOMIDs)
+        }
+        .sheet(isPresented: $showScrewTraySheet) {
+            ScrewCompareSheet(
+                caliber: caliber,
+                targetPiece: currentActiveTarget,
+                removed: removed
+            )
+        }
+        .sheet(isPresented: $showSettingsSheet) {
+            SettingsView()
         }
         .fullScreenCover(isPresented: $showFullScreenCAD) {
             if let glbFile = bundledGLB {
