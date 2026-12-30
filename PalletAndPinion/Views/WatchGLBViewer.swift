@@ -25,6 +25,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     var onSelectPart: ((String?) -> Void)? = nil
     var onTapPieceKey: ((String) -> Void)? = nil
     var onCapturedPDFImage: ((UIImage?) -> Void)? = nil
+    var onCapturedPDFData: ((UIImage?, [PDFCalloutAnchor]) -> Void)? = nil
 
     /// Honest mapping of all 35 calibers to our 14 sculpted offline WebGL `.glb` family models.
     private static let familyBaseMap: [String: String] = [
@@ -244,17 +245,30 @@ struct WatchGLBViewer: UIViewRepresentable {
         }
         if c.lastPDFCaptureToken != pdfCaptureToken {
             c.lastPDFCaptureToken = pdfCaptureToken
-            let cb = onCapturedPDFImage
-            uiView.evaluateJavaScript("window.grabSpecSheetPNG();") { result, _ in
+            let cbImg = onCapturedPDFImage
+            let cbData = onCapturedPDFData
+            uiView.evaluateJavaScript("window.grabSpecSheetData ? window.grabSpecSheetData() : window.grabSpecSheetPNG();") { result, _ in
                 var img: UIImage? = nil
-                if let dataURL = result as? String,
-                   let comma = dataURL.firstIndex(of: ",") {
-                    let b64 = String(dataURL[dataURL.index(after: comma)...])
-                    if let d = Data(base64Encoded: b64) {
-                        img = UIImage(data: d)
+                var anchors: [PDFCalloutAnchor] = []
+                if let str = result as? String {
+                    if str.hasPrefix("{"), let jsonData = str.data(using: .utf8) {
+                        struct Payload: Codable { let png: String; let callouts: [PDFCalloutAnchor] }
+                        if let p = try? JSONDecoder().decode(Payload.self, from: jsonData) {
+                            anchors = p.callouts
+                            if let comma = p.png.firstIndex(of: ",") {
+                                let b64 = String(p.png[p.png.index(after: comma)...])
+                                if let d = Data(base64Encoded: b64) { img = UIImage(data: d) }
+                            }
+                        }
+                    } else if let comma = str.firstIndex(of: ",") {
+                        let b64 = String(str[str.index(after: comma)...])
+                        if let d = Data(base64Encoded: b64) { img = UIImage(data: d) }
                     }
                 }
-                DispatchQueue.main.async { cb?(img) }
+                DispatchQueue.main.async {
+                    if let cbData { cbData(img, anchors) }
+                    else { cbImg?(img) }
+                }
             }
         }
         if let ang = rotorAngleRad, abs(c.lastRotorAngle - ang) > 0.008 {

@@ -70,8 +70,8 @@ struct CaliberDetailView: View {
                                 onSelectPart: { partName in
                                     selectedUSDZPart = partName
                                 },
-                                onCapturedPDFImage: { img in
-                                    if let url = SpecSheetPDFRenderer.render(caliber: caliber, explodedImage: img) {
+                                onCapturedPDFData: { img, callouts in
+                                    if let url = SpecSheetPDFRenderer.render(caliber: caliber, explodedImage: img, callouts: callouts) {
                                         exportedPDFURL = CaliberLibraryView.IdentifiablePDF(url: url)
                                     }
                                 }

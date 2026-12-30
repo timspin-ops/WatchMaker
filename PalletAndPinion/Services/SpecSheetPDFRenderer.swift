@@ -1,11 +1,20 @@
 import SwiftUI
 import UIKit
 
-/// Generates a tight, manufacturer-style printable white-paper PDF specification sheet
-/// (US Letter 612 x 792 pt) — includes our real exploded 3D CAD diagram, labeled sub-assembly
-/// callouts, technical specs, lubrication guide, and full parts list with reference numbers!
+struct PDFCalloutAnchor: Codable, Identifiable {
+    let num: Int
+    let label: String
+    let x: Double // normalized [0..1] inside captured image width
+    let y: Double // normalized [0..1] inside captured image height
+    var id: Int { num }
+}
+
+/// Generates a tight, blueprint-style printable white-paper PDF reference sheet
+/// (US Letter 612 x 792 pt) — includes our original exploded 3D CAD diagram with
+/// projected numbered leader-line callouts, technical specs, lubrication notes,
+/// full parts list with reference numbers, and clear educational/trademark disclaimer.
 enum SpecSheetPDFRenderer {
-    static func render(caliber: Caliber, explodedImage: UIImage?) -> URL? {
+    static func render(caliber: Caliber, explodedImage: UIImage?, callouts: [PDFCalloutAnchor] = []) -> URL? {
         let pageW: CGFloat = 612
         let pageH: CGFloat = 792
         let margin: CGFloat = 34
@@ -34,7 +43,7 @@ enum SpecSheetPDFRenderer {
                     .font: UIFont.monospacedSystemFont(ofSize: 7.5, weight: .semibold),
                     .foregroundColor: UIColor(red: 0.87, green: 0.76, blue: 0.50, alpha: 1.0)
                 ]
-                "WATCHBENCH · TECHNICAL COMMUNICATION".draw(at: CGPoint(x: margin, y: 10), withAttributes: eyebrowAttrs)
+                "WATCHBENCH · INDEPENDENT EDUCATIONAL REFERENCE".draw(at: CGPoint(x: margin, y: 10), withAttributes: eyebrowAttrs)
 
                 let titleAttrs: [NSAttributedString.Key: Any] = [
                     .font: UIFont(name: "Georgia-Bold", size: 15) ?? UIFont.systemFont(ofSize: 15, weight: .bold),
@@ -58,15 +67,16 @@ enum SpecSheetPDFRenderer {
             func drawFooter() {
                 ruleCol.setStroke()
                 let p = UIBezierPath()
-                p.move(to: CGPoint(x: margin, y: pageH - 28))
-                p.addLine(to: CGPoint(x: pageW - margin, y: pageH - 28))
+                p.move(to: CGPoint(x: margin, y: pageH - 34))
+                p.addLine(to: CGPoint(x: pageW - margin, y: pageH - 34))
                 p.lineWidth = 0.6
                 p.stroke()
                 let footAttrs: [NSAttributedString.Key: Any] = [
-                    .font: UIFont.monospacedSystemFont(ofSize: 6.8, weight: .regular),
+                    .font: UIFont.systemFont(ofSize: 6.1, weight: .regular),
                     .foregroundColor: muted
                 ]
-                caliber.compatibilityNote.draw(in: CGRect(x: margin, y: pageH - 23, width: contentW, height: 14), withAttributes: footAttrs)
+                let legal = "WatchBench Educational Reference (original 3D CAD render — NOT an official manufacturer manual or repair advice). Independent; trademarks belong to respective owners. \(caliber.compatibilityNote)"
+                legal.draw(in: CGRect(x: margin, y: pageH - 30, width: contentW, height: 22), withAttributes: footAttrs)
             }
 
             // -----------------------------------------------------------------
@@ -118,34 +128,129 @@ enum SpecSheetPDFRenderer {
             caliber.summary.draw(in: sumBox, withAttributes: sumAttrs)
             y += 38
 
-            // Real Exploded CAD Diagram Frame (white paper, crisp antique-brass border!)
-            let imgBoxH: CGFloat = 330
+            // Real Blueprint-Style Labeled Exploded CAD Frame (drafting grid + numbered leader callouts!)
+            let imgBoxH: CGFloat = 342
             let imgRect = CGRect(x: margin, y: y, width: contentW, height: imgBoxH)
-            UIColor.white.setFill()
+            UIColor(red: 0.985, green: 0.989, blue: 0.992, alpha: 1.0).setFill()
             UIRectFill(imgRect)
-            ruleCol.setStroke()
-            let framePath = UIBezierPath(rect: imgRect)
-            framePath.lineWidth = 0.9
-            framePath.stroke()
+            // Subtle architectural blueprint drafting grid (18pt spacing)
+            let gridCol = UIColor(red: 0.78, green: 0.84, blue: 0.88, alpha: 0.42)
+            gridCol.setStroke()
+            let gPath = UIBezierPath()
+            var gx = imgRect.minX + 18
+            while gx < imgRect.maxX {
+                gPath.move(to: CGPoint(x: gx, y: imgRect.minY))
+                gPath.addLine(to: CGPoint(x: gx, y: imgRect.maxY))
+                gx += 18
+            }
+            var gy = imgRect.minY + 18
+            while gy < imgRect.maxY {
+                gPath.move(to: CGPoint(x: imgRect.minX, y: gy))
+                gPath.addLine(to: CGPoint(x: imgRect.maxX, y: gy))
+                gy += 18
+            }
+            gPath.lineWidth = 0.35
+            gPath.stroke()
 
             let drawImg = explodedImage ?? UIImage(named: CaliberHeroArt.imageName(for: caliber))
+            let hasCallouts = (explodedImage != nil && !callouts.isEmpty)
+            let centerAreaW = hasCallouts ? (contentW - 220) : (contentW - 14) // leave crisp left/right label margins!
+            var placedImgRect = imgRect.insetBy(dx: 7, dy: 14)
             if let img = drawImg {
                 let aspect = img.size.width / max(img.size.height, 1)
-                var drawW = contentW - 14
+                var drawW = centerAreaW
                 var drawH = drawW / aspect
-                if drawH > imgBoxH - 22 {
-                    drawH = imgBoxH - 22
+                if drawH > imgBoxH - 34 {
+                    drawH = imgBoxH - 34
                     drawW = drawH * aspect
                 }
                 let ix = imgRect.midX - drawW * 0.5
-                let iy = imgRect.midY - drawH * 0.5 + 4
-                img.draw(in: CGRect(x: ix, y: iy, width: drawW, height: drawH))
+                let iy = imgRect.midY - drawH * 0.5 + 8
+                placedImgRect = CGRect(x: ix, y: iy, width: drawW, height: drawH)
+                img.draw(in: placedImgRect)
             }
-            "FIG. 1 — EXPLODED ASSEMBLY (WATCHBENCH 3D CAD)".draw(at: CGPoint(x: imgRect.minX + 8, y: imgRect.minY + 6), withAttributes: [
-                .font: UIFont.monospacedSystemFont(ofSize: 7.0, weight: .bold),
-                .foregroundColor: brass
-            ])
-            y += imgBoxH + 12
+
+            // Draw numbered engineering leader lines & de-overlapped left/right margin labels!
+            if hasCallouts {
+                let leftItems = callouts.filter { $0.x < 0.50 }.sorted { $0.y < $1.y }
+                let rightItems = callouts.filter { $0.x >= 0.50 }.sorted { $0.y < $1.y }
+
+                func drawCalloutColumn(_ items: [PDFCalloutAnchor], isLeft: Bool) {
+                    guard !items.isEmpty else { return }
+                    let topBound = imgRect.minY + 26
+                    let botBound = imgRect.maxY - 14
+                    let step = min(22.0, (botBound - topBound) / CGFloat(max(items.count, 1)))
+                    var prevY = topBound - step
+                    for (idx, c) in items.enumerated() {
+                        let px = placedImgRect.minX + CGFloat(c.x) * placedImgRect.width
+                        let py = placedImgRect.minY + CGFloat(c.y) * placedImgRect.height
+                        let idealY = topBound + CGFloat(idx) * step
+                        let ly = min(botBound, max(prevY + 14.0, idealY))
+                        prevY = ly
+
+                        let elbowX = isLeft ? (placedImgRect.minX - 6) : (placedImgRect.maxX + 6)
+                        let labelEdgeX = isLeft ? (imgRect.minX + 102) : (imgRect.maxX - 102)
+
+                        // Fine technical leader line + tiny anchor dot on the 3D part
+                        let leader = UIBezierPath()
+                        leader.move(to: CGPoint(x: px, y: py))
+                        leader.addLine(to: CGPoint(x: elbowX, y: ly))
+                        leader.addLine(to: CGPoint(x: labelEdgeX, y: ly))
+                        headerBg.withAlphaComponent(0.72).setStroke()
+                        leader.lineWidth = 0.55
+                        leader.stroke()
+
+                        UIColor(red: 0.72, green: 0.22, blue: 0.14, alpha: 1.0).setFill()
+                        UIBezierPath(ovalIn: CGRect(x: px - 2.0, y: py - 2.0, width: 4.0, height: 4.0)).fill()
+
+                        // Numbered badge circle
+                        let bSize: CGFloat = 11.5
+                        let bx = isLeft ? (labelEdgeX - bSize - 2) : (labelEdgeX + 2)
+                        let badgeRect = CGRect(x: bx, y: ly - bSize * 0.5, width: bSize, height: bSize)
+                        headerBg.setFill()
+                        UIBezierPath(ovalIn: badgeRect).fill()
+                        let psC = NSMutableParagraphStyle(); psC.alignment = .center
+                        "\(c.num)".draw(in: badgeRect.offsetBy(dx: 0, dy: 2.0), withAttributes: [
+                            .font: UIFont.monospacedSystemFont(ofSize: 6.2, weight: .bold),
+                            .foregroundColor: UIColor.white,
+                            .paragraphStyle: psC
+                        ])
+
+                        // Crisp part name beside badge
+                        let lblW: CGFloat = 86
+                        let lblX = isLeft ? (bx - lblW - 3) : (bx + bSize + 3)
+                        let psL = NSMutableParagraphStyle()
+                        psL.alignment = isLeft ? .right : .left
+                        psL.lineBreakMode = .byTruncatingTail
+                        c.label.draw(in: CGRect(x: lblX, y: ly - 5.0, width: lblW, height: 11), withAttributes: [
+                            .font: UIFont.systemFont(ofSize: 6.4, weight: .semibold),
+                            .foregroundColor: ink,
+                            .paragraphStyle: psL
+                        ])
+                    }
+                }
+                drawCalloutColumn(leftItems, isLeft: true)
+                drawCalloutColumn(rightItems, isLeft: false)
+            }
+
+            // Blueprint outer double frame & title caption
+            headerBg.setStroke()
+            let framePath = UIBezierPath(rect: imgRect)
+            framePath.lineWidth = 1.0
+            framePath.stroke()
+            let innerFrame = UIBezierPath(rect: imgRect.insetBy(dx: 2.5, dy: 2.5))
+            ruleCol.setStroke()
+            innerFrame.lineWidth = 0.45
+            innerFrame.stroke()
+
+            (hasCallouts
+                ? "FIG. 1 — LABELED EXPLODED BLUEPRINT (WATCHBENCH 3D CAD · \(callouts.count) CALLOUTS)"
+                : "FIG. 1 — EXPLODED REFERENCE VIEW (WATCHBENCH 3D CAD)")
+                .draw(at: CGPoint(x: imgRect.minX + 8, y: imgRect.minY + 6), withAttributes: [
+                    .font: UIFont.monospacedSystemFont(ofSize: 6.8, weight: .bold),
+                    .foregroundColor: brass
+                ])
+            y += imgBoxH + 10
 
             // Numbered Sub-Assembly Callout Legend (2 columns, tight!)
             "ASSEMBLY GROUPS & KEY PART NUMBERS".draw(at: CGPoint(x: margin, y: y), withAttributes: [

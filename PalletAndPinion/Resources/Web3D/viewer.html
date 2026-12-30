@@ -123,7 +123,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.02;
+    renderer.toneMappingExposure = 0.96;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     if (transparentBg) renderer.setClearColor(0x000000, 0);
@@ -168,11 +168,16 @@
     // if true, exploding NEVER snaps away from the user's chosen angle (even if overhead!).
     let userMovedCamera = false;
     let programmaticCamChange = false;
+    let camAnim = null; // Smooth ease-in-out auto transition (cancelled on any finger touch!)
     controls.addEventListener('start', () => {
-      if (!programmaticCamChange) userMovedCamera = true;
+      if (!programmaticCamChange) {
+        userMovedCamera = true;
+        camAnim = null;
+      }
     });
     renderer.domElement.addEventListener('wheel', () => {
       userMovedCamera = true;
+      camAnim = null;
     }, { passive: true });
 
     let interactionMode = 'orbit';
@@ -879,10 +884,10 @@
 
     scene.environment = buildStudioEnvironment();
 
-    const hemiLight = new THREE.HemisphereLight(0xe4ecf4, 0x5c6965, 0.48);
+    const hemiLight = new THREE.HemisphereLight(0xe4ecf4, 0x5c6965, 0.38);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d8, 2.55);
+    const keyLight = new THREE.DirectionalLight(0xfff1d8, 1.35);
     keyLight.position.set(5.4, 6.2, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -897,17 +902,22 @@
     keyLight.shadow.normalBias = 0.010;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xb6d2f8, 1.55);
+    const rimLight = new THREE.DirectionalLight(0xb6d2f8, 1.15);
     rimLight.position.set(-4.8, 3.4, -5.2);
     scene.add(rimLight);
 
-    const lowFill = new THREE.DirectionalLight(0xcdd8d4, 1.15);
+    const lowFill = new THREE.DirectionalLight(0xcdd8d4, 0.52);
     lowFill.position.set(-2.2, -6.2, 3.8);
     scene.add(lowFill);
 
-    const camFill = new THREE.DirectionalLight(0xf8f9fb, 0.34);
-    camFill.position.set(0.8, 0.6, 2.0);
-    camera.add(camFill);
+    // Watchmaker Headlamp Rig attached directly to the camera (tracks zoom & every orbit angle!):
+    // Balanced intensity so overhead rotors stay sculpted while deep undersides stay cleanly lit!
+    const headlamp = new THREE.DirectionalLight(0xfff9ee, 0.92);
+    headlamp.position.set(0.65, 0.95, 0.55);
+    camera.add(headlamp);
+    const headlampSide = new THREE.DirectionalLight(0xdce8f8, 0.35);
+    headlampSide.position.set(-1.35, 0.15, 0.50);
+    camera.add(headlampSide);
 
     // State
     let modelRoot = null;
@@ -1088,30 +1098,51 @@
     let lastAutoFlipTarget = initialTarget;
     let watchCaseGroup = null;
 
-    function resetCamera(instant = true, isUserReset = false) {
-      if (!modelRoot) return;
-      if (isUserReset) userMovedCamera = false;
-      programmaticCamChange = true;
+    function computePresetPose() {
       const extraPad = 1.46 + explodeAmount * 0.28;
       baseOverheadDist = computeOverheadDistance(extraPad);
       const tx = modelCenter.x + explodeAmount * maxSpan * 0.10;
       const ty = modelCenter.y + explodeAmount * maxSpan * 0.12;
       const tz = modelCenter.z;
+      const target = new THREE.Vector3(tx, ty, tz);
+      const up = new THREE.Vector3(0, 1, 0);
+      let pos;
+      if (currentPreset === 'hero34' && explodeAmount > 0.05) {
+        const d = baseOverheadDist * 0.94;
+        pos = new THREE.Vector3(tx + d * 0.36, ty + d * 0.64, tz + d * 0.72);
+      } else if (currentSide === 'dial') {
+        up.set(0, 0, -1); // 12:00 (-Z) UP, 3:00 crown (-X) RIGHT, 9:00 (+X) LEFT!
+        pos = new THREE.Vector3(tx, ty - baseOverheadDist, tz + 0.001);
+      } else {
+        pos = new THREE.Vector3(tx, ty + baseOverheadDist, tz + baseOverheadDist * 0.0012);
+      }
+      return { pos, target, up };
+    }
 
-      controls.target.set(tx, ty, tz);
+    function resetCamera(instant = true, isUserReset = false, smoothGlide = false) {
+      if (!modelRoot) return;
+      if (isUserReset) userMovedCamera = false;
+      const { pos, target, up } = computePresetPose();
+      if (smoothGlide && !instant && params.get('static') !== '1') {
+        camAnim = {
+          fromPos: camera.position.clone(),
+          toPos: pos,
+          fromTarget: controls.target.clone(),
+          toTarget: target,
+          fromUp: camera.up.clone().normalize(),
+          toUp: up.clone().normalize(),
+          startT: performance.now(),
+          dur: 560,
+        };
+        return;
+      }
+      camAnim = null;
+      programmaticCamChange = true;
+      controls.target.copy(target);
       const prevDamp = controls.enableDamping;
       controls.enableDamping = false;
-      if (currentPreset === 'hero34' && explodeAmount > 0.05) {
-        camera.up.set(0, 1, 0);
-        const d = baseOverheadDist * 0.94;
-        camera.position.set(tx + d * 0.36, ty + d * 0.64, tz + d * 0.72);
-      } else if (currentSide === 'dial') {
-        camera.up.set(0, 0, -1); // 12:00 (-Z) UP, 3:00 crown (-X) RIGHT, 9:00 (+X) LEFT!
-        camera.position.set(tx, ty - baseOverheadDist, tz + 0.001);
-      } else {
-        camera.up.set(0, 1, 0);
-        camera.position.set(tx, ty + baseOverheadDist, tz + baseOverheadDist * 0.0012);
-      }
+      camera.up.copy(up);
+      camera.position.copy(pos);
       camera.lookAt(controls.target);
       controls.update();
       controls.enableDamping = prevDamp;
@@ -1204,36 +1235,36 @@
       if (lo.includes('watchcase_holderring') || lo.includes('watchcase_clamp')) return ['movementHolderRing'];
       if (lo.includes('watchcase_midcase') || lo.includes('watchcase_lug') || lo.includes('watchcase_crowntube') || lo.includes('watchcase_pushertube') || lo.includes('watchcase_bezel') || lo.includes('watchcase_frontcrystal')) return ['frontCrystal'];
       if (lo.includes('mainplate_') || lo === 'mainplate') return ['mainplate'];
-      if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
+      if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet') || lo.includes('0012_354_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
-      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
-      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
+      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1') || lo.includes('0012_354_auto_top')) return ['autoBridgeScrew1'];
+      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2') || lo.includes('0012_354_auto_bot')) return ['autoBridgeScrew2'];
       if (lo.includes('51142') || lo.includes('51134') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
       if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('auto_magic_lever') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
       if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500') || lo.includes('screw_column_wheel')) return ['chronoShoulderScrews'];
       if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
       if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
-      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
+      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('0012_100_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
       if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc')) return ['balanceComplete'];
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('pallet_bridge')) return ['palletBridge'];
       if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
-      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1')) return ['trainBridgeScrew1'];
-      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2')) return ['trainBridgeScrew2'];
+      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left')) return ['trainBridgeScrew1'];
+      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot')) return ['trainBridgeScrew2'];
       if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3')) return ['trainBridgeScrew3'];
       if (lo.includes('5106') || lo.includes('901_train') || lo.includes('902_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
       if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top')) return ['barrelBridgeScrew1'];
       if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right')) return ['barrelBridgeScrew2'];
       if (lo.includes('901_barrel') || lo.includes('902_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
-      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center')) return ['trainBridge'];
+      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('barrel_and_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center')) return ['trainBridge'];
       if (lo.includes('barrel_bridge')) return ['barrelBridge'];
-      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415')) return ['ratchetScrew'];
+      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415') || lo.includes('0012_919_ratchet')) return ['ratchetScrew'];
       if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
-      if (lo.includes('crown_screw') || lo.includes('902_crown') || lo.includes('903_crown') || lo.includes('5423')) return ['crownScrew'];
+      if (lo.includes('crown_screw') || lo.includes('902_crown') || lo.includes('903_crown') || lo.includes('5423') || lo.includes('screw_crown_wheel')) return ['crownScrew'];
       if (lo.includes('crown_wheel')) return ['crownWheel'];
-      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('904_click')) return ['clickScrew'];
+      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('904_click') || lo.includes('0012_168_click')) return ['clickScrew'];
       if (lo.includes('click_pawl') || lo.includes('click_spring')) return ['clickPawl', 'clickReturnSpring'];
       if (lo.includes('escape_wheel') || lo.includes('escape_pinion') || lo.includes('jewel_escape')) return ['escapeWheel'];
       if (lo.includes('fourth_wheel') || lo.includes('second_wheel_12') || lo.includes('second_wheel_pinion') || lo.includes('jewel_fourth')) return ['fourthWheel'];
@@ -2346,6 +2377,19 @@
     function animate(t) {
       if (params.get('static') === '1') return;
       requestAnimationFrame(animate);
+      if (camAnim) {
+        const now = performance.now();
+        const raw = Math.min(Math.max((now - camAnim.startT) / camAnim.dur, 0), 1);
+        const e = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+        programmaticCamChange = true;
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, e);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, e);
+        camera.up.copy(camAnim.fromUp).lerp(camAnim.toUp, e).normalize();
+        camera.lookAt(controls.target);
+        controls.update();
+        programmaticCamChange = false;
+        if (raw >= 1) camAnim = null;
+      }
       if (targetArrowGroup) {
         const amp = currentHeldFlag ? (maxSpan * 0.010) : (maxSpan * 0.032);
         targetArrowGroup.position.y = arrowBaseY + Math.sin((t || 0) * 0.0042) * amp;
@@ -2373,20 +2417,37 @@
     window.setPreset = (p, onlyIfUntouched = false) => {
       currentPreset = p || 'overhead';
       if (onlyIfUntouched && userMovedCamera) return;
-      resetCamera(true, false);
+      resetCamera(false, false, true);
     };
     window.setAutoPresetIfUntouched = (p) => {
       currentPreset = p || 'overhead';
       if (userMovedCamera) return;
-      resetCamera(true, false);
+      // Smooth cubic glide instead of snapping!
+      resetCamera(false, false, true);
     };
-    window.setSide = (sd) => { currentSide = (sd === 'dial') ? 'dial' : 'caseback'; userMovedCamera = false; resetCamera(true, false); };
-    window.resetCamera = () => resetCamera(true, true);
+    window.setSide = (sd) => { currentSide = (sd === 'dial') ? 'dial' : 'caseback'; userMovedCamera = false; resetCamera(false, false, true); };
+    window.resetCamera = () => resetCamera(false, true, true);
     window.grabCanvasPNG = () => { renderOnce(); return renderer.domElement.toDataURL('image/png'); };
-    window.grabSpecSheetPNG = () => {
-      // Capture crisp white-paper exploded 3/4 CAD diagram for printable Manufacturer Spec PDF
+    const CALLOUT_DEFS = [
+      ['rotor', 'Oscillating Weight'],
+      ['autoBridge', 'Auto Winding Bridge'],
+      ['balanceComplete', 'Balance Complete'],
+      ['ratchetWheel', 'Ratchet & Crown Wheel'],
+      ['trainBridge', 'Barrel / Train Bridge'],
+      ['palletFork', 'Pallet Fork'],
+      ['escapeWheel', 'Escape Wheel'],
+      ['fourthWheel', 'Fourth Wheel'],
+      ['thirdWheel', 'Third Wheel'],
+      ['centerWheel', 'Center Wheel'],
+      ['mainspringBarrel', 'Mainspring Barrel'],
+      ['windingStem', 'Winding Stem & Crown'],
+      ['mainplate', 'Mainplate Chassis'],
+      ['dateRing', 'Date Indicator Ring'],
+      ['watchDial', 'Dial Face'],
+      ['handsStack', 'Hands Stack'],
+    ];
+    window.grabSpecSheetData = () => {
       if (!modelRoot) return '';
-      // Keep the current live scene background texture when transparentBg=false (don't overwrite felt!)
       const prevBg = scene.background;
       const prevExplode = explodeAmount;
       const prevPos = camera.position.clone();
@@ -2394,21 +2455,43 @@
       const prevUp = camera.up.clone();
       const prevPreset = currentPreset;
       const prevDamp = controls.enableDamping;
+      camAnim = null;
       controls.enableDamping = false;
       scene.background = new THREE.Color(0xffffff);
-      applyExplode(0.85);
+      applyExplode(0.92);
       currentPreset = 'hero34';
-      const d = computeOverheadDistance(1.62);
-      const tx = modelCenter.x + 0.08 * maxSpan;
+      const d = computeOverheadDistance(1.78);
+      const tx = modelCenter.x + 0.04 * maxSpan;
       const ty = modelCenter.y + 0.14 * maxSpan;
       const tz = modelCenter.z;
       camera.up.set(0, 1, 0);
       controls.target.set(tx, ty, tz);
-      camera.position.set(tx + d * 0.44, ty + d * 0.48, tz + d * 0.72);
+      camera.position.set(tx + d * 0.42, ty + d * 0.42, tz + d * 0.78);
       camera.lookAt(controls.target);
+      camera.updateMatrixWorld(true);
       controls.update();
       renderOnce();
       const png = renderer.domElement.toDataURL('image/png');
+      // Project real 3D bounding-box centers of each assembly into normalized [0..1] 2D blueprint coords!
+      const callouts = [];
+      let num = 1;
+      for (const [key, label] of CALLOUT_DEFS) {
+        const meshes = parts.filter((p) => p.mesh.visible && !p.isLegacyCollar && pieceKeysForMesh(p.rawName).includes(key)).map((p) => p.mesh);
+        if (!meshes.length) continue;
+        const b = new THREE.Box3();
+        for (const m of meshes) b.expandByObject(m);
+        if (b.isEmpty()) continue;
+        const c = new THREE.Vector3();
+        b.getCenter(c);
+        c.project(camera);
+        if (c.x < -0.98 || c.x > 0.98 || c.y < -0.98 || c.y > 0.98) continue;
+        callouts.push({
+          num: num++,
+          label,
+          x: Number(((c.x + 1) * 0.5).toFixed(4)),
+          y: Number(((1 - c.y) * 0.5).toFixed(4)),
+        });
+      }
       // Restore live viewport cleanly
       scene.background = prevBg;
       currentPreset = prevPreset;
@@ -2420,7 +2503,12 @@
       controls.update();
       controls.enableDamping = prevDamp;
       renderOnce();
-      return png;
+      return JSON.stringify({ png, callouts });
+    };
+    window.grabSpecSheetPNG = () => {
+      const raw = window.grabSpecSheetData();
+      if (!raw) return '';
+      try { return JSON.parse(raw).png || ''; } catch (_) { return ''; }
     };
     window.loadModel = loadModel;
     window.setCameraView = (px, py, pz, tx, ty, tz) => {

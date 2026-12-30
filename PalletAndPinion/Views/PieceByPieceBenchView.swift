@@ -395,7 +395,14 @@ struct PieceByPieceBenchView: View {
     @State private var showFullScreenCAD: Bool = false
     @State private var showScrewTraySheet: Bool = false
     @State private var showSettingsSheet: Bool = false
+    @State private var activeSubAssemblyBench: OffWatchSubAssembly? = nil
     @AppStorage("wb_hide_safety_banner") private var hideSafetyBanner = false
+
+    enum OffWatchSubAssembly: String, Identifiable {
+        case balanceShock = "Balance Shock Jewel"
+        case mainspringBarrel = "Mainspring Barrel"
+        var id: String { rawValue }
+    }
 
     private var bundledGLB: String? {
         WatchGLBViewer.bundledGLBFileName(for: caliber.id)
@@ -412,8 +419,15 @@ struct PieceByPieceBenchView: View {
         return target == .rotor || target == .rotorScrew || target == .caseBackPlate || target == .casebackGasket
     }
 
+    private static let offWatchOnlyPieces: Set<MovementPieceID> = [
+        .shockLyreSpring, .capJewelEndstone, .barrelLidAndMainspring
+    ]
+
     private var activePieces: [MovementPieceID] {
         MovementPieceID.allCases.filter { p in
+            // Coupled assemblies stay intact in the basket during main teardown/build up!
+            // Users open their dedicated optional Off-Watch Sub-Assembly sheet whenever ready.
+            if Self.offWatchOnlyPieces.contains(p) { return false }
             if !caliber.layer3D.hasRotor && [.rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge].contains(p) {
                 return false
             }
@@ -1010,6 +1024,21 @@ struct PieceByPieceBenchView: View {
                                         }
                                         .buttonStyle(.plain)
 
+                                        if item == .balanceComplete || item == .mainspringBarrel {
+                                            Button {
+                                                HapticsManager.shared.detent(intensity: 0.4)
+                                                activeSubAssemblyBench = (item == .balanceComplete) ? .balanceShock : .mainspringBarrel
+                                            } label: {
+                                                Text("Service Unit")
+                                                    .font(BenchTheme.monoSpec(8.2, weight: .bold))
+                                                    .foregroundStyle(BenchTheme.onAccent)
+                                                    .padding(.horizontal, 8)
+                                                    .padding(.vertical, 5)
+                                                    .background(BenchTheme.brassBright, in: Capsule())
+                                            }
+                                            .buttonStyle(.plain)
+                                        }
+
                                         Button {
                                             inspectingPiece = item
                                         } label: {
@@ -1030,6 +1059,58 @@ struct PieceByPieceBenchView: View {
                     }
                     .padding(12)
                     .benchCard(cornerRadius: 16)
+
+                    // Optional Off-Watch Sub-Assembly Bench (Balance Shock Jewel & Mainspring Barrel!)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("OPTIONAL OFF-WATCH SUB-ASSEMBLIES")
+                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                            .foregroundStyle(BenchTheme.brass)
+                        Text("Coupled sections stay intact in your basket during main teardown/build-up. Open either unit below whenever you want to tear it down or rebuild it further.")
+                            .font(.caption2)
+                            .foregroundStyle(BenchTheme.pewter)
+
+                        HStack(spacing: 8) {
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.4)
+                                activeSubAssemblyBench = .balanceShock
+                            } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("Balance Shock Jewel")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                    Text("Lyre spring · Endstone")
+                                        .font(.caption2)
+                                        .foregroundStyle(BenchTheme.pewter)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(10)
+                                .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 10))
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(BenchTheme.ruby.opacity(0.45), lineWidth: 0.8))
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.4)
+                                activeSubAssemblyBench = .mainspringBarrel
+                            } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("Mainspring Barrel")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.pearl)
+                                    Text("Open lid · Rewind spring")
+                                        .font(.caption2)
+                                        .foregroundStyle(BenchTheme.pewter)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(10)
+                                .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 10))
+                                .overlay(RoundedRectangle(cornerRadius: 10).stroke(BenchTheme.amberWarn.opacity(0.45), lineWidth: 0.8))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(12)
+                    .benchCard(cornerRadius: 16, border: BenchTheme.brass.opacity(0.30))
                 }
                 .padding(14)
             }
@@ -1082,6 +1163,9 @@ struct PieceByPieceBenchView: View {
         }
         .sheet(isPresented: $showSettingsSheet) {
             SettingsView()
+        }
+        .sheet(item: $activeSubAssemblyBench) { kind in
+            OffWatchSubAssemblySheet(kind: kind, caliber: caliber)
         }
         .fullScreenCover(isPresented: $showFullScreenCAD) {
             if let glbFile = bundledGLB {
@@ -1573,6 +1657,114 @@ struct FullBOMChecklistSheet: View {
                                 .foregroundStyle(BenchTheme.brass)
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+/// Focused off-watch bench teardown/build-up sheet for coupled sub-assemblies stored whole in the basket.
+struct OffWatchSubAssemblySheet: View {
+    let kind: PieceByPieceBenchView.OffWatchSubAssembly
+    let caliber: Caliber
+    @Environment(\.dismiss) private var dismiss
+    @State private var isRebuilding = false
+    @State private var stepIdx = 0
+
+    private var steps: [(String, String, String, String)] {
+        if kind == .balanceShock {
+            return [
+                ("1. Place Balance Complete Safely", "Rest Balance Cock upside-down on a clean pegwood holder or movement cushion so the hairspring hangs stress-free.", "15x–20x Loupe · Cushion", "Keep hairspring completely DRY"),
+                ("2. Unlatch Shock Lyre Spring", "Use sharpened pegwood to gently slide BOTH ears of the lyre spring out from under the bezel lip and hinge open.", "Pegwood · Steady Brace", "ZERO force — springs launch fast"),
+                ("3. Lift Cap Jewel (Endstone)", "Touch lightly with Rodico/pithwood to lift the flat ruby endstone vertically off the hole jewel.", "Rodico · Pithwood", "Never touch clean face with fingers"),
+                ("4. Clean & Re-Oil Endstone", "Dip hole jewel & endstone separately in clean solvent, dry thoroughly, place ONE centered micro-dot of Moebius 9010 on the endstone.", "Oiler (Red) · 9010", "Centered circular oil ring (~60%)"),
+                ("5. Re-Seat & Close Lyre Spring", "Lower endstone flat onto the hole jewel, hinge lyre closed, and confirm BOTH ears lock cleanly under the bezel lip.", "Pegwood", "Check lively free balance motion")
+            ]
+        } else {
+            return [
+                ("1. Confirm Power Fully Unwound", "Verify ZERO spring tension before prying the closed barrel drum lid open.", "Finger Cots · Loupe", "Safety first — sudden uncoiling risks injury"),
+                ("2. Pop Open Barrel Drum Lid", "Rest drum face-down against a clean bench mat and lift the snap-fit lid evenly around its circumference.", "Barrel Opener / Thumbnail", "Zero bending of drum teeth"),
+                ("3. Lift Arbor & Extract Mainspring", "Remove barrel arbor gently, then carefully uncoil/lift the mainspring vertically so it stays flat (never twist!).", "Finger Cots · #3 Tweezers", "Check for kinks or bridle wear"),
+                ("4. Clean & Lubricate Drum Wall", "Clean drum, lid & arbor. Apply light Moebius 8200 on coils; on AUTOMATIC drums apply thin braking grease (8217) to inner wall!", "8200 (spring) · 8217 (auto wall)", "Manual drums stay dry on wall!"),
+                ("5. Rewind with Winder & Snap Closed", "Wind mainspring cleanly into a proper mainspring winder, seat arbor hooked inside, press lid flush 360°.", "Mainspring Winder", "Verify zero pinched spring edge")
+            ]
+        }
+    }
+
+    private var activeSteps: [(String, String, String, String)] {
+        isRebuilding ? steps.reversed() : steps
+    }
+
+    var body: some View {
+        let cur = activeSteps[min(stepIdx, activeSteps.count - 1)]
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 14) {
+                Picker("Flow", selection: $isRebuilding) {
+                    Text("Tear Down").tag(false)
+                    Text("Build Up").tag(true)
+                }
+                .pickerStyle(.segmented)
+                .onChange(of: isRebuilding) { _, _ in stepIdx = 0 }
+
+                Text("OFF-WATCH BENCH · STEP \(stepIdx + 1) OF \(activeSteps.count)")
+                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                    .foregroundStyle(BenchTheme.brass)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(cur.0)
+                        .font(BenchTheme.displayTitle(21))
+                        .foregroundStyle(BenchTheme.pearl)
+                    Text(cur.1)
+                        .font(.subheadline)
+                        .foregroundStyle(BenchTheme.pearl.opacity(0.92))
+                    Divider().overlay(BenchTheme.slateBorder)
+                    Text("TOOL: \(cur.2)")
+                        .font(BenchTheme.monoSpec(10, weight: .semibold))
+                        .foregroundStyle(BenchTheme.brassBright)
+                    Text("CUE: \(cur.3)")
+                        .font(BenchTheme.monoSpec(10))
+                        .foregroundStyle(BenchTheme.emerald)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .benchCard(cornerRadius: 14, border: BenchTheme.brass.opacity(0.45))
+
+                Spacer()
+
+                HStack(spacing: 10) {
+                    Button {
+                        if stepIdx > 0 { stepIdx -= 1 }
+                    } label: {
+                        Text("Previous")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(BenchTheme.pearl)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 44)
+                            .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 10))
+                    }
+                    .disabled(stepIdx == 0)
+
+                    Button {
+                        if stepIdx + 1 < activeSteps.count { stepIdx += 1 }
+                        else { dismiss() }
+                    } label: {
+                        Text(stepIdx + 1 < activeSteps.count ? "Next Step →" : "Done")
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(BenchTheme.onAccent)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 44)
+                            .background(BenchTheme.brassGradient, in: RoundedRectangle(cornerRadius: 10))
+                    }
+                }
+            }
+            .padding(16)
+            .benchBackdrop()
+            .navigationTitle(kind.rawValue)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Close") { dismiss() }
+                        .foregroundStyle(BenchTheme.brassBright)
                 }
             }
         }
