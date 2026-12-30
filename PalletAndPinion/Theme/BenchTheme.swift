@@ -74,41 +74,27 @@ struct GlassCardModifier: ViewModifier {
     }
 }
 
-/// Deep Bergeon #6808 green felt bench-mat backdrop with subtle vignette & drafting rules.
+/// Authentic Heritage Atelier backdrop: real stitched forest-green leather watchmaker mat
+/// resting on oiled dark walnut wood with warm incandescent lamp pool & brass bench bokeh.
 struct BenchBackdropModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
             .background {
                 ZStack {
-                    RadialGradient(
+                    Color(red: 0.055, green: 0.086, blue: 0.071)
+                    Image("BenchAtelierBackdrop")
+                        .resizable()
+                        .scaledToFill()
+                    LinearGradient(
                         colors: [
-                            Color(red: 0.133, green: 0.212, blue: 0.176),
-                            BenchTheme.obsidian,
-                            Color(red: 0.059, green: 0.094, blue: 0.078)
+                            Color.black.opacity(0.28),
+                            Color.black.opacity(0.06),
+                            Color.black.opacity(0.42)
                         ],
-                        center: .init(x: 0.5, y: 0.28),
-                        startRadius: 20,
-                        endRadius: 560
+                        startPoint: .top,
+                        endPoint: .bottom
                     )
-                    Canvas { ctx, size in
-                        let step: CGFloat = 32
-                        let lineCol = BenchTheme.brass.opacity(0.045)
-                        var path = Path()
-                        var x: CGFloat = 0
-                        while x <= size.width {
-                            path.move(to: CGPoint(x: x, y: 0))
-                            path.addLine(to: CGPoint(x: x, y: size.height))
-                            x += step
-                        }
-                        var y: CGFloat = 0
-                        while y <= size.height {
-                            path.move(to: CGPoint(x: 0, y: y))
-                            path.addLine(to: CGPoint(x: size.width, y: y))
-                            y += step
-                        }
-                        ctx.stroke(path, with: .color(lineCol), lineWidth: 0.5)
-                    }
                 }
                 .ignoresSafeArea()
             }

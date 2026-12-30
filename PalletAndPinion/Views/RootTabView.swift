@@ -36,6 +36,7 @@ struct CaliberLibraryView: View {
     var onOpenRescue: () -> Void
 
     @State private var searchText = ""
+    @State private var showSearchBar = false
     @State private var windingFilter: WindingType?
     @State private var difficultyFilter: DifficultyLevel?
     @State private var selectedHeroID: String = "valjoux-7750"
@@ -103,44 +104,53 @@ struct CaliberLibraryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 8) {
-                    topHeader
-                    searchAndIDBar
+                VStack(alignment: .leading, spacing: 10) {
+                    atelierMasthead
+
+                    if showSearchBar || !searchText.isEmpty {
+                        collapsibleSearchRow
+                    }
 
                     if let hero = activeHeroCaliber {
-                        movementSwitcher(for: hero)
-                        heroStage(for: hero)
-                        assemblyRibbon(for: hero)
-                        specPlate(for: hero)
-                        heroActions(for: hero)
+                        heroStageOnMat(for: hero)
+                        switcherAndSpecs(for: hero)
+                        assemblyTextStrip(for: hero)
+                        primaryActions(for: hero)
                     } else if store.loadError == nil {
                         emptySearchCard
                     }
 
-                    utilityTilesRow
+                    utilityRow
+
+                    // Below the fold: quiet library section
+                    Rectangle()
+                        .fill(BenchTheme.brass.opacity(0.24))
+                        .frame(height: 0.6)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 10)
+
+                    HStack {
+                        Text("MOVEMENT LIBRARY")
+                            .font(BenchTheme.monoSpec(9.0, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brass)
+                            .tracking(1.6)
+                        Spacer()
+                        Text("\(filteredCalibers.count) calibers")
+                            .font(BenchTheme.monoSpec(8.6))
+                            .foregroundStyle(BenchTheme.pewter)
+                    }
+                    .padding(.horizontal, 20)
+
                     filtersStrip
 
                     if let err = store.loadError {
                         loadErrorCard(err)
                     }
 
-                    HStack {
-                        Text("MOVEMENT LIBRARY · \(filteredCalibers.count)")
-                            .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                            .foregroundStyle(BenchTheme.brass)
-                            .tracking(1.2)
-                        Spacer()
-                        Text("Tap to place on bench")
-                            .font(.caption2)
-                            .foregroundStyle(BenchTheme.pewter)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 6)
-
                     catalogList
                 }
-                .padding(.top, 4)
-                .padding(.bottom, 18)
+                .padding(.top, 6)
+                .padding(.bottom, 22)
             }
             .benchBackdrop()
             .toolbar(.hidden, for: .navigationBar)
@@ -197,50 +207,74 @@ struct CaliberLibraryView: View {
         heroHighlight = nil
     }
 
-    // MARK: - 1. Heritage Atelier Header
+    // MARK: - 1. Calm Centered Serif Masthead (No Clutter!)
 
-    private var topHeader: some View {
-        HStack(alignment: .center) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("THE HERITAGE ATELIER · OFFLINE BENCH")
-                    .font(BenchTheme.monoSpec(7.6, weight: .semibold))
-                    .foregroundStyle(BenchTheme.brass)
-                    .tracking(1.4)
-                Text("WatchBench")
-                    .font(BenchTheme.displayTitle(22))
-                    .foregroundStyle(BenchTheme.pearl)
-            }
-            Spacer()
-            Button {
-                HapticsManager.shared.warning()
-                onOpenRescue()
-            } label: {
-                HStack(spacing: 4) {
+    private var atelierMasthead: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Button {
+                    HapticsManager.shared.warning()
+                    onOpenRescue()
+                } label: {
                     Image(systemName: "lifepreserver")
-                        .font(.caption2.weight(.bold))
-                    Text("Stuck?")
-                        .font(BenchTheme.monoSpec(9.2, weight: .bold))
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(BenchTheme.brassBright)
+                        .frame(width: 34, height: 34)
+                        .background(Color.black.opacity(0.28), in: Circle())
+                        .overlay(Circle().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
                 }
-                .foregroundStyle(BenchTheme.ruby)
-                .padding(.horizontal, 9)
-                .padding(.vertical, 6)
-                .background(BenchTheme.slateDeep, in: Capsule())
-                .overlay(Capsule().stroke(BenchTheme.ruby.opacity(0.55), lineWidth: 0.85))
+                .buttonStyle(.plain)
+                .accessibilityLabel("Bench Rescue")
+
+                Spacer()
+
+                VStack(spacing: 1) {
+                    Text("The Heritage Atelier")
+                        .font(BenchTheme.displayTitle(23, weight: .regular))
+                        .foregroundStyle(BenchTheme.pearl)
+                    Text("VIRTUAL WATCHMAKER'S BENCH")
+                        .font(BenchTheme.monoSpec(7.0, weight: .medium))
+                        .foregroundStyle(BenchTheme.brass.opacity(0.9))
+                        .tracking(2.0)
+                }
+
+                Spacer()
+
+                HStack(spacing: 6) {
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.35)
+                        withAnimation(.easeInOut(duration: 0.2)) { showSearchBar.toggle() }
+                    } label: {
+                        Image(systemName: showSearchBar ? "xmark" : "magnifyingglass")
+                            .font(.system(size: 13.5, weight: .medium))
+                            .foregroundStyle(BenchTheme.brassBright)
+                            .frame(width: 34, height: 34)
+                            .background(Color.black.opacity(0.28), in: Circle())
+                            .overlay(Circle().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Search movements")
+                }
             }
-            .buttonStyle(.plain)
+
+            Rectangle()
+                .fill(LinearGradient(
+                    colors: [BenchTheme.brass.opacity(0.05), BenchTheme.brass.opacity(0.45), BenchTheme.brass.opacity(0.05)],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                ))
+                .frame(height: 0.7)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 18)
     }
 
-    // MARK: - 2. Search + Simple 3-Step ID Help
-
-    private var searchAndIDBar: some View {
+    private var collapsibleSearchRow: some View {
         HStack(spacing: 8) {
             HStack(spacing: 7) {
                 Image(systemName: "magnifyingglass")
-                    .font(.caption.weight(.semibold))
+                    .font(.caption)
                     .foregroundStyle(BenchTheme.brass)
-                TextField("Search caliber, GMT, chrono…", text: $searchText)
+                TextField("Caliber, brand, GMT, chrono…", text: $searchText)
                     .font(.subheadline)
                     .foregroundStyle(BenchTheme.pearl)
                     .tint(BenchTheme.brass)
@@ -255,77 +289,45 @@ struct CaliberLibraryView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 7.5)
-            .background(BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(BenchTheme.slateBorder, lineWidth: 0.8))
+            .padding(.horizontal, 11)
+            .padding(.vertical, 8)
+            .background(Color.black.opacity(0.36), in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(BenchTheme.brass.opacity(0.4), lineWidth: 0.75))
 
             Button {
-                HapticsManager.shared.detent(intensity: 0.4)
+                HapticsManager.shared.detent(intensity: 0.35)
                 showMovementID = true
             } label: {
-                HStack(spacing: 4) {
-                    Image(systemName: "questionmark.circle")
-                        .font(.caption.weight(.bold))
-                    Text("ID Help")
-                        .font(BenchTheme.monoSpec(9.2, weight: .bold))
-                }
-                .foregroundStyle(BenchTheme.onAccent)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 8.5)
-                .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                Text("ID Help")
+                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                    .foregroundStyle(BenchTheme.onAccent)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .background(BenchTheme.brassGradient, in: RoundedRectangle(cornerRadius: 8))
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 18)
     }
 
-    // MARK: - 3. Sleek Engraved `< Movement: ... >` Switcher
+    // MARK: - 2. Borderless Live 3D CAD Movement Directly on the Green Leather Mat!
 
-    private func movementSwitcher(for hero: Caliber) -> some View {
-        HStack(spacing: 8) {
-            Button { stepHero(by: -1) } label: {
-                Image(systemName: "chevron.left")
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(BenchTheme.brass)
-                    .frame(width: 28, height: 26)
-            }
-            .buttonStyle(.plain)
-            .disabled(filteredCalibers.count <= 1)
-
-            Spacer()
-
-            Text("\(hero.name)  ·  \(activeHeroIndex + 1)/\(max(filteredCalibers.count, 1))")
-                .font(BenchTheme.displayTitle(14.5))
-                .foregroundStyle(BenchTheme.pearl)
-                .lineLimit(1)
-
-            Spacer()
-
-            Button { stepHero(by: 1) } label: {
-                Image(systemName: "chevron.right")
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(BenchTheme.brass)
-                    .frame(width: 28, height: 26)
-            }
-            .buttonStyle(.plain)
-            .disabled(filteredCalibers.count <= 1)
-        }
-        .padding(.horizontal, 6)
-        .frame(height: 32)
-        .background(BenchTheme.slateDeep, in: Capsule())
-        .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.8))
-        .padding(.horizontal, 16)
-    }
-
-    // MARK: - 4. Live 3D CAD Stage + Right-Edge Circular Tool Rail (1 WKWebView!)
-
-    private func heroStage(for hero: Caliber) -> some View {
+    private func heroStageOnMat(for hero: Caliber) -> some View {
         let glbFile = WatchGLBViewer.bundledGLBFileName(for: hero.id)
         let hasRotor = WatchGLBViewer.hasAutomaticRotor(for: hero.id)
 
         return ZStack {
-            BenchTheme.benchMat
+            // Soft grounded contact shadow resting directly on the stitched leather mat
+            Ellipse()
+                .fill(RadialGradient(
+                    colors: [Color.black.opacity(0.55), Color.black.opacity(0.0)],
+                    center: .center,
+                    startRadius: 10,
+                    endRadius: 145
+                ))
+                .frame(width: 280, height: 220)
+                .offset(y: 10)
+                .allowsHitTesting(false)
 
             if !showFullScreenHeroCAD, let glb = glbFile {
                 WatchGLBViewer(
@@ -333,6 +335,7 @@ struct CaliberLibraryView: View {
                     explodeAmount: heroExplode,
                     showRotor: showHeroRotor,
                     showCase: false,
+                    transparentBackground: true,
                     highlightSubAssembly: heroHighlight,
                     preset: heroExplode > 0.25 ? "hero34" : "overhead",
                     resetToken: heroResetToken,
@@ -353,63 +356,28 @@ struct CaliberLibraryView: View {
                     .padding(24)
             }
 
-            // Minimal top-left authenticity badge
-            VStack {
-                HStack {
-                    if WatchGLBViewer.photoTracedCalibers.contains(hero.id) {
-                        Text("PHOTO-TRACED CAD")
-                            .font(BenchTheme.monoSpec(7.4, weight: .bold))
-                            .foregroundStyle(BenchTheme.brassBright)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3.5)
-                            .background(Color.black.opacity(0.48), in: Capsule())
-                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.38), lineWidth: 0.6))
-                    } else {
-                        Text(hero.difficulty.rawValue.uppercased())
-                            .font(BenchTheme.monoSpec(7.4, weight: .bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3.5)
-                            .background(Color.black.opacity(0.45), in: Capsule())
-                    }
-                    Spacer()
-                }
-                .padding(8)
-                Spacer()
-                HStack {
-                    Text(heroExplode > 0.1 ? "EXPLODED \(Int(heroExplode * 100))%" : "DRAG TO ORBIT · SPIN WEIGHT")
-                        .font(BenchTheme.monoSpec(7.4, weight: .medium))
-                        .foregroundStyle(BenchTheme.pearl.opacity(0.75))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Color.black.opacity(0.36), in: Capsule())
-                    Spacer()
-                }
-                .padding(8)
-            }
-
-            // Right-edge circular horology tool rail: 360° | + | − | Layers | Rotor | PDF
+            // Delicate right-edge antique-brass circular rail (exact Heritage Atelier aesthetic!)
             HStack {
                 Spacer()
-                VStack(spacing: 6) {
-                    railButton(icon: "arrow.counterclockwise", active: false, label: "Reset") {
+                VStack(spacing: 8) {
+                    railIcon("arrow.counterclockwise", active: false, label: "Reset") {
                         heroResetToken += 1
                     }
-                    railButton(icon: "plus.magnifyingglass", active: false, label: "Zoom in") {
+                    railIcon("plus", active: false, label: "Zoom in") {
                         heroZoomInToken += 1
                     }
-                    railButton(icon: "minus.magnifyingglass", active: false, label: "Zoom out") {
+                    railIcon("minus", active: false, label: "Zoom out") {
                         heroZoomOutToken += 1
                     }
-                    railButton(icon: "square.3.layers.3d", active: heroExplode > 0.1, label: "Explode") {
+                    railIcon("square.3.layers.3d", active: heroExplode > 0.1, label: "Explode") {
                         heroExplode = (heroExplode > 0.1) ? 0.0 : 0.85
                     }
                     if hasRotor {
-                        railButton(icon: showHeroRotor ? "eye.slash" : "eye", active: !showHeroRotor, label: "Weight") {
+                        railIcon(showHeroRotor ? "eye.slash" : "eye", active: !showHeroRotor, label: "Weight") {
                             showHeroRotor.toggle()
                         }
                     }
-                    railButton(icon: "doc.richtext", active: false, label: "Spec PDF") {
+                    railIcon("printer", active: false, label: "Print PDF") {
                         if glbFile != nil {
                             heroPDFToken += 1
                         } else if let url = SpecSheetPDFRenderer.render(caliber: hero, explodedImage: nil) {
@@ -417,130 +385,122 @@ struct CaliberLibraryView: View {
                         }
                     }
                 }
-                .padding(.trailing, 8)
+                .padding(.trailing, 14)
             }
         }
-        .frame(height: 292)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(BenchTheme.brass.opacity(0.42), lineWidth: 0.9)
-        )
-        .padding(.horizontal, 16)
+        .frame(height: 356)
     }
 
-    private func railButton(icon: String, active: Bool, label: String, action: @escaping () -> Void) -> some View {
+    private func railIcon(_ systemName: String, active: Bool, label: String, action: @escaping () -> Void) -> some View {
         Button {
             HapticsManager.shared.detent(intensity: 0.35)
             action()
         } label: {
-            Image(systemName: icon)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(active ? BenchTheme.onAccent : BenchTheme.pearl)
-                .frame(width: 31, height: 31)
-                .background(active ? BenchTheme.brass : Color(red: 0.08, green: 0.12, blue: 0.10).opacity(0.78), in: Circle())
-                .overlay(Circle().stroke(BenchTheme.brass.opacity(0.55), lineWidth: 0.75))
+            Image(systemName: systemName)
+                .font(.system(size: 12.5, weight: .light))
+                .foregroundStyle(active ? BenchTheme.onAccent : BenchTheme.pearl.opacity(0.92))
+                .frame(width: 32, height: 32)
+                .background(active ? BenchTheme.brass : Color.black.opacity(0.32), in: Circle())
+                .overlay(Circle().stroke(BenchTheme.brass.opacity(0.55), lineWidth: 0.7))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
     }
 
-    // MARK: - 5. Sub-Assembly Inspection Ribbon (Real CAD Layer Highlights!)
+    // MARK: - 3. Elegant Switcher Pill + Single Whisper-Clean Spec Line
 
-    private func assemblyRibbon(for hero: Caliber) -> some View {
-        let items: [(String, String, String)] = [
-            ("all", "All", "gearshape.2"),
-            ("balance", "Balance", "circle.dotted"),
-            ("pallet", "Escapement", "dial.low"),
-            ("geartrain", "Gear Train", "gearshape"),
-            ("rotor", "Auto", "arrow.triangle.2.circlepath"),
-            ("keylessCalendar", "Dial/Date", "calendar"),
-            ("mainplate", "Mainplate", "circle.grid.cross")
-        ].filter { key, _, _ in
-            if key == "rotor" && !hero.layer3D.hasRotor { return false }
-            return true
+    private func switcherAndSpecs(for hero: Caliber) -> some View {
+        VStack(spacing: 7) {
+            HStack(spacing: 10) {
+                Button { stepHero(by: -1) } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(BenchTheme.brassBright)
+                        .frame(width: 28, height: 28)
+                }
+                .buttonStyle(.plain)
+
+                Text(hero.name)
+                    .font(BenchTheme.displayTitle(16, weight: .medium))
+                    .foregroundStyle(BenchTheme.pearl)
+                    .lineLimit(1)
+
+                Button { stepHero(by: 1) } label: {
+                    Image(systemName: "chevron.right")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(BenchTheme.brassBright)
+                        .frame(width: 28, height: 28)
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 8)
+            .frame(height: 34)
+            .background(Color.black.opacity(0.34), in: Capsule())
+            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.50), lineWidth: 0.75))
+
+            Text("\(hero.specs.diameterMM)  ·  \(hero.specs.heightMM)  ·  \(hero.specs.vph) vph  ·  \(hero.specs.jewels)J  ·  \(activeHeroIndex + 1)/\(max(filteredCalibers.count, 1))")
+                .font(BenchTheme.monoSpec(9.0, weight: .regular))
+                .foregroundStyle(BenchTheme.pewter)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 18)
+    }
+
+    // MARK: - 4. Borderless Sub-Assembly Text Underline Strip
+
+    private func assemblyTextStrip(for hero: Caliber) -> some View {
+        let items: [(String, String)] = [
+            ("all", "All"),
+            ("balance", "Balance"),
+            ("pallet", "Escapement"),
+            ("geartrain", "Train"),
+            ("rotor", "Auto"),
+            ("keylessCalendar", "Dial/Date"),
+            ("mainplate", "Plate")
+        ].filter { k, _ in !(k == "rotor" && !hero.layer3D.hasRotor) }
 
         return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(items, id: \.0) { key, title, icon in
+            HStack(spacing: 16) {
+                ForEach(items, id: \.0) { key, title in
                     let isSel = (key == "all" && heroHighlight == nil) || (heroHighlight == key)
                     Button {
                         HapticsManager.shared.detent(intensity: 0.3)
                         heroHighlight = (key == "all") ? nil : key
                     } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: icon)
-                                .font(.system(size: 10, weight: .semibold))
+                        VStack(spacing: 4) {
                             Text(title)
-                                .font(BenchTheme.monoSpec(8.6, weight: isSel ? .bold : .medium))
+                                .font(BenchTheme.monoSpec(9.2, weight: isSel ? .semibold : .regular))
+                                .foregroundStyle(isSel ? BenchTheme.brassBright : BenchTheme.pewter)
+                            Rectangle()
+                                .fill(isSel ? BenchTheme.brass : Color.clear)
+                                .frame(height: 1.4)
                         }
-                        .foregroundStyle(isSel ? BenchTheme.onAccent : BenchTheme.pearl)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 6)
-                        .background(isSel ? BenchTheme.brass : BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(isSel ? BenchTheme.brassBright : BenchTheme.slateBorder, lineWidth: 0.75))
                     }
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 22)
         }
+        .padding(.top, 2)
     }
 
-    // MARK: - 6. Engraved Spec Plate
+    // MARK: - 5. Refined Atelier Primary Actions
 
-    private func specPlate(for hero: Caliber) -> some View {
-        HStack(spacing: 0) {
-            specCell("DIAM", hero.specs.diameterMM)
-            specDivider
-            specCell("HT", hero.specs.heightMM)
-            specDivider
-            specCell("JEWELS", "\(hero.specs.jewels)")
-            specDivider
-            specCell("VPH", "\(hero.specs.vph)")
-            specDivider
-            specCell("SCR", "\(hero.specs.screwCountApprox)")
-        }
-        .padding(.vertical, 7)
-        .padding(.horizontal, 6)
-        .benchCard(cornerRadius: 8, border: BenchTheme.brass.opacity(0.32))
-        .padding(.horizontal, 16)
-    }
-
-    private var specDivider: some View {
-        Rectangle().fill(BenchTheme.slateBorder).frame(width: 0.6, height: 22)
-    }
-
-    private func specCell(_ k: String, _ v: String) -> some View {
-        VStack(spacing: 1) {
-            Text(k)
-                .font(BenchTheme.monoSpec(7.0, weight: .semibold))
-                .foregroundStyle(BenchTheme.brass)
-            Text(v)
-                .font(BenchTheme.monoSpec(9.8, weight: .semibold))
-                .foregroundStyle(BenchTheme.pearl)
-                .lineLimit(1)
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    // MARK: - 7. Sharp Engraved Primary Actions
-
-    private func heroActions(for hero: Caliber) -> some View {
-        HStack(spacing: 8) {
+    private func primaryActions(for hero: Caliber) -> some View {
+        HStack(spacing: 10) {
             NavigationLink {
                 PieceByPieceBenchView(caliber: hero, initialMode: .teardown)
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.down")
-                        .font(.caption.weight(.bold))
+                        .font(.caption.weight(.semibold))
                     Text("Tear Down")
-                        .font(BenchTheme.monoSpec(11.0, weight: .bold))
+                        .font(BenchTheme.monoSpec(10.8, weight: .bold))
+                        .tracking(0.4)
                 }
                 .foregroundStyle(BenchTheme.onAccent)
                 .frame(maxWidth: .infinity)
-                .frame(height: 40)
+                .frame(height: 42)
                 .background(BenchTheme.brassGradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             }
             .buttonStyle(.plain)
@@ -550,29 +510,40 @@ struct CaliberLibraryView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.up")
-                        .font(.caption.weight(.bold))
+                        .font(.caption.weight(.semibold))
                     Text("Build Up")
-                        .font(BenchTheme.monoSpec(11.0, weight: .bold))
+                        .font(BenchTheme.monoSpec(10.8, weight: .semibold))
+                        .tracking(0.4)
                 }
-                .foregroundStyle(BenchTheme.onAccent)
+                .foregroundStyle(BenchTheme.pearl)
                 .frame(maxWidth: .infinity)
-                .frame(height: 40)
-                .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .frame(height: 42)
+                .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(BenchTheme.brass.opacity(0.55), lineWidth: 0.85))
             }
             .buttonStyle(.plain)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 18)
+        .padding(.top, 2)
     }
 
-    // MARK: - 8. Equal-Height Utility Tiles
+    // MARK: - 6. Spacious Zero-Truncation Utility Row
 
-    private var utilityTilesRow: some View {
-        HStack(spacing: 8) {
+    private var utilityRow: some View {
+        HStack(spacing: 10) {
             Button {
-                HapticsManager.shared.detent(intensity: 0.4)
+                HapticsManager.shared.detent(intensity: 0.35)
+                showMovementID = true
+            } label: {
+                miniAction(icon: "questionmark.circle", label: "ID Help")
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                HapticsManager.shared.detent(intensity: 0.35)
                 showCameraController = true
             } label: {
-                tileContent(icon: "video", color: BenchTheme.bluedSteel, title: "Camera Bench", subtitle: "Dual-device AR")
+                miniAction(icon: "video", label: "Camera")
             }
             .buttonStyle(.plain)
 
@@ -580,38 +551,28 @@ struct CaliberLibraryView: View {
                 NavigationLink {
                     CaliberDetailView(caliber: hero)
                 } label: {
-                    tileContent(icon: "doc.text", color: BenchTheme.brass, title: "Specs & Oils", subtitle: "Parts list & PDF")
+                    miniAction(icon: "doc.text", label: "Specs & PDF")
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 18)
     }
 
-    private func tileContent(icon: String, color: Color, title: String, subtitle: String) -> some View {
-        HStack(spacing: 9) {
+    private func miniAction(icon: String, label: String) -> some View {
+        HStack(spacing: 5) {
             Image(systemName: icon)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(color)
-                .frame(width: 24)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(BenchTheme.pearl)
-                    .lineLimit(1)
-                Text(subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(BenchTheme.pewter)
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(BenchTheme.pewter)
+                .font(.system(size: 11.5, weight: .medium))
+                .foregroundStyle(BenchTheme.brassBright)
+            Text(label)
+                .font(BenchTheme.monoSpec(8.8, weight: .medium))
+                .foregroundStyle(BenchTheme.pearl.opacity(0.92))
+                .lineLimit(1)
         }
-        .padding(.horizontal, 11)
-        .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
-        .benchCard(cornerRadius: 9, border: color.opacity(0.32))
+        .frame(maxWidth: .infinity)
+        .frame(height: 36)
+        .background(Color.black.opacity(0.24), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(BenchTheme.brass.opacity(0.28), lineWidth: 0.7))
     }
 
     private var filtersStrip: some View {
@@ -631,8 +592,7 @@ struct CaliberLibraryView: View {
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 2)
+            .padding(.horizontal, 18)
         }
     }
 
@@ -643,9 +603,9 @@ struct CaliberLibraryView: View {
             Button("Open 3-Step ID Help") { showMovementID = true }
                 .font(.caption.weight(.bold)).foregroundStyle(BenchTheme.onAccent)
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 7))
+                .background(BenchTheme.brassGradient, in: RoundedRectangle(cornerRadius: 7))
         }
-        .frame(maxWidth: .infinity).padding(22).benchCard(cornerRadius: 10).padding(.horizontal, 16)
+        .frame(maxWidth: .infinity).padding(22).benchCard(cornerRadius: 10).padding(.horizontal, 18)
     }
 
     private func loadErrorCard(_ err: String) -> some View {
@@ -654,7 +614,7 @@ struct CaliberLibraryView: View {
             Text(err).font(.caption).foregroundStyle(BenchTheme.pearl)
         }
         .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-        .benchCard(cornerRadius: 9, border: BenchTheme.ruby.opacity(0.6)).padding(.horizontal, 16)
+        .benchCard(cornerRadius: 9, border: BenchTheme.ruby.opacity(0.6)).padding(.horizontal, 18)
     }
 
     private var catalogList: some View {
@@ -702,10 +662,11 @@ struct CaliberLibraryView: View {
                     .buttonStyle(.plain)
                 }
                 .padding(9)
-                .benchCard(cornerRadius: 9, border: isSelected ? BenchTheme.brass : BenchTheme.slateBorder)
+                .background(Color.black.opacity(isSelected ? 0.38 : 0.22), in: RoundedRectangle(cornerRadius: 9))
+                .overlay(RoundedRectangle(cornerRadius: 9).stroke(isSelected ? BenchTheme.brass : BenchTheme.brass.opacity(0.20), lineWidth: isSelected ? 1.0 : 0.65))
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 18)
     }
 
     private func stepHero(by delta: Int) {
@@ -725,11 +686,11 @@ struct CaliberLibraryView: View {
         } label: {
             Text(title)
                 .font(BenchTheme.monoSpec(9.0, weight: selected ? .bold : .medium))
-                .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.pearl)
+                .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.pearl.opacity(0.9))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5.5)
-                .background(selected ? BenchTheme.brass : BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(selected ? BenchTheme.brassBright : BenchTheme.slateBorder, lineWidth: 0.75))
+                .background(selected ? BenchTheme.brass : Color.black.opacity(0.24), in: RoundedRectangle(cornerRadius: 6))
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(selected ? BenchTheme.brassBright : BenchTheme.brass.opacity(0.28), lineWidth: 0.7))
         }
         .buttonStyle(.plain)
     }

@@ -10,6 +10,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     var explodeAmount: Double = 0.0
     var showRotor: Bool = true
     var showCase: Bool = false
+    var transparentBackground: Bool = false
     var highlightSubAssembly: String? = nil
     var preset: String = "overhead"
     var resetToken: Int = 0
@@ -151,7 +152,7 @@ struct WatchGLBViewer: UIViewRepresentable {
 
         let webView = TouchLockingWKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
-        webView.backgroundColor = UIColor(red: 0.149, green: 0.204, blue: 0.180, alpha: 1.0)
+        webView.backgroundColor = transparentBackground ? .clear : UIColor(red: 0.075, green: 0.114, blue: 0.094, alpha: 1.0)
         webView.scrollView.isScrollEnabled = false
         webView.scrollView.bounces = false
         webView.scrollView.panGestureRecognizer.isEnabled = false
@@ -168,7 +169,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         context.coordinator.lastResetToken = resetToken
 
         let safeHighlight = (highlightSubAssembly ?? "").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        var qs = "model=./\(modelFileName)&preset=\(preset)&rotor=\(showRotor ? "1" : "0")&case=\(showCase ? "1" : "0")&explode=\(String(format: "%.3f", explodeAmount))"
+        var qs = "model=./\(modelFileName)&preset=\(preset)&rotor=\(showRotor ? "1" : "0")&case=\(showCase ? "1" : "0")&transparent=\(transparentBackground ? "1" : "0")&explode=\(String(format: "%.3f", explodeAmount))"
         if !safeHighlight.isEmpty { qs += "&highlight=\(safeHighlight)" }
         if let hk = hiddenPieceKeys, !hk.isEmpty {
             let enc = hk.joined(separator: ",").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
