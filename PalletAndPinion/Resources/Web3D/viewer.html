@@ -550,15 +550,17 @@
       const size = 1024, cx = 512, cy = 512, k = size / D;
       const cv = document.createElement('canvas'); cv.width = cv.height = size;
       const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#f2efe6'; ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0, 0, size, size);
       const rTxtMm = spec.dateR;
-      const rOuter = (rTxtMm + D * 0.063) * k;
-      const rInner = (rTxtMm - D * 0.056) * k;
-      ctx.strokeStyle = '#c8c3b6'; ctx.lineWidth = 3;
+      const rOuter = (rTxtMm + D * 0.068) * k;
+      const rInner = (rTxtMm - D * 0.062) * k;
+      ctx.strokeStyle = '#cbc6ba'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(cx, cy, rOuter, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, rInner, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#14171f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = `bold ${Math.round(38 * (30.0 / D) * (D / 30.0))}px -apple-system, Helvetica, sans-serif`;
+      ctx.fillStyle = '#090b10'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      // Bold, legible real-watch date wheel numerals (~1.62 mm tall inside the aperture, ~1.7x larger!)
+      const fontPx = Math.max(54, Math.min(72, Math.round(1.62 * k)));
+      ctx.font = `700 ${fontPx}px -apple-system, "Segoe UI", Helvetica, sans-serif`;
       const rTxt = rTxtMm * k;
       // Place "15" dead at angle 0 (3:00 RIGHT = inside punched Date Window!)
       for (let d = 1; d <= 31; d++) {
@@ -578,20 +580,20 @@
       const size = 1024, cx = 512, cy = 512, k = size / 30.0;
       const cv = document.createElement('canvas'); cv.width = cv.height = size;
       const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0, 0, size, size);
-      ctx.strokeStyle = '#c8c3b6'; ctx.lineWidth = 3;
+      ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0, 0, size, size);
+      ctx.strokeStyle = '#cbc6ba'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(cx, cy, 9.35 * k, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, 4.30 * k, 0, Math.PI * 2); ctx.stroke();
       const days = ['WED', 'THU', 'FRI', 'SAT', 'SUN', 'MON', 'TUE'];
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = 'bold 42px -apple-system, Helvetica, sans-serif';
+      ctx.font = '700 50px -apple-system, "Segoe UI", Helvetica, sans-serif';
       const rTxt = 7.50 * k;
       days.forEach((lbl, i) => {
         const a = (i / 7) * Math.PI * 2;
         ctx.save();
         ctx.translate(cx + Math.cos(a) * rTxt, cy + Math.sin(a) * rTxt);
         ctx.rotate(a);
-        ctx.fillStyle = (lbl === 'SUN') ? '#b82121' : '#14171f';
+        ctx.fillStyle = (lbl === 'SUN') ? '#b81414' : '#090b10';
         ctx.fillText(lbl, 0, 0);
         ctx.restore();
       });
@@ -858,6 +860,11 @@
     let modelRoot = null;
     let rotorPivot = null;
     let currentRotorAngle = Number.isFinite(initialRotorAngle) ? initialRotorAngle : 0.0;
+    let rotorUserHold = false;
+    let rotorHoldGravityBase = 0.0;
+    let lastGravityAngle = 0.0;
+    let draggingRotor = false;
+    let rotorDragGrabOffset = 0.0;
     let parts = [];
     let modelBox = new THREE.Box3();
     let modelCenter = new THREE.Vector3();
@@ -1038,8 +1045,27 @@
       if (instant) renderOnce();
     }
 
-    function applyRotorAngle(rad) {
+    function angleShortestDelta(a, b) {
+      let d = b - a;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      return d;
+    }
+
+    function applyRotorAngle(rad, fromGravity = false) {
       const a = Number(rad) || 0;
+      if (fromGravity) {
+        lastGravityAngle = a;
+        if (draggingRotor) return;
+        if (rotorUserHold) {
+          // Stay parked where the user dragged it until they tilt the phone noticeably (> ~20 deg)
+          if (Math.abs(angleShortestDelta(rotorHoldGravityBase, a)) < 0.35) return;
+          rotorUserHold = false;
+        }
+      } else {
+        rotorUserHold = true;
+        rotorHoldGravityBase = lastGravityAngle;
+      }
       currentRotorAngle = a;
       if (rotorPivot) {
         rotorPivot.rotation.y = a;
@@ -1294,13 +1320,13 @@
       } else if (lo.includes('date_ring')) {
         mat.map = getDateTex(activeCaliberKey()); mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(1.0, 1.0, 1.0);
-        mat.metalness = 0.0; mat.roughness = 0.48; mat.envMapIntensity = 0.90;
-        if (mat.emissive) { mat.emissive.setHex(0x282622); mat.emissiveIntensity = 0.35; }
+        mat.metalness = 0.0; mat.roughness = 0.42; mat.envMapIntensity = 0.95;
+        if (mat.emissive) { mat.emissive.setHex(0x605e56); mat.emissiveIntensity = 0.50; }
       } else if (lo.includes('day_disc')) {
         mat.map = PBR_SETS.dayDiscTex; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(1.0, 1.0, 1.0);
-        mat.metalness = 0.0; mat.roughness = 0.48; mat.envMapIntensity = 0.90;
-        if (mat.emissive) { mat.emissive.setHex(0x282622); mat.emissiveIntensity = 0.35; }
+        mat.metalness = 0.0; mat.roughness = 0.42; mat.envMapIntensity = 0.95;
+        if (mat.emissive) { mat.emissive.setHex(0x605e56); mat.emissiveIntensity = 0.50; }
       } else if (isJewelMesh) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.68, 0.01, 0.14);
@@ -1577,13 +1603,74 @@
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let downX = 0, downY = 0, downTime = 0;
+    const rotorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    const rotorHitPt = new THREE.Vector3();
+    const rotorPivotWorld = new THREE.Vector3();
+    let downX = 0, downY = 0, downTime = 0, movedRotor = false;
+
+    function pointerNDC(e) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    }
+
+    function rotorAngleFromEvent(e) {
+      if (!rotorPivot) return null;
+      pointerNDC(e);
+      raycaster.setFromCamera(pointer, camera);
+      rotorPivot.getWorldPosition(rotorPivotWorld);
+      rotorPlane.set(new THREE.Vector3(0, 1, 0), -rotorPivotWorld.y);
+      if (!raycaster.ray.intersectPlane(rotorPlane, rotorHitPt)) return null;
+      return Math.atan2(rotorHitPt.x - rotorPivotWorld.x, rotorHitPt.z - rotorPivotWorld.z);
+    }
 
     renderer.domElement.addEventListener('pointerdown', (e) => {
-      downX = e.clientX; downY = e.clientY; downTime = performance.now();
+      downX = e.clientX; downY = e.clientY; downTime = performance.now(); movedRotor = false;
       postToSwift('dragState', true);
-    });
-    const endDrag = () => postToSwift('dragState', false);
+      // Direct finger/mouse drag on the oscillating weight spins it out of the way around its bearing!
+      if (rotorVisible && rotorPivot && (e.button === 0 || e.pointerType === 'touch')) {
+        pointerNDC(e);
+        raycaster.setFromCamera(pointer, camera);
+        const swinging = parts.filter((p) => p.mesh.visible && isSwingingRotorPart(p.rawName)).map((p) => p.mesh);
+        if (swinging.length > 0 && raycaster.intersectObjects(swinging, false).length > 0) {
+          const a = rotorAngleFromEvent(e);
+          if (a !== null) {
+            draggingRotor = true;
+            rotorDragGrabOffset = currentRotorAngle - a;
+            controls.enabled = false;
+            try { renderer.domElement.setPointerCapture(e.pointerId); } catch (_) {}
+            e.stopPropagation();
+          }
+        }
+      }
+    }, true);
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      if (!draggingRotor) return;
+      const a = rotorAngleFromEvent(e);
+      if (a === null) return;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 4) movedRotor = true;
+      currentRotorAngle = a + rotorDragGrabOffset;
+      rotorUserHold = true;
+      rotorHoldGravityBase = lastGravityAngle;
+      if (rotorPivot) rotorPivot.rotation.y = currentRotorAngle;
+      renderOnce();
+      e.stopPropagation();
+    }, true);
+
+    const endDrag = (e) => {
+      if (draggingRotor) {
+        draggingRotor = false;
+        controls.enabled = true;
+        if (movedRotor) {
+          rotorUserHold = true;
+          rotorHoldGravityBase = lastGravityAngle;
+          postToSwift('rotorDragged', currentRotorAngle);
+        }
+        try { if (e && e.pointerId != null) renderer.domElement.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      postToSwift('dragState', false);
+    };
     window.addEventListener('pointerup', endDrag);
     window.addEventListener('pointercancel', endDrag);
     window.addEventListener('touchend', endDrag, { passive: true });
@@ -1592,10 +1679,8 @@
     renderer.domElement.addEventListener('touchend', endDrag, { passive: true });
     renderer.domElement.addEventListener('touchcancel', endDrag, { passive: true });
     renderer.domElement.addEventListener('pointerup', (e) => {
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6 || performance.now() - downTime > 500) return;
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      if (movedRotor || Math.hypot(e.clientX - downX, e.clientY - downY) > 6 || performance.now() - downTime > 500) return;
+      pointerNDC(e);
       raycaster.setFromCamera(pointer, camera);
       const visibleMeshes = parts.filter((p) => p.mesh.visible).map((p) => p.mesh);
       const hits = raycaster.intersectObjects(visibleMeshes, false);

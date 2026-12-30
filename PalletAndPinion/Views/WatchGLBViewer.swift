@@ -141,6 +141,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         contentController.add(proxy, name: "viewerReady")
         contentController.add(proxy, name: "viewerError")
         contentController.add(proxy, name: "dragState")
+        contentController.add(proxy, name: "rotorDragged")
         config.userContentController = contentController
 
         let webView = TouchLockingWKWebView(frame: .zero, configuration: config)
@@ -211,9 +212,9 @@ struct WatchGLBViewer: UIViewRepresentable {
             c.lastResetToken = resetToken
             uiView.evaluateJavaScript("window.resetCamera();")
         }
-        if let ang = rotorAngleRad, abs(c.lastRotorAngle - ang) > 0.01 {
+        if let ang = rotorAngleRad, abs(c.lastRotorAngle - ang) > 0.008 {
             c.lastRotorAngle = ang
-            uiView.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f);", ang))
+            uiView.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f, true);", ang))
         }
         let nextHiddenCSV = hiddenPieceKeys?.sorted().joined(separator: ",") ?? "__NIL__"
         let nextTargetKey = targetPieceKey ?? ""
@@ -253,6 +254,13 @@ struct WatchGLBViewer: UIViewRepresentable {
                 DispatchQueue.main.async {
                     TouchLockingWKWebView.setEnclosingScrollEnabled(!dragging, from: self.webView)
                 }
+            case "rotorDragged":
+                if let ang = message.body as? Double {
+                    DispatchQueue.main.async {
+                        HapticsManager.shared.detent(intensity: 0.25)
+                        self.lastRotorAngle = ang
+                    }
+                }
             case "viewerReady":
                 isReady = true
                 lastExplode = parent.explodeAmount
@@ -264,7 +272,7 @@ struct WatchGLBViewer: UIViewRepresentable {
                 webView?.evaluateJavaScript("window.setHighlightSubAssembly('\(escaped)');")
                 if let ang = parent.rotorAngleRad {
                     lastRotorAngle = ang
-                    webView?.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f);", ang))
+                    webView?.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f, true);", ang))
                 }
                 if let hk = parent.hiddenPieceKeys {
                     lastHiddenCSV = hk.sorted().joined(separator: ",")

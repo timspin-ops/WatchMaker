@@ -22,13 +22,15 @@ final class RotorGravityMonitor: ObservableObject {
             // Ignore updates when the phone lies nearly dead flat on a bench
             let horiz = hypot(g.x, g.y)
             guard horiz > 0.16 else { return }
-            // Point the heavy oscillating weight rim smoothly toward the lowest point of gravity
-            let target = atan2(-g.y, g.x)
+            // Upright portrait iPhone has g=(0,-1) -> target=0.0 (heavy weight hangs at 6:00 bottom!).
+            // Tilt right (g.x>0) -> +angle swings weight right (3:00); tilt left (g.x<0) -> -angle (9:00).
+            // Matches Three.js rotorPivot.rotation.y around +Y: (x', z') = (R sin a, R cos a).
+            let target = atan2(g.x, -g.y)
             var delta = target - self.angleRadians
             while delta > .pi { delta -= 2.0 * .pi }
             while delta < -.pi { delta += 2.0 * .pi }
             // Smooth horological ball-bearing pendulum feel (gentle spring + light bearing damping)
-            self.velocity = (self.velocity + delta * 0.14) * 0.78
+            self.velocity = (self.velocity + delta * 0.16) * 0.78
             self.angleRadians += self.velocity
         }
     }
