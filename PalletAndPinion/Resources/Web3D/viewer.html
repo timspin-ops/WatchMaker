@@ -600,6 +600,164 @@
       return tex;
     }
 
+    function drawArcText(ctx, text, cx, cy, radius, centerAngleRad, charSpacingRad, color, font, upsideDown = false) {
+      ctx.save();
+      ctx.font = font;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const total = (text.length - 1) * charSpacingRad;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const a = upsideDown
+          ? (centerAngleRad + total * 0.5 - i * charSpacingRad)
+          : (centerAngleRad - total * 0.5 + i * charSpacingRad);
+        ctx.save();
+        ctx.translate(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius);
+        ctx.rotate(upsideDown ? (a - Math.PI * 0.5) : (a + Math.PI * 0.5));
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function makeRotorBodyTexture(calKey) {
+      const size = 1024;
+      const c = size * 0.5;
+      const useGeneva = (calKey === 'valjoux-7750' || calKey === 'eta-2824-sw200');
+      const isCopper = (calKey === 'omega-565');
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const bCanvas = document.createElement('canvas');
+      const rCanvas = document.createElement('canvas');
+      bCanvas.width = bCanvas.height = size;
+      rCanvas.width = rCanvas.height = size;
+      const bctx = bCanvas.getContext('2d');
+      const rctx = rCanvas.getContext('2d');
+
+      // Base surface finish (Geneva stripes on 7750 & 2824-2; fine radial brushing on all others!)
+      if (useGeneva) {
+        const stripes = calKey === 'valjoux-7750' ? 11 : 9;
+        const sw = size / stripes;
+        for (let i = 0; i < stripes; i++) {
+          const x0 = i * sw;
+          const ag = ctx.createLinearGradient(x0, 0, x0 + sw, 0);
+          ag.addColorStop(0.0, 'rgb(112,115,122)');
+          ag.addColorStop(0.22, 'rgb(212,216,222)');
+          ag.addColorStop(0.55, 'rgb(168,172,178)');
+          ag.addColorStop(0.84, 'rgb(134,138,144)');
+          ag.addColorStop(1.0, 'rgb(104,108,114)');
+          ctx.fillStyle = ag; ctx.fillRect(x0, 0, sw + 1, size);
+          const bg = bctx.createLinearGradient(x0, 0, x0 + sw, 0);
+          bg.addColorStop(0.0, 'rgb(60,60,60)'); bg.addColorStop(0.45, 'rgb(210,210,210)'); bg.addColorStop(1.0, 'rgb(52,52,52)');
+          bctx.fillStyle = bg; bctx.fillRect(x0, 0, sw + 1, size);
+          const rg = rctx.createLinearGradient(x0, 0, x0 + sw, 0);
+          rg.addColorStop(0.0, 'rgb(130,130,130)'); rg.addColorStop(0.45, 'rgb(68,68,68)'); rg.addColorStop(1.0, 'rgb(140,140,140)');
+          rctx.fillStyle = rg; rctx.fillRect(x0, 0, sw + 1, size);
+        }
+      } else {
+        const baseR = isCopper ? 218 : 194, baseG = isCopper ? 156 : 198, baseB = isCopper ? 122 : 204;
+        ctx.fillStyle = `rgb(${baseR},${baseG},${baseB})`; ctx.fillRect(0, 0, size, size);
+        bctx.fillStyle = 'rgb(128,128,128)'; bctx.fillRect(0, 0, size, size);
+        rctx.fillStyle = 'rgb(74,74,74)'; rctx.fillRect(0, 0, size, size);
+        const rand = seededRand(calKey.length * 37 + 13);
+        for (let i = 0; i < 900; i++) {
+          const ang = (i / 900) * Math.PI * 2;
+          const d = (rand() - 0.5) * 34;
+          const r = Math.max(40, Math.min(248, Math.round(baseR + d)));
+          const g = Math.max(40, Math.min(248, Math.round(baseG + d * 0.92)));
+          const b = Math.max(40, Math.min(248, Math.round(baseB + d * 0.85)));
+          ctx.strokeStyle = `rgba(${r},${g},${b},0.34)`;
+          ctx.lineWidth = 1.2 + rand() * 1.4;
+          ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(ang) * size * 0.72, c + Math.sin(ang) * size * 0.72); ctx.stroke();
+          const bv = Math.max(60, Math.min(200, Math.round(128 + d * 1.6)));
+          bctx.strokeStyle = `rgba(${bv},${bv},${bv},0.30)`;
+          bctx.lineWidth = 1.2;
+          bctx.beginPath(); bctx.moveTo(c, c); bctx.lineTo(c + Math.cos(ang) * size * 0.72, c + Math.sin(ang) * size * 0.72); bctx.stroke();
+        }
+        if (ctx.createConicGradient) {
+          const conic = ctx.createConicGradient(0.45, c, c);
+          conic.addColorStop(0.0, 'rgba(255,255,255,0.16)');
+          conic.addColorStop(0.22, 'rgba(0,0,0,0.11)');
+          conic.addColorStop(0.50, 'rgba(255,255,255,0.15)');
+          conic.addColorStop(0.75, 'rgba(0,0,0,0.11)');
+          conic.addColorStop(1.0, 'rgba(255,255,255,0.16)');
+          ctx.fillStyle = conic; ctx.fillRect(0, 0, size, size);
+        }
+      }
+
+      // Authentic per-caliber rotor engravings (bottom hemisphere = y > c in canvas space!)
+      ctx.save();
+      if (calKey === 'valjoux-7750') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = 'bold 58px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = 'rgba(42,46,52,0.88)';
+        ctx.fillText('7750', c, c + 212);
+        ctx.font = 'bold 46px "Segoe UI", Arial, sans-serif';
+        ctx.fillText('10.R', c, c + 272);
+      } else if (calKey === 'eta-2824-sw200') {
+        // Gold arc text matching wb_2824.png!
+        drawArcText(ctx, 'CAL. 2824-2', c, c, 232, Math.PI * 0.72, 0.080, '#e8bc3e', 'bold 28px "Segoe UI", Arial, sans-serif', true);
+        drawArcText(ctx, '25 JEWELS', c, c, 232, Math.PI * 0.28, 0.086, '#e8bc3e', 'bold 28px "Segoe UI", Arial, sans-serif', true);
+        // Classic ETA shield outline at 6:00 (well inside r=7.72mm web border!)
+        ctx.strokeStyle = '#e8bc3e'; ctx.lineWidth = 4.0;
+        ctx.strokeRect(c - 40, c + 190, 80, 56);
+        ctx.font = 'bold 32px "Segoe UI", Arial, sans-serif';
+        ctx.fillStyle = '#e8bc3e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ETA', c, c + 219);
+      } else if (calKey === 'eta-2892-a2') {
+        drawArcText(ctx, 'ETA  2892A2  ·  TWENTY-ONE  21  JEWELS', c, c, 326, Math.PI * 0.5, 0.056, '#c89d34', 'bold 28px "Segoe UI", Arial, sans-serif', true);
+        drawArcText(ctx, 'SWISS MADE', c, c, 250, Math.PI * 0.5, 0.068, '#b88d2c', 'bold 24px "Segoe UI", Arial, sans-serif', true);
+      } else if (calKey === 'miyota-9015') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(28,32,38,0.88)';
+        ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
+        ctx.fillText('9015', c, c - 178);
+        ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
+        ctx.fillText('JAPAN', c - 295, c + 48);
+        ctx.fillText('MIYOTA CO.', c + 280, c + 36);
+        drawArcText(ctx, 'TWENTY-FOUR 24 JEWELS', c, c, 232, Math.PI * 0.5, 0.088, 'rgba(28,32,38,0.86)', 'bold 28px "Segoe UI", Arial, sans-serif', true);
+      } else if (calKey === 'miyota-8215') {
+        // Curved winding arrow on left + text on right matching cc_8215.jpg
+        ctx.strokeStyle = 'rgba(48,52,58,0.75)'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(c, c, 320, Math.PI * 0.78, Math.PI * 0.94); ctx.stroke();
+        ctx.fillStyle = 'rgba(48,52,58,0.78)';
+        ctx.beginPath(); ctx.moveTo(c - 306, c + 60); ctx.lineTo(c - 332, c + 92); ctx.lineTo(c - 296, c + 98); ctx.closePath(); ctx.fill();
+        drawArcText(ctx, 'MIYOTA CO.  TWENTY-ONE 21 JEWELS', c, c, 336, Math.PI * 0.34, 0.048, 'rgba(42,46,52,0.82)', 'bold 24px "Segoe UI", Arial, sans-serif', true);
+        drawArcText(ctx, 'UNADJUSTED · JAPAN', c, c, 272, Math.PI * 0.34, 0.056, 'rgba(48,52,58,0.74)', 'bold 22px "Segoe UI", Arial, sans-serif', true);
+      } else if (calKey === 'tmi-nh35a') {
+        drawArcText(ctx, 'TMI  ·  NH35A  ·  TWENTY-FOUR 24 JEWELS', c, c, 355, Math.PI * 0.5, 0.052, 'rgba(30,34,40,0.85)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
+      } else if (calKey === 'omega-565') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(92,52,32,0.82)';
+        ctx.font = 'bold 42px Georgia, serif';
+        ctx.fillText('Ω', c, c + 278);
+        drawArcText(ctx, 'OMEGA  WATCH  CO  ·  SWISS', c, c, 326, Math.PI * 0.5, 0.068, 'rgba(84,48,28,0.82)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
+      } else if (calKey === 'vostok-2416b') {
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(22,26,32,0.90)';
+        ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
+        ctx.fillText('ВОСТОК', c, c + 215);
+        drawArcText(ctx, '31 (THIRTY ONE) JEWELS  RUSSIA', c, c, 324, Math.PI * 0.5, 0.064, 'rgba(22,26,32,0.86)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
+      }
+      ctx.restore();
+
+      const mkTex = (cv, isSRGB) => {
+        const tex = new THREE.CanvasTexture(cv);
+        tex.anisotropy = maxAniso;
+        tex.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+        return tex;
+      };
+      return { map: mkTex(canvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
+    }
+
+    const rotorTexCache = {};
+    function getRotorTex(calKey) {
+      if (!rotorTexCache[calKey]) rotorTexCache[calKey] = makeRotorBodyTexture(calKey);
+      return rotorTexCache[calKey];
+    }
+
     const dialTexCache = {};
     const dateTexCache = {};
     function getDialTex(calKey) {
@@ -618,7 +776,8 @@
       brushedRotor:  makeLinearBrushedMaps({ base: 168, contrast: 62, angleDeg: -14, seed: 77, warm: 3, cool: 3 }),
       genevaStripes: makeGenevaStripeMaps({ stripes: 14, base: 166, seed: 67 }),
       radialSun:     makeRadialSunburstMaps({ base: 166, contrast: 58, seed: 99 }),
-      radialDark:    makeRadialSunburstMaps({ base: 132, contrast: 50, seed: 121 }),
+      radialBright:  makeRadialSunburstMaps({ base: 196, contrast: 54, seed: 109 }),
+      radialDark:    makeRadialSunburstMaps({ base: 74, contrast: 38, seed: 121 }),
       perlage:       makePerlageMaps({ base: 152, seed: 41 }),
       dayDiscTex:    makeDayDiscTexture(),
     };
@@ -1147,6 +1306,30 @@
         mat.color.setRGB(0.68, 0.01, 0.14);
         mat.metalness = 0.05; mat.roughness = 0.14; mat.envMapIntensity = 0.65;
         if (mat.emissive) { mat.emissive.setHex(0x4a0014); mat.emissiveIntensity = 0.42; }
+      } else if (nm.includes('oscillating_weight_body')) {
+        const set = getRotorTex(activeCaliberKey());
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00072; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(1.0, 1.0, 1.0);
+        mat.metalness = 0.86; mat.roughness = 0.72; mat.envMapIntensity = 1.12;
+      } else if (nm.includes('oscillating_weight_rim_inner')) {
+        const set = PBR_SETS.radialDark;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.88, 0.89, 0.92);
+        mat.metalness = 0.88; mat.roughness = 0.70; mat.envMapIntensity = 1.02;
+      } else if (nm.includes('oscillating_weight_rim') || nm.includes('rotor_rim')) {
+        const set = PBR_SETS.radialBright;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00056; mat.roughnessMap = set.roughnessMap;
+        if (mn.includes('rosecopper') || mn.includes('copper') || activeCaliberKey() === 'omega-565') {
+          mat.color.setRGB(0.95, 0.64, 0.46);
+        } else {
+          mat.color.setRGB(0.98, 0.99, 1.0);
+        }
+        mat.metalness = 0.90; mat.roughness = 0.60; mat.envMapIntensity = 1.22;
+      } else if (nm.includes('oscillating_weight_collar')) {
+        const set = PBR_SETS.radialSun;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00048; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.96, 0.97, 0.99);
+        mat.metalness = 0.92; mat.roughness = 0.56; mat.envMapIntensity = 1.18;
       } else if ((mn.includes('reverser') || nm.includes('reversing_wheel')) && ['eta-2824', 'eta-2892', 'omega-565', 'vostok-2416'].some((k) => (currentModelURL || '').toLowerCase().includes(k))) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA/Omega/Vostok Teflon-coated crimson reversing wheels!
@@ -1294,12 +1477,31 @@
             g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
           };
 
+          const ensureRotorUVs = (mesh) => {
+            const g = mesh.geometry;
+            const pos = g?.attributes?.position;
+            if (!pos) return;
+            const scX = Math.abs(mesh.scale.x) || 1.0;
+            const scZ = Math.abs(mesh.scale.z) || 1.0;
+            const diaM = activeCaliberSpec().dia * 0.001;
+            const uvs = new Float32Array(pos.count * 2);
+            for (let i = 0; i < pos.count; i++) {
+              const vx = pos.getX(i) * scX + mesh.position.x;
+              const vz = pos.getZ(i) * scZ + mesh.position.z;
+              uvs[i * 2] = 0.5 + vx / diaM;
+              uvs[i * 2 + 1] = 0.5 - vz / diaM;
+            }
+            g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+          };
+
           for (const mesh of rawMeshes) {
             const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
             const loName = rawName.toLowerCase();
             if (loName.includes('watch_dial') || loName.includes('date_ring') || loName.includes('day_disc')) {
               ensureDialUVs(mesh);
-            } else if (loName.includes('oscillating_weight_body') || loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
+            } else if (loName.includes('oscillating_weight_body') || loName.includes('oscillating_weight_rim') || loName.includes('oscillating_weight_collar')) {
+              ensureRotorUVs(mesh);
+            } else if (loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
                 loName.includes('bridge') || loName.includes('mainplate') || loName.includes('lever') || loName.includes('hammer') || loName.includes('cam')) {
               ensurePlanarUVs(mesh);
             }
