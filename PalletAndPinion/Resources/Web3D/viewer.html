@@ -108,6 +108,7 @@
     const initialRotorAngle = params.has('angle') ? Number(params.get('angle')) : 0.0;
     const initialHidden = params.has('hide') ? params.get('hide').split(',').filter(Boolean) : null;
     const initialTarget = params.get('target') || '';
+    const initialSide = params.get('side') || ''; // '', 'caseback', 'dial'
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -118,7 +119,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.94;
+    renderer.toneMappingExposure = 0.90;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     document.body.appendChild(renderer.domElement);
@@ -288,7 +289,7 @@
       return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
     }
 
-    function makePerlageMaps({ size = 1024, base = 176, seed = 41 }) {
+    function makePerlageMaps({ size = 1024, base = 152, seed = 41 }) {
       const aCanvas = document.createElement('canvas');
       const bCanvas = document.createElement('canvas');
       const rCanvas = document.createElement('canvas');
@@ -297,30 +298,30 @@
       const actx = aCanvas.getContext('2d');
       const bctx = bCanvas.getContext('2d');
       const rctx = rCanvas.getContext('2d');
-      actx.fillStyle = `rgb(${base - 8},${base - 6},${base - 2})`; actx.fillRect(0, 0, size, size);
-      bctx.fillStyle = 'rgb(122,122,122)'; bctx.fillRect(0, 0, size, size);
-      rctx.fillStyle = 'rgb(96,96,96)'; rctx.fillRect(0, 0, size, size);
+      actx.fillStyle = `rgb(${base - 24},${base - 22},${base - 16})`; actx.fillRect(0, 0, size, size);
+      bctx.fillStyle = 'rgb(112,112,112)'; bctx.fillRect(0, 0, size, size);
+      rctx.fillStyle = 'rgb(118,118,118)'; rctx.fillRect(0, 0, size, size);
       const rand = seededRand(seed);
-      const step = 48, rad = 34;
-      for (let row = -1; row < size / (step * 0.62) + 2; row++) {
+      const step = 46, rad = 34;
+      for (let row = -1; row < size / (step * 0.60) + 2; row++) {
         for (let col = -1; col < size / step + 2; col++) {
           const cx = col * step + (row % 2 ? step * 0.5 : 0);
-          const cy = row * step * 0.62;
-          const jitter = (rand() - 0.5) * 14;
+          const cy = row * step * 0.60;
+          const jitter = (rand() - 0.5) * 18;
           const grad = actx.createRadialGradient(cx - 5, cy - 5, 2, cx, cy, rad);
-          grad.addColorStop(0.0, `rgba(${206 + jitter},${206 + jitter},${210 + jitter},0.55)`);
-          grad.addColorStop(0.45, `rgba(${126 + jitter},${128 + jitter},${134 + jitter},0.48)`);
-          grad.addColorStop(0.75, `rgba(${208 + jitter},${208 + jitter},${212 + jitter},0.45)`);
-          grad.addColorStop(1.0, 'rgba(92,94,102,0.0)');
+          grad.addColorStop(0.0, `rgba(${214 + jitter},${214 + jitter},${220 + jitter},0.72)`);
+          grad.addColorStop(0.38, `rgba(${86 + jitter},${90 + jitter},${98 + jitter},0.65)`);
+          grad.addColorStop(0.72, `rgba(${218 + jitter},${220 + jitter},${226 + jitter},0.60)`);
+          grad.addColorStop(1.0, 'rgba(64,68,78,0.0)');
           actx.fillStyle = grad; actx.beginPath(); actx.arc(cx, cy, rad, 0, Math.PI * 2); actx.fill();
           const bgrad = bctx.createRadialGradient(cx, cy, 3, cx, cy, rad);
-          bgrad.addColorStop(0.0, 'rgba(175,175,175,0.45)');
-          bgrad.addColorStop(0.5, 'rgba(85,85,85,0.45)');
-          bgrad.addColorStop(0.82, 'rgba(195,195,195,0.4)');
+          bgrad.addColorStop(0.0, 'rgba(205,205,205,0.62)');
+          bgrad.addColorStop(0.45, 'rgba(58,58,58,0.62)');
+          bgrad.addColorStop(0.78, 'rgba(220,220,220,0.58)');
           bgrad.addColorStop(1.0, 'rgba(128,128,128,0.0)');
           bctx.fillStyle = bgrad; bctx.beginPath(); bctx.arc(cx, cy, rad, 0, Math.PI * 2); bctx.fill();
-          actx.strokeStyle = 'rgba(232,235,240,0.22)'; actx.lineWidth = 0.8;
-          for (const sr of [10, 17, 24, 30]) {
+          actx.strokeStyle = 'rgba(240,244,250,0.28)'; actx.lineWidth = 0.9;
+          for (const sr of [8, 15, 22, 29]) {
             actx.beginPath(); actx.arc(cx, cy, sr, 0, Math.PI * 2); actx.stroke();
           }
         }
@@ -328,7 +329,7 @@
       const mkTex = (canvas, isSRGB) => {
         const tex = new THREE.CanvasTexture(canvas);
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(2.0, 2.0);
+        tex.repeat.set(2.2, 2.2);
         tex.anisotropy = maxAniso;
         tex.colorSpace = isSRGB ? THREE.SRGBColorSpace : THREE.NoColorSpace;
         return tex;
@@ -336,7 +337,7 @@
       return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
     }
 
-    function makeGenevaStripeMaps({ size = 1024, stripes = 14, base = 196, seed = 67 }) {
+    function makeGenevaStripeMaps({ size = 1024, stripes = 14, base = 166, seed = 67 }) {
       const aCanvas = document.createElement('canvas');
       const bCanvas = document.createElement('canvas');
       const rCanvas = document.createElement('canvas');
@@ -349,26 +350,25 @@
       for (let i = 0; i < stripes; i++) {
         const x0 = i * sw;
         const ag = actx.createLinearGradient(x0, 0, x0 + sw, 0);
-        ag.addColorStop(0.0, `rgb(${base - 52},${base - 50},${base - 44})`);
-        ag.addColorStop(0.22, `rgb(${base + 24},${base + 25},${base + 28})`);
-        ag.addColorStop(0.55, `rgb(${base - 2},${base},${base + 4})`);
-        ag.addColorStop(0.86, `rgb(${base - 36},${base - 34},${base - 28})`);
-        ag.addColorStop(1.0, `rgb(${base - 58},${base - 56},${base - 50})`);
+        ag.addColorStop(0.0, `rgb(${base - 74},${base - 72},${base - 66})`);
+        ag.addColorStop(0.20, `rgb(${base + 38},${base + 40},${base + 44})`);
+        ag.addColorStop(0.54, `rgb(${base - 8},${base - 6},${base - 2})`);
+        ag.addColorStop(0.84, `rgb(${base - 52},${base - 50},${base - 44})`);
+        ag.addColorStop(1.0, `rgb(${base - 82},${base - 80},${base - 74})`);
         actx.fillStyle = ag; actx.fillRect(x0, 0, sw + 1, size);
         const bg = bctx.createLinearGradient(x0, 0, x0 + sw, 0);
-        bg.addColorStop(0.0, 'rgb(72,72,72)');
-        bg.addColorStop(0.45, 'rgb(184,184,184)');
-        bg.addColorStop(1.0, 'rgb(64,64,64)');
+        bg.addColorStop(0.0, 'rgb(44,44,44)');
+        bg.addColorStop(0.45, 'rgb(212,212,212)');
+        bg.addColorStop(1.0, 'rgb(38,38,38)');
         bctx.fillStyle = bg; bctx.fillRect(x0, 0, sw + 1, size);
         const rg = rctx.createLinearGradient(x0, 0, x0 + sw, 0);
-        rg.addColorStop(0.0, 'rgb(128,128,128)');
-        rg.addColorStop(0.45, 'rgb(84,84,84)');
-        rg.addColorStop(1.0, 'rgb(138,138,138)');
+        rg.addColorStop(0.0, 'rgb(148,148,148)');
+        rg.addColorStop(0.45, 'rgb(74,74,74)');
+        rg.addColorStop(1.0, 'rgb(156,156,156)');
         rctx.fillStyle = rg; rctx.fillRect(x0, 0, sw + 1, size);
-        // Subtle sweeping arc abrasion lines inside each Geneva stripe!
-        actx.strokeStyle = 'rgba(255,255,255,0.13)';
+        actx.strokeStyle = 'rgba(255,255,255,0.18)';
         actx.lineWidth = 1.0;
-        for (let y = -sw; y < size + sw; y += 8) {
+        for (let y = -sw; y < size + sw; y += 7) {
           actx.beginPath();
           actx.arc(x0 + sw * 0.5, y + sw * 1.1, sw * 0.95, Math.PI * 1.18, Math.PI * 1.82);
           actx.stroke();
@@ -385,15 +385,152 @@
       return { map: mkTex(aCanvas, true), bumpMap: mkTex(bCanvas, false), roughnessMap: mkTex(rCanvas, false) };
     }
 
+    // Crisp 1024x1024 offline Dial, Day Disc & Date Ring CanvasTextures (ZERO baked-in numbers inside punched apertures!)
+    function makeDialFaceTexture(calKey) {
+      const size = 1024, cx = 512, cy = 512, k = size / 30.0;
+      const cv = document.createElement('canvas'); cv.width = cv.height = size;
+      const ctx = cv.getContext('2d');
+      // Rich matte sunburst navy-anthracite dial
+      const bg = ctx.createRadialGradient(cx, cy - 80, 40, cx, cy, 520);
+      bg.addColorStop(0.0, '#1e2636');
+      bg.addColorStop(0.55, '#121824');
+      bg.addColorStop(1.0, '#0a0e16');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
+      // Fine radial brushing lines
+      for (let i = 0; i < 360; i++) {
+        const a = (i / 360) * Math.PI * 2;
+        ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,0.018)' : 'rgba(0,0,0,0.03)';
+        ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(a) * 520, cy + Math.sin(a) * 520); ctx.stroke();
+      }
+      // Outer 1/4-second chronograph minute track (4 ticks per second!)
+      for (let t = 0; t < 240; t++) {
+        const a = (t / 240) * Math.PI * 2 - Math.PI / 2;
+        const isHr = (t % 20 === 0), isSec = (t % 4 === 0);
+        const r1 = 14.35 * k, r0 = (isHr ? 13.0 : (isSec ? 13.6 : 13.95)) * k;
+        ctx.strokeStyle = isHr ? '#e6c882' : (isSec ? '#e2e6ef' : 'rgba(220,225,235,0.45)');
+        ctx.lineWidth = isHr ? 5.0 : (isSec ? 2.2 : 1.0);
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+        ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
+      }
+      // Hour numerals (clean crisp horology serif/sans — omit 3/6/9/12 where sub-dials or day-date window sit!)
+      ctx.fillStyle = '#f2f0e8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = 'bold 54px -apple-system, Helvetica, sans-serif';
+      for (let h = 1; h <= 12; h++) {
+        if (calKey === 'valjoux-7750' && (h === 3 || h === 6 || h === 9 || h === 12)) continue;
+        const a = (h / 12) * Math.PI * 2 - Math.PI / 2;
+        ctx.fillText(String(h), cx + Math.cos(a) * 11.45 * k, cy + Math.sin(a) * 11.45 * k);
+      }
+      if (calKey === 'valjoux-7750') {
+        const drawSubDial = (sx, sy, rMm, labels, stepTicks, title) => {
+          const px = cx + sx * k, py = cy + sy * k, rr = rMm * k;
+          const sg = ctx.createRadialGradient(px, py, 4, px, py, rr);
+          sg.addColorStop(0.0, '#192130'); sg.addColorStop(0.88, '#101622'); sg.addColorStop(1.0, '#2b3446');
+          ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.fill();
+          // Concentric snailed grooves
+          ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1.0;
+          for (let g = 18; g < rr - 4; g += 7) {
+            ctx.beginPath(); ctx.arc(px, py, g, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.strokeStyle = '#c8aa6e'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.stroke();
+          for (let i = 0; i < stepTicks; i++) {
+            const a = (i / stepTicks) * Math.PI * 2 - Math.PI / 2;
+            const maj = (i % (stepTicks / labels.length) === 0);
+            const r0 = rr - (maj ? 16 : 9);
+            ctx.strokeStyle = maj ? '#f2f0e8' : 'rgba(230,235,245,0.5)';
+            ctx.lineWidth = maj ? 2.4 : 1.1;
+            ctx.beginPath(); ctx.moveTo(px + Math.cos(a) * r0, py + Math.sin(a) * r0);
+            ctx.lineTo(px + Math.cos(a) * (rr - 2), py + Math.sin(a) * (rr - 2)); ctx.stroke();
+          }
+          ctx.fillStyle = '#e8eaf0'; ctx.font = 'bold 26px -apple-system, Helvetica, sans-serif';
+          labels.forEach((lb, idx) => {
+            const a = (idx / labels.length) * Math.PI * 2 - Math.PI / 2;
+            ctx.fillText(lb, px + Math.cos(a) * (rr * 0.64), py + Math.sin(a) * (rr * 0.64));
+          });
+          ctx.fillStyle = 'rgba(200,170,110,0.85)'; ctx.font = '600 13px -apple-system, sans-serif';
+          ctx.fillText(title, px, py + rr * 0.30);
+        };
+        drawSubDial(-0.09, -7.99, 3.65, ['30', '5', '10', '15', '20', '25'], 30, 'MIN');
+        drawSubDial(-8.19,  0.01, 3.35, ['60', '20', '40'], 12, 'SEC');
+        drawSubDial( 0.00,  8.00, 3.65, ['12', '3', '6', '9'], 12, 'HOUR');
+        ctx.fillStyle = '#e6c882'; ctx.font = 'bold 20px -apple-system, sans-serif';
+        ctx.fillText('CHRONOGRAPH', cx - 6.0 * k, cy + 5.2 * k);
+        ctx.fillStyle = '#cfd5e0'; ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText('AUTOMATIC · 25 JEWELS', cx + 6.0 * k, cy + 5.2 * k);
+        ctx.fillStyle = '#9aa3b2'; ctx.font = '600 14px -apple-system, sans-serif';
+        ctx.fillText('CAL. 7750 · SWISS MADE', cx, cy + 12.6 * k);
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function makeDateRingTexture() {
+      const size = 1024, cx = 512, cy = 512, k = size / 30.0;
+      const cv = document.createElement('canvas'); cv.width = cv.height = size;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#f2efe6'; ctx.fillRect(0, 0, size, size);
+      // Subtle ring borders
+      ctx.strokeStyle = '#c8c3b6'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 13.55 * k, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 9.95 * k, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#14171f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = 'bold 38px -apple-system, Helvetica, sans-serif';
+      const rTxt = 11.65 * k;
+      // Place "15" dead at angle 0 (3:00 RIGHT = inside punched Date Window!)
+      for (let d = 1; d <= 31; d++) {
+        const a = ((d - 15) / 31) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(cx + Math.cos(a) * rTxt, cy + Math.sin(a) * rTxt);
+        ctx.rotate(a);
+        ctx.fillText(String(d), 0, 0);
+        ctx.restore();
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+      return tex;
+    }
+
+    function makeDayDiscTexture() {
+      const size = 1024, cx = 512, cy = 512, k = size / 30.0;
+      const cv = document.createElement('canvas'); cv.width = cv.height = size;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0, 0, size, size);
+      ctx.strokeStyle = '#c8c3b6'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 9.35 * k, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 4.30 * k, 0, Math.PI * 2); ctx.stroke();
+      const days = ['WED', 'THU', 'FRI', 'SAT', 'SUN', 'MON', 'TUE'];
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = 'bold 42px -apple-system, Helvetica, sans-serif';
+      const rTxt = 7.50 * k;
+      // "WED" dead at angle 0 (3:00 RIGHT = inside punched Day Window!), "SUN" red!
+      days.forEach((lbl, i) => {
+        const a = (i / 7) * Math.PI * 2;
+        ctx.save();
+        ctx.translate(cx + Math.cos(a) * rTxt, cy + Math.sin(a) * rTxt);
+        ctx.rotate(a);
+        ctx.fillStyle = (lbl === 'SUN') ? '#b82121' : '#14171f';
+        ctx.fillText(lbl, 0, 0);
+        ctx.restore();
+      });
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
+      return tex;
+    }
+
     const PBR_SETS = {
-      brushedBridge: makeLinearBrushedMaps({ base: 196, contrast: 50, angleDeg: 18, seed: 11, warm: 3, cool: 4 }),
-      brushedAlt:    makeLinearBrushedMaps({ base: 182, contrast: 52, angleDeg: -34, seed: 29, warm: 0, cool: 6 }),
-      brushedCock:   makeLinearBrushedMaps({ base: 204, contrast: 48, angleDeg: 62, seed: 53, warm: 4, cool: 2 }),
-      brushedRotor:  makeLinearBrushedMaps({ base: 198, contrast: 54, angleDeg: -14, seed: 77, warm: 3, cool: 3 }),
-      genevaStripes: makeGenevaStripeMaps({ stripes: 14, base: 196, seed: 67 }),
-      radialSun:     makeRadialSunburstMaps({ base: 192, contrast: 52, seed: 99 }),
-      radialDark:    makeRadialSunburstMaps({ base: 172, contrast: 48, seed: 121 }),
-      perlage:       makePerlageMaps({ base: 176, seed: 41 }),
+      brushedBridge: makeLinearBrushedMaps({ base: 168, contrast: 58, angleDeg: 18, seed: 11, warm: 3, cool: 5 }),
+      brushedAlt:    makeLinearBrushedMaps({ base: 150, contrast: 60, angleDeg: -34, seed: 29, warm: 0, cool: 6 }),
+      brushedCock:   makeLinearBrushedMaps({ base: 182, contrast: 54, angleDeg: 62, seed: 53, warm: 4, cool: 2 }),
+      brushedRotor:  makeLinearBrushedMaps({ base: 168, contrast: 62, angleDeg: -14, seed: 77, warm: 3, cool: 3 }),
+      genevaStripes: makeGenevaStripeMaps({ stripes: 14, base: 166, seed: 67 }),
+      radialSun:     makeRadialSunburstMaps({ base: 166, contrast: 58, seed: 99 }),
+      radialDark:    makeRadialSunburstMaps({ base: 132, contrast: 50, seed: 121 }),
+      perlage:       makePerlageMaps({ base: 152, seed: 41 }),
+      dial7750:      makeDialFaceTexture('valjoux-7750'),
+      dateRingTex:   makeDateRingTexture(),
+      dayDiscTex:    makeDayDiscTexture(),
     };
 
     // -------------------------------------------------------------------------
@@ -403,7 +540,7 @@
     // -------------------------------------------------------------------------
     function buildStudioEnvironment() {
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x525b6b);
+      envScene.background = new THREE.Color(0x282e39);
 
       const addPanel = (color, intensity, pos, rot, sx, sy) => {
         const mat = new THREE.MeshBasicMaterial({
@@ -416,21 +553,18 @@
         envScene.add(m);
       };
 
-      // Top & diagonal studio softboxes (balanced so satin rotors & copper plates never blow out!)
-      addPanel(0xfff1dd, 2.55, [6.0, 9.5, 4.5], [-1.05, 0.45, 0], 11, 8);
-      addPanel(0xd8e8ff, 2.25, [-7.5, 8.2, -3.5], [1.0, -0.55, 0], 12, 8);
-      addPanel(0xc8d2df, 1.45, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 18, 18);
-      // Side rim strips for fluted crown & chamfer edge contrast
-      addPanel(0xfff8ee, 3.6, [0, 2.8, -9.5], [0, 0, 0], 14, 2.2);
-      addPanel(0xf0f5ff, 2.8, [9.5, 2.2, 2.0], [0, -Math.PI / 2, 0], 8, 3.2);
-      addPanel(0xc8dcf8, 2.1, [-9.5, 2.8, 3.0], [0, Math.PI / 2, 0], 9, 3.0);
-      // BRIGHT soft underside floor card so exploded bridge interiors & dial-side faces never go dark!
-      addPanel(0x9aa4b4, 1.15, [0, -8, 0], [-Math.PI / 2, 0, 0], 28, 28);
-      addPanel(0x5a6373, 1.05, [0, 0.2, 11.5], [0, Math.PI, 0], 18, 4.8);
+      addPanel(0xfff1dd, 2.35, [6.5, 9.5, 4.5], [-1.05, 0.45, 0], 8.5, 6.0);
+      addPanel(0xd4e6ff, 1.95, [-7.5, 8.2, -3.5], [1.0, -0.55, 0], 9.0, 6.0);
+      addPanel(0xaeb8c8, 0.72, [-1.0, 10.5, 0.5], [Math.PI / 2, 0, 0], 14, 14);
+      addPanel(0xfff8ee, 3.8, [0, 2.8, -9.5], [0, 0, 0], 14, 1.9);
+      addPanel(0xf0f5ff, 3.0, [9.5, 2.2, 2.0], [0, -Math.PI / 2, 0], 8, 2.4);
+      addPanel(0xbcd4f8, 2.2, [-9.5, 2.8, 3.0], [0, Math.PI / 2, 0], 9, 2.2);
+      addPanel(0x6e7888, 0.85, [0, -8, 0], [-Math.PI / 2, 0, 0], 26, 26);
+      addPanel(0x464e5c, 0.78, [0, 0.2, 11.5], [0, Math.PI, 0], 16, 4.0);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
       pmrem.compileEquirectangularShader();
-      const rt = pmrem.fromScene(envScene, 0.028);
+      const rt = pmrem.fromScene(envScene, 0.025);
       pmrem.dispose();
       envScene.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
@@ -441,11 +575,11 @@
 
     scene.environment = buildStudioEnvironment();
 
-    const hemiLight = new THREE.HemisphereLight(0xe4ecfa, 0x626c7c, 0.62);
+    const hemiLight = new THREE.HemisphereLight(0xdce6f8, 0x3b4250, 0.36);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.95);
-    keyLight.position.set(4.8, 6.2, 3.4);
+    const keyLight = new THREE.DirectionalLight(0xfff0d8, 2.35);
+    keyLight.position.set(5.4, 6.0, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 0.5;
@@ -455,21 +589,19 @@
     keyLight.shadow.camera.right = sc;
     keyLight.shadow.camera.top = sc;
     keyLight.shadow.camera.bottom = -sc;
-    keyLight.shadow.bias = -0.00045;
-    keyLight.shadow.normalBias = 0.012;
+    keyLight.shadow.bias = -0.00040;
+    keyLight.shadow.normalBias = 0.010;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc2daff, 1.25);
-    rimLight.position.set(-4.6, 3.2, -5.2);
+    const rimLight = new THREE.DirectionalLight(0xb8d4ff, 1.35);
+    rimLight.position.set(-4.8, 3.0, -5.4);
     scene.add(rimLight);
 
-    // Bright underside fill illuminates exploded interiors & lower mainplate / pinion cavities!
-    const lowFill = new THREE.DirectionalLight(0xd8e2f0, 1.15);
+    const lowFill = new THREE.DirectionalLight(0xc2cedf, 0.55);
     lowFill.position.set(-1.5, -6.0, 3.5);
     scene.add(lowFill);
 
-    // Gentle camera-attached headlamp keeps EVERY interior angle clear WITHOUT blowing out flat top plates!
-    const camFill = new THREE.DirectionalLight(0xf2f6ff, 0.38);
+    const camFill = new THREE.DirectionalLight(0xf2f6ff, 0.24);
     camFill.position.set(0.8, 0.6, 2.0);
     camera.add(camFill);
 
@@ -545,13 +677,16 @@
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('setting_lever')) {
         return 'keylessCalendar';
       }
-      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor') || lo.includes('ratchet') || lo.includes('click') ||
-          lo.includes('crown_wheel') || lo.includes('crown_screw') || lo.includes('transmission') ||
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_lid') || lo.includes('mainspring_coil') || lo.includes('barrel_arbor') ||
+          lo.includes('ratchet') || lo.includes('click') || lo.includes('crown_wheel') || lo.includes('crown_screw') || lo.includes('transmission') ||
           lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') ||
           lo.includes('escape_wheel') || lo.includes('sweep_fourth') || lo.includes('bridge') ||
           lo.includes('cap_jewel') || lo.includes('train_jewel') || lo.includes('pinion') ||
           /^([a-z]{0,2}s\d|[a-z]{0,2}j\d*|cj|tj|fj|ej)/.test(lo)) {
         return 'geartrain';
+      }
+      if (lo.includes('dial') || lo.includes('date_ring') || lo.includes('day_disc') || lo.includes('hands_') || lo.includes('keyless_')) {
+        return 'keylessCalendar';
       }
       return 'mainplate';
     }
@@ -560,7 +695,13 @@
       const lo = rawName.toLowerCase();
       const s = maxSpan / MODEL_SCALE;
       const crownSign = ((currentModelURL || '').toLowerCase().includes('valjoux-7750') || (currentModelURL || '').toLowerCase().includes('eta-2824')) ? -1 : 1;
-      if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(crownSign * s * 0.28, 0, 0);
+      if (lo.includes('mainplate_100') || lo.includes('mainplate_well') || lo.includes('mainplate_hole') || lo.includes('mainplate_jewel') || lo === 'mainplate') return new THREE.Vector3(0, 0, 0);
+      if (lo.includes('hands_')) return new THREE.Vector3(0, -s * 0.72, 0);
+      if (lo.includes('watch_dial') || lo.includes('dial_window')) return new THREE.Vector3(0, -s * 0.56, 0);
+      if (lo.includes('date_ring') || lo.includes('day_disc')) return new THREE.Vector3(0, -s * 0.40, 0);
+      if (lo.includes('dial_hour') || lo.includes('dial_minute') || lo.includes('dial_cannon')) return new THREE.Vector3(0, -s * 0.24, 0);
+      if (lo.includes('keyless_')) return new THREE.Vector3(crownSign * s * 0.08, s * 0.04, 0);
+      if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(crownSign * s * 0.30, 0, 0);
       if (lo.includes('sliding_pinion') || lo.includes('winding_pinion')) return new THREE.Vector3(crownSign * s * 0.14, 0, 0);
       if (lo.includes('spacer') || lo.includes('outer_ring')) return new THREE.Vector3(0, -s * 0.14, 0);
       // Rotor assembly (topmost)
@@ -569,19 +710,20 @@
       if (lo.includes('rotor_bearing') || lo.includes('ball_bearing_hub') || lo.includes('rotor_hub') || lo.includes('bearing_race')) return new THREE.Vector3(0, s * 0.50, 0);
       // Auto train & reversers
       if (lo.includes('auto_bridge_screw')) return new THREE.Vector3(0, s * 0.46, 0);
-      if (lo.includes('automatic_train_bridge') || lo.includes('automatic_device_bridge') || lo.includes('auto_bridge')) return new THREE.Vector3(0, s * 0.42, 0);
+      if (lo.includes('automatic_train_bridge') || lo.includes('automatic_device_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar')) return new THREE.Vector3(0, s * 0.42, 0);
       if (lo.includes('reduction_wheel_c_clip')) return new THREE.Vector3(0, s * 0.39, 0);
-      if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction') || lo.includes('reversing') || lo.includes('rev1') || lo.includes('rev2')) return new THREE.Vector3(0, s * 0.34, 0);
+      if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction') || lo.includes('reduction_pinion') || lo.includes('reversing') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('rev1') || lo.includes('rev2')) return new THREE.Vector3(0, s * 0.34, 0);
       // Balance & shock-absorber clips
-      if (lo.includes('diashock_lyre_spring') || lo.includes('parashock_lyre_spring') || lo.includes('parashock_wire_spring') || lo.includes('soviet_star_shock') || lo.includes('shock_lyre_spring') || lo.includes('incabloc_spring') || lo.includes('kif_spring')) return new THREE.Vector3(0, s * 0.47, 0);
-      if (lo.includes('balance_bridge_screw') || lo.includes('balance_cock_screw') || lo.includes('cock_screw')) return new THREE.Vector3(0, s * 0.44, 0);
+      if (lo.includes('diashock_lyre_spring') || lo.includes('parashock_lyre_spring') || lo.includes('parashock_wire_spring') || lo.includes('soviet_star_shock') || lo.includes('shock_lyre_spring') || lo.includes('incabloc_spring') || lo.includes('incabloc_lyre') || lo.includes('kif_spring')) return new THREE.Vector3(0, s * 0.47, 0);
+      if (lo.includes('balance_bridge_screw') || lo.includes('balance_cock_screw') || lo.includes('cock_screw') || lo.includes('5121')) return new THREE.Vector3(0, s * 0.44, 0);
       if (lo.includes('balance_bridge') || lo.includes('balance_cock') || lo.includes('diashock') || lo.includes('incabloc') || lo.includes('parashock') ||
-          lo.includes('regulator') || lo.includes('stud_support') || lo.includes('swan_neck')) return new THREE.Vector3(0, s * 0.37, 0);
+          lo.includes('regulator') || lo.includes('etachron') || lo.includes('stud_support') || lo.includes('swan_neck')) return new THREE.Vector3(0, s * 0.37, 0);
       if (lo.includes('hairspring') || lo.includes('collet')) return new THREE.Vector3(0, s * 0.25, 0);
       if (lo.includes('balance_wheel') || lo.includes('balance_staff') || lo.includes('timing_screw')) return new THREE.Vector3(0, s * 0.22, 0);
       if (lo.includes('balance_roller') || lo.includes('impulse_jewel')) return new THREE.Vector3(0, s * 0.19, 0);
       // Chronograph levers / cams / column wheel (keep pillars & lateral clutch locked with column wheel!)
-      if (lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('chrono_lever') || lo.includes('operating_lever') || lo.includes('clutch_lever') || lo.includes('hammer')) return new THREE.Vector3(0, s * 0.38, 0);
+      if (lo.includes('heart_cam') || lo.includes('oscillating_pinion') || lo.includes('minute_counter') || lo.includes('minute_driving') || lo.includes('chrono_wheel') || lo.includes('blocking_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer_spring') || lo.includes('stop_lever')) return new THREE.Vector3(0, s * 0.34, 0);
+      if (lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('chrono_lever') || lo.includes('operating_lever') || lo.includes('clutch_lever') || lo.includes('locking_lever') || lo.includes('hammer') || lo.includes('chronograph_cam')) return new THREE.Vector3(0, s * 0.38, 0);
       // Ratchet, crown wheel & click
       if (lo.includes('ratchet_spring_screw') || lo.includes('click_spring_screw')) return new THREE.Vector3(0, s * 0.36, 0);
       if (lo.includes('ratchet_sliding_spring') || lo.includes('click_spring')) return new THREE.Vector3(0, s * 0.31, 0);
@@ -601,36 +743,46 @@
       if (lo.includes('pallet_fork') || lo.includes('pallet_arbor') || lo.includes('pallet_entry') || lo.includes('pallet_exit')) return new THREE.Vector3(0, s * 0.13, 0);
       if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.12, 0);
       if (lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') || lo.includes('sweep_fourth') || lo.includes('escape_wheel')) return new THREE.Vector3(0, s * 0.08, 0);
-      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.055, 0);
+      if (lo.includes('barrel_lid')) return new THREE.Vector3(0, s * 0.14, 0);
+      if (lo.includes('mainspring_coil')) return new THREE.Vector3(0, s * 0.095, 0);
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.055, 0);
       if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.03, 0);
       if (lo.includes('mainplate') || lo.includes('well_wall') || lo.includes('bore_shadows') || lo.includes('outer_flange')) return new THREE.Vector3(0, 0, 0);
       return new THREE.Vector3(0, s * 0.22, 0);
     }
 
-    function computeOverheadDistance(padding = 1.42) {
+    function computeOverheadDistance(padding = 1.46) {
       const aspect = Math.max(window.innerWidth / Math.max(window.innerHeight, 1), 0.35);
+      const effPad = aspect < 1.0 ? Math.max(padding, 1.58) : padding;
       const vFov = THREE.MathUtils.degToRad(camera.fov);
       const tanV = Math.tan(vFov / 2);
       const tanH = tanV * aspect;
-      const halfW = (modelSize.x * 0.5) * padding;
-      const halfD = (modelSize.z * 0.5) * padding;
+      const halfW = (modelSize.x * 0.5) * effPad;
+      const halfD = (modelSize.z * 0.5) * effPad;
       return Math.max(halfD / tanV, halfW / tanH, 5.8);
     }
 
+    const DIAL_SIDE_KEYS = new Set(['handsStack', 'dialFootScrews', 'watchDial', 'dialWasher', 'cannonPinionAndMinute', 'dateCoverScrews', 'dateCoverPlate', 'dateRing', 'dayWheelCClip', 'yokeAndYokeSpring', 'frontCrystal']);
+    let currentSide = initialSide || (DIAL_SIDE_KEYS.has(initialTarget) ? 'dial' : 'caseback');
+
     function resetCamera(instant = true) {
       if (!modelRoot) return;
-      const extraPad = 1.42 + explodeAmount * 0.28;
+      const extraPad = 1.46 + explodeAmount * 0.28;
       baseOverheadDist = computeOverheadDistance(extraPad);
-      const tx = modelCenter.x + explodeAmount * maxSpan * 0.14;
-      const ty = modelCenter.y + explodeAmount * maxSpan * 0.18;
+      const tx = modelCenter.x + explodeAmount * maxSpan * 0.10;
+      const ty = modelCenter.y + explodeAmount * maxSpan * 0.12;
       const tz = modelCenter.z;
 
       controls.target.set(tx, ty, tz);
-      camera.up.set(0, 1, 0);
       if (currentPreset === 'hero34' && explodeAmount > 0.05) {
+        camera.up.set(0, 1, 0);
         const d = baseOverheadDist * 0.94;
         camera.position.set(tx + d * 0.36, ty + d * 0.64, tz + d * 0.72);
+      } else if (currentSide === 'dial') {
+        camera.up.set(0, 0, -1); // 12:00 (-Z) UP, 3:00 crown (-X) RIGHT, 9:00 (+X) LEFT!
+        camera.position.set(tx, ty - baseOverheadDist, tz + 0.001);
       } else {
+        camera.up.set(0, 1, 0);
         camera.position.set(tx, ty + baseOverheadDist, tz + baseOverheadDist * 0.0012);
       }
       controls.update();
@@ -680,14 +832,14 @@
       if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
       if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
       if (lo.includes('51142') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
-      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('reduction_wheel') || lo.includes('reversing_wheel')) return ['autoBridge'];
+      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
       if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500')) return ['chronoShoulderScrews'];
-      if (lo.includes('operating_lever') || lo.includes('reset_hammer') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('column_wheel') || lo.includes('shuttle_cam')) return ['chronoBrakeAndJumper'];
+      if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
       if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
       if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
-      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc')) return ['balanceComplete'];
-      if (lo.includes('pallet_bridge_screw')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
+      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc')) return ['balanceComplete'];
+      if (lo.includes('pallet_bridge_screw') || lo.includes('5125')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('pallet_bridge')) return ['palletBridge'];
       if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
       if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('train_bridge_screw_1')) return ['trainBridgeScrew1'];
@@ -697,19 +849,26 @@
       if (lo.includes('901_barrel_left')) return ['barrelBridgeScrew1'];
       if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot')) return ['barrelBridgeScrew2'];
       if (lo.includes('901_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
-      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge')) return ['trainBridge'];
+      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge')) return ['trainBridge'];
       if (lo.includes('barrel_bridge')) return ['barrelBridge'];
       if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('5415')) return ['ratchetScrew'];
       if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
-      if (lo.includes('crown_screw')) return ['crownScrew'];
+      if (lo.includes('crown_screw') || lo.includes('5423')) return ['crownScrew'];
       if (lo.includes('crown_wheel')) return ['crownWheel'];
       if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw')) return ['clickScrew'];
       if (lo.includes('click_pawl') || lo.includes('click_spring')) return ['clickPawl', 'clickReturnSpring'];
-      if (lo.includes('escape_wheel')) return ['escapeWheel'];
-      if (lo.includes('fourth_wheel')) return ['fourthWheel'];
-      if (lo.includes('third_wheel')) return ['thirdWheel'];
-      if (lo.includes('center_wheel') || lo.includes('chrono_wheel') || lo.includes('minute_counter')) return ['centerWheel'];
-      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return ['mainspringBarrel', 'barrelLidAndMainspring'];
+      if (lo.includes('escape_wheel') || lo.includes('jewel_escape')) return ['escapeWheel'];
+      if (lo.includes('fourth_wheel') || lo.includes('jewel_fourth')) return ['fourthWheel'];
+      if (lo.includes('third_wheel') || lo.includes('jewel_train_third')) return ['thirdWheel'];
+      if (lo.includes('center_wheel') || lo.includes('chrono_wheel') || lo.includes('minute_counter') || lo.includes('minute_driving')) return ['centerWheel'];
+      if (lo.includes('hands_')) return ['handsStack'];
+      if (lo.includes('watch_dial') || lo.includes('dial_window')) return ['watchDial'];
+      if (lo.includes('date_ring')) return ['dateRing'];
+      if (lo.includes('day_disc')) return ['dayWheelCClip'];
+      if (lo.includes('dial_cannon') || lo.includes('dial_minute') || lo.includes('dial_hour')) return ['cannonPinionAndMinute'];
+      if (lo.includes('keyless_')) return ['yokeAndYokeSpring'];
+      if (lo.includes('barrel_lid') || lo.includes('mainspring_coil')) return ['barrelLidAndMainspring'];
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_arbor')) return ['mainspringBarrel'];
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('sliding_pinion') || lo.includes('winding_pinion')) return ['windingStem'];
       if (lo.includes('setting_lever')) return ['settingLeverScrew'];
       return ['mainplate'];
@@ -728,27 +887,44 @@
       if (box.isEmpty()) return;
       const c = new THREE.Vector3(), sz = new THREE.Vector3();
       box.getCenter(c); box.getSize(sz);
-      const r = Math.max(0.22, Math.min(Math.max(sz.x, sz.z) * 0.52, maxSpan * 0.48));
+      const r = Math.max(0.16, Math.min(Math.max(sz.x, sz.z) * 0.56, maxSpan * 0.44));
 
-      const goldMat = new THREE.MeshBasicMaterial({ color: 0xffdc3c, depthTest: false, transparent: true, opacity: 0.96 });
-      const haloGeo = new THREE.TorusGeometry(r, Math.max(0.022, maxSpan * 0.011), 12, 48);
-      haloGeo.rotateX(Math.PI / 2);
-      targetHaloMesh = new THREE.Mesh(haloGeo, goldMat);
-      targetHaloMesh.position.set(c.x, box.max.y + 0.018, c.z);
-      targetHaloMesh.renderOrder = 999;
+      const goldMat = new THREE.MeshBasicMaterial({ color: 0xffdc3c, depthTest: false, transparent: true, opacity: 0.98 });
+      const outlineMat = new THREE.MeshBasicMaterial({ color: 0x0b0d11, depthTest: false, transparent: true, opacity: 0.85 });
+
+      const haloGroup = new THREE.Group();
+      const outerGeo = new THREE.TorusGeometry(r, Math.max(0.028, maxSpan * 0.013), 12, 48);
+      outerGeo.rotateX(Math.PI / 2);
+      const innerGeo = new THREE.TorusGeometry(r, Math.max(0.018, maxSpan * 0.0085), 12, 48);
+      innerGeo.rotateX(Math.PI / 2);
+      haloGroup.add(new THREE.Mesh(outerGeo, outlineMat));
+      haloGroup.add(new THREE.Mesh(innerGeo, goldMat));
+      const isDialTarget = DIAL_SIDE_KEYS.has(currentTargetKey);
+      const arrowSign = isDialTarget ? -1 : 1;
+      haloGroup.position.set(c.x, (isDialTarget ? box.min.y - 0.022 : box.max.y + 0.022), c.z);
+      haloGroup.renderOrder = 999;
+      targetHaloMesh = haloGroup;
       scene.add(targetHaloMesh);
 
       const g = new THREE.Group();
-      const coneR = Math.max(0.085, maxSpan * 0.036);
-      const coneH = coneR * 2.15;
+      const coneR = Math.max(0.072, maxSpan * 0.028);
+      const coneH = coneR * 2.25;
+      const shaftL = coneH * 1.65;
+      const coneOut = new THREE.Mesh(new THREE.ConeGeometry(coneR * 1.24, coneH * 1.12, 16), outlineMat);
+      coneOut.rotation.x = isDialTarget ? 0 : Math.PI;
+      coneOut.position.y = arrowSign * coneH * 0.50;
       const cone = new THREE.Mesh(new THREE.ConeGeometry(coneR, coneH, 16), goldMat);
-      cone.rotation.x = Math.PI; // point straight DOWN at tip
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(coneR * 0.30, coneR * 0.30, coneH * 1.15, 12), goldMat);
-      shaft.position.y = coneH * 0.98;
-      g.add(cone); g.add(shaft);
-      g.rotation.z = -0.46; // gentle diagonal tilt so the pointer unmistakably reads as an arrow even dead-overhead!
-      arrowBaseY = box.max.y + coneH * 0.65;
-      g.position.set(c.x + coneH * 0.25, arrowBaseY, c.z);
+      cone.rotation.x = isDialTarget ? 0 : Math.PI;
+      cone.position.y = arrowSign * coneH * 0.50;
+      const shaftOut = new THREE.Mesh(new THREE.CylinderGeometry(coneR * 0.42, coneR * 0.42, shaftL, 12), outlineMat);
+      shaftOut.position.y = arrowSign * (coneH + shaftL * 0.42);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(coneR * 0.28, coneR * 0.28, shaftL, 12), goldMat);
+      shaft.position.y = arrowSign * (coneH + shaftL * 0.42);
+      g.add(coneOut); g.add(shaftOut); g.add(cone); g.add(shaft);
+      g.rotation.z = isDialTarget ? 1.02 : -1.02;
+      const dirX = Math.sin(1.02), dirY = Math.cos(1.02);
+      arrowBaseY = isDialTarget ? (box.min.y - 0.08) : (box.max.y + 0.08);
+      g.position.set(c.x + r * 0.65 + dirX * 0.08, arrowBaseY + arrowSign * dirY * 0.06, c.z);
       g.renderOrder = 1000;
       targetArrowGroup = g;
       scene.add(g);
@@ -763,6 +939,11 @@
         applyHighlightSub(highlightSub);
         return;
       }
+      const nextSide = DIAL_SIDE_KEYS.has(currentTargetKey) ? 'dial' : 'caseback';
+      if (nextSide !== currentSide && !initialCam && !initialSide) {
+        currentSide = nextSide;
+        resetCamera(true);
+      }
       const hiddenSet = new Set(currentHiddenKeys || []);
       const targetMeshes = [];
       for (const p of parts) {
@@ -776,17 +957,17 @@
           targetMeshes.push(p.mesh);
           for (const m of p.materials) {
             m.transparent = isHidden;
-            m.opacity = isHidden ? 0.36 : 1.0; // translucent blueprint seat ONLY for the next part to install!
+            m.opacity = isHidden ? 0.44 : 1.0; // ONLY un-installed Build Up blueprint seat is translucent!
             m.depthWrite = !isHidden;
-            if (m.emissive) { m.emissive.setHex(0xd4a020); m.emissiveIntensity = isHidden ? 0.45 : 0.32; }
+            if (m.emissive) { m.emissive.setHex(0xd4a020); m.emissiveIntensity = isHidden ? 0.45 : 0.28; }
             m.needsUpdate = true;
           }
-          if (p.edgeLine) p.edgeLine.material.opacity = isHidden ? 0.65 : p.edgeBaseOpacity;
+          if (p.edgeLine) p.edgeLine.material.opacity = isHidden ? 0.72 : p.edgeBaseOpacity;
         } else {
           p.mesh.visible = !isHidden && !(p.isRotorGroup && !rotorVisible);
           for (const m of p.materials) {
             m.transparent = false;
-            m.opacity = 1.0;
+            m.opacity = 1.0; // ZERO ghosting on installed parts!
             m.depthWrite = true;
             if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
             m.needsUpdate = true;
@@ -804,13 +985,17 @@
       for (const p of parts) {
         const active = !highlightSub || p.subAssembly.toLowerCase() === highlightSub;
         for (const m of p.materials) {
-          // ZERO ghost-like invisibility: inactive layers remain crisp & solid-readable at 0.68 opacity!
-          m.transparent = !active;
-          m.opacity = active ? 1.0 : 0.68;
+          // ZERO ghost-like transparency anywhere: every plate stays solid 1.0!
+          m.transparent = false;
+          m.opacity = 1.0;
           m.depthWrite = true;
+          if (m.emissive && m.__origEmissive) {
+            if (active && highlightSub) { m.emissive.setHex(0xb88922); m.emissiveIntensity = 0.22; }
+            else { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
+          }
           m.needsUpdate = true;
         }
-        if (p.edgeLine) p.edgeLine.material.opacity = active ? p.edgeBaseOpacity : 0.14;
+        if (p.edgeLine) p.edgeLine.material.opacity = active ? p.edgeBaseOpacity : 0.18;
       }
       renderOnce();
     }
@@ -835,12 +1020,14 @@
         if (mat.emissive) { mat.emissive.setHex(0xc88d18); mat.emissiveIntensity = 0.55; }
       }
       postToSwift('partSelected', entry.label);
+      postToSwift('pieceTapped', pieceKeysForMesh(entry.rawName)[0] || '');
       renderOnce();
     }
 
     function tuneMaterial(mesh, mat) {
       if (!mat.isMeshStandardMaterial) return;
       const nm = (mesh.name || '').toLowerCase();
+      const lo = nm;
       const mn = (mat.name || '').toLowerCase();
 
       const isScrewMesh = !nm.includes('slot') && !nm.includes('timing_screw') &&
@@ -849,7 +1036,21 @@
         (mn.includes('ruby') || nm.includes('impulse_jewel') || nm.includes('pallet_entry_stone') || nm.includes('pallet_exit_stone') ||
          nm.includes('jewel') || /^[a-z]{0,2}j\d*(_\d+)?$|^cj|^tj|^fj/.test(nm));
 
-      if (isJewelMesh) {
+      if (lo.includes('watch_dial')) {
+        mat.map = PBR_SETS.dial7750; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.color.setRGB(1.0, 1.0, 1.0);
+        mat.metalness = 0.24; mat.roughness = 0.34; mat.envMapIntensity = 0.72;
+      } else if (lo.includes('date_ring')) {
+        mat.map = PBR_SETS.dateRingTex; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.color.setRGB(1.0, 1.0, 1.0);
+        mat.metalness = 0.0; mat.roughness = 0.48; mat.envMapIntensity = 0.90;
+        if (mat.emissive) { mat.emissive.setHex(0x282622); mat.emissiveIntensity = 0.35; }
+      } else if (lo.includes('day_disc')) {
+        mat.map = PBR_SETS.dayDiscTex; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.color.setRGB(1.0, 1.0, 1.0);
+        mat.metalness = 0.0; mat.roughness = 0.48; mat.envMapIntensity = 0.90;
+        if (mat.emissive) { mat.emissive.setHex(0x282622); mat.emissiveIntensity = 0.35; }
+      } else if (isJewelMesh) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.36, 0.008, 0.065);
         mat.metalness = 0.08; mat.roughness = 0.08; mat.envMapIntensity = 0.95;
@@ -866,14 +1067,14 @@
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.025, 0.030, 0.040);
         mat.metalness = 0.25; mat.roughness = 0.68; mat.envMapIntensity = 0.40;
-      } else if (mn.includes('darkbearingrace') || nm.includes('bearing_race') || nm.includes('wall') || nm.includes('groove') || nm.includes('bore_shadows') || nm.includes('counterbore') || nm.includes('spacer')) {
+      } else if (mn.includes('darkbearingrace') || nm.includes('bearing_race') || nm.includes('well_wall') || nm.includes('groove') || nm.includes('bore_shadows') || nm.includes('counterbore') || nm.includes('dimple') || nm.includes('spacer') || nm.includes('outer_ring')) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.11, 0.125, 0.15);
-        mat.metalness = 0.55; mat.roughness = 0.46; mat.envMapIntensity = 0.72;
+        mat.color.setRGB(0.065, 0.075, 0.095);
+        mat.metalness = 0.58; mat.roughness = 0.44; mat.envMapIntensity = 0.62;
       } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet') && useBluedHairspring()) || (isScrewMesh && useBluedScrews())) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.025, 0.11, 0.56);
-        mat.metalness = 0.90; mat.roughness = 0.22; mat.envMapIntensity = 1.05;
+        mat.color.setRGB(0.012, 0.068, 0.44);
+        mat.metalness = 0.90; mat.roughness = 0.24; mat.envMapIntensity = 0.56;
       } else if (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet')) {
         // Modern Nivarox / Spron / Anachron metallic silver alloy hairspring
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
@@ -983,10 +1184,28 @@
             g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
           };
 
+          const ensureDialUVs = (mesh) => {
+            const g = mesh.geometry;
+            const pos = g?.attributes?.position;
+            if (!pos) return;
+            const scX = Math.abs(mesh.scale.x) || 1.0;
+            const scZ = Math.abs(mesh.scale.z) || 1.0;
+            const uvs = new Float32Array(pos.count * 2);
+            for (let i = 0; i < pos.count; i++) {
+              const vx = pos.getX(i) * scX + mesh.position.x;
+              const vz = pos.getZ(i) * scZ + mesh.position.z;
+              uvs[i * 2] = 0.5 - vx / 0.030;
+              uvs[i * 2 + 1] = 0.5 - vz / 0.030;
+            }
+            g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+          };
+
           for (const mesh of rawMeshes) {
             const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
             const loName = rawName.toLowerCase();
-            if (loName.includes('oscillating_weight_body') || loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
+            if (loName.includes('watch_dial') || loName.includes('date_ring') || loName.includes('day_disc')) {
+              ensureDialUVs(mesh);
+            } else if (loName.includes('oscillating_weight_body') || loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
                 loName.includes('bridge') || loName.includes('mainplate') || loName.includes('lever') || loName.includes('hammer') || loName.includes('cam')) {
               ensurePlanarUVs(mesh);
             }
@@ -1004,11 +1223,11 @@
 
             let edgeLine = null;
             const lo = rawName.toLowerCase();
-            const edgeBaseOpacity = (lo.includes('slot') || lo.includes('hairspring') || lo.includes('balls')) ? 0.0 : 0.22;
+            const edgeBaseOpacity = (lo.includes('slot') || lo.includes('hairspring') || lo.includes('balls') || lo.includes('counterbore') || lo.includes('dimple')) ? 0.0 : 0.26;
             if (edgeBaseOpacity > 0 && mesh.geometry) {
-              const eGeo = new THREE.EdgesGeometry(mesh.geometry, 36);
+              const eGeo = new THREE.EdgesGeometry(mesh.geometry, 34);
               const eMat = new THREE.LineBasicMaterial({
-                color: 0x10141c,
+                color: 0x080a0e,
                 transparent: true,
                 opacity: edgeBaseOpacity,
                 depthWrite: false,
@@ -1098,6 +1317,7 @@
 
     function renderOnce() { renderer.render(scene, camera); }
     function animate(t) {
+      if (params.get('static') === '1') return;
       requestAnimationFrame(animate);
       if (targetArrowGroup) {
         targetArrowGroup.position.y = arrowBaseY + Math.sin((t || 0) * 0.005) * (maxSpan * 0.045);
@@ -1119,7 +1339,9 @@
     window.setInteractionMode = setInteractionMode;
     window.zoomBy = zoomBy;
     window.setPreset = (p) => { currentPreset = p || 'overhead'; resetCamera(true); };
+    window.setSide = (sd) => { currentSide = (sd === 'dial') ? 'dial' : 'caseback'; resetCamera(true); };
     window.resetCamera = () => resetCamera(true);
+    window.grabCanvasPNG = () => { renderOnce(); return renderer.domElement.toDataURL('image/png'); };
     window.loadModel = loadModel;
     window.setCameraView = (px, py, pz, tx, ty, tz) => {
       controls.target.set(tx, ty, tz);

@@ -508,7 +508,12 @@ struct PieceByPieceBenchView: View {
                                     resetToken: sideFlipVersion,
                                     hiddenPieceKeys: Array(removed.map(\.rawValue)).sorted(),
                                     targetPieceKey: currentActiveTarget?.rawValue,
-                                    onSelectPart: { partName in selectedCADPart = partName }
+                                    onSelectPart: { partName in selectedCADPart = partName },
+                                    onTapPieceKey: { key in
+                                        if mode == .teardown, let piece = MovementPieceID(rawValue: key) {
+                                            attemptRemove(piece)
+                                        }
+                                    }
                                 )
                                 .frame(height: 335)
                                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))

@@ -16,6 +16,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     var hiddenPieceKeys: [String]? = nil
     var targetPieceKey: String? = nil
     var onSelectPart: ((String?) -> Void)? = nil
+    var onTapPieceKey: ((String) -> Void)? = nil
 
     /// Honest mapping of all 35 calibers to our 14 sculpted offline WebGL `.glb` family models.
     private static let familyBaseMap: [String: String] = [
@@ -136,6 +137,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         let contentController = WKUserContentController()
         let proxy = WeakScriptMessageHandler(delegate: context.coordinator)
         contentController.add(proxy, name: "partSelected")
+        contentController.add(proxy, name: "pieceTapped")
         contentController.add(proxy, name: "viewerReady")
         contentController.add(proxy, name: "viewerError")
         contentController.add(proxy, name: "dragState")
@@ -272,6 +274,13 @@ struct WatchGLBViewer: UIViewRepresentable {
                     webView?.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)');")
                 }
                 webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
+            case "pieceTapped":
+                let key = (message.body as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                if !key.isEmpty {
+                    DispatchQueue.main.async {
+                        self.parent.onTapPieceKey?(key)
+                    }
+                }
             case "partSelected":
                 let name = (message.body as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
                 DispatchQueue.main.async {
