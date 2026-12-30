@@ -988,28 +988,34 @@
       if (lo.includes('heart_cam') || lo.includes('oscillating_pinion') || lo.includes('minute_counter') || lo.includes('minute_driving') || lo.includes('chrono_wheel') || lo.includes('blocking_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer_spring') || lo.includes('stop_lever')) return new THREE.Vector3(0, s * 0.34, 0);
       if (lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('chrono_lever') || lo.includes('operating_lever') || lo.includes('clutch_lever') || lo.includes('locking_lever') || lo.includes('hammer') || lo.includes('chronograph_cam')) return new THREE.Vector3(0, s * 0.38, 0);
       // Ratchet, crown wheel & click
-      if (lo.includes('ratchet_spring_screw') || lo.includes('click_spring_screw')) return new THREE.Vector3(0, s * 0.36, 0);
-      if (lo.includes('ratchet_sliding_spring') || lo.includes('click_spring')) return new THREE.Vector3(0, s * 0.31, 0);
-      if (lo.includes('ratchet_wheel_screw') || lo.includes('ratchet_screw') || lo.includes('crown_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.35, 0);
-      if (lo.includes('ratchet') || lo.includes('crown_wheel') || lo.includes('crown_recess') || lo.includes('click_pawl')) return new THREE.Vector3(0, s * 0.28, 0);
+      if (lo.includes('ratchet_spring_screw') || lo.includes('click_spring_screw')) return new THREE.Vector3(0, s * 0.39, 0);
+      if (lo.includes('ratchet_sliding_spring') || lo.includes('click_spring')) return new THREE.Vector3(0, s * 0.35, 0);
+      if (lo.includes('ratchet_wheel_screw') || lo.includes('ratchet_screw') || lo.includes('crown_screw') || lo.includes('click_pivot_screw')) return new THREE.Vector3(0, s * 0.38, 0);
+      if (lo.includes('ratchet') || lo.includes('crown_wheel') || lo.includes('crown_recess') || lo.includes('click_pawl')) return new THREE.Vector3(0, s * 0.335, 0);
       // Bridges & screws (matches S1..S5, BS1..BS5, CS1..CS4, VS1..VS5, OS1..OS5, MS1..MS5, AS1..AS5, etc.!)
       if (lo.includes('cap_jewel_spring_clip') || lo.includes('cap_jewel_clip')) return new THREE.Vector3(0, s * 0.32, 0);
-      if (lo.includes('bridge_screw') || /^[a-z]{0,2}s\d/.test(lo) || (lo.includes('screw') && !lo.includes('timing_screw') && !lo.includes('lower_plate') && !lo.includes('pallet'))) return new THREE.Vector3(0, s * 0.33, 0);
-      if ((lo.includes('jewel') || /^[a-z]{0,2}j\d*$|^cj|^tj|^fj/.test(lo)) && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.25, 0);
-      if (lo.includes('barrel_train_bridge')) return new THREE.Vector3(0, s * 0.14, 0);
+      if (lo.includes('bridge_screw') || /^[a-z]{0,2}s\d/.test(lo) || (lo.includes('screw') && !lo.includes('timing_screw') && !lo.includes('lower_plate') && !lo.includes('pallet'))) return new THREE.Vector3(0, s * 0.36, 0);
+      // Lower mainplate jewels stay seated right in the mainplate; upper bridge jewels lift WITH the bridges (never floating between gears!)
+      if (lo.includes('mainplate_jewel')) return new THREE.Vector3(0, s * 0.015, 0);
+      if ((lo.includes('jewel') || /^[a-z]{0,2}j\d*$|^cj|^tj|^fj/.test(lo)) && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.31, 0);
+      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_bridge') || lo.includes('barrel_train_bridge')) return new THREE.Vector3(0, s * 0.29, 0);
       if (lo.includes('barrel_and_train_bridge') || lo.includes('barrel_bridge_upper_terrace') || lo.includes('full_bridge') ||
           lo.includes('full_chrono_bridge') || lo.includes('rose_copper_bridge') || lo.includes('bridge_tower') ||
-          lo.includes('bridge_counterbore')) return new THREE.Vector3(0, s * 0.23, 0);
-      if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw')) return new THREE.Vector3(0, s * 0.16, 0);
-      if (lo.includes('pallet_bridge_screw')) return new THREE.Vector3(0, s * 0.20, 0);
-      if (lo.includes('pallet_bridge') || lo.includes('pallet_pivot_jewel')) return new THREE.Vector3(0, s * 0.17, 0);
-      if (lo.includes('pallet_fork') || lo.includes('pallet_arbor') || lo.includes('pallet_entry') || lo.includes('pallet_exit')) return new THREE.Vector3(0, s * 0.13, 0);
-      if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.12, 0);
-      if (lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') || lo.includes('sweep_fourth') || lo.includes('escape_wheel')) return new THREE.Vector3(0, s * 0.08, 0);
-      if (lo.includes('barrel_lid')) return new THREE.Vector3(0, s * 0.14, 0);
-      if (lo.includes('mainspring_coil')) return new THREE.Vector3(0, s * 0.095, 0);
-      if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.055, 0);
-      if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.03, 0);
+          lo.includes('bridge_counterbore')) return new THREE.Vector3(0, s * 0.29, 0);
+      if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw')) return new THREE.Vector3(0, s * 0.24, 0);
+      if (lo.includes('pallet_bridge_screw')) return new THREE.Vector3(0, s * 0.285, 0);
+      if (lo.includes('pallet_bridge') || lo.includes('pallet_pivot_jewel')) return new THREE.Vector3(0, s * 0.26, 0);
+      // Distinct, cleanly separated gear-train explode tiers (NO wheels stacked on the same plane!)
+      if (lo.includes('barrel_floor')) return new THREE.Vector3(0, s * 0.032, 0);
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.050, 0);
+      if (lo.includes('mainspring_coil')) return new THREE.Vector3(0, s * 0.082, 0);
+      if (lo.includes('barrel_lid')) return new THREE.Vector3(0, s * 0.112, 0);
+      if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.125, 0);
+      if (lo.includes('center_wheel') || lo.includes('intermediate_wheel_10') || lo.includes('intermediate_pinion')) return new THREE.Vector3(0, s * 0.140, 0);
+      if (lo.includes('third_wheel')) return new THREE.Vector3(0, s * 0.175, 0);
+      if (lo.includes('fourth_wheel') || lo.includes('sweep_fourth')) return new THREE.Vector3(0, s * 0.210, 0);
+      if (lo.includes('escape_wheel') || lo.includes('pallet_fork') || lo.includes('pallet_arbor') || lo.includes('pallet_entry') || lo.includes('pallet_exit')) return new THREE.Vector3(0, s * 0.240, 0);
+      if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.025, 0);
       if (lo.includes('mainplate') || lo.includes('well_wall') || lo.includes('bore_shadows') || lo.includes('outer_flange')) return new THREE.Vector3(0, 0, 0);
       return new THREE.Vector3(0, s * 0.22, 0);
     }
