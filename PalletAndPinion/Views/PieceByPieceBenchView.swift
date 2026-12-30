@@ -364,8 +364,15 @@ struct PieceByPiece3DView: UIViewRepresentable {
 
 struct PieceByPieceBenchView: View {
     let caliber: Caliber
+    let initialMode: BenchActionMode
 
-    @State private var mode: BenchActionMode = .teardown
+    @State private var mode: BenchActionMode
+
+    init(caliber: Caliber, initialMode: BenchActionMode = .teardown) {
+        self.caliber = caliber
+        self.initialMode = initialMode
+        self._mode = State(initialValue: initialMode)
+    }
     @State private var removed: Set<MovementPieceID> = []
     @State private var blockedFlash: MovementPieceID?
     @State private var message: String = "Tap the glowing piece/screw directly on the 3D watch (or press Animate Next)."
@@ -503,6 +510,7 @@ struct PieceByPieceBenchView: View {
                                     modelFileName: glbFile,
                                     explodeAmount: cadExplodeAmount,
                                     showRotor: !removed.contains(.rotor),
+                                    showCase: true,
                                     highlightSubAssembly: cadHighlightSub,
                                     preset: "overhead",
                                     resetToken: sideFlipVersion,
@@ -942,7 +950,7 @@ struct PieceByPieceBenchView: View {
         sideFlipVersion += 1
         if mode == .teardown {
             removed = []
-            message = "Tap the glowing piece/screw or press Remove Next — follow the gold pointer arrow! Camera resets overhead each step."
+            message = "Start from the Watch Case! Unscrew the caseback, remove gasket & stem, release both case clamps, lift out of watch body — then flip straight to remove the hands!"
             messageColor = BenchTheme.brassBright
         } else {
             removed = Set(activePieces.filter { $0 != .mainplate })
@@ -987,6 +995,13 @@ struct PieceByPieceBenchView: View {
             } else {
                 message = "#5443 backed out 1–1.5 turns CCW — screw stays IN the movement! Now pull the winding stem straight out."
             }
+        } else if piece == .movementHolderRing {
+            message = "Case clamps & spacer ring lifted! Now lift the Watch Case Body & Crystal — view flips automatically to the Dial Side for hands!"
+        } else if piece == .frontCrystal {
+            message = "Movement uncased! FLIPPED TO DIAL SIDE → Immediately lift the Hour / Minute / Seconds hands!"
+        } else if nextTeardownPiece == .rotorScrew || nextTeardownPiece == .chronoShoulderScrews || nextTeardownPiece == .balanceCockScrew,
+                  piece == .yokeAndYokeSpring {
+            message = "Dial side complete! FLIPPED TO CASEBACK → Continue with the automatic/movement side."
         } else {
             message = "Removed \(piece.displayName(for: caliber)) → tap it in the carousel below anytime for full-screen 3D!"
         }
@@ -1011,7 +1026,13 @@ struct PieceByPieceBenchView: View {
         sideFlipVersion += 1
         messageColor = BenchTheme.emerald
         if nextRebuildPiece == nil {
-            message = "Complete! \(caliber.name) fully rebuilt with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"
+            message = "Complete! \(caliber.name) fully rebuilt & cased with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"
+        } else if piece == .yokeAndYokeSpring {
+            message = "Installed Yoke! Continue assembling Dial Side (date/cannon/dial/hands) before casing up."
+        } else if piece == .handsStack {
+            message = "Installed Hands! Next: lower Watch Case Body & Crystal over the movement, then flip to Caseback for case clamps!"
+        } else if piece == .frontCrystal {
+            message = "Movement seated in Watch Case Body! FLIPPED TO CASEBACK → Drop in Case Clamps & Movement Ring next!"
         } else {
             message = "Installed \(piece.displayName(for: caliber))!\nOIL POINT: \(piece.oilCue)\nTORQUE: \(piece.torqueCue)"
         }

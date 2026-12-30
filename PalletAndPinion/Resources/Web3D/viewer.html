@@ -109,6 +109,8 @@
     const initialHidden = params.has('hide') ? params.get('hide').split(',').filter(Boolean) : null;
     const initialTarget = params.get('target') || '';
     const initialSide = params.get('side') || ''; // '', 'caseback', 'dial'
+    const caseParam = params.get('case');
+    let caseEnabled = caseParam === '1' || (caseParam !== '0' && (initialHidden !== null || Boolean(initialTarget)));
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -952,6 +954,11 @@
       const s = maxSpan / MODEL_SCALE;
       const crownSign = -1; // All v6 two-sided models orient crown at 9:00 (-X)
       if (lo.includes('mainplate_') || lo === 'mainplate') return new THREE.Vector3(0, 0, 0);
+      if (lo.includes('watchcase_backplate')) return new THREE.Vector3(0, s * 0.92, 0);
+      if (lo.includes('watchcase_gasket')) return new THREE.Vector3(0, s * 0.78, 0);
+      if (lo.includes('watchcase_holderring') || lo.includes('watchcase_clamp')) return new THREE.Vector3(0, s * 0.62, 0);
+      if (lo.includes('watchcase_midcase') || lo.includes('watchcase_lug') || lo.includes('watchcase_crowntube') || lo.includes('watchcase_pushertube')) return new THREE.Vector3(0, -s * 0.64, 0);
+      if (lo.includes('watchcase_bezel') || lo.includes('watchcase_frontcrystal')) return new THREE.Vector3(0, -s * 0.86, 0);
       if (lo.includes('hands_')) return new THREE.Vector3(0, -s * 0.72, 0);
       if (lo.includes('watch_dial') || lo.includes('dial_window')) return new THREE.Vector3(0, -s * 0.56, 0);
       if (lo.includes('date_ring') || lo.includes('day_disc')) return new THREE.Vector3(0, -s * 0.40, 0);
@@ -1013,13 +1020,16 @@
       const vFov = THREE.MathUtils.degToRad(camera.fov);
       const tanV = Math.tan(vFov / 2);
       const tanH = tanV * aspect;
-      const halfW = (modelSize.x * 0.5) * effPad;
-      const halfD = (modelSize.z * 0.5) * effPad;
+      const caseBoost = caseEnabled ? 1.24 : 1.0;
+      const halfW = (modelSize.x * 0.5) * effPad * caseBoost;
+      const halfD = (modelSize.z * 0.5) * effPad * caseBoost;
       return Math.max(halfD / tanV, halfW / tanH, 5.8);
     }
 
     const DIAL_SIDE_KEYS = new Set(['handsStack', 'dialFootScrews', 'watchDial', 'dialWasher', 'cannonPinionAndMinute', 'dateCoverScrews', 'dateCoverPlate', 'dateRing', 'dayWheelCClip', 'yokeAndYokeSpring', 'frontCrystal']);
     let currentSide = initialSide || (DIAL_SIDE_KEYS.has(initialTarget) ? 'dial' : 'caseback');
+    let lastAutoFlipTarget = initialTarget;
+    let watchCaseGroup = null;
 
     function resetCamera(instant = true) {
       if (!modelRoot) return;
@@ -1102,6 +1112,10 @@
 
     function pieceKeysForMesh(rawName) {
       const lo = (rawName || '').toLowerCase();
+      if (lo.includes('watchcase_backplate')) return ['caseBackPlate'];
+      if (lo.includes('watchcase_gasket')) return ['casebackGasket'];
+      if (lo.includes('watchcase_holderring') || lo.includes('watchcase_clamp')) return ['movementHolderRing'];
+      if (lo.includes('watchcase_midcase') || lo.includes('watchcase_lug') || lo.includes('watchcase_crowntube') || lo.includes('watchcase_pushertube') || lo.includes('watchcase_bezel') || lo.includes('watchcase_frontcrystal')) return ['frontCrystal'];
       if (lo.includes('mainplate_') || lo === 'mainplate') return ['mainplate'];
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
@@ -1156,6 +1170,300 @@
       if (targetHaloMesh) { scene.remove(targetHaloMesh); targetHaloMesh = null; }
     }
 
+    function buildProceduralWatchCase() {
+      if (watchCaseGroup) {
+        scene.remove(watchCaseGroup);
+        watchCaseGroup = null;
+      }
+      const spec = activeCaliberSpec();
+      const calR = (spec.dia * 0.1) * 0.5; // 1.0 unit = 10 mm
+      const innerR = calR * 1.032;
+      const outerR = calR * 1.21;
+      const bezelInR = calR * 0.945;
+      // ALWAYS center the round case on the movement's true dial/rotor axis (0, 0),
+      // NOT modelCenter.x (which shifts left because of the protruding crown & pushers!)
+      const cx = 0.0;
+      const cz = 0.0;
+      const yBack = modelBox.max.y + 0.055;
+      const yDial = modelBox.min.y + 0.025;
+      const midH = Math.max(0.42, (yBack - 0.010) - yDial);
+      const midCenterY = (yBack - 0.010 + yDial) * 0.5;
+      const isChrono = spec.layout.startsWith('chrono_');
+
+      const steelMat = () => {
+        const m = new THREE.MeshStandardMaterial({
+          color: 0xdce0e8,
+          metalness: 0.92,
+          roughness: 0.28,
+          map: PBR_SETS.brushedBridge.map,
+          bumpMap: PBR_SETS.brushedBridge.bumpMap,
+          bumpScale: 0.00040,
+          roughnessMap: PBR_SETS.brushedBridge.roughnessMap,
+          envMapIntensity: 1.32,
+          side: THREE.DoubleSide,
+        });
+        m.__origEmissive = new THREE.Color(0x000000);
+        m.__origEmissiveIntensity = 0;
+        return m;
+      };
+      const polishedSteelMat = () => {
+        const m = new THREE.MeshStandardMaterial({
+          color: 0xebeff6,
+          metalness: 0.95,
+          roughness: 0.12,
+          envMapIntensity: 1.50,
+          side: THREE.DoubleSide,
+        });
+        m.__origEmissive = new THREE.Color(0x000000);
+        m.__origEmissiveIntensity = 0;
+        return m;
+      };
+      const spacerMat = () => {
+        const m = new THREE.MeshStandardMaterial({
+          color: 0x454d5b,
+          metalness: 0.68,
+          roughness: 0.38,
+          envMapIntensity: 0.95,
+          side: THREE.DoubleSide,
+        });
+        m.__origEmissive = new THREE.Color(0x000000);
+        m.__origEmissiveIntensity = 0;
+        return m;
+      };
+      const gasketMat = () => {
+        const m = new THREE.MeshStandardMaterial({
+          color: 0x15181e,
+          metalness: 0.05,
+          roughness: 0.78,
+          envMapIntensity: 0.35,
+        });
+        m.__origEmissive = new THREE.Color(0x000000);
+        m.__origEmissiveIntensity = 0;
+        return m;
+      };
+      const bluedScrewMat = () => {
+        const m = new THREE.MeshStandardMaterial({
+          color: 0x0b42a0,
+          metalness: 0.92,
+          roughness: 0.20,
+          envMapIntensity: 1.05,
+        });
+        m.__origEmissive = new THREE.Color(0x000000);
+        m.__origEmissiveIntensity = 0;
+        return m;
+      };
+      const glassMat = (op) => {
+        const m = new THREE.MeshPhysicalMaterial({
+          color: 0xdbeeff,
+          metalness: 0.02,
+          roughness: 0.05,
+          transmission: 0.0,
+          transparent: true,
+          opacity: op,
+          depthWrite: false,
+          envMapIntensity: 1.65,
+          side: THREE.DoubleSide,
+        });
+        m.userData.__isGlass = true;
+        m.userData.__baseOpacity = op;
+        m.__origEmissive = new THREE.Color(0x000000);
+        m.__origEmissiveIntensity = 0;
+        return m;
+      };
+
+      const g = new THREE.Group();
+      g.name = 'ProceduralWatchCase';
+      scene.add(g);
+      watchCaseGroup = g;
+
+      const regCaseMesh = (mesh, rawName, edgeOp = 0.20) => {
+        mesh.name = rawName;
+        mesh.castShadow = !mesh.material?.userData?.__isGlass;
+        mesh.receiveShadow = !mesh.material?.userData?.__isGlass;
+        g.add(mesh);
+        let edgeLine = null;
+        if (edgeOp > 0 && mesh.geometry) {
+          const eGeo = new THREE.EdgesGeometry(mesh.geometry, 42);
+          const eMat = new THREE.LineBasicMaterial({ color: 0x090b10, transparent: true, opacity: edgeOp, depthWrite: false });
+          edgeLine = new THREE.LineSegments(eGeo, eMat);
+          mesh.add(edgeLine);
+        }
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        const entry = {
+          mesh, rawName,
+          label: prettyLabel(rawName),
+          subAssembly: 'case',
+          basePos: mesh.position.clone(),
+          explodeVec: explodeVectorFor(rawName),
+          isRotorGroup: false,
+          isCasePart: true,
+          materials: mats,
+          edgeLine,
+          edgeBaseOpacity: edgeOp,
+        };
+        mesh.userData.__wbEntry = entry;
+        parts.push(entry);
+      };
+
+      // 1) SCREW-DOWN EXHIBITION CASEBACK (smooth 72-seg ring w/ 6 wrench notches + sapphire display window!)
+      const cbShape = new THREE.Shape();
+      const cbOuter = outerR * 0.965;
+      const notchCount = 6;
+      const cbSteps = 180;
+      for (let i = 0; i <= cbSteps; i++) {
+        const a = (i / cbSteps) * Math.PI * 2;
+        const slot = (Math.abs(((a * notchCount) / (Math.PI * 2) + 0.5) % 1 - 0.5) < 0.085);
+        const rr = slot ? cbOuter * 0.946 : cbOuter;
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+        if (i === 0) cbShape.moveTo(px, py); else cbShape.lineTo(px, py);
+      }
+      const cbHole = new THREE.Path();
+      const cbInner = calR * 0.87;
+      cbHole.absarc(0, 0, cbInner, 0, Math.PI * 2, true);
+      cbShape.holes.push(cbHole);
+      const cbGeo = new THREE.ExtrudeGeometry(cbShape, { depth: 0.044, curveSegments: 72, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2 });
+      cbGeo.rotateX(Math.PI / 2);
+      const cbMesh = new THREE.Mesh(cbGeo, steelMat());
+      cbMesh.position.set(cx, yBack + 0.036, cz);
+      regCaseMesh(cbMesh, 'WatchCase_BackPlate_Ring', 0.22);
+
+      const cbGlassGeo = new THREE.CylinderGeometry(cbInner + 0.01, cbInner + 0.01, 0.014, 72);
+      const cbGlass = new THREE.Mesh(cbGlassGeo, glassMat(0.14));
+      cbGlass.position.set(cx, yBack + 0.020, cz);
+      regCaseMesh(cbGlass, 'WatchCase_BackPlate_Crystal', 0.0);
+
+      // 2) CASEBACK O-RING GASKET (matte black elastomer)
+      const gaskGeo = new THREE.TorusGeometry((innerR + outerR * 0.94) * 0.495, 0.020, 14, 96);
+      gaskGeo.rotateX(Math.PI / 2);
+      const gaskMesh = new THREE.Mesh(gaskGeo, gasketMat());
+      gaskMesh.position.set(cx, yBack - 0.008, cz);
+      regCaseMesh(gaskMesh, 'WatchCase_Gasket', 0.12);
+
+      // 3) MOVEMENT HOLDER / SPACER RING (smooth arc, slotted at -X for stem!) + 2 SLOTTED CASE CLAMPS & SCREWS
+      const hIn = calR * 1.006;
+      const hOut = innerR - 0.004;
+      const holderShape = new THREE.Shape();
+      const gapHalf = isChrono ? 0.50 : 0.18;
+      holderShape.absarc(0, 0, hOut, Math.PI + gapHalf, Math.PI * 3 - gapHalf, false);
+      holderShape.absarc(0, 0, hIn, Math.PI * 3 - gapHalf, Math.PI + gapHalf, true);
+      holderShape.closePath();
+      const holderGeo = new THREE.ExtrudeGeometry(holderShape, { depth: midH * 0.34, curveSegments: 72, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 });
+      holderGeo.rotateX(Math.PI / 2);
+      const holderMesh = new THREE.Mesh(holderGeo, spacerMat());
+      holderMesh.position.set(cx, yBack - 0.11, cz);
+      regCaseMesh(holderMesh, 'WatchCase_HolderRing', 0.24);
+
+      // Two opposing authentic slotted steel case clamps (clips) + blued clamp screws at +68° & -112° (symmetric, clear of crown/pushers!)
+      [68 * Math.PI / 180, -112 * Math.PI / 180].forEach((ang, idx) => {
+        const span = (hOut - calR * 0.90);
+        const tabGeo = new THREE.BoxGeometry(span, 0.022, 0.15);
+        const tab = new THREE.Mesh(tabGeo, polishedSteelMat());
+        const rTab = (hOut + calR * 0.90) * 0.5;
+        tab.position.set(cx + Math.cos(ang) * rTab, yBack - 0.095, cz + Math.sin(ang) * rTab);
+        tab.rotation.y = -ang;
+        regCaseMesh(tab, `WatchCase_Clamp_${idx + 1}`, 0.26);
+
+        const lipGeo = new THREE.BoxGeometry(0.032, 0.056, 0.15);
+        const lipWorld = new THREE.Mesh(lipGeo, polishedSteelMat());
+        const rLip = hOut - 0.012;
+        lipWorld.position.set(cx + Math.cos(ang) * rLip, yBack - 0.118, cz + Math.sin(ang) * rLip);
+        lipWorld.rotation.y = -ang;
+        regCaseMesh(lipWorld, `WatchCase_ClampLip_${idx + 1}`, 0.24);
+
+        const scR = 0.048;
+        const scMesh = new THREE.Mesh(new THREE.CylinderGeometry(scR, scR, 0.030, 24), bluedScrewMat());
+        const rSc = calR * 0.945;
+        scMesh.position.set(cx + Math.cos(ang) * rSc, yBack - 0.078, cz + Math.sin(ang) * rSc);
+        regCaseMesh(scMesh, `WatchCase_ClampScrew_${idx + 1}`, 0.22);
+
+        const slotMesh = new THREE.Mesh(new THREE.BoxGeometry(scR * 1.85, 0.008, 0.014), gasketMat());
+        slotMesh.position.set(cx + Math.cos(ang) * rSc, yBack - 0.062, cz + Math.sin(ang) * rSc);
+        slotMesh.rotation.y = -ang + 0.45;
+        regCaseMesh(slotMesh, `WatchCase_ClampScrewSlot_${idx + 1}`, 0.0);
+      });
+
+      // 4) WATCH MIDCASE BODY + 4 SCULPTED TAPERED LUGS + CROWN TUBE + OPTIONAL CHRONO PUSHERS + BEZEL + SAPPHIRE CRYSTAL
+      const midShape = new THREE.Shape();
+      midShape.absarc(0, 0, outerR, Math.PI + 0.12, Math.PI * 3 - 0.12, false);
+      midShape.absarc(0, 0, innerR, Math.PI * 3 - 0.12, Math.PI + 0.12, true);
+      midShape.closePath();
+      const midGeo = new THREE.ExtrudeGeometry(midShape, { depth: midH, curveSegments: 72, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.014, bevelSegments: 3 });
+      midGeo.rotateX(Math.PI / 2);
+      const midMesh = new THREE.Mesh(midGeo, steelMat());
+      midMesh.position.set(cx, yBack - 0.01, cz);
+      regCaseMesh(midMesh, 'WatchCase_MidCase', 0.16);
+
+      // 4 sculpted tapered lugs curved smoothly downward toward wrist side (real watch silhouette!)
+      const lugW = calR * 0.20;
+      const lugLen = calR * 0.56;
+      const lugShape = new THREE.Shape();
+      lugShape.moveTo(0, midH * 0.42);
+      lugShape.quadraticCurveTo(lugLen * 0.55, midH * 0.40, lugLen, midH * 0.04);
+      lugShape.quadraticCurveTo(lugLen * 1.04, -midH * 0.24, lugLen * 0.90, -midH * 0.34);
+      lugShape.quadraticCurveTo(lugLen * 0.45, -midH * 0.30, 0, -midH * 0.44);
+      lugShape.closePath();
+      const lugGeo = new THREE.ExtrudeGeometry(lugShape, { depth: lugW, curveSegments: 24, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.012, bevelSegments: 2 });
+      lugGeo.translate(0, 0, -lugW * 0.5);
+      const lugXs = [-calR * 0.58, calR * 0.58];
+      const lugDirs = [-1, 1]; // -Z (12:00) & +Z (6:00)
+      let lugIdx = 1;
+      for (const dz of lugDirs) {
+        for (const lx of lugXs) {
+          const lug = new THREE.Mesh(lugGeo, steelMat());
+          // Start tucked cleanly inside outerR so there's zero seam gap!
+          const startZ = dz * (outerR * 0.87);
+          lug.position.set(cx + lx, midCenterY - 0.02, cz + startZ);
+          // Rotate shape (+X extension) to point along -Z (dz=-1) or +Z (dz=+1)
+          lug.rotation.y = dz > 0 ? -Math.PI * 0.5 : Math.PI * 0.5;
+          regCaseMesh(lug, `WatchCase_Lug_${lugIdx++}`, 0.16);
+        }
+      }
+
+      // Crown tube collar at -X (9:00 on caseback, 3:00 on dial face)
+      const cTubeGeo = new THREE.CylinderGeometry(0.115, 0.13, 0.20, 32, 1, true);
+      cTubeGeo.rotateZ(Math.PI / 2);
+      const cTube = new THREE.Mesh(cTubeGeo, polishedSteelMat());
+      cTube.position.set(cx - outerR - 0.04, midCenterY, cz);
+      regCaseMesh(cTube, 'WatchCase_CrownTube', 0.14);
+
+      // Optional Chronograph pusher collars at 2:00 & 4:00 (dial view = -X +/- 30 deg)
+      if (isChrono) {
+        [-30 * Math.PI / 180, 30 * Math.PI / 180].forEach((pa, pi) => {
+          const px = cx - Math.cos(pa) * (outerR + 0.03);
+          const pz = cz + Math.sin(pa) * (outerR + 0.03);
+          const pGeo = new THREE.CylinderGeometry(0.088, 0.098, 0.20, 28);
+          pGeo.rotateZ(Math.PI / 2);
+          const pTube = new THREE.Mesh(pGeo, polishedSteelMat());
+          pTube.position.set(px, midCenterY, pz);
+          pTube.rotation.y = pa;
+          regCaseMesh(pTube, `WatchCase_PusherTube_${pi + 1}`, 0.14);
+        });
+      }
+
+      // Smooth polished stepped front bezel ring (72 curveSegments!)
+      const bezShape = new THREE.Shape();
+      bezShape.absarc(0, 0, outerR * 1.005, 0, Math.PI * 2, false);
+      const bezHole = new THREE.Path();
+      bezHole.absarc(0, 0, bezelInR, 0, Math.PI * 2, true);
+      bezShape.holes.push(bezHole);
+      const bezGeo = new THREE.ExtrudeGeometry(bezShape, { depth: 0.056, curveSegments: 72, bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.014, bevelSegments: 3 });
+      bezGeo.rotateX(Math.PI / 2);
+      const bezMesh = new THREE.Mesh(bezGeo, polishedSteelMat());
+      bezMesh.position.set(cx, yDial + 0.020, cz);
+      regCaseMesh(bezMesh, 'WatchCase_Bezel', 0.14);
+
+      // Domed transparent front sapphire crystal over the hands
+      const fGlassGeo = new THREE.CylinderGeometry(bezelInR + 0.015, bezelInR + 0.015, 0.018, 72);
+      const fGlass = new THREE.Mesh(fGlassGeo, glassMat(0.12));
+      fGlass.position.set(cx, modelBox.min.y - 0.042, cz);
+      regCaseMesh(fGlass, 'WatchCase_FrontCrystal', 0.0);
+
+      // Default visibility
+      for (const p of parts) {
+        if (p.isCasePart) p.mesh.visible = caseEnabled;
+      }
+    }
+
     function buildTargetGuide(targetMeshes) {
       clearTargetGuide();
       if (!targetMeshes.length) return;
@@ -1164,7 +1472,16 @@
       if (box.isEmpty()) return;
       const c = new THREE.Vector3(), sz = new THREE.Vector3();
       box.getCenter(c); box.getSize(sz);
-      const r = Math.max(0.16, Math.min(Math.max(sz.x, sz.z) * 0.56, maxSpan * 0.44));
+      let r = Math.max(0.16, Math.min(Math.max(sz.x, sz.z) * 0.56, maxSpan * 0.44));
+      // For handsStack, focus cleanly on the center hand pinion (0, y, 0) instead of spanning the whole dial!
+      if (currentTargetKey === 'handsStack') {
+        c.x = 0.0; c.z = 0.0;
+        r = Math.max(0.32, maxSpan * 0.13);
+      } else if (currentTargetKey === 'caseBackPlate' || currentTargetKey === 'movementHolderRing' || currentTargetKey === 'frontCrystal') {
+        const spec = activeCaliberSpec();
+        c.x = 0.0; c.z = 0.0;
+        r = (spec.dia * 0.1) * 0.5 * (currentTargetKey === 'movementHolderRing' ? 1.07 : 1.09);
+      }
 
       const goldMat = new THREE.MeshBasicMaterial({ color: 0xffdc3c, depthTest: false, transparent: true, opacity: 0.98 });
       const outlineMat = new THREE.MeshBasicMaterial({ color: 0x0b0d11, depthTest: false, transparent: true, opacity: 0.85 });
@@ -1209,22 +1526,31 @@
 
     function applyTeardownState(hiddenKeys, targetKey) {
       currentHiddenKeys = Array.isArray(hiddenKeys) ? hiddenKeys : null;
-      currentTargetKey = (targetKey || '').trim();
+      const nextTarget = (targetKey || '').trim();
+      const targetChanged = nextTarget !== lastAutoFlipTarget;
+      currentTargetKey = nextTarget;
       if (!currentHiddenKeys && !currentTargetKey) {
         clearTargetGuide();
         applyRotorVisible(rotorVisible);
         applyHighlightSub(highlightSub);
         return;
       }
-      const nextSide = DIAL_SIDE_KEYS.has(currentTargetKey) ? 'dial' : 'caseback';
-      if (nextSide !== currentSide && !initialCam && !initialSide) {
-        currentSide = nextSide;
-        resetCamera(true);
+      if (currentTargetKey && (targetChanged || !initialSide)) {
+        const nextSide = DIAL_SIDE_KEYS.has(currentTargetKey) ? 'dial' : 'caseback';
+        lastAutoFlipTarget = currentTargetKey;
+        if (nextSide !== currentSide && !initialCam && !initialSide) {
+          currentSide = nextSide;
+          resetCamera(true);
+        }
       }
       const hiddenSet = new Set(currentHiddenKeys || []);
       const targetMeshes = [];
       for (const p of parts) {
         const keys = pieceKeysForMesh(p.rawName);
+        if (p.isCasePart && !caseEnabled) {
+          p.mesh.visible = false;
+          continue;
+        }
         const isMain = keys.includes('mainplate');
         const isTarget = Boolean(currentTargetKey) && keys.includes(currentTargetKey);
         const isHidden = !isMain && hiddenSet.size > 0 && keys.every((k) => hiddenSet.has(k));
@@ -1233,19 +1559,32 @@
           p.mesh.visible = true;
           targetMeshes.push(p.mesh);
           for (const m of p.materials) {
-            m.transparent = isHidden;
-            m.opacity = isHidden ? 0.44 : 1.0; // ONLY un-installed Build Up blueprint seat is translucent!
-            m.depthWrite = !isHidden;
-            if (m.emissive) { m.emissive.setHex(0xd4a020); m.emissiveIntensity = isHidden ? 0.45 : 0.28; }
+            if (m.userData && m.userData.__isGlass) {
+              m.transparent = true;
+              m.opacity = isHidden ? 0.14 : (m.userData.__baseOpacity ?? 0.20);
+              m.depthWrite = false;
+              if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
+            } else {
+              m.transparent = isHidden;
+              m.opacity = isHidden ? 0.44 : 1.0; // ONLY un-installed Build Up blueprint seat is translucent!
+              m.depthWrite = !isHidden;
+              if (m.emissive) { m.emissive.setHex(0xd4a020); m.emissiveIntensity = isHidden ? 0.45 : (p.isCasePart ? 0.06 : 0.22); }
+            }
             m.needsUpdate = true;
           }
           if (p.edgeLine) p.edgeLine.material.opacity = isHidden ? 0.72 : p.edgeBaseOpacity;
         } else {
           p.mesh.visible = !isHidden && !(p.isRotorGroup && !rotorVisible);
           for (const m of p.materials) {
-            m.transparent = false;
-            m.opacity = 1.0; // ZERO ghosting on installed parts!
-            m.depthWrite = true;
+            if (m.userData && m.userData.__isGlass) {
+              m.transparent = true;
+              m.opacity = m.userData.__baseOpacity ?? 0.20;
+              m.depthWrite = false;
+            } else {
+              m.transparent = false;
+              m.opacity = 1.0; // ZERO ghosting on installed parts!
+              m.depthWrite = true;
+            }
             if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
             m.needsUpdate = true;
           }
@@ -1254,6 +1593,15 @@
       }
       buildTargetGuide(targetMeshes);
       renderOnce();
+    }
+
+    function applyCaseVisible(flag) {
+      caseEnabled = Boolean(flag);
+      for (const p of parts) {
+        if (p.isCasePart) p.mesh.visible = caseEnabled && !(currentHiddenKeys && pieceKeysForMesh(p.rawName).every((k) => currentHiddenKeys.includes(k)));
+      }
+      if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey);
+      resetCamera(true);
     }
 
     function applyHighlightSub(sub) {
@@ -1445,6 +1793,7 @@
       window.watchBenchReady = false;
 
       if (modelRoot) { scene.remove(modelRoot); modelRoot = null; }
+      if (watchCaseGroup) { scene.remove(watchCaseGroup); watchCaseGroup = null; }
       parts = [];
       selectedEntry = null;
 
@@ -1573,6 +1922,7 @@
             parts.push(entry);
           }
 
+          buildProceduralWatchCase();
           applyRotorVisible(rotorVisible);
           applyExplode(explodeAmount);
           if (currentRotorAngle !== 0) applyRotorAngle(currentRotorAngle);
@@ -1714,6 +2064,7 @@
 
     window.setExplode = applyExplode;
     window.setRotorVisible = applyRotorVisible;
+    window.setCaseVisible = applyCaseVisible;
     window.setRotorAngle = applyRotorAngle;
     window.setHighlightSubAssembly = applyHighlightSub;
     window.setTeardownState = applyTeardownState;

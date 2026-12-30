@@ -9,6 +9,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     let modelFileName: String
     var explodeAmount: Double = 0.0
     var showRotor: Bool = true
+    var showCase: Bool = false
     var highlightSubAssembly: String? = nil
     var preset: String = "overhead"
     var resetToken: Int = 0
@@ -163,7 +164,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         context.coordinator.lastResetToken = resetToken
 
         let safeHighlight = (highlightSubAssembly ?? "").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-        var qs = "model=./\(modelFileName)&preset=\(preset)&rotor=\(showRotor ? "1" : "0")&explode=\(String(format: "%.3f", explodeAmount))"
+        var qs = "model=./\(modelFileName)&preset=\(preset)&rotor=\(showRotor ? "1" : "0")&case=\(showCase ? "1" : "0")&explode=\(String(format: "%.3f", explodeAmount))"
         if !safeHighlight.isEmpty { qs += "&highlight=\(safeHighlight)" }
         if let hk = hiddenPieceKeys, !hk.isEmpty {
             let enc = hk.joined(separator: ",").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
@@ -196,6 +197,10 @@ struct WatchGLBViewer: UIViewRepresentable {
         if c.lastShowRotor != showRotor {
             c.lastShowRotor = showRotor
             uiView.evaluateJavaScript("window.setRotorVisible(\(showRotor ? "true" : "false"));")
+        }
+        if c.lastShowCase != showCase {
+            c.lastShowCase = showCase
+            uiView.evaluateJavaScript("window.setCaseVisible(\(showCase ? "true" : "false"));")
         }
         let nextHighlight = highlightSubAssembly ?? ""
         if c.lastHighlight != nextHighlight {
@@ -238,6 +243,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         var loadedModel = ""
         var lastExplode: Double = -1
         var lastShowRotor: Bool = true
+        var lastShowCase: Bool = false
         var lastHighlight: String = ""
         var lastPreset: String = "overhead"
         var lastResetToken: Int = 0
@@ -265,9 +271,11 @@ struct WatchGLBViewer: UIViewRepresentable {
                 isReady = true
                 lastExplode = parent.explodeAmount
                 lastShowRotor = parent.showRotor
+                lastShowCase = parent.showCase
                 lastHighlight = parent.highlightSubAssembly ?? ""
                 lastPreset = parent.preset
                 let escaped = lastHighlight.replacingOccurrences(of: "'", with: "")
+                webView?.evaluateJavaScript("window.setCaseVisible(\(parent.showCase ? "true" : "false"));")
                 webView?.evaluateJavaScript("window.setRotorVisible(\(parent.showRotor ? "true" : "false"));")
                 webView?.evaluateJavaScript("window.setHighlightSubAssembly('\(escaped)');")
                 if let ang = parent.rotorAngleRad {

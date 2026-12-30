@@ -7,16 +7,23 @@ import SwiftUI
 struct MovementIdentifierView: View {
     @EnvironmentObject private var store: BenchStore
     @Environment(\.dismiss) private var dismiss
+    var onSelectCaliber: ((Caliber) -> Void)? = nil
 
     enum IDTab: String, CaseIterable, Identifiable {
+        case wizard = "Wizard"
         case watches = "Watches"
         case marks = "Maker Marks"
         case clones = "Clones / Equiv."
         var id: String { rawValue }
     }
 
-    @State private var selectedTab: IDTab = .watches
+    @State private var selectedTab: IDTab = .wizard
     @State private var searchText = ""
+    @State private var wizType: String = "Any"
+    @State private var wizComplication: String = "Any"
+    @State private var wizSeconds: String = "Any"
+    @State private var wizSize: String = "Any"
+    @State private var wizClue: String = "Any"
 
     private struct WatchExample: Identifiable {
         let id = UUID()
@@ -162,6 +169,9 @@ struct MovementIdentifierView: View {
                             .benchCard(cornerRadius: 12, border: BenchTheme.amberWarn.opacity(0.4))
 
                         switch selectedTab {
+                        case .wizard:
+                            wizardSection
+
                         case .watches:
                             let items = watchExamples.filter {
                                 searchText.isEmpty ||
@@ -250,23 +260,229 @@ struct MovementIdentifierView: View {
         }
     }
 
+    private var wizardMatches: [Caliber] {
+        store.calibers.filter { cal in
+            if wizType != "Any" && cal.windingType.rawValue != wizType { return false }
+
+            let comps = cal.complications.joined(separator: " ").lowercased()
+            let sum = cal.summary.lowercased()
+            let hay = comps + " " + sum + " " + cal.name.lowercased()
+
+            if wizComplication == "No Date" {
+                if cal.layer3D.hasCalendar || comps.contains("date") || comps.contains("day") { return false }
+            } else if wizComplication == "Date" {
+                if !cal.layer3D.hasCalendar && !comps.contains("date") { return false }
+                if cal.layer3D.hasDayWheel || comps.contains("day") { return false }
+            } else if wizComplication == "Day-Date" {
+                if !cal.layer3D.hasDayWheel && !comps.contains("day") { return false }
+            } else if wizComplication == "GMT" {
+                if !hay.contains("gmt") && !hay.contains("24h") { return false }
+            }
+
+            if wizSeconds == "6:00" {
+                let ids6: Set<String> = ["eta-6498-1", "eta-7001", "as-1130"]
+                if !ids6.contains(cal.id) && !hay.contains("6 o") && !hay.contains("6h") { return false }
+            } else if wizSeconds == "9:00" {
+                let ids9: Set<String> = ["eta-6497-1", "seagull-st3600"]
+                if !ids9.contains(cal.id) && !hay.contains("9 o") && !hay.contains("9h") { return false }
+            } else if wizSeconds == "Sub-dials" {
+                if !cal.layer3D.hasChronograph && cal.windingType != .chronograph { return false }
+            } else if wizSeconds == "Center" {
+                let smallSecIDs: Set<String> = ["eta-6497-1", "eta-6498-1", "eta-7001", "as-1130", "seagull-st3600"]
+                if smallSecIDs.contains(cal.id) || cal.layer3D.hasChronograph { return false }
+            }
+
+            let d = Self.parseDiameterMM(cal.specs.diameterMM)
+            if wizSize == "≤26 mm" && d > 26.2 { return false }
+            if wizSize == "26–30 mm" && (d < 25.8 || d > 30.2) { return false }
+            if wizSize == ">30 mm" && d < 30.0 { return false }
+
+            let screwIDs: Set<String> = ["eta-6497-1", "eta-6498-1", "eta-7001", "seagull-st3600", "as-1130", "landeron-48", "valjoux-72"]
+            if wizClue == "Push-Detent" && screwIDs.contains(cal.id) { return false }
+            if wizClue == "Screw #5443" && !screwIDs.contains(cal.id) { return false }
+            if wizClue == "Rose Copper" && cal.id != "omega-565" { return false }
+            if wizClue == "Column Wheel" && !["seagull-st1901", "valjoux-72"].contains(cal.id) { return false }
+
+            if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                let q = searchText.lowercased()
+                if !hay.contains(q) && !cal.id.lowercased().contains(q) { return false }
+            }
+            return true
+        }
+    }
+
+    private static func parseDiameterMM(_ raw: String) -> Double {
+        let filtered = raw.filter { ("0"..."9").contains($0) || $0 == "." }
+        return Double(filtered) ?? 26.0
+    }
+
+    private var wizardSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Label("GUIDED MOVEMENT ID WIZARD", systemImage: "wand.and.stars")
+                        .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                        .foregroundStyle(BenchTheme.emerald)
+                    Spacer()
+                    Button("Reset") {
+                        wizType = "Any"
+                        wizComplication = "Any"
+                        wizSeconds = "Any"
+                        wizSize = "Any"
+                        wizClue = "Any"
+                        searchText = ""
+                    }
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(BenchTheme.brass)
+                }
+
+                wizardRow("1. Winding Type", ["Any", "Automatic", "Manual", "Chronograph"], selection: $wizType)
+                wizardRow("2. Calendar / Complication", ["Any", "No Date", "Date", "Day-Date", "GMT"], selection: $wizComplication)
+                wizardRow("3. Seconds / Sub-dial", ["Any", "Center", "6:00", "9:00", "Sub-dials"], selection: $wizSeconds)
+                wizardRow("4. Approx. Diameter", ["Any", "≤26 mm", "26–30 mm", ">30 mm"], selection: $wizSize)
+                wizardRow("5. Visual Clue / Stem", ["Any", "Push-Detent", "Screw #5443", "Rose Copper", "Column Wheel"], selection: $wizClue)
+            }
+            .padding(14)
+            .benchCard(cornerRadius: 16, border: BenchTheme.emerald.opacity(0.4))
+
+            HStack {
+                Text("MATCHING MOVEMENTS (\(wizardMatches.count) / \(store.calibers.count))")
+                    .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                    .foregroundStyle(BenchTheme.brass)
+                Spacer()
+            }
+
+            if wizardMatches.isEmpty {
+                Text("No exact match for that combination. Try switching one filter back to Any, or check Maker Marks.")
+                    .font(.caption)
+                    .foregroundStyle(BenchTheme.pewter)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .benchCard(cornerRadius: 14)
+            } else {
+                ForEach(wizardMatches) { cal in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(cal.name)
+                                    .font(BenchTheme.displayTitle(18))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                Text("\(cal.windingType.rawValue) · \(cal.specs.diameterMM) · \(cal.specs.jewels)J · \(cal.specs.vph) vph")
+                                    .font(BenchTheme.monoSpec(9.5))
+                                    .foregroundStyle(BenchTheme.brass)
+                            }
+                            Spacer()
+                            Text(cal.difficulty.rawValue.uppercased())
+                                .font(BenchTheme.monoSpec(8.5, weight: .bold))
+                                .foregroundStyle(cal.difficulty.color)
+                        }
+                        HStack(spacing: 8) {
+                            if let onSelectCaliber {
+                                Button {
+                                    onSelectCaliber(cal)
+                                    dismiss()
+                                } label: {
+                                    Label("Show on Hero", systemImage: "cube.transparent.fill")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 7)
+                                        .background(BenchTheme.emerald, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            NavigationLink {
+                                PieceByPieceBenchView(caliber: cal, initialMode: .teardown)
+                            } label: {
+                                Label("Tear Down", systemImage: "arrow.up.circle.fill")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 7)
+                                    .background(BenchTheme.brassBright, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+
+                            NavigationLink {
+                                CaliberDetailView(caliber: cal)
+                            } label: {
+                                Text("Specs")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 7)
+                                    .background(BenchTheme.slateSurface, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(14)
+                    .benchCard(cornerRadius: 16, border: BenchTheme.brass.opacity(0.32))
+                }
+            }
+        }
+    }
+
+    private func wizardRow(_ title: String, _ options: [String], selection: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(BenchTheme.pearl.opacity(0.92))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(options, id: \.self) { opt in
+                        let active = selection.wrappedValue == opt
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.3)
+                            selection.wrappedValue = opt
+                        } label: {
+                            Text(opt)
+                                .font(BenchTheme.monoSpec(9.5, weight: active ? .bold : .medium))
+                                .foregroundStyle(active ? BenchTheme.obsidian : BenchTheme.pearl)
+                                .padding(.horizontal, 11)
+                                .padding(.vertical, 6)
+                                .background(active ? BenchTheme.emerald : BenchTheme.slateSurface, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
     @ViewBuilder
     private func caliberLinkCard<Content: View>(caliberID: String, @ViewBuilder content: () -> Content) -> some View {
         if let cal = store.calibers.first(where: { $0.id == caliberID }) {
-            NavigationLink {
-                CaliberDetailView(caliber: cal)
-            } label: {
-                HStack(spacing: 12) {
-                    content()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(BenchTheme.brass)
+            HStack(spacing: 10) {
+                NavigationLink {
+                    CaliberDetailView(caliber: cal)
+                } label: {
+                    HStack(spacing: 12) {
+                        content()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(BenchTheme.brass)
+                    }
                 }
-                .padding(14)
-                .benchCard(cornerRadius: 16, border: BenchTheme.brass.opacity(0.28))
+                .buttonStyle(.plain)
+
+                if let onSelectCaliber {
+                    Button {
+                        onSelectCaliber(cal)
+                        dismiss()
+                    } label: {
+                        Image(systemName: "arrow.up.forward.app.fill")
+                            .font(.title3)
+                            .foregroundStyle(BenchTheme.emerald)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Show \(cal.name) on home hero")
+                }
             }
-            .buttonStyle(.plain)
+            .padding(14)
+            .benchCard(cornerRadius: 16, border: BenchTheme.brass.opacity(0.28))
         } else {
             content()
                 .padding(14)

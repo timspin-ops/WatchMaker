@@ -119,8 +119,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .casebackGasket: return "Caseback O-Ring Gasket"
         case .chronoPushers: return "Chronograph Pushers (2 & 4 o’clock)"
         case .pusherSpringsAndClips: return "Pusher Micro-Springs & C-Clips"
-        case .movementHolderRing: return "Case Spacer / Movement Ring"
-        case .frontCrystal: return "Front Sapphire Crystal"
+        case .movementHolderRing: return "Case Clamps (×2) & Movement Ring"
+        case .frontCrystal: return "Watch Case Body & Sapphire Crystal"
         case .rotorScrew: return "Rotor Retaining Screw"
         case .rotor: return "Automatic Crescent Rotor"
         case .chronoShoulderScrews: return "Chrono Lever Shoulder Screws (×5)"
@@ -195,8 +195,8 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .casebackGasket: return "Plastic/brass tweezers — inspect for cracks, silicone grease on rebuild"
         case .chronoPushers: return "Release inner C-clips before withdrawing Start/Stop (2h) & Reset (4h) pushers"
         case .pusherSpringsAndClips: return "Film shield + Rodico — inner pusher micro-springs & C-clips launch fast!"
-        case .movementHolderRing: return "Brass tweezers — lifts straight up around stem slot"
-        case .frontCrystal: return "Crystal press (nylon dies — lift straight up cleanly)"
+        case .movementHolderRing: return "1.00 mm blade + brass tweezers — loosen 2 case clamp screws, slide clips free & lift ring"
+        case .frontCrystal: return "Cushion pad — lift movement cleanly out of the watch case & crystal (keep hands clear!)"
         case .dialFootScrews: return "0.80 mm flat blade · Turn half-turn CCW to unlock dial feet (M0.60 × 1.10 mm)"
         case .dialWasher: return "Brass tweezers — lift ultra-thin curved foil washer cleanly"
         case .cannonPinionAndMinute: return "Cannon pinion puller + film guard — pull strictly vertically"
@@ -279,7 +279,7 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         case .movementHolderRing: return hasChronograph ? [.windingStem, .chronoPushers] : [.windingStem]
         case .frontCrystal: return [.movementHolderRing]
 
-        case .handsStack: return [.movementHolderRing]
+        case .handsStack: return [.frontCrystal]
         case .dialFootScrews: return [.handsStack]
         case .watchDial: return [.dialFootScrews]
         case .dialWasher: return [.watchDial]
