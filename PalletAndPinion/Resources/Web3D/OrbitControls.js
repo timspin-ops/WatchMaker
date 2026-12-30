@@ -173,9 +173,10 @@ class OrbitControls extends EventDispatcher {
 
 			const offset = new Vector3();
 
-			// so camera.up is the orbit axis
+			// so camera.up is the orbit axis (recomputed dynamically when flipping sides!)
 			const quat = new Quaternion().setFromUnitVectors( object.up, new Vector3( 0, 1, 0 ) );
 			const quatInverse = quat.clone().invert();
+			const _orbitYUp = new Vector3( 0, 1, 0 );
 
 			const lastPosition = new Vector3();
 			const lastQuaternion = new Quaternion();
@@ -184,6 +185,9 @@ class OrbitControls extends EventDispatcher {
 			const twoPI = 2 * Math.PI;
 
 			return function update( deltaTime = null ) {
+
+				quat.setFromUnitVectors( object.up, _orbitYUp );
+				quatInverse.copy( quat ).invert();
 
 				const position = scope.object.position;
 

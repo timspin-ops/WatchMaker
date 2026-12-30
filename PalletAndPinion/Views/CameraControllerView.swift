@@ -121,7 +121,7 @@ struct CameraControllerView: View {
                     } label: {
                         Text("Next: Connect or Try Demo")
                             .font(.headline)
-                            .foregroundStyle(BenchTheme.obsidian)
+                            .foregroundStyle(BenchTheme.onAccent)
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
                             .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 14))
@@ -141,7 +141,7 @@ struct CameraControllerView: View {
                     } label: {
                         Label(cam.role == .camera ? "Start Overhead Camera Stream" : "Search for Overhead Camera", systemImage: "antenna.radiowaves.left.and.right")
                             .font(.headline)
-                            .foregroundStyle(BenchTheme.obsidian)
+                            .foregroundStyle(BenchTheme.onAccent)
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
                             .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 14))
@@ -184,7 +184,7 @@ struct CameraControllerView: View {
                     } label: {
                         Text(cam.role == .camera ? "Open Dimmed Camera View" : "Open Split Bench View")
                             .font(.headline)
-                            .foregroundStyle(BenchTheme.obsidian)
+                            .foregroundStyle(BenchTheme.onAccent)
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
                             .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 14))
@@ -211,7 +211,7 @@ struct CameraControllerView: View {
             HStack(spacing: 14) {
                 Image(systemName: icon)
                     .font(.title2)
-                    .foregroundStyle(selected ? BenchTheme.obsidian : BenchTheme.brass)
+                    .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.brass)
                     .frame(width: 48, height: 48)
                     .background(selected ? BenchTheme.brass : BenchTheme.slateSurface, in: Circle())
                 VStack(alignment: .leading, spacing: 3) {
@@ -548,7 +548,7 @@ struct CameraControllerView: View {
                         } label: {
                             Label("Next", systemImage: "chevron.right")
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(BenchTheme.obsidian)
+                                .foregroundStyle(BenchTheme.onAccent)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 10)
                                 .background(BenchTheme.brass, in: Capsule())

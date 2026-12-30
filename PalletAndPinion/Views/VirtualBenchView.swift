@@ -210,7 +210,7 @@ struct VirtualBenchView: View {
                         } label: {
                             Label("Reset", systemImage: "arrow.counterclockwise")
                                 .font(BenchTheme.monoSpec(10, weight: .bold))
-                                .foregroundStyle(BenchTheme.obsidian)
+                                .foregroundStyle(BenchTheme.onAccent)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(BenchTheme.brass, in: Capsule())

@@ -36,7 +36,7 @@ struct FullScreenCADExplorerView: View {
 
     var body: some View {
         ZStack {
-            Color(red: 0.043, green: 0.051, blue: 0.067).ignoresSafeArea()
+            BenchTheme.benchMat.ignoresSafeArea()
 
             WatchGLBViewer(
                 modelFileName: modelFileName,
@@ -55,10 +55,10 @@ struct FullScreenCADExplorerView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(caliber.name)
                             .font(BenchTheme.displayTitle(20))
-                            .foregroundStyle(BenchTheme.pearl)
+                            .foregroundStyle(BenchTheme.onAccent)
                         Text(WatchGLBViewer.badgeTitle(for: caliber.id))
                             .font(BenchTheme.monoSpec(8.5, weight: .bold))
-                            .foregroundStyle(BenchTheme.brassBright)
+                            .foregroundStyle(Color(red: 0.94, green: 0.84, blue: 0.59))
                     }
                     Spacer()
                     Button {
@@ -67,9 +67,9 @@ struct FullScreenCADExplorerView: View {
                     } label: {
                         Image(systemName: "xmark")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(BenchTheme.pearl)
+                            .foregroundStyle(BenchTheme.onAccent)
                             .padding(10)
-                            .background(.ultraThinMaterial, in: Circle())
+                            .background(Color.black.opacity(0.42), in: Circle())
                     }
                     .buttonStyle(.plain)
                 }
@@ -82,7 +82,7 @@ struct FullScreenCADExplorerView: View {
                         } label: {
                             Label(showRotor ? "Hide Weight" : "Show Weight", systemImage: showRotor ? "eye.slash" : "eye")
                                 .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                .foregroundStyle(showRotor ? BenchTheme.obsidian : BenchTheme.pearl)
+                                .foregroundStyle(showRotor ? BenchTheme.onAccent : BenchTheme.pearl)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
                                 .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
@@ -95,7 +95,7 @@ struct FullScreenCADExplorerView: View {
                         } label: {
                             Label(gravity.isEnabled ? "Tilt Swing On" : "Tilt Swing Off", systemImage: "gyroscope")
                                 .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                .foregroundStyle(gravity.isEnabled ? BenchTheme.obsidian : BenchTheme.pearl)
+                                .foregroundStyle(gravity.isEnabled ? BenchTheme.onAccent : BenchTheme.pearl)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 6)
                                 .background(gravity.isEnabled ? BenchTheme.emerald : BenchTheme.slateSurface, in: Capsule())
@@ -111,10 +111,10 @@ struct FullScreenCADExplorerView: View {
                     } label: {
                         Label("Center", systemImage: "arrow.counterclockwise")
                             .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                            .foregroundStyle(BenchTheme.pearl)
+                            .foregroundStyle(BenchTheme.onAccent)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .background(Color.black.opacity(0.42), in: Capsule())
                     }
                     .buttonStyle(.plain)
                 }
@@ -124,7 +124,7 @@ struct FullScreenCADExplorerView: View {
                 if let part = selectedPart {
                     Text("SELECTED: \(part.uppercased())")
                         .font(BenchTheme.monoSpec(10, weight: .bold))
-                        .foregroundStyle(BenchTheme.obsidian)
+                        .foregroundStyle(BenchTheme.onAccent)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
                         .background(BenchTheme.brass, in: Capsule())

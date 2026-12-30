@@ -85,7 +85,7 @@ struct PinnableMacroPhotoView: View {
                                 .frame(width: 24, height: 24)
                             Text("\(pin.number)")
                                 .font(BenchTheme.monoSpec(11, weight: .bold))
-                                .foregroundStyle(BenchTheme.obsidian)
+                                .foregroundStyle(BenchTheme.onAccent)
                         }
                         .position(
                             x: geo.size.width * pin.normalizedX,

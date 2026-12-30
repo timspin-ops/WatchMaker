@@ -163,7 +163,7 @@ struct GuidedServiceView: View {
                                 } label: {
                                     Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
                                         .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .foregroundStyle(BenchTheme.onAccent)
                                         .padding(.horizontal, 9)
                                         .padding(.vertical, 6)
                                         .background(BenchTheme.brassBright, in: Capsule())
@@ -399,7 +399,7 @@ struct GuidedServiceView: View {
                                 } label: {
                                     Label("Snap Photo", systemImage: "camera.fill")
                                         .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .foregroundStyle(BenchTheme.onAccent)
                                         .frame(maxWidth: .infinity)
                                         .padding(.vertical, 10)
                                         .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
@@ -516,7 +516,7 @@ struct GuidedServiceView: View {
                 } label: {
                     Label(isCompleted ? "Completed — Tap to Undo" : "Mark Step Complete", systemImage: isCompleted ? "checkmark.circle.fill" : "circle")
                         .font(.headline)
-                        .foregroundStyle(BenchTheme.obsidian)
+                        .foregroundStyle(BenchTheme.onAccent)
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)
                         .background(mode.accent, in: RoundedRectangle(cornerRadius: 14))

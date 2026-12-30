@@ -2,24 +2,34 @@ import SwiftUI
 import CoreHaptics
 
 enum BenchTheme {
-    // Obsidian & Brushed Slate Palette
-    static let obsidian = Color(red: 0.063, green: 0.071, blue: 0.082)
-    static let slateDeep = Color(red: 0.090, green: 0.102, blue: 0.118)
-    static let slateSurface = Color(red: 0.125, green: 0.137, blue: 0.161)
-    static let slateBorder = Color.white.opacity(0.09)
+    // Classic Swiss Watchmaker's Bench Palette
+    // Warm parchment drafting paper, ivory index cards, antique brass,
+    // Bergeon #6808 green bench mat, heat-blued steel & ruby jewel accents.
+    static let obsidian = Color(red: 0.945, green: 0.918, blue: 0.863)      // Warm parchment bench canvas (#F1EADC)
+    static let slateDeep = Color(red: 0.980, green: 0.969, blue: 0.941)     // Crisp ivory technical card (#FAF7F0)
+    static let slateSurface = Color(red: 0.898, green: 0.863, blue: 0.796)  // Warm linen tray/pill fill (#E5DCCB)
+    static let slateBorder = Color(red: 0.44, green: 0.36, blue: 0.25).opacity(0.28) // Engraved hairline rule
 
-    // Warm Champagne Brass & Accents
-    static let brass = Color(red: 0.847, green: 0.706, blue: 0.435)
-    static let brassBright = Color(red: 0.945, green: 0.835, blue: 0.592)
-    static let brassDim = Color(red: 0.635, green: 0.518, blue: 0.302)
-    static let pearl = Color(red: 0.953, green: 0.941, blue: 0.914)
-    static let pewter = Color(red: 0.651, green: 0.678, blue: 0.718)
+    // Primary & Secondary Inks (high contrast on parchment)
+    static let pearl = Color(red: 0.114, green: 0.098, blue: 0.078)         // Deep espresso ink (#1D1914)
+    static let pewter = Color(red: 0.349, green: 0.314, blue: 0.263)        // Warm slate-graphite (#595043)
 
-    // Semantic Horology Colors
-    static let ruby = Color(red: 0.835, green: 0.243, blue: 0.322)
-    static let bluedSteel = Color(red: 0.286, green: 0.529, blue: 0.863)
-    static let emerald = Color(red: 0.278, green: 0.737, blue: 0.561)
-    static let amberWarn = Color(red: 0.933, green: 0.620, blue: 0.239)
+    // Warm Ivory Ink for text sitting ON solid brass / green / ruby / blued-steel fills
+    static let onAccent = Color(red: 0.988, green: 0.976, blue: 0.949)
+
+    // Watchmaker Bench Mat (dark sage-slate backdrop strictly behind gleaming 3D steel movements!)
+    static let benchMat = Color(red: 0.149, green: 0.204, blue: 0.180)      // #26342E Bergeon mat green-slate
+
+    // Burnished Antique Brass & Horology Accents
+    static let brass = Color(red: 0.561, green: 0.400, blue: 0.145)         // Antique brass (#8F6625)
+    static let brassBright = Color(red: 0.690, green: 0.510, blue: 0.196)   // Brushed gold-brass (#B08232)
+    static let brassDim = Color(red: 0.412, green: 0.294, blue: 0.106)      // Deep bronze (#694B1B)
+
+    // Authentic Semantic Horology Colors
+    static let ruby = Color(red: 0.620, green: 0.118, blue: 0.196)          // Synthetic corundum ruby (#9E1E32)
+    static let bluedSteel = Color(red: 0.106, green: 0.259, blue: 0.471)    // Heat-blued screw steel (#1B4278)
+    static let emerald = Color(red: 0.141, green: 0.325, blue: 0.251)       // Bergeon bench-mat green (#245340)
+    static let amberWarn = Color(red: 0.651, green: 0.369, blue: 0.078)     // Moebius oil amber (#A65E14)
 
     static let brassGradient = LinearGradient(
         colors: [brassBright, brass, brassDim],
@@ -29,8 +39,8 @@ enum BenchTheme {
 
     static let cardFill = LinearGradient(
         colors: [
-            Color.white.opacity(0.075),
-            Color.white.opacity(0.032)
+            Color.white.opacity(0.65),
+            Color.white.opacity(0.20)
         ],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
@@ -46,46 +56,62 @@ enum BenchTheme {
 }
 
 struct GlassCardModifier: ViewModifier {
-    var cornerRadius: CGFloat = 18
+    var cornerRadius: CGFloat = 10
     var borderColor: Color = BenchTheme.slateBorder
 
     func body(content: Content) -> some View {
         content
             .background(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(BenchTheme.slateDeep.opacity(0.72))
+                    .fill(BenchTheme.slateDeep)
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                             .fill(BenchTheme.cardFill)
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                            .stroke(borderColor, lineWidth: 0.85)
+                            .stroke(borderColor, lineWidth: 0.9)
                     )
             )
+            .shadow(color: Color(red: 0.20, green: 0.15, blue: 0.09).opacity(0.06), radius: 5, y: 2)
     }
 }
 
+/// Tactile warm watchmaker drafting-paper & subtle millimeter-rule mat backdrop.
 struct BenchBackdropModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
             .background {
                 ZStack {
-                    BenchTheme.obsidian
-                    Image("BenchBackdrop")
-                        .resizable()
-                        .scaledToFill()
-                        .opacity(0.55)
                     LinearGradient(
                         colors: [
-                            BenchTheme.obsidian.opacity(0.45),
-                            BenchTheme.obsidian.opacity(0.65),
-                            BenchTheme.obsidian.opacity(0.92)
+                            Color(red: 0.957, green: 0.933, blue: 0.886),
+                            BenchTheme.obsidian,
+                            Color(red: 0.918, green: 0.882, blue: 0.816)
                         ],
-                        startPoint: .top,
-                        endPoint: .bottom
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
+                    // Subtle drafting-mat millimeter grid lines (authentic watchmaker bench feel!)
+                    Canvas { ctx, size in
+                        let step: CGFloat = 28
+                        let lineCol = Color(red: 0.42, green: 0.35, blue: 0.24).opacity(0.065)
+                        var path = Path()
+                        var x: CGFloat = 0
+                        while x <= size.width {
+                            path.move(to: CGPoint(x: x, y: 0))
+                            path.addLine(to: CGPoint(x: x, y: size.height))
+                            x += step
+                        }
+                        var y: CGFloat = 0
+                        while y <= size.height {
+                            path.move(to: CGPoint(x: 0, y: y))
+                            path.addLine(to: CGPoint(x: size.width, y: y))
+                            y += step
+                        }
+                        ctx.stroke(path, with: .color(lineCol), lineWidth: 0.6)
+                    }
                 }
                 .ignoresSafeArea()
             }
@@ -93,7 +119,7 @@ struct BenchBackdropModifier: ViewModifier {
 }
 
 extension View {
-    func benchCard(cornerRadius: CGFloat = 18, border: Color = BenchTheme.slateBorder) -> some View {
+    func benchCard(cornerRadius: CGFloat = 10, border: Color = BenchTheme.slateBorder) -> some View {
         modifier(GlassCardModifier(cornerRadius: cornerRadius, borderColor: border))
     }
 
@@ -119,69 +145,26 @@ final class HapticsManager {
                 try? self?.engine?.start()
             }
             try e.start()
-            self.engine = e
+            engine = e
         } catch {
-            self.engine = nil
+            engine = nil
         }
     }
 
-    func detent(intensity: Float = 0.55, sharpness: Float = 0.72) {
-        if let engine {
-            do {
-                let event = CHHapticEvent(
-                    eventType: .hapticTransient,
-                    parameters: [
-                        CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
-                        CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness)
-                    ],
-                    relativeTime: 0
-                )
-                let pattern = try CHHapticPattern(events: [event], parameters: [])
-                let player = try engine.makePlayer(with: pattern)
-                try player.start(atTime: 0)
-                return
-            } catch {
-                // Fallback below
-            }
-        }
-        let gen = UIImpactFeedbackGenerator(style: .light)
+    func detent(intensity: Float = 0.5, sharpness: Float = 0.7) {
+        let gen = UIImpactFeedbackGenerator(style: intensity > 0.65 ? .medium : .light)
         gen.impactOccurred(intensity: CGFloat(intensity))
     }
 
     func doubleClick() {
-        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics, let engine else {
-            let gen = UINotificationFeedbackGenerator()
-            gen.notificationOccurred(.success)
-            return
-        }
-        do {
-            let e1 = CHHapticEvent(
-                eventType: .hapticTransient,
-                parameters: [
-                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.45),
-                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.8)
-                ],
-                relativeTime: 0
-            )
-            let e2 = CHHapticEvent(
-                eventType: .hapticTransient,
-                parameters: [
-                    CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.85),
-                    CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.65)
-                ],
-                relativeTime: 0.085
-            )
-            let pattern = try CHHapticPattern(events: [e1, e2], parameters: [])
-            let player = try engine.makePlayer(with: pattern)
-            try player.start(atTime: 0)
-        } catch {
-            let gen = UIImpactFeedbackGenerator(style: .medium)
-            gen.impactOccurred()
+        let gen = UIImpactFeedbackGenerator(style: .medium)
+        gen.impactOccurred()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 0.65)
         }
     }
 
     func warning() {
-        let gen = UINotificationFeedbackGenerator()
-        gen.notificationOccurred(.warning)
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
     }
 }

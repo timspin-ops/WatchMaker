@@ -497,7 +497,7 @@ struct PieceByPieceBenchView: View {
                             } label: {
                                 Label("Reset", systemImage: "arrow.counterclockwise")
                                     .font(BenchTheme.monoSpec(10, weight: .bold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 5)
                                     .background(BenchTheme.brass, in: Capsule())
@@ -536,7 +536,7 @@ struct PieceByPieceBenchView: View {
                                 } label: {
                                     Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
                                         .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .foregroundStyle(BenchTheme.onAccent)
                                         .padding(.horizontal, 9)
                                         .padding(.vertical, 6)
                                         .background(BenchTheme.brassBright, in: Capsule())
@@ -548,7 +548,7 @@ struct PieceByPieceBenchView: View {
                             if let part = selectedCADPart {
                                 Text("SELECTED: \(part.uppercased())")
                                     .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 4)
                                     .background(BenchTheme.brass, in: Capsule())
@@ -669,7 +669,7 @@ struct PieceByPieceBenchView: View {
                             } label: {
                                 Label(hintLevel == 0 ? "Hint: Which Piece?" : (hintLevel == 1 ? "Hint: Where On Watch?" : "Hint Active"), systemImage: "lightbulb.fill")
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 44)
                                     .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
@@ -687,7 +687,7 @@ struct PieceByPieceBenchView: View {
                             } label: {
                                 Label(btnTitle, systemImage: isDetentRelease ? "hand.tap.fill" : (mode == .teardown ? "arrow.up.circle.fill" : "arrow.down.circle.fill"))
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .lineLimit(1)
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 44)
@@ -816,7 +816,7 @@ struct PieceByPieceBenchView: View {
                                 } label: {
                                     Text(b == .handCleanOnly ? "Hand (\(count))" : (b == .wheelsPinions ? "Wheels (\(count))" : "Plates (\(count))"))
                                         .font(.caption.weight(.bold))
-                                        .foregroundStyle(active ? BenchTheme.obsidian : b.color)
+                                        .foregroundStyle(active ? BenchTheme.onAccent : b.color)
                                         .frame(maxWidth: .infinity)
                                         .padding(.vertical, 8)
                                         .background(active ? b.color : b.color.opacity(0.14), in: Capsule())
@@ -847,16 +847,16 @@ struct PieceByPieceBenchView: View {
                                             VStack(alignment: .leading, spacing: 2) {
                                                 Text(item.displayName(for: caliber))
                                                     .font(.subheadline.weight(.semibold))
-                                                    .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
+                                                    .foregroundStyle(isHinted ? BenchTheme.onAccent : BenchTheme.pearl)
                                                 if let ref = Self.matchingPart(for: item, in: caliber)?.referenceCode, !ref.isEmpty {
                                                     Text("REF: \(ref)")
                                                         .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                                                        .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.85) : BenchTheme.brassBright)
+                                                        .foregroundStyle(isHinted ? BenchTheme.onAccent.opacity(0.85) : BenchTheme.brassBright)
                                                         .lineLimit(1)
                                                 }
                                                 Text(item.toolSpec(for: caliber))
                                                     .font(.caption2)
-                                                    .foregroundStyle(isHinted ? BenchTheme.obsidian.opacity(0.8) : BenchTheme.pewter)
+                                                    .foregroundStyle(isHinted ? BenchTheme.onAccent.opacity(0.8) : BenchTheme.pewter)
                                                     .lineLimit(1)
                                             }
                                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -868,7 +868,7 @@ struct PieceByPieceBenchView: View {
                                         } label: {
                                             Image(systemName: "cube.transparent")
                                                 .font(.body.weight(.semibold))
-                                                .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.brass)
+                                                .foregroundStyle(isHinted ? BenchTheme.onAccent : BenchTheme.brass)
                                                 .padding(8)
                                                 .background((isHinted ? Color.black.opacity(0.12) : BenchTheme.slateSurface), in: Circle())
                                         }
@@ -900,7 +900,7 @@ struct PieceByPieceBenchView: View {
                             systemImage: m == .teardown ? "arrow.up.circle.fill" : (m == .rebuild ? "arrow.down.circle.fill" : "trophy.fill")
                         )
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(selected ? BenchTheme.obsidian : BenchTheme.pearl)
+                        .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.pearl)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
                         .background(selected ? (m == .rebuild ? BenchTheme.emerald : BenchTheme.brass) : BenchTheme.slateSurface, in: Capsule())
@@ -1063,7 +1063,7 @@ struct PieceByPieceBenchView: View {
                     } label: {
                         Text(item.displayName(for: caliber))
                             .font(.system(size: 8.8, weight: isHinted ? .bold : .medium))
-                            .foregroundStyle(isHinted ? BenchTheme.obsidian : BenchTheme.pearl)
+                            .foregroundStyle(isHinted ? BenchTheme.onAccent : BenchTheme.pearl)
                             .lineLimit(2)
                             .multilineTextAlignment(.leading)
                             .padding(.horizontal, 5)
@@ -1202,7 +1202,7 @@ struct InspectMovementPieceSheet: View {
                         if let ref = matchedPart?.referenceCode, !ref.isEmpty {
                             Text("MFG PART #: \(ref)")
                                 .font(BenchTheme.monoSpec(11, weight: .bold))
-                                .foregroundStyle(BenchTheme.obsidian)
+                                .foregroundStyle(BenchTheme.onAccent)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
                                 .background(BenchTheme.brassBright, in: Capsule())

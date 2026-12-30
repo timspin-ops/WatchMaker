@@ -156,7 +156,7 @@ struct InteractiveMacroHeroView: View {
                     } label: {
                         Label("Inspect \(pin.subAssembly.shortName) Parts", systemImage: "arrow.right.circle.fill")
                             .font(.caption.weight(.bold))
-                            .foregroundStyle(BenchTheme.obsidian)
+                            .foregroundStyle(BenchTheme.onAccent)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
                             .background(BenchTheme.brass, in: Capsule())

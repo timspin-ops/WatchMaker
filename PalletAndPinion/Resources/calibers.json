@@ -4360,7 +4360,7 @@
     "id": "as-1130",
     "name": "A. Schild AS 1130 (\"Wehrmachtswerk\")",
     "compatibilityNote": "Compatible with A. Schild AS 1130 architecture (independent reference, no manufacturer affiliation).",
-    "summary": "Legendary 13-ligne (29.00–29.40 mm Ø, 3.80 mm tall) vintage Swiss manual-wind caliber with small seconds at 6 o'clock, zero rotor, and zero date mechanism. Nicknamed the 'Wehrmachtswerk' for its robust military-grade reliability, the 17-jewel execution pairs generous spacing with classic solid-bridge (and occasional split-bridge / separate escape-cock) variants, making it a benchmark beginner restoration movement. ISO Tap 7 = 1.20 mm (some suppliers label ETA Tap 6). Vintage runs vary: 2× vs 3× #5105 barrel bridge screws (verify on bench); center wheel #200/#201 cross-ref.",
+    "summary": "Legendary 13-ligne (29.00–29.40 mm Ø, 3.80 mm tall) vintage Swiss manual-wind caliber with small seconds at 6 o'clock, zero rotor, and zero date mechanism. Nicknamed the 'Wehrmachtswerk' for its robust military-grade reliability, the 17-jewel execution pairs generous spacing with classic solid-bridge (and occasional split-bridge / separate escape-cock) variants, making it one of the best movements for learning hand-wound watchmaking. ISO Tap 7 = 1.20 mm (some suppliers label ETA Tap 6). Vintage runs vary: 2× vs 3× #5105 barrel bridge screws (verify on bench); center wheel #200/#201 cross-ref.",
     "windingType": "Manual",
     "complications": [
       "Small Seconds",
@@ -43534,7 +43534,7 @@
     "id": "valjoux-7750",
     "name": "Valjoux / ETA 7750",
     "compatibilityNote": "Compatible with Valjoux / ETA 7750 chronograph architecture (independent reference).",
-    "summary": "Thick 7.90 mm unidirectional automatic cam-operated chronograph with dial-side day-date and barrel-driven 12-hour recorder. Layered levers, dual reset hammers, eccentric adjustments, and multi-length screws make this a benchmark advanced bench service.",
+    "summary": "Thick 7.90 mm unidirectional automatic cam-operated chronograph with dial-side day-date and barrel-driven 12-hour recorder. Layered levers, dual reset hammers, eccentric adjustments, and multi-length screws make it one of the toughest mechanical movements to service — give yourself plenty of time and macro photos.",
     "windingType": "Chronograph",
     "complications": [
       "Chronograph",

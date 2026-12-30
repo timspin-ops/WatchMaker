@@ -98,7 +98,7 @@ struct CaliberDetailView: View {
                                         HapticsManager.shared.detent(intensity: 0.4)
                                     }
                                     .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .padding(.horizontal, 9)
                                     .padding(.vertical, 6)
                                     .background(BenchTheme.brassBright, in: Capsule())
@@ -112,7 +112,7 @@ struct CaliberDetailView: View {
                                         Label(showRotor ? "Hide Weight" : "Show Weight",
                                               systemImage: showRotor ? "eye.slash" : "eye")
                                             .font(BenchTheme.monoSpec(8.6, weight: .bold))
-                                            .foregroundStyle(showRotor ? BenchTheme.obsidian : BenchTheme.pearl)
+                                            .foregroundStyle(showRotor ? BenchTheme.onAccent : BenchTheme.pearl)
                                             .padding(.horizontal, 9)
                                             .padding(.vertical, 6)
                                             .background(showRotor ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
@@ -125,7 +125,7 @@ struct CaliberDetailView: View {
                                     } label: {
                                         Image(systemName: "gyroscope")
                                             .font(.caption.weight(.bold))
-                                            .foregroundStyle(gravity.isEnabled ? BenchTheme.obsidian : BenchTheme.pearl)
+                                            .foregroundStyle(gravity.isEnabled ? BenchTheme.onAccent : BenchTheme.pearl)
                                             .padding(7)
                                             .background(gravity.isEnabled ? BenchTheme.emerald : BenchTheme.slateSurface, in: Circle())
                                     }
@@ -139,7 +139,7 @@ struct CaliberDetailView: View {
                                 } label: {
                                     Image(systemName: "arrow.up.left.and.arrow.down.right")
                                         .font(.caption.weight(.bold))
-                                        .foregroundStyle(BenchTheme.obsidian)
+                                        .foregroundStyle(BenchTheme.onAccent)
                                         .padding(7)
                                         .background(BenchTheme.brassBright, in: Circle())
                                 }
@@ -164,7 +164,7 @@ struct CaliberDetailView: View {
                             if let part = selectedUSDZPart {
                                 Text("SELECTED: \(part.uppercased())")
                                     .font(BenchTheme.monoSpec(10, weight: .bold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 5)
                                     .background(BenchTheme.brass, in: Capsule())
@@ -251,7 +251,7 @@ struct CaliberDetailView: View {
                             if let part = selectedUSDZPart {
                                 Text("SELECTED: \(part.uppercased())")
                                     .font(BenchTheme.monoSpec(10, weight: .bold))
-                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .foregroundStyle(BenchTheme.onAccent)
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 5)
                                     .background(BenchTheme.brass, in: Capsule())
@@ -313,7 +313,7 @@ struct CaliberDetailView: View {
                                     HapticsManager.shared.detent(intensity: 0.4)
                                 }
                                 .font(BenchTheme.monoSpec(10, weight: .semibold))
-                                .foregroundStyle(BenchTheme.obsidian)
+                                .foregroundStyle(BenchTheme.onAccent)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 5)
                                 .background(BenchTheme.brass, in: Capsule())

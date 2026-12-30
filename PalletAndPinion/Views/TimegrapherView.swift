@@ -65,7 +65,7 @@ struct TimegrapherView: View {
                 } label: {
                     Text(engine.isCalibrating ? "\(Int(engine.calibrationProgress * 100))%" : (engine.noiseCalibrated ? "Re-Cal" : "Calibrate"))
                         .font(BenchTheme.monoSpec(11, weight: .bold))
-                        .foregroundStyle(BenchTheme.obsidian)
+                        .foregroundStyle(BenchTheme.onAccent)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background(engine.noiseCalibrated ? BenchTheme.emerald : BenchTheme.brass, in: Capsule())
@@ -132,7 +132,7 @@ struct TimegrapherView: View {
             } label: {
                 Label(engine.isListening ? "Stop Microphone" : "Start Listening", systemImage: engine.isListening ? "stop.circle.fill" : "waveform.circle.fill")
                     .font(.headline)
-                    .foregroundStyle(BenchTheme.obsidian)
+                    .foregroundStyle(BenchTheme.onAccent)
                     .frame(maxWidth: .infinity)
                     .frame(height: 50)
                     .background(engine.isListening ? BenchTheme.ruby : BenchTheme.brass, in: RoundedRectangle(cornerRadius: 14))
@@ -157,7 +157,7 @@ struct TimegrapherView: View {
                 Button { saveSnapshot(label: "After Service") } label: {
                     Label("Save After", systemImage: "checkmark.seal")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(BenchTheme.obsidian)
+                        .foregroundStyle(BenchTheme.onAccent)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
                         .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 12))

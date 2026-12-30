@@ -147,7 +147,7 @@ struct WatchGLBViewer: UIViewRepresentable {
 
         let webView = TouchLockingWKWebView(frame: .zero, configuration: config)
         webView.isOpaque = false
-        webView.backgroundColor = UIColor(red: 0.055, green: 0.063, blue: 0.082, alpha: 1.0)
+        webView.backgroundColor = UIColor(red: 0.149, green: 0.204, blue: 0.180, alpha: 1.0)
         webView.scrollView.isScrollEnabled = false
         webView.scrollView.bounces = false
         webView.scrollView.panGestureRecognizer.isEnabled = false

@@ -93,19 +93,19 @@ struct CaliberLibraryView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 10) {
                     topCommandBar
 
                     if let hero = activeHeroCaliber {
                         heroStage(for: hero)
                         heroCardDeck
                         heroActions(for: hero)
-                        heroQuickDots
+                        heroQuickChips
                     } else if store.loadError == nil {
                         emptySearchCard
                     }
 
-                    quickToolsStrip
+                    quickToolsRow
                     filtersStrip
 
                     if let err = store.loadError {
@@ -113,12 +113,12 @@ struct CaliberLibraryView: View {
                     }
 
                     HStack {
-                        Text("ALL MOVEMENTS (\(filteredCalibers.count))")
-                            .font(BenchTheme.monoSpec(10, weight: .bold))
+                        Text("CATALOG · \(filteredCalibers.count) MOVEMENTS")
+                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
                             .foregroundStyle(BenchTheme.brass)
-                            .tracking(1.2)
+                            .tracking(1.1)
                         Spacer()
-                        Text("Tap to preview · chevron for specs")
+                        Text("Tap to load on mat")
                             .font(.caption2)
                             .foregroundStyle(BenchTheme.pewter)
                     }
@@ -127,7 +127,8 @@ struct CaliberLibraryView: View {
 
                     catalogList
                 }
-                .padding(.vertical, 10)
+                .padding(.top, 6)
+                .padding(.bottom, 18)
             }
             .benchBackdrop()
             .toolbar(.hidden, for: .navigationBar)
@@ -174,18 +175,18 @@ struct CaliberLibraryView: View {
         }
     }
 
-    // MARK: - Top Brand + Search + ID Wizard Bar
+    // MARK: - Engraved Header + Search + ID Button
 
     private var topCommandBar: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("OFFLINE HOROLOGY BENCH")
-                        .font(BenchTheme.monoSpec(9.2, weight: .semibold))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("HOROLOGICAL SERVICE BENCH")
+                        .font(BenchTheme.monoSpec(8.5, weight: .semibold))
                         .foregroundStyle(BenchTheme.brass)
-                        .tracking(1.6)
+                        .tracking(1.5)
                     Text("WatchBench")
-                        .font(BenchTheme.displayTitle(26))
+                        .font(BenchTheme.displayTitle(24))
                         .foregroundStyle(BenchTheme.pearl)
                 }
                 Spacer()
@@ -194,24 +195,24 @@ struct CaliberLibraryView: View {
                     onOpenRescue()
                 } label: {
                     HStack(spacing: 4) {
-                        Image(systemName: "lifepreserver.fill")
-                            .font(.caption.weight(.bold))
-                        Text("HELP")
+                        Image(systemName: "lifepreserver")
+                            .font(.caption.weight(.semibold))
+                        Text("Stuck?")
                             .font(BenchTheme.monoSpec(9.5, weight: .bold))
                     }
                     .foregroundStyle(BenchTheme.ruby)
                     .padding(.horizontal, 10)
-                    .padding(.vertical, 7)
-                    .background(BenchTheme.ruby.opacity(0.14), in: Capsule())
-                    .overlay(Capsule().stroke(BenchTheme.ruby.opacity(0.45), lineWidth: 0.8))
+                    .padding(.vertical, 6)
+                    .background(BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(BenchTheme.ruby.opacity(0.45), lineWidth: 0.9))
                 }
                 .buttonStyle(.plain)
             }
 
             HStack(spacing: 8) {
-                HStack(spacing: 8) {
+                HStack(spacing: 7) {
                     Image(systemName: "magnifyingglass")
-                        .font(.subheadline)
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(BenchTheme.brass)
                     TextField("Search caliber, GMT, chrono…", text: $searchText)
                         .font(.subheadline)
@@ -224,31 +225,31 @@ struct CaliberLibraryView: View {
                             searchText = ""
                         } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .font(.subheadline)
+                                .font(.caption)
                                 .foregroundStyle(BenchTheme.pewter)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
-                .background(BenchTheme.slateDeep.opacity(0.92), in: Capsule())
-                .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.9))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .background(BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(BenchTheme.slateBorder, lineWidth: 0.9))
 
                 Button {
                     HapticsManager.shared.detent(intensity: 0.45)
                     showMovementID = true
                 } label: {
                     HStack(spacing: 5) {
-                        Image(systemName: "wand.and.stars")
+                        Image(systemName: "questionmark.circle")
                             .font(.caption.weight(.bold))
-                        Text("ID Wizard")
-                            .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                        Text("ID Help")
+                            .font(BenchTheme.monoSpec(9.5, weight: .bold))
                     }
-                    .foregroundStyle(BenchTheme.obsidian)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .background(BenchTheme.emerald, in: Capsule())
+                    .foregroundStyle(BenchTheme.onAccent)
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 9)
+                    .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
@@ -256,13 +257,15 @@ struct CaliberLibraryView: View {
         .padding(.horizontal, 16)
     }
 
-    // MARK: - Live Interactive 3D Hero Stage (ONE shared WKWebView!)
+    // MARK: - Live Interactive 3D Movement on Bergeon Bench Mat
 
     private func heroStage(for hero: Caliber) -> some View {
         let glbFile = WatchGLBViewer.bundledGLBFileName(for: hero.id)
         let hasRotor = WatchGLBViewer.hasAutomaticRotor(for: hero.id)
 
         return ZStack {
+            BenchTheme.benchMat
+
             if let glb = glbFile {
                 WatchGLBViewer(
                     modelFileName: glb,
@@ -277,29 +280,25 @@ struct CaliberLibraryView: View {
                 Image(CaliberHeroArt.imageName(for: hero))
                     .resizable()
                     .scaledToFit()
-                    .padding(24)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color(red: 0.043, green: 0.051, blue: 0.067))
+                    .padding(20)
             }
 
-            // Subtle top & bottom overlays so controls stay ultra-legible over gleaming steel
             VStack {
                 HStack(alignment: .top, spacing: 6) {
-                    Text("\(activeHeroIndex + 1) / \(max(filteredCalibers.count, 1))")
-                        .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                        .foregroundStyle(BenchTheme.brassBright)
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 5)
-                        .background(BenchTheme.obsidian.opacity(0.76), in: Capsule())
-                        .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.35), lineWidth: 0.7))
+                    Text("\(activeHeroIndex + 1)/\(max(filteredCalibers.count, 1))")
+                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                        .foregroundStyle(BenchTheme.onAccent)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 4)
+                        .background(Color.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 4, style: .continuous))
 
                     if WatchGLBViewer.photoTracedCalibers.contains(hero.id) {
-                        Text("PHOTO-TRACED CAD")
-                            .font(BenchTheme.monoSpec(8.2, weight: .bold))
-                            .foregroundStyle(BenchTheme.emerald)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 5)
-                            .background(BenchTheme.obsidian.opacity(0.76), in: Capsule())
+                        Text("PHOTO-TRACED")
+                            .font(BenchTheme.monoSpec(7.8, weight: .bold))
+                            .foregroundStyle(Color(red: 0.72, green: 0.90, blue: 0.80))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 4)
+                            .background(Color.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 4, style: .continuous))
                     }
 
                     Spacer()
@@ -310,13 +309,12 @@ struct CaliberLibraryView: View {
                             showHeroRotor.toggle()
                         } label: {
                             Image(systemName: showHeroRotor ? "eye.slash" : "eye")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(showHeroRotor ? BenchTheme.pearl : BenchTheme.obsidian)
-                                .padding(8)
-                                .background(showHeroRotor ? BenchTheme.obsidian.opacity(0.78) : BenchTheme.brass, in: Circle())
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(BenchTheme.onAccent)
+                                .frame(width: 28, height: 28)
+                                .background(showHeroRotor ? Color.black.opacity(0.45) : BenchTheme.brass, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(showHeroRotor ? "Hide rotor weight" : "Show rotor weight")
                     }
 
                     Button {
@@ -324,13 +322,12 @@ struct CaliberLibraryView: View {
                         heroResetToken += 1
                     } label: {
                         Image(systemName: "arrow.counterclockwise")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .padding(8)
-                            .background(BenchTheme.obsidian.opacity(0.78), in: Circle())
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(BenchTheme.onAccent)
+                            .frame(width: 28, height: 28)
+                            .background(Color.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Reset overhead view")
 
                     if glbFile != nil {
                         Button {
@@ -338,141 +335,155 @@ struct CaliberLibraryView: View {
                             showFullScreenHeroCAD = true
                         } label: {
                             Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                .font(.caption.weight(.bold))
-                                .foregroundStyle(BenchTheme.obsidian)
-                                .padding(8)
-                                .background(BenchTheme.brassBright, in: Circle())
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(BenchTheme.onAccent)
+                                .frame(width: 28, height: 28)
+                                .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Open full-screen 3D CAD")
                     }
                 }
-                .padding(10)
+                .padding(8)
 
                 Spacer()
 
-                // Prev / Next edge chevrons for effortless one-thumb browsing
                 HStack {
                     Button { stepHero(by: -1) } label: {
                         Image(systemName: "chevron.left")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .frame(width: 34, height: 34)
-                            .background(BenchTheme.obsidian.opacity(0.72), in: Circle())
-                            .overlay(Circle().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.7))
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(BenchTheme.onAccent)
+                            .frame(width: 28, height: 28)
+                            .background(Color.black.opacity(0.42), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .disabled(filteredCalibers.count <= 1)
-                    .opacity(filteredCalibers.count <= 1 ? 0.3 : 1.0)
 
                     Spacer()
 
                     Button { stepHero(by: 1) } label: {
                         Image(systemName: "chevron.right")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .frame(width: 34, height: 34)
-                            .background(BenchTheme.obsidian.opacity(0.72), in: Circle())
-                            .overlay(Circle().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.7))
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(BenchTheme.onAccent)
+                            .frame(width: 28, height: 28)
+                            .background(Color.black.opacity(0.42), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .disabled(filteredCalibers.count <= 1)
-                    .opacity(filteredCalibers.count <= 1 ? 0.3 : 1.0)
                 }
-                .padding(.horizontal, 10)
-                .padding(.bottom, 10)
+                .padding(.horizontal, 8)
+                .padding(.bottom, 6)
 
                 HStack {
-                    Text("OVERHEAD LIVE 3D · ORBIT · DRAG WEIGHT · SWIPE CARD BELOW →")
-                        .font(BenchTheme.monoSpec(7.6, weight: .semibold))
-                        .foregroundStyle(BenchTheme.pewter.opacity(0.92))
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 4)
-                        .background(BenchTheme.obsidian.opacity(0.72), in: Capsule())
+                    Text("Drag to orbit · Spin weight · Swipe card below")
+                        .font(BenchTheme.monoSpec(7.8, weight: .medium))
+                        .foregroundStyle(Color.white.opacity(0.78))
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Color.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 4, style: .continuous))
                     Spacer()
                 }
-                .padding([.horizontal, .bottom], 10)
+                .padding([.horizontal, .bottom], 8)
             }
         }
-        .frame(height: 315)
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .frame(height: 268)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(BenchTheme.brass.opacity(0.45), lineWidth: 1.1)
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(BenchTheme.brass.opacity(0.55), lineWidth: 1.1)
         )
-        .shadow(color: Color.black.opacity(0.45), radius: 14, y: 6)
         .padding(.horizontal, 16)
     }
 
-    // MARK: - Swipeable Movement Card Deck (drives the live 3D movement above!)
+    // MARK: - Swipeable Technical Spec Plate
 
     private var heroCardDeck: some View {
         TabView(selection: $selectedHeroID) {
             ForEach(filteredCalibers) { cal in
-                VStack(alignment: .leading, spacing: 6) {
+                let dedupComps = cal.complications.filter {
+                    $0.caseInsensitiveCompare(cal.windingType.rawValue) != .orderedSame
+                }
+                let subtitle = ([cal.windingType.rawValue] + dedupComps).joined(separator: " · ")
+
+                VStack(alignment: .leading, spacing: 5) {
                     HStack(alignment: .center, spacing: 8) {
                         Text(cal.name)
-                            .font(BenchTheme.displayTitle(23))
+                            .font(BenchTheme.displayTitle(20))
                             .foregroundStyle(BenchTheme.pearl)
                             .lineLimit(1)
                         Spacer()
                         Text(cal.difficulty.rawValue.uppercased())
-                            .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                            .font(BenchTheme.monoSpec(8.5, weight: .bold))
                             .foregroundStyle(cal.difficulty.color)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(cal.difficulty.color.opacity(0.16), in: Capsule())
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .overlay(RoundedRectangle(cornerRadius: 4, style: .continuous).stroke(cal.difficulty.color.opacity(0.55), lineWidth: 0.8))
                     }
-                    Text("\(cal.windingType.rawValue) · \(cal.complications.joined(separator: " · "))")
+                    Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(BenchTheme.pewter)
                         .lineLimit(1)
-                    HStack(spacing: 14) {
-                        specMini("Ø", cal.specs.diameterMM)
-                        specMini("H", cal.specs.heightMM)
-                        specMini("J", "\(cal.specs.jewels)")
+
+                    Rectangle()
+                        .fill(BenchTheme.slateBorder)
+                        .frame(height: 0.7)
+                        .padding(.vertical, 1)
+
+                    HStack(spacing: 0) {
+                        specMini("DIAM", cal.specs.diameterMM)
+                        specMini("HT", cal.specs.heightMM)
+                        specMini("JEWELS", "\(cal.specs.jewels)")
                         specMini("VPH", "\(cal.specs.vph)")
-                        specMini("SCR", "\(cal.specs.screwCountApprox)")
+                        specMini("SCREWS", "\(cal.specs.screwCountApprox)")
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 13)
+                .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .benchCard(cornerRadius: 18, border: BenchTheme.brass.opacity(0.32))
+                .benchCard(cornerRadius: 9, border: BenchTheme.brass.opacity(0.38))
                 .padding(.horizontal, 16)
                 .tag(cal.id)
             }
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
-        .frame(height: 112)
+        .frame(height: 98)
     }
 
-    // MARK: - Direct Action Buttons tied to Displayed Movement
+    // MARK: - Sharp Machined Action Buttons (Tear Down ↓ / Build Up ↑)
 
     private func heroActions(for hero: Caliber) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 7) {
             HStack(spacing: 8) {
                 NavigationLink {
                     PieceByPieceBenchView(caliber: hero, initialMode: .teardown)
                 } label: {
-                    Label("Tear Down", systemImage: "arrow.up.circle.fill")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(BenchTheme.obsidian)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 44)
-                        .background(BenchTheme.brassBright, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.down")
+                            .font(.caption.weight(.bold))
+                        Text("Tear Down")
+                            .font(BenchTheme.monoSpec(11.5, weight: .bold))
+                    }
+                    .foregroundStyle(BenchTheme.onAccent)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 38)
+                    .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(BenchTheme.brassDim, lineWidth: 0.8))
                 }
                 .buttonStyle(.plain)
 
                 NavigationLink {
                     PieceByPieceBenchView(caliber: hero, initialMode: .rebuild)
                 } label: {
-                    Label("Build Up", systemImage: "arrow.down.circle.fill")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(BenchTheme.obsidian)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 44)
-                        .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.up")
+                            .font(.caption.weight(.bold))
+                        Text("Build Up")
+                            .font(BenchTheme.monoSpec(11.5, weight: .bold))
+                    }
+                    .foregroundStyle(BenchTheme.onAccent)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 38)
+                    .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(Color.black.opacity(0.18), lineWidth: 0.8))
                 }
                 .buttonStyle(.plain)
             }
@@ -481,13 +492,17 @@ struct CaliberLibraryView: View {
                 NavigationLink {
                     CaliberDetailView(caliber: hero)
                 } label: {
-                    Label("Specs, Oils & BOM", systemImage: "list.bullet.rectangle.portrait")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(BenchTheme.pearl)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 9)
-                        .background(BenchTheme.slateSurface, in: Capsule())
-                        .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.28), lineWidth: 0.8))
+                    HStack(spacing: 5) {
+                        Image(systemName: "doc.text")
+                            .font(.caption2.weight(.semibold))
+                        Text("Specs, Oils & Parts List")
+                            .font(BenchTheme.monoSpec(10.0, weight: .semibold))
+                    }
+                    .foregroundStyle(BenchTheme.pearl)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 32)
+                    .background(BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(BenchTheme.slateBorder, lineWidth: 0.85))
                 }
                 .buttonStyle(.plain)
 
@@ -496,13 +511,17 @@ struct CaliberLibraryView: View {
                         HapticsManager.shared.detent(intensity: 0.4)
                         showFullScreenHeroCAD = true
                     } label: {
-                        Label("Full 3D", systemImage: "cube.transparent.fill")
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(BenchTheme.brassBright)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 9)
-                            .background(BenchTheme.slateSurface, in: Capsule())
-                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.35), lineWidth: 0.8))
+                        HStack(spacing: 5) {
+                            Image(systemName: "cube")
+                                .font(.caption2.weight(.semibold))
+                            Text("3D")
+                                .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                        }
+                        .foregroundStyle(BenchTheme.brass)
+                        .padding(.horizontal, 14)
+                        .frame(height: 32)
+                        .background(BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.85))
                     }
                     .buttonStyle(.plain)
                 }
@@ -511,9 +530,9 @@ struct CaliberLibraryView: View {
         .padding(.horizontal, 16)
     }
 
-    // MARK: - Horizontal Jump-To Movement Strip
+    // MARK: - Compact Engraved Movement Tabs
 
-    private var heroQuickDots: some View {
+    private var heroQuickChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
                 ForEach(filteredCalibers) { cal in
@@ -524,13 +543,16 @@ struct CaliberLibraryView: View {
                             selectedHeroID = cal.id
                         }
                     } label: {
-                        Text(cal.name.replacingOccurrences(of: "ETA / Unitas ", with: "").replacingOccurrences(of: "ETA / Peseux ", with: ""))
-                            .font(BenchTheme.monoSpec(9.0, weight: isActive ? .bold : .semibold))
-                            .foregroundStyle(isActive ? BenchTheme.obsidian : BenchTheme.pearl.opacity(0.85))
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(isActive ? BenchTheme.brass : BenchTheme.slateDeep, in: Capsule())
-                            .overlay(Capsule().stroke(isActive ? BenchTheme.brassBright : BenchTheme.slateBorder, lineWidth: 0.7))
+                        Text(cal.name
+                            .replacingOccurrences(of: "ETA / Unitas ", with: "")
+                            .replacingOccurrences(of: "ETA / Peseux ", with: "")
+                            .replacingOccurrences(of: "Valjoux / ETA ", with: "Valjoux "))
+                            .font(BenchTheme.monoSpec(8.8, weight: isActive ? .bold : .medium))
+                            .foregroundStyle(isActive ? BenchTheme.onAccent : BenchTheme.pewter)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 5)
+                            .background(isActive ? BenchTheme.pearl : BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                            .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).stroke(isActive ? BenchTheme.pearl : BenchTheme.slateBorder, lineWidth: 0.7))
                     }
                     .buttonStyle(.plain)
                 }
@@ -549,51 +571,61 @@ struct CaliberLibraryView: View {
         }
     }
 
-    // MARK: - Secondary Tools & Filters Below the Fold
+    // MARK: - Equal-Height Secondary Tools Row
 
-    private var quickToolsStrip: some View {
-        HStack(spacing: 10) {
+    private var quickToolsRow: some View {
+        HStack(spacing: 8) {
             Button {
                 HapticsManager.shared.detent(intensity: 0.4)
                 showCameraController = true
             } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "video.badge.waveform.fill")
+                HStack(spacing: 9) {
+                    Image(systemName: "video.fill")
+                        .font(.subheadline)
                         .foregroundStyle(BenchTheme.bluedSteel)
+                        .frame(width: 24)
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Camera Bench")
                             .font(.caption.weight(.bold))
                             .foregroundStyle(BenchTheme.pearl)
-                        Text("Dual-device AR")
+                            .lineLimit(1)
+                        Text("Dual-device overlay")
                             .font(.caption2)
                             .foregroundStyle(BenchTheme.pewter)
+                            .lineLimit(1)
                     }
-                    Spacer()
+                    Spacer(minLength: 0)
                 }
-                .padding(11)
-                .benchCard(cornerRadius: 14, border: BenchTheme.bluedSteel.opacity(0.35))
+                .padding(.horizontal, 11)
+                .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
+                .benchCard(cornerRadius: 8, border: BenchTheme.bluedSteel.opacity(0.32))
             }
             .buttonStyle(.plain)
 
             Button {
-                HapticsManager.shared.detent(intensity: 0.4)
-                showMovementID = true
+                HapticsManager.shared.warning()
+                onOpenRescue()
             } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "wand.and.stars")
-                        .foregroundStyle(BenchTheme.emerald)
+                HStack(spacing: 9) {
+                    Image(systemName: "lifepreserver.fill")
+                        .font(.subheadline)
+                        .foregroundStyle(BenchTheme.ruby)
+                        .frame(width: 24)
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("ID Wizard")
+                        Text("Stuck? Rescue")
                             .font(.caption.weight(.bold))
                             .foregroundStyle(BenchTheme.pearl)
-                        Text("Marks & clones")
+                            .lineLimit(1)
+                        Text("Rebuild or teardown")
                             .font(.caption2)
                             .foregroundStyle(BenchTheme.pewter)
+                            .lineLimit(1)
                     }
-                    Spacer()
+                    Spacer(minLength: 0)
                 }
-                .padding(11)
-                .benchCard(cornerRadius: 14, border: BenchTheme.emerald.opacity(0.35))
+                .padding(.horizontal, 11)
+                .frame(maxWidth: .infinity, minHeight: 50, maxHeight: 50)
+                .benchCard(cornerRadius: 8, border: BenchTheme.ruby.opacity(0.32))
             }
             .buttonStyle(.plain)
         }
@@ -602,7 +634,7 @@ struct CaliberLibraryView: View {
 
     private var filtersStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 pill("All", selected: windingFilter == nil && difficultyFilter == nil) {
                     windingFilter = nil
                     difficultyFilter = nil
@@ -630,18 +662,18 @@ struct CaliberLibraryView: View {
             Text("No movements match \"\(searchText)\"")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(BenchTheme.pearl)
-            Button("Try Guided ID Wizard") {
+            Button("Open 3-Step ID Help") {
                 showMovementID = true
             }
             .font(.caption.weight(.bold))
-            .foregroundStyle(BenchTheme.obsidian)
+            .foregroundStyle(BenchTheme.onAccent)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(BenchTheme.emerald, in: Capsule())
+            .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 6))
         }
         .frame(maxWidth: .infinity)
-        .padding(24)
-        .benchCard(cornerRadius: 20)
+        .padding(22)
+        .benchCard(cornerRadius: 10)
         .padding(.horizontal, 16)
     }
 
@@ -656,12 +688,12 @@ struct CaliberLibraryView: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .benchCard(cornerRadius: 14, border: BenchTheme.ruby.opacity(0.6))
+        .benchCard(cornerRadius: 9, border: BenchTheme.ruby.opacity(0.6))
         .padding(.horizontal, 16)
     }
 
     private var catalogList: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             ForEach(filteredCalibers) { cal in
                 let isSelected = cal.id == activeHeroCaliber?.id
                 HStack(spacing: 10) {
@@ -669,23 +701,23 @@ struct CaliberLibraryView: View {
                         HapticsManager.shared.detent(intensity: 0.35)
                         selectedHeroID = cal.id
                     } label: {
-                        HStack(spacing: 12) {
+                        HStack(spacing: 10) {
                             Image(CaliberHeroArt.imageName(for: cal))
                                 .resizable()
                                 .scaledToFill()
-                                .frame(width: 52, height: 52)
-                                .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                                .frame(width: 48, height: 48)
+                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 11, style: .continuous)
-                                        .stroke(isSelected ? BenchTheme.brassBright : BenchTheme.brass.opacity(0.3), lineWidth: isSelected ? 1.5 : 0.8)
+                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                        .stroke(isSelected ? BenchTheme.brass : BenchTheme.slateBorder, lineWidth: isSelected ? 1.5 : 0.8)
                                 )
-                            VStack(alignment: .leading, spacing: 3) {
+                            VStack(alignment: .leading, spacing: 2) {
                                 Text(cal.name)
-                                    .font(BenchTheme.displayTitle(17))
+                                    .font(BenchTheme.displayTitle(16))
                                     .foregroundStyle(BenchTheme.pearl)
                                     .lineLimit(1)
                                 Text("\(cal.windingType.rawValue) · \(cal.specs.diameterMM) · \(cal.specs.jewels)J · \(cal.specs.vph) vph")
-                                    .font(BenchTheme.monoSpec(9.5))
+                                    .font(BenchTheme.monoSpec(9.0))
                                     .foregroundStyle(BenchTheme.pewter)
                                     .lineLimit(1)
                             }
@@ -697,14 +729,15 @@ struct CaliberLibraryView: View {
                     NavigationLink {
                         CaliberDetailView(caliber: cal)
                     } label: {
-                        Image(systemName: "chevron.right.circle.fill")
-                            .font(.title3)
-                            .foregroundStyle(isSelected ? BenchTheme.brassBright : BenchTheme.brass.opacity(0.65))
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(isSelected ? BenchTheme.brass : BenchTheme.pewter)
+                            .padding(8)
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(11)
-                .benchCard(cornerRadius: 16, border: isSelected ? BenchTheme.brassBright.opacity(0.65) : BenchTheme.brass.opacity(0.18))
+                .padding(9)
+                .benchCard(cornerRadius: 8, border: isSelected ? BenchTheme.brass : BenchTheme.slateBorder)
             }
         }
         .padding(.horizontal, 16)
@@ -713,12 +746,14 @@ struct CaliberLibraryView: View {
     private func specMini(_ k: String, _ v: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(k)
-                .font(BenchTheme.monoSpec(8.5))
-                .foregroundStyle(BenchTheme.pewter.opacity(0.8))
+                .font(BenchTheme.monoSpec(7.6, weight: .semibold))
+                .foregroundStyle(BenchTheme.pewter)
             Text(v)
-                .font(BenchTheme.monoSpec(10.5, weight: .semibold))
+                .font(BenchTheme.monoSpec(10.0, weight: .semibold))
                 .foregroundStyle(BenchTheme.pearl)
+                .lineLimit(1)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func pill(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
@@ -727,11 +762,12 @@ struct CaliberLibraryView: View {
             action()
         } label: {
             Text(title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(selected ? BenchTheme.obsidian : BenchTheme.pearl)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .background(selected ? BenchTheme.brass : BenchTheme.slateSurface, in: Capsule())
+                .font(BenchTheme.monoSpec(9.2, weight: selected ? .bold : .medium))
+                .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.pearl)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(selected ? BenchTheme.brass : BenchTheme.slateDeep, in: RoundedRectangle(cornerRadius: 5, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 5, style: .continuous).stroke(selected ? BenchTheme.brass : BenchTheme.slateBorder, lineWidth: 0.8))
         }
         .buttonStyle(.plain)
     }
@@ -744,47 +780,47 @@ struct ActiveBenchView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     let active = store.recentActiveSessions()
                     if active.isEmpty {
-                        VStack(spacing: 14) {
-                            Image(systemName: "tray.full.fill")
-                                .font(.system(size: 42))
-                                .foregroundStyle(BenchTheme.brass.opacity(0.8))
+                        VStack(spacing: 12) {
+                            Image(systemName: "tray.full")
+                                .font(.system(size: 38))
+                                .foregroundStyle(BenchTheme.brass)
                             Text("Your bench is clear")
-                                .font(BenchTheme.displayTitle(24))
+                                .font(BenchTheme.displayTitle(22))
                                 .foregroundStyle(BenchTheme.pearl)
-                            Text("Open any caliber to start a guided teardown, capture on-device macro photos, drop screw pins, and assign parts-tray pockets.")
+                            Text("Open any movement to start a guided teardown, keep macro photos offline, and track tray pockets.")
                                 .font(.subheadline)
                                 .foregroundStyle(BenchTheme.pewter)
                                 .multilineTextAlignment(.center)
-                            Button("Launch HELP Rescue Mode", action: onOpenRescue)
+                            Button("Stuck Rebuilding or Taking Apart?", action: onOpenRescue)
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(BenchTheme.obsidian)
-                                .padding(.horizontal, 18)
+                                .foregroundStyle(BenchTheme.onAccent)
+                                .padding(.horizontal, 16)
                                 .padding(.vertical, 10)
-                                .background(BenchTheme.ruby, in: Capsule())
+                                .background(BenchTheme.ruby, in: RoundedRectangle(cornerRadius: 7))
                         }
                         .frame(maxWidth: .infinity)
-                        .padding(28)
-                        .benchCard()
+                        .padding(24)
+                        .benchCard(cornerRadius: 10)
                     } else {
                         ForEach(active) { session in
                             if let cal = store.caliber(for: session.caliberID) {
                                 NavigationLink {
                                     CaliberDetailView(caliber: cal)
                                 } label: {
-                                    VStack(alignment: .leading, spacing: 8) {
+                                    VStack(alignment: .leading, spacing: 6) {
                                         Text(cal.name)
-                                            .font(BenchTheme.displayTitle(22))
+                                            .font(BenchTheme.displayTitle(20))
                                             .foregroundStyle(BenchTheme.pearl)
                                         Text("Teardown: \(store.completedTeardownCount(for: cal))/\(cal.steps.count) · Rebuild: \(store.completedRebuildCount(for: cal))/\(cal.steps.count)")
-                                            .font(BenchTheme.monoSpec(12))
+                                            .font(BenchTheme.monoSpec(11))
                                             .foregroundStyle(BenchTheme.brass)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding(16)
-                                    .benchCard()
+                                    .padding(14)
+                                    .benchCard(cornerRadius: 9)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -803,13 +839,13 @@ struct BenchGuideView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 12) {
                     guideCard("Moebius 9010 (Light Oil)", "Fast-moving low-torque pivots: balance cap jewels, escape wheel pivots, fourth and third wheels.", BenchTheme.brass)
                     guideCard("Moebius 9415 (Escapement Grease)", "Specialized thixotropic grease strictly for pallet fork ruby impulse stones—stays put at high beat rates.", BenchTheme.ruby)
                     guideCard("Moebius HP-1300 / 9504", "High-pressure oil & grease for barrel arbors, cannon pinion friction fits, setting lever posts, and chronograph cams.", BenchTheme.bluedSteel)
                     guideCard("Moebius 8200 / 8217", "Mainspring lubrication (8200) and automatic slipping bridle braking grease (8217) on barrel walls.", BenchTheme.emerald)
-                    guideCard("Cleaning Golden Rule", "NEVER put balance hairsprings, pallet forks (shellac!), or printed date/day wheels into an ultrasonic cleaner.", BenchTheme.amberWarn)
-                    guideCard("Zero Tracking Promise", "WatchBench works 100% offline. Macro photos, pin maps, and tray notes stay strictly inside your iPhone’s Documents storage.", BenchTheme.pewter)
+                    guideCard("Cleaning Rule", "NEVER put balance hairsprings, pallet forks (shellac), or printed date/day wheels into an ultrasonic cleaner.", BenchTheme.amberWarn)
+                    guideCard("Offline Privacy", "WatchBench runs 100% offline. Macro photos, pin maps, and notes stay strictly on your iPhone.", BenchTheme.pewter)
                 }
                 .padding(16)
             }
@@ -819,7 +855,7 @@ struct BenchGuideView: View {
     }
 
     private func guideCard(_ title: String, _ body: String, _ color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.headline)
                 .foregroundStyle(color)
@@ -828,7 +864,7 @@ struct BenchGuideView: View {
                 .foregroundStyle(BenchTheme.pearl.opacity(0.9))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .benchCard(border: color.opacity(0.32))
+        .padding(13)
+        .benchCard(cornerRadius: 8, border: color.opacity(0.35))
     }
 }
