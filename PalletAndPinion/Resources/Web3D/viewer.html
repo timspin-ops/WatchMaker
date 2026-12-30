@@ -489,7 +489,7 @@
     let currentModelURL = defaultModel;
     // Only show heat-blued screws on movements commonly finished w/ blued screws (e.g. dress/chrono showcases);
     // standard raw-steel ETA/SEIKO/MIYOTA/ST1901/V72 remain authentic polished steel!
-    const BLUED_SCREW_MODELS = ['eta-6497', 'eta-6498', 'eta-7001'];
+    const BLUED_SCREW_MODELS = ['eta-6497', 'eta-6498', 'eta-7001', 'valjoux-7750'];
     function useBluedScrews() {
       const u = (currentModelURL || '').toLowerCase();
       return BLUED_SCREW_MODELS.some((k) => u.includes(k));
@@ -557,15 +557,16 @@
     function explodeVectorFor(rawName) {
       const lo = rawName.toLowerCase();
       const s = maxSpan / MODEL_SCALE;
-      if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(s * 0.28, 0, 0);
-      if (lo.includes('spacer')) return new THREE.Vector3(0, -s * 0.14, 0);
+      const crownSign = (currentModelURL || '').toLowerCase().includes('valjoux-7750') ? -1 : 1;
+      if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(crownSign * s * 0.28, 0, 0);
+      if (lo.includes('spacer') || lo.includes('outer_ring')) return new THREE.Vector3(0, -s * 0.14, 0);
       // Rotor assembly (topmost)
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw')) return new THREE.Vector3(0, s * 0.72, 0);
       if (lo.includes('oscillating_weight') || lo.includes('rotor_blade') || lo.includes('rotor_rim') || lo.includes('rotor_arc')) return new THREE.Vector3(0, s * 0.60, 0);
       if (lo.includes('rotor_bearing') || lo.includes('ball_bearing_hub') || lo.includes('rotor_hub') || lo.includes('bearing_race')) return new THREE.Vector3(0, s * 0.50, 0);
       // Auto train & reversers
       if (lo.includes('auto_bridge_screw')) return new THREE.Vector3(0, s * 0.46, 0);
-      if (lo.includes('automatic_train_bridge') || lo.includes('auto_bridge')) return new THREE.Vector3(0, s * 0.40, 0);
+      if (lo.includes('automatic_train_bridge') || lo.includes('automatic_device_bridge') || lo.includes('auto_bridge')) return new THREE.Vector3(0, s * 0.42, 0);
       if (lo.includes('reduction_wheel_c_clip')) return new THREE.Vector3(0, s * 0.39, 0);
       if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction') || lo.includes('reversing') || lo.includes('rev1') || lo.includes('rev2')) return new THREE.Vector3(0, s * 0.34, 0);
       // Balance & shock-absorber clips
@@ -587,6 +588,7 @@
       if (lo.includes('cap_jewel_spring_clip') || lo.includes('cap_jewel_clip')) return new THREE.Vector3(0, s * 0.32, 0);
       if (lo.includes('bridge_screw') || /^[a-z]{0,2}s\d/.test(lo) || (lo.includes('screw') && !lo.includes('timing_screw') && !lo.includes('lower_plate') && !lo.includes('pallet'))) return new THREE.Vector3(0, s * 0.33, 0);
       if ((lo.includes('jewel') || /^[a-z]{0,2}j\d*$|^cj|^tj|^fj/.test(lo)) && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.25, 0);
+      if (lo.includes('barrel_train_bridge')) return new THREE.Vector3(0, s * 0.14, 0);
       if (lo.includes('barrel_and_train_bridge') || lo.includes('barrel_bridge_upper_terrace') || lo.includes('full_bridge') ||
           lo.includes('full_chrono_bridge') || lo.includes('rose_copper_bridge') || lo.includes('bridge_tower') ||
           lo.includes('bridge_counterbore')) return new THREE.Vector3(0, s * 0.23, 0);
@@ -715,9 +717,9 @@
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.36, 0.008, 0.065);
         mat.metalness = 0.08; mat.roughness = 0.08; mat.envMapIntensity = 0.95;
-      } else if (mn.includes('reverser') || nm.includes('reversing_wheel')) {
+      } else if ((mn.includes('reverser') || nm.includes('reversing_wheel')) && !(currentModelURL || '').toLowerCase().includes('valjoux-7750')) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA Teflon-coated crimson reversing wheels!
+        mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA 2824/2892 Teflon-coated crimson reversing wheels!
         mat.metalness = 0.35; mat.roughness = 0.34; mat.envMapIntensity = 0.90;
       } else if (mn.includes('rosecopper') || mn.includes('copper') || nm.includes('rose_copper')) {
         const set = PBR_SETS.brushedBridge;
@@ -734,8 +736,8 @@
         mat.metalness = 0.55; mat.roughness = 0.46; mat.envMapIntensity = 0.72;
       } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet') && useBluedHairspring()) || (isScrewMesh && useBluedScrews())) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.05, 0.20, 0.80);
-        mat.metalness = 0.92; mat.roughness = 0.18; mat.envMapIntensity = 1.15;
+        mat.color.setRGB(0.025, 0.11, 0.56);
+        mat.metalness = 0.90; mat.roughness = 0.22; mat.envMapIntensity = 1.05;
       } else if (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet')) {
         // Modern Nivarox / Spron / Anachron metallic silver alloy hairspring
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
@@ -771,7 +773,7 @@
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.98, 0.98, 1.0);
         mat.metalness = 0.90; mat.roughness = 0.68; mat.envMapIntensity = 1.14;
-      } else if (mn.includes('brushedsteelalt') || nm.includes('automatic_train_bridge') || nm.includes('automatic_device_bridge') || nm.includes('pallet_bridge') || nm.includes('terrace') || nm.includes('crown')) {
+      } else if (mn.includes('brushedsteelalt') || nm.includes('automatic_train_bridge') || nm.includes('automatic_device_bridge') || nm.includes('pallet_bridge') || nm.includes('terrace') || nm.includes('crown') || nm.includes('lever') || nm.includes('hammer') || nm.includes('clutch') || nm.includes('cam') || nm.includes('jumper') || nm.includes('etachron')) {
         const set = (useGenevaStripes() && nm.includes('automatic_device_bridge')) ? PBR_SETS.genevaStripes : PBR_SETS.brushedAlt;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00068; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(0.96, 0.97, 0.99);
@@ -849,7 +851,7 @@
             const rawName = mesh.name || mesh.parent?.name || 'CAD_Component';
             const loName = rawName.toLowerCase();
             if (loName.includes('oscillating_weight_body') || loName.includes('rotor_blade') || loName.includes('rotor_arc') ||
-                loName.includes('bridge') || loName.includes('mainplate')) {
+                loName.includes('bridge') || loName.includes('mainplate') || loName.includes('lever') || loName.includes('hammer') || loName.includes('cam')) {
               ensurePlanarUVs(mesh);
             }
             if (isSwingingRotorPart(rawName)) {

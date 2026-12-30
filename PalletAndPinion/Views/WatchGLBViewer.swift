@@ -94,7 +94,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     /// Calibers whose 3D CAD contours have been photo-traced directly over real manufacturer
     /// movement photographs/PDFs and verified side-by-side. Every other movement is explicitly
     /// labeled as a simplified diagram until its blueprint rebuild completes.
-    static let photoTracedCalibers: Set<String> = []
+    static let photoTracedCalibers: Set<String> = ["valjoux-7750"]
 
     static func badgeTitle(for caliberID: String) -> String {
         if photoTracedCalibers.contains(caliberID) {
