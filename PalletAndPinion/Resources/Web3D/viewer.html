@@ -122,7 +122,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 1.02;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     if (transparentBg) renderer.setClearColor(0x000000, 0);
@@ -130,7 +130,22 @@
 
     const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
     const scene = new THREE.Scene();
-    scene.background = transparentBg ? null : new THREE.Color(0x131d18);
+    function buildFeltBackdropTexture() {
+      const cv = document.createElement('canvas');
+      cv.width = 512; cv.height = 512;
+      const ctx = cv.getContext('2d');
+      // Soft illuminated watchmaker green-slate felt (NOT black — prevents harsh contrast & void!)
+      const g = ctx.createRadialGradient(256, 240, 20, 256, 256, 330);
+      g.addColorStop(0.0, '#364d42');
+      g.addColorStop(0.55, '#25372f');
+      g.addColorStop(1.0, '#192620');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+    scene.background = transparentBg ? null : buildFeltBackdropTexture();
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / Math.max(window.innerHeight, 1), 0.05, 100);
     scene.add(camera);
@@ -803,13 +818,15 @@
       cv.width = w; cv.height = h;
       const ctx = cv.getContext('2d');
 
+      // Balanced pewter-graphite softbox tent (NOT pitch black #0c1013 and NOT washed-out white!)
+      // Eliminates black dead reflections on tilted/dial/exploded steel while preserving crisp Geneva contrast.
       const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0.00, '#181e22');
-      bg.addColorStop(0.22, '#0c1013');
-      bg.addColorStop(0.46, '#232a2d');
-      bg.addColorStop(0.54, '#13181a');
-      bg.addColorStop(0.76, '#363f40');
-      bg.addColorStop(1.00, '#444e4f');
+      bg.addColorStop(0.00, '#444e53');
+      bg.addColorStop(0.24, '#2d3539');
+      bg.addColorStop(0.46, '#4c5756');
+      bg.addColorStop(0.55, '#2f3936');
+      bg.addColorStop(0.78, '#53605d');
+      bg.addColorStop(1.00, '#667470');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
@@ -827,14 +844,15 @@
         ctx.fillRect(-rw * w * 0.5, -rh * h * 0.5, rw * w, rh * h);
         ctx.restore();
       };
-      // Narrow crisp studio reflection blades for unmistakable bevel & Geneva-stripe drama
-      addStrip(0.22, 0.22, 0.22, 0.08, -14, 'rgba(255,242,214,0.92)');
-      addStrip(0.74, 0.24, 0.20, 0.07, 16, 'rgba(204,226,255,0.88)');
-      addStrip(0.50, 0.42, 0.44, 0.045, 0, 'rgba(255,250,240,0.82)');
-      addStrip(0.08, 0.46, 0.16, 0.05, 8, 'rgba(255,235,198,0.72)');
-      addStrip(0.92, 0.45, 0.18, 0.05, -6, 'rgba(196,220,255,0.72)');
-      // Soft mid-brightness floor card so exploded bridge undersides never drop to pure black
-      addStrip(0.50, 0.86, 0.72, 0.16, 0, 'rgba(165,178,176,0.52)');
+      // Crisp warm/cool HDR studio reflection blades for unmistakable bevel & Geneva-stripe drama
+      addStrip(0.22, 0.22, 0.22, 0.085, -14, 'rgba(255,244,218,0.92)');
+      addStrip(0.74, 0.24, 0.20, 0.075, 16, 'rgba(208,228,255,0.88)');
+      addStrip(0.50, 0.42, 0.46, 0.050, 0, 'rgba(255,250,240,0.84)');
+      addStrip(0.08, 0.46, 0.18, 0.055, 8, 'rgba(255,236,202,0.75)');
+      addStrip(0.92, 0.45, 0.18, 0.055, -6, 'rgba(198,222,255,0.75)');
+      // Balanced soft bounce cards on lower hemisphere so Dial Side (-Y) & exploded undersides gleam!
+      addStrip(0.32, 0.78, 0.36, 0.14, 10, 'rgba(224,234,230,0.68)');
+      addStrip(0.72, 0.82, 0.38, 0.15, -10, 'rgba(232,226,214,0.64)');
 
       const eqTex = new THREE.CanvasTexture(cv);
       eqTex.mapping = THREE.EquirectangularReflectionMapping;
@@ -849,10 +867,10 @@
 
     scene.environment = buildStudioEnvironment();
 
-    const hemiLight = new THREE.HemisphereLight(0xd8e2ee, 0x3b4444, 0.30);
+    const hemiLight = new THREE.HemisphereLight(0xe4ecf4, 0x5c6965, 0.48);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff0d4, 2.75);
+    const keyLight = new THREE.DirectionalLight(0xfff1d8, 2.55);
     keyLight.position.set(5.4, 6.2, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -867,15 +885,15 @@
     keyLight.shadow.normalBias = 0.010;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xaecbf5, 1.65);
-    rimLight.position.set(-4.8, 3.2, -5.2);
+    const rimLight = new THREE.DirectionalLight(0xb6d2f8, 1.55);
+    rimLight.position.set(-4.8, 3.4, -5.2);
     scene.add(rimLight);
 
-    const lowFill = new THREE.DirectionalLight(0x9fb0aa, 0.62);
-    lowFill.position.set(-1.5, -6.5, 4.0);
+    const lowFill = new THREE.DirectionalLight(0xcdd8d4, 1.15);
+    lowFill.position.set(-2.2, -6.2, 3.8);
     scene.add(lowFill);
 
-    const camFill = new THREE.DirectionalLight(0xf6f8fb, 0.22);
+    const camFill = new THREE.DirectionalLight(0xf8f9fb, 0.34);
     camFill.position.set(0.8, 0.6, 2.0);
     camera.add(camFill);
 
@@ -1310,8 +1328,9 @@
 
       const regCaseMesh = (mesh, rawName, edgeOp = 0.20) => {
         mesh.name = rawName;
-        mesh.castShadow = !mesh.material?.userData?.__isGlass;
-        mesh.receiveShadow = !mesh.material?.userData?.__isGlass;
+        // Watch case walls must NOT cast pitch-black shadows over the interior movement cavity during Tear Down / Build Up!
+        mesh.castShadow = false;
+        mesh.receiveShadow = false;
         g.add(mesh);
         let edgeLine = null;
         if (edgeOp > 0 && mesh.geometry) {
@@ -2222,7 +2241,8 @@
     window.grabSpecSheetPNG = () => {
       // Capture crisp white-paper exploded 3/4 CAD diagram for printable Manufacturer Spec PDF
       if (!modelRoot) return '';
-      const prevBg = scene.background ? scene.background.clone() : new THREE.Color(0x1e3028);
+      // Keep the current live scene background texture when transparentBg=false (don't overwrite felt!)
+      const prevBg = scene.background;
       const prevExplode = explodeAmount;
       const prevPos = camera.position.clone();
       const prevTarget = controls.target.clone();
