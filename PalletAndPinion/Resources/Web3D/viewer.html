@@ -918,7 +918,8 @@
     function pieceKeysForMesh(rawName) {
       const lo = (rawName || '').toLowerCase();
       if (lo.includes('mainplate_') || lo === 'mainplate') return ['mainplate'];
-      if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906')) return ['rotorScrew'];
+      if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
+      if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
       if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
       if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
