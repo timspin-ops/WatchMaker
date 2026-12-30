@@ -924,10 +924,10 @@
       if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
       if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
       if (lo.includes('51142') || lo.includes('51134') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
-      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
+      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('auto_magic_lever') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
-      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500')) return ['chronoShoulderScrews'];
-      if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
+      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500') || lo.includes('screw_column_wheel')) return ['chronoShoulderScrews'];
+      if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
       if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
       if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
       if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc')) return ['balanceComplete'];
@@ -1147,9 +1147,9 @@
         mat.color.setRGB(0.68, 0.01, 0.14);
         mat.metalness = 0.05; mat.roughness = 0.14; mat.envMapIntensity = 0.65;
         if (mat.emissive) { mat.emissive.setHex(0x4a0014); mat.emissiveIntensity = 0.42; }
-      } else if ((mn.includes('reverser') || nm.includes('reversing_wheel')) && !(currentModelURL || '').toLowerCase().includes('valjoux-7750')) {
+      } else if ((mn.includes('reverser') || nm.includes('reversing_wheel')) && ['eta-2824', 'eta-2892', 'omega-565', 'vostok-2416'].some((k) => (currentModelURL || '').toLowerCase().includes(k))) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA 2824/2892 Teflon-coated crimson reversing wheels!
+        mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA/Omega/Vostok Teflon-coated crimson reversing wheels!
         mat.metalness = 0.35; mat.roughness = 0.34; mat.envMapIntensity = 0.90;
       } else if (mn.includes('rosecopper') || mn.includes('copper') || nm.includes('rose_copper')) {
         const set = PBR_SETS.brushedBridge;
