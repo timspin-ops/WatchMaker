@@ -176,6 +176,32 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         displayName.localizedCaseInsensitiveContains("screw")
     }
 
+    /// Plain-English warning whenever multiple coupled pieces are lifted or installed together as ONE unit.
+    var unitNote: String? {
+        switch self {
+        case .balanceComplete:
+            return "COMPLETE SECTION — Lift the Balance Wheel + Hairspring + Stud + Balance Cock/Bridge together as ONE unit. Never detach the balance wheel from its cock on the watch."
+        case .mainspringBarrel:
+            return "COMPLETE SECTION — Lift the closed Barrel Drum + Arbor + Coiled Mainspring + Lid together as ONE unit. Only open off-watch using a mainspring winder."
+        case .handsStack:
+            return "COMPLETE SECTION — Remove Hour, Minute & Seconds hands together straight up using hand levers over a dial protector film."
+        case .cannonPinionAndMinute:
+            return "COMPLETE SECTION — Pull the friction-fit Cannon Pinion + Minute Wheel straight up together over a protective film."
+        case .movementHolderRing:
+            return "COMPLETE SECTION — Release both opposing case clamps & screws together, then lift the Movement Spacer Ring."
+        case .yokeAndYokeSpring:
+            return "COMPLETE SECTION — Keep pegwood/Rodico over the tensioned Yoke Spring while lifting the Yoke + Spring together so nothing launches."
+        case .chronoBrakeAndJumper:
+            return "COMPLETE SECTION — Unhook return springs first; lift the lever/jumper group cleanly and photograph shoulder screw positions."
+        case .shockLyreSpring, .capJewelEndstone:
+            return "OFF-WATCH BENCH SERVICE — Leave installed while removing Balance Complete. Service shock jewel off the watch under 15x–20x magnification."
+        case .barrelLidAndMainspring:
+            return "OFF-WATCH BENCH SERVICE — Only open after fully unwinding power & removing the closed Barrel Drum."
+        default:
+            return nil
+        }
+    }
+
     var basket: CleaningBasket {
         switch self {
         case .balanceComplete, .palletFork, .dateRing, .watchDial, .handsStack, .shockLyreSpring, .capJewelEndstone, .dialWasher, .dayWheelCClip, .yokeAndYokeSpring, .clickReturnSpring, .pusherSpringsAndClips:

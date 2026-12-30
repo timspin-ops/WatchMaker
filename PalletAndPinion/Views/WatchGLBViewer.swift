@@ -13,6 +13,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     var transparentBackground: Bool = false
     var highlightSubAssembly: String? = nil
     var preset: String = "overhead"
+    var autoPreset: String? = nil
     var resetToken: Int = 0
     var zoomInToken: Int = 0
     var zoomOutToken: Int = 0
@@ -20,6 +21,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     var rotorAngleRad: Double? = nil
     var hiddenPieceKeys: [String]? = nil
     var targetPieceKey: String? = nil
+    var heldPiece: Bool = false
     var onSelectPart: ((String?) -> Void)? = nil
     var onTapPieceKey: ((String) -> Void)? = nil
     var onCapturedPDFImage: ((UIImage?) -> Void)? = nil
@@ -181,7 +183,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         }
         if let tk = targetPieceKey, !tk.isEmpty {
             let enc = tk.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-            qs += "&target=\(enc)"
+            qs += "&target=\(enc)&hold=\(heldPiece ? "1" : "0")"
         }
         if let url = URL(string: "watchbench://app/viewer.html?\(qs)") {
             webView.load(URLRequest(url: url))
@@ -220,7 +222,13 @@ struct WatchGLBViewer: UIViewRepresentable {
         if c.lastPreset != preset {
             c.lastPreset = preset
             let safePreset = preset.replacingOccurrences(of: "'", with: "")
-            uiView.evaluateJavaScript("window.setPreset('\(safePreset)');")
+            uiView.evaluateJavaScript("window.setPreset('\(safePreset)', false);")
+        }
+        let nextAutoPreset = autoPreset ?? ""
+        if !nextAutoPreset.isEmpty && c.lastAutoPreset != nextAutoPreset {
+            c.lastAutoPreset = nextAutoPreset
+            let safeAP = nextAutoPreset.replacingOccurrences(of: "'", with: "")
+            uiView.evaluateJavaScript("window.setAutoPresetIfUntouched('\(safeAP)');")
         }
         if c.lastResetToken != resetToken {
             c.lastResetToken = resetToken
@@ -255,15 +263,16 @@ struct WatchGLBViewer: UIViewRepresentable {
         }
         let nextHiddenCSV = hiddenPieceKeys?.sorted().joined(separator: ",") ?? "__NIL__"
         let nextTargetKey = targetPieceKey ?? ""
-        if c.lastHiddenCSV != nextHiddenCSV || c.lastTargetKey != nextTargetKey {
+        if c.lastHiddenCSV != nextHiddenCSV || c.lastTargetKey != nextTargetKey || c.lastHeldPiece != heldPiece {
             c.lastHiddenCSV = nextHiddenCSV
             c.lastTargetKey = nextTargetKey
+            c.lastHeldPiece = heldPiece
             if let hk = hiddenPieceKeys {
                 let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
                 let escT = nextTargetKey.replacingOccurrences(of: "'", with: "")
-                uiView.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)');")
+                uiView.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)', \(heldPiece ? "true" : "false"));")
             } else {
-                uiView.evaluateJavaScript("window.setTeardownState(null, '');")
+                uiView.evaluateJavaScript("window.setTeardownState(null, '', false);")
             }
         }
     }
@@ -278,6 +287,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         var lastShowCase: Bool = false
         var lastHighlight: String = ""
         var lastPreset: String = "overhead"
+        var lastAutoPreset: String = ""
         var lastResetToken: Int = 0
         var lastZoomInToken: Int = 0
         var lastZoomOutToken: Int = 0
@@ -285,6 +295,7 @@ struct WatchGLBViewer: UIViewRepresentable {
         var lastRotorAngle: Double = -999
         var lastHiddenCSV: String = "__NIL__"
         var lastTargetKey: String = ""
+        var lastHeldPiece: Bool = false
 
         init(_ parent: WatchGLBViewer) { self.parent = parent }
 
@@ -320,9 +331,10 @@ struct WatchGLBViewer: UIViewRepresentable {
                 if let hk = parent.hiddenPieceKeys {
                     lastHiddenCSV = hk.sorted().joined(separator: ",")
                     lastTargetKey = parent.targetPieceKey ?? ""
+                    lastHeldPiece = parent.heldPiece
                     let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
                     let escT = lastTargetKey.replacingOccurrences(of: "'", with: "")
-                    webView?.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)');")
+                    webView?.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)', \(parent.heldPiece ? "true" : "false"));")
                 }
                 webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
             case "pieceTapped":

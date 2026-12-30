@@ -349,7 +349,8 @@ struct CaliberLibraryView: View {
                     showCase: false,
                     transparentBackground: true,
                     highlightSubAssembly: heroHighlight,
-                    preset: heroExplode > 0.08 ? "hero34" : "overhead",
+                    preset: "overhead",
+                    autoPreset: heroExplode > 0.08 ? "hero34" : "overhead",
                     resetToken: heroResetToken,
                     rotorAngleRad: (hasRotor && gravity.isEnabled && showHeroRotor) ? gravity.angleRadians : nil
                 )

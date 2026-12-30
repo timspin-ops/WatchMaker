@@ -63,6 +63,7 @@ struct CaliberDetailView: View {
                                 showRotor: showRotor,
                                 highlightSubAssembly: selectedSubAssembly?.rawValue,
                                 preset: "overhead",
+                                autoPreset: explodeAmount > 0.08 ? "hero34" : "overhead",
                                 resetToken: webResetToken,
                                 pdfCaptureToken: pdfCaptureToken,
                                 rotorAngleRad: (WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled && showRotor) ? gravity.angleRadians : nil,
