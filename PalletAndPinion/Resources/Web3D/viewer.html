@@ -921,9 +921,9 @@
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
-      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
-      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
-      if (lo.includes('51142') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
+      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
+      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
+      if (lo.includes('51142') || lo.includes('51134') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
       if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
       if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500')) return ['chronoShoulderScrews'];
