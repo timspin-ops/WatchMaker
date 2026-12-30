@@ -41,7 +41,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     ]
 
     private static let screwedBalanceBases: Set<String> = [
-        "eta-6497-1", "eta-6498-1", "as-1130", "omega-565", "valjoux-72", "seagull-st1901"
+        "eta-6497-1", "eta-6498-1", "as-1130", "valjoux-72", "seagull-st1901"
     ]
 
     /// Returns the bundled `.glb` filename for any of the 35 calibers covered by our 14 offline family GLBs.
@@ -64,27 +64,62 @@ struct WatchGLBViewer: UIViewRepresentable {
         caliberID == "tmi-nh35a"
     }
 
-    static func badgeTitle(for caliberID: String) -> String {
-        if caliberID == "tmi-nh35a" { return "TMI 25062025 BLUEPRINT · ORBIT · TAP" }
-        let base = familyBaseMap[caliberID] ?? caliberID
-        if base != caliberID {
-            return "FAMILY CAD (\(base.uppercased())) · ORBIT · TAP"
+    /// Calibers where the shared family `.glb` differs structurally from the listed caliber
+    /// (e.g., cam vs column-wheel, manual vs auto, hacking/hand-wind levers, Novodiac vs Incabloc,
+    /// different regulator/bridge/train ratio). Surfaces an unmistakable amber warning banner!
+    static func mismatchWarning(for caliberID: String) -> String? {
+        switch caliberID {
+        case "eta-2894-2":
+            return "REPRESENTATIVE BASE ONLY: uses manual column-wheel valjoux-72.glb (no auto rotor, #8510 module, or date ring). Verify steps against ETA 2894-2 sheet."
+        case "landeron-48":
+            return "REPRESENTATIVE BASE ONLY: uses column-wheel + swan-neck st1901.glb (Landeron 48 is cam-operated, no column wheel or swan-neck). Verify steps."
+        case "ronda-r150", "soprod-m100":
+            return "REPRESENTATIVE BASE ONLY: shares eta-2892-a2.glb (different jewels, regulator, bridges & stem release). Verify against factory sheet."
+        case "seiko-7s26", "seiko-7s36", "seiko-6309":
+            return "REPRESENTATIVE BASE ONLY: shares nh35a.glb (shows hacking/hand-wind parts NOT on auto-only 7S26/7S36/6309). Verify against Seiko sheet."
+        case "orient-f6922":
+            return "REPRESENTATIVE BASE ONLY: shares nh35a.glb w/ Seiko part codes (Orient/Epson YN56A differs; no public PDF). Verify on bench."
+        case "seagull-st3600":
+            return "SHARED BASE: shares eta-6497-1.glb (18,000 vph train shown; ST3600 is 21,600 vph w/ clone shock). Verify batch."
+        case "pt5000":
+            return "SHARED BASE: shares eta-2824-sw200.glb (Incabloc clip shown; PT5000 uses Novodiac). Verify sheet."
+        case "tmi-nh36a", "seiko-4r36", "tmi-nh34a", "miyota-8205", "miyota-9075", "eta-2836-2", "eta-2893-2", "miyota-9039", "sellita-sw500":
+            return "BASE TRAIN ONLY: dial-side calendar/day/GMT/hands & keyless works are not yet in .glb (movement-side reference)."
+        default:
+            return nil
         }
-        return "SCULPTED FAMILY CAD · ORBIT · TAP"
+    }
+
+    static func badgeTitle(for caliberID: String) -> String {
+        if caliberID == "tmi-nh35a" { return "TMI 25062025 BLUEPRINT · MOVEMENT SIDE" }
+        let base = familyBaseMap[caliberID] ?? caliberID
+        if mismatchWarning(for: caliberID)?.hasPrefix("REPRESENTATIVE BASE") == true {
+            return "⚠ REPRESENTATIVE ONLY (\(base.uppercased()))"
+        }
+        if base != caliberID {
+            return "FAMILY BASE (\(base.uppercased())) · MOVEMENT SIDE"
+        }
+        return "SCULPTED FAMILY CAD · MOVEMENT SIDE"
     }
 
     static func honestySubtitle(for caliberID: String) -> String {
         let base = familyBaseMap[caliberID] ?? caliberID
         if caliberID == "tmi-nh35a" {
-            return "15T escape exact · smooth balance · skeleton rotor option"
+            return "15T escape exact · Spron alloy hairspring · no dial side in GLB"
         }
-        if base == "eta-6497-1" {
-            return "80/80/75/80/15T · screwed balance · verify sheet"
+        if base == "eta-6497-1" || base == "eta-6498-1" {
+            return "96T barrel · 15T escape · pallet fork · no dial side in GLB"
+        }
+        if base == "omega-565" {
+            return "Smooth Glucydur balance · 15T escape · pallet fork · no dial side"
+        }
+        if base == "miyota-9015" {
+            return "3 rotor screws (923-999) · Parashock wire · pallet fork · no dial side"
         }
         if screwedBalanceBases.contains(base) {
-            return "15T escape exact · screwed balance · verify sheet"
+            return "15T escape · pallet fork · screwed balance · no dial side in GLB"
         }
-        return "15T escape exact · pinions & clips · verify sheet"
+        return "15T escape · pallet fork · pinions & clips · no dial side in GLB"
     }
 
     static func resolvedBundleURL(for relativeName: String) -> URL? {

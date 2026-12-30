@@ -169,6 +169,27 @@ struct CaliberDetailView: View {
                         }
                         .padding(12)
                     }
+                    if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id) {
+                        HStack(alignment: .top, spacing: 8) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption)
+                                .foregroundStyle(mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn)
+                            Text(mismatch)
+                                .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                                .foregroundStyle(BenchTheme.pearl.opacity(0.92))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            (mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.14),
+                            in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .stroke((mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.45), lineWidth: 0.9)
+                        )
+                    }
                 } else if heroMode == .usdz, let usdzInfo = USDZMovementView.resolvedModelInfo(for: caliber.id) {
                     ZStack(alignment: .bottom) {
                         USDZMovementView(

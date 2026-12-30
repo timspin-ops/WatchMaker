@@ -141,6 +141,24 @@ struct GuidedServiceView: View {
                                 .tint(mode.accent)
                         }
                         .padding(.horizontal, 6)
+                        if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id) {
+                            HStack(alignment: .top, spacing: 6) {
+                                Image(systemName: "exclamationmark.triangle.fill")
+                                    .font(.caption2)
+                                    .foregroundStyle(mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn)
+                                Text(mismatch)
+                                    .font(BenchTheme.monoSpec(8.8, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.pearl.opacity(0.90))
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(
+                                (mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.13),
+                                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            )
+                        }
                     }
 
                     // Sub-assembly banner

@@ -237,7 +237,7 @@ def add_spiral_hairspring(x, y, z_bot, turns=5.0, r_start=1.08, r_end=2.68, ribb
         with BuildSketch(Plane.XY.offset(z_bot)):
             Polygon(*(pts_o + list(reversed(pts_i))), align=None)
         extrude(amount=h)
-    save_part(hs.part.moved(Location((x, y, 0))), "Hairspring_Blued", "blued_steel", group="balance", part_code="0310_183")
+    save_part(hs.part.moved(Location((x, y, 0))), "Hairspring_Spron_Alloy", "polished_steel", group="balance", part_code="0310_183")
 
 # ==============================================================================
 # 1. MAINPLATE — Real NH35A Ø27.40 mm multi-stepped chassis w/ real recesses,
@@ -596,7 +596,7 @@ with BuildPart() as cjs:
     extrude(amount=0.075)
 save_part(cjs.part, "Cap_Jewel_Spring_Clip_35_1", "polished_steel", group="clips", part_code="35-1")
 
-# Real Ratchet Sliding Wheel Spring (0363 184, Page 10 L-shaped leaf spring clip beside ratchet!)
+# Real Ratchet Sliding Wheel Spring (0363 184, TMI PDF p.9 — pin/slot-retained, NO separate screw!)
 with BuildPart() as rsws:
     with BuildSketch(Plane.XY.offset(Z_BTB_TOP + 0.01)):
         with Locations((BARX + 5.75, BARY + 1.30)):
@@ -609,7 +609,13 @@ with BuildPart() as rsws:
             Circle(0.24, mode=Mode.SUBTRACT)
     extrude(amount=0.14)
 save_part(rsws.part, "Ratchet_Sliding_Spring_0363_184", "polished_steel", group="clips", part_code="0363_184")
-add_slotted_screw(BARX + 5.75, BARY - 0.05, Z_BTB_TOP + 0.17, "Ratchet_Spring_Screw", head_r=0.38, head_h=0.16, slot_w=0.10, slot_rot=12, group="clips", part_code="0363_184", shank_len=0.55)
+# Retaining boss pin (replaces fabricated Ratchet_Spring_Screw per TMI PDF p.9!)
+with BuildPart() as rswp:
+    with BuildSketch(Plane.XY.offset(Z_BTB_TOP)):
+        with Locations((BARX + 5.75, BARY - 0.05)):
+            Circle(0.22)
+    extrude(amount=0.22)
+save_part(rswp.part, "Ratchet_Spring_Boss_Pin", "polished_steel", group="clips", part_code="0114_283")
 
 # Lower plate for barrel & train wheel bridge (0436 166, Page 14 green part!) + screw (0012 354)
 lp_pts = [(2.6, 1.8), (4.6, 2.2), (5.2, 0.4), (4.4, -1.6), (2.4, -1.2), (2.0, 0.6)]
@@ -617,14 +623,19 @@ lp = make_smooth_closed_solid(lp_pts, Z_BTB_BOT - 0.18, 0.16, countersinks=[(3.8
 save_part(lp, "Lower_Bridge_Plate_0436_166", "brushed_steel_alt", group="lower_plate", part_code="0436_166")
 add_slotted_screw(3.8, -0.8, Z_BTB_BOT + 0.02, "Lower_Plate_Screw_0012_354", head_r=0.56, head_h=0.24, slot_w=0.14, slot_rot=45, group="lower_plate", part_code="0012_354", shank_len=0.80)
 
-# Click (0381 004) hugging the ratchet wheel pocket rim w/ pivot screw
+# Click (0381 004) hugging the ratchet wheel pocket rim — captured pin-pivoted pawl (NO separate screw per TMI PDF p.9!)
 with BuildPart() as clk:
     with BuildSketch(Plane.XY.offset(Z_BTB_TOP - 0.08)):
         with Locations((BARX + 5.15, BARY - 1.65)):
             SlotOverall(3.2, 1.05, rotation=64)
     extrude(amount=0.20)
 save_part(clk.part, "Click_Pawl_0381_004", "brushed_steel_alt", group="winding", part_code="0381_004")
-add_slotted_screw(BARX + 5.45, BARY - 2.30, Z_BTB_TOP + 0.14, "Click_Pivot_Screw", head_r=0.46, head_h=0.20, slot_w=0.12, slot_rot=-25, group="winding", part_code="0381_004", shank_len=0.65)
+with BuildPart() as clkp:
+    with BuildSketch(Plane.XY.offset(Z_BTB_TOP - 0.10)):
+        with Locations((BARX + 5.45, BARY - 2.30)):
+            Circle(0.24)
+    extrude(amount=0.28)
+save_part(clkp.part, "Click_Pivot_Pin", "polished_steel", group="winding", part_code="0381_004")
 
 # ==============================================================================
 # 4. EXPOSED RATCHET WHEEL (0285 051), FIRST REDUCTION WHEEL (0511 010),
@@ -776,7 +787,7 @@ with BuildPart() as hs_leg:
         with Locations((BX - 2.40, BY - 0.02)):
             SlotOverall(1.45, 0.08, rotation=0)
     extrude(amount=0.14)
-save_part(hs_leg.part, "Hairspring_Terminal_Leg", "blued_steel", group="balance", part_code="30-1")
+save_part(hs_leg.part, "Hairspring_Terminal_Leg", "polished_steel", group="balance", part_code="30-1")
 
 # Steel Hairspring Stud Block pinned cleanly under Stud_Support_Arm!
 with BuildPart() as hs_stud:

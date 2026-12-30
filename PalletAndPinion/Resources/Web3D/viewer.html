@@ -355,13 +355,21 @@
     let baseOverheadDist = 8.4;
 
     let currentModelURL = defaultModel;
-    const BLUED_SCREW_MODELS = ['eta-2824', 'eta-2892', 'eta-6497', 'eta-6498', 'eta-7001', 'seagull-st1901', 'valjoux-72'];
+    // Only show heat-blued screws on movements commonly finished w/ blued screws (e.g. dress/chrono showcases);
+    // standard raw-steel ETA/SEIKO/MIYOTA/ST1901/V72 remain authentic polished steel!
+    const BLUED_SCREW_MODELS = ['eta-6497', 'eta-6498', 'eta-7001'];
     function useBluedScrews() {
       const u = (currentModelURL || '').toLowerCase();
       return BLUED_SCREW_MODELS.some((k) => u.includes(k));
     }
+    // Modern Nivarox / Spron / Anachron hairsprings are metallic silver alloy; keep blued only on vintage classic showcase models
+    const BLUED_HAIRSPRING_MODELS = ['as-1130', 'valjoux-72', 'omega-565', 'seagull-st1901'];
+    function useBluedHairspring() {
+      const u = (currentModelURL || '').toLowerCase();
+      return BLUED_HAIRSPRING_MODELS.some((k) => u.includes(k));
+    }
 
-    const ROTOR_KEYS = ['oscillating_weight', 'rotor_bearing', 'rotor_center_screw', 'rotor_hub', 'rotor_blade', 'rotor_rim', 'rotor_arc', 'ball_bearing_hub', 'bearing_race'];
+    const ROTOR_KEYS = ['oscillating_weight', 'rotor_bearing', 'rotor_center_screw', 'rotor_mount_screw', 'rotor_hub', 'rotor_blade', 'rotor_rim', 'rotor_arc', 'ball_bearing_hub', 'bearing_race'];
     const MODEL_SCALE = 100.0;
 
     function isRotorPart(name) {
@@ -379,11 +387,11 @@
           lo.includes('reduction') || lo.includes('magic_lever') || lo.includes('reversing') || lo.includes('rev1') || lo.includes('rev2')) {
         return 'rotor';
       }
-      if (lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('chrono') || lo.includes('hammer') || lo.includes('operating_lever') || lo.includes('pusher')) {
+      if (lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('chrono') || lo.includes('hammer') || lo.includes('operating_lever') || lo.includes('clutch_lever') || lo.includes('pusher')) {
         return 'chronograph';
       }
       if (lo.includes('balance') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('stud') ||
-          lo.includes('diashock') || lo.includes('incabloc') || lo.includes('kif') || lo.includes('timing_screw') || lo.includes('swan_neck')) {
+          lo.includes('diashock') || lo.includes('incabloc') || lo.includes('kif') || lo.includes('parashock') || lo.includes('timing_screw') || lo.includes('swan_neck')) {
         return 'balance';
       }
       if (lo.includes('pallet')) return 'pallet';
@@ -395,7 +403,7 @@
           lo.includes('center_wheel') || lo.includes('third_wheel') || lo.includes('fourth_wheel') ||
           lo.includes('escape_wheel') || lo.includes('sweep_fourth') || lo.includes('bridge') ||
           lo.includes('cap_jewel') || lo.includes('train_jewel') || lo.includes('pinion') ||
-          /^s\d|^bs\d|^os\d|^j\d|^cj|^tj|^fj/.test(lo)) {
+          /^([a-z]{0,2}s\d|[a-z]{0,2}j\d*|cj|tj|fj|ej)/.test(lo)) {
         return 'geartrain';
       }
       return 'mainplate';
@@ -407,7 +415,7 @@
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(s * 0.28, 0, 0);
       if (lo.includes('spacer')) return new THREE.Vector3(0, -s * 0.14, 0);
       // Rotor assembly (topmost)
-      if (lo.includes('rotor_center_screw') || lo.includes('rotor_screw')) return new THREE.Vector3(0, s * 0.72, 0);
+      if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw')) return new THREE.Vector3(0, s * 0.72, 0);
       if (lo.includes('oscillating_weight') || lo.includes('rotor_blade') || lo.includes('rotor_rim') || lo.includes('rotor_arc')) return new THREE.Vector3(0, s * 0.60, 0);
       if (lo.includes('rotor_bearing') || lo.includes('ball_bearing_hub') || lo.includes('rotor_hub') || lo.includes('bearing_race')) return new THREE.Vector3(0, s * 0.50, 0);
       // Auto train & reversers
@@ -416,15 +424,15 @@
       if (lo.includes('reduction_wheel_c_clip')) return new THREE.Vector3(0, s * 0.39, 0);
       if (lo.includes('second_reduction') || lo.includes('magic_lever') || lo.includes('first_reduction') || lo.includes('reversing') || lo.includes('rev1') || lo.includes('rev2')) return new THREE.Vector3(0, s * 0.34, 0);
       // Balance & shock-absorber clips
-      if (lo.includes('diashock_lyre_spring') || lo.includes('shock_lyre_spring') || lo.includes('incabloc_spring') || lo.includes('kif_spring')) return new THREE.Vector3(0, s * 0.47, 0);
+      if (lo.includes('diashock_lyre_spring') || lo.includes('parashock_lyre_spring') || lo.includes('parashock_wire_spring') || lo.includes('soviet_star_shock') || lo.includes('shock_lyre_spring') || lo.includes('incabloc_spring') || lo.includes('kif_spring')) return new THREE.Vector3(0, s * 0.47, 0);
       if (lo.includes('balance_bridge_screw') || lo.includes('balance_cock_screw') || lo.includes('cock_screw')) return new THREE.Vector3(0, s * 0.44, 0);
-      if (lo.includes('balance_bridge') || lo.includes('balance_cock') || lo.includes('diashock') || lo.includes('incabloc') ||
+      if (lo.includes('balance_bridge') || lo.includes('balance_cock') || lo.includes('diashock') || lo.includes('incabloc') || lo.includes('parashock') ||
           lo.includes('regulator') || lo.includes('stud_support') || lo.includes('swan_neck')) return new THREE.Vector3(0, s * 0.37, 0);
       if (lo.includes('hairspring') || lo.includes('collet')) return new THREE.Vector3(0, s * 0.25, 0);
       if (lo.includes('balance_wheel') || lo.includes('balance_staff') || lo.includes('timing_screw')) return new THREE.Vector3(0, s * 0.22, 0);
       if (lo.includes('balance_roller') || lo.includes('impulse_jewel')) return new THREE.Vector3(0, s * 0.19, 0);
-      // Chronograph levers / cams / column wheel
-      if (lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('chrono_lever') || lo.includes('operating_lever') || lo.includes('hammer')) return new THREE.Vector3(0, s * 0.38, 0);
+      // Chronograph levers / cams / column wheel (keep pillars & lateral clutch locked with column wheel!)
+      if (lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('chrono_lever') || lo.includes('operating_lever') || lo.includes('clutch_lever') || lo.includes('hammer')) return new THREE.Vector3(0, s * 0.38, 0);
       // Ratchet, crown wheel & click
       if (lo.includes('ratchet_spring_screw') || lo.includes('click_spring_screw')) return new THREE.Vector3(0, s * 0.36, 0);
       if (lo.includes('ratchet_sliding_spring') || lo.includes('click_spring')) return new THREE.Vector3(0, s * 0.31, 0);
@@ -543,7 +551,7 @@
       const nm = (mesh.name || '').toLowerCase();
       const mn = (mat.name || '').toLowerCase();
 
-      const isScrewMesh = !nm.includes('slot') && !nm.includes('timing_screw') && !nm.includes('click_spring_screw') &&
+      const isScrewMesh = !nm.includes('slot') && !nm.includes('timing_screw') &&
         (nm.includes('screw') || /^[a-z]{0,2}s\d+$/.test(nm) || nm.includes('_s1') || nm.includes('_s2'));
       const isJewelMesh = !nm.includes('chaton') && !nm.includes('spring') && !nm.includes('clip') &&
         (mn.includes('ruby') || nm.includes('impulse_jewel') || nm.includes('pallet_entry_stone') || nm.includes('pallet_exit_stone') ||
@@ -570,10 +578,15 @@
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.11, 0.125, 0.15);
         mat.metalness = 0.55; mat.roughness = 0.46; mat.envMapIntensity = 0.72;
-      } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet')) || (isScrewMesh && useBluedScrews())) {
+      } else if (mn.includes('blued') || (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet') && useBluedHairspring()) || (isScrewMesh && useBluedScrews())) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.05, 0.20, 0.80);
         mat.metalness = 0.92; mat.roughness = 0.18; mat.envMapIntensity = 1.15;
+      } else if (nm.includes('hairspring') && !nm.includes('stud') && !nm.includes('collet')) {
+        // Modern Nivarox / Spron / Anachron metallic silver alloy hairspring
+        mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.color.setRGB(0.76, 0.79, 0.84);
+        mat.metalness = 0.96; mat.roughness = 0.18; mat.envMapIntensity = 1.18;
       } else if (mn.includes('gold') || mn.includes('brass') || nm.includes('timing_screw') || nm.includes('chaton_gold')) {
         const set = PBR_SETS.brushedAlt;
         mat.map = null; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00022; mat.roughnessMap = set.roughnessMap;
