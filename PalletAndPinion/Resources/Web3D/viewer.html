@@ -695,7 +695,7 @@
           rctx.fillStyle = rg; rctx.fillRect(x0, 0, sw + 1, size);
         }
       } else {
-        const baseR = isCopper ? 218 : 194, baseG = isCopper ? 156 : 198, baseB = isCopper ? 122 : 204;
+        const baseR = isCopper ? 218 : (calKey.startsWith('miyota-') ? 174 : 194), baseG = isCopper ? 156 : (calKey.startsWith('miyota-') ? 178 : 198), baseB = isCopper ? 122 : (calKey.startsWith('miyota-') ? 184 : 204);
         ctx.fillStyle = `rgb(${baseR},${baseG},${baseB})`; ctx.fillRect(0, 0, size, size);
         bctx.fillStyle = 'rgb(128,128,128)'; bctx.fillRect(0, 0, size, size);
         rctx.fillStyle = 'rgb(74,74,74)'; rctx.fillRect(0, 0, size, size);
@@ -749,21 +749,26 @@
         drawArcText(ctx, 'SWISS MADE', c, c, 250, Math.PI * 0.5, 0.068, '#b88d2c', 'bold 24px "Segoe UI", Arial, sans-serif', true);
       } else if (calKey === 'miyota-9015') {
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = 'rgba(28,32,38,0.88)';
+        ctx.fillStyle = 'rgba(22,26,32,0.92)';
         ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('9015', c, c - 178);
-        ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('JAPAN', c - 295, c + 48);
-        ctx.fillText('MIYOTA CO.', c + 280, c + 36);
-        drawArcText(ctx, 'TWENTY-FOUR 24 JEWELS', c, c, 232, Math.PI * 0.5, 0.088, 'rgba(28,32,38,0.86)', 'bold 28px "Segoe UI", Arial, sans-serif', true);
+        ctx.fillText('9015', c, c - 144);
+        ctx.font = 'bold 32px "Segoe UI", Arial, sans-serif';
+        ctx.fillText('JAPAN', c - 306, c + 56);
+        ctx.fillText('MIYOTA CO.', c + 296, c + 56);
+        drawArcText(ctx, 'TWENTY-FOUR 24 JEWELS', c, c, 232, Math.PI * 0.5, 0.088, 'rgba(22,26,32,0.90)', 'bold 28px "Segoe UI", Arial, sans-serif', true);
       } else if (calKey === 'miyota-8215') {
-        // Curved winding arrow on left + text on right matching cc_8215.jpg
-        ctx.strokeStyle = 'rgba(48,52,58,0.75)'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(c, c, 320, Math.PI * 0.78, Math.PI * 0.94); ctx.stroke();
-        ctx.fillStyle = 'rgba(48,52,58,0.78)';
-        ctx.beginPath(); ctx.moveTo(c - 306, c + 60); ctx.lineTo(c - 332, c + 92); ctx.lineTo(c - 296, c + 98); ctx.closePath(); ctx.fill();
-        drawArcText(ctx, 'MIYOTA CO.  TWENTY-ONE 21 JEWELS', c, c, 336, Math.PI * 0.34, 0.048, 'rgba(42,46,52,0.82)', 'bold 24px "Segoe UI", Arial, sans-serif', true);
-        drawArcText(ctx, 'UNADJUSTED · JAPAN', c, c, 272, Math.PI * 0.34, 0.056, 'rgba(48,52,58,0.74)', 'bold 22px "Segoe UI", Arial, sans-serif', true);
+        // Exact layout matching grid_8215.png: CCW arrow lower-left + stamped text upper-left!
+        ctx.strokeStyle = 'rgba(34,38,44,0.86)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(c, c, 326, Math.PI * 0.78, Math.PI * 0.94); ctx.stroke();
+        ctx.fillStyle = 'rgba(34,38,44,0.88)';
+        ctx.beginPath();
+        ctx.moveTo(c + Math.cos(Math.PI * 0.75) * 326, c + Math.sin(Math.PI * 0.75) * 326);
+        ctx.lineTo(c + Math.cos(Math.PI * 0.805) * 308, c + Math.sin(Math.PI * 0.805) * 308);
+        ctx.lineTo(c + Math.cos(Math.PI * 0.805) * 344, c + Math.sin(Math.PI * 0.805) * 344);
+        ctx.closePath(); ctx.fill();
+        drawArcText(ctx, 'MIYOTA CO.  TWENTY-ONE 21 JEWELS', c, c, 342, Math.PI * 1.32, 0.048, 'rgba(26,30,36,0.90)', 'bold 24px "Segoe UI", Arial, sans-serif', false);
+        drawArcText(ctx, 'UNADJUSTED', c, c, 286, Math.PI * 1.24, 0.056, 'rgba(32,36,42,0.84)', 'bold 22px "Segoe UI", Arial, sans-serif', false);
+        drawArcText(ctx, 'JAPAN', c, c, 232, Math.PI * 1.23, 0.072, 'rgba(28,32,38,0.88)', 'bold 24px "Segoe UI", Arial, sans-serif', false);
       } else if (calKey === 'tmi-nh35a') {
         drawArcText(ctx, 'TMI  ·  NH35A  ·  TWENTY-FOUR 24 JEWELS', c, c, 355, Math.PI * 0.5, 0.052, 'rgba(30,34,40,0.85)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
       } else if (calKey === 'omega-565') {
@@ -1235,7 +1240,7 @@
       if (lo.includes('watchcase_holderring') || lo.includes('watchcase_clamp')) return ['movementHolderRing'];
       if (lo.includes('watchcase_midcase') || lo.includes('watchcase_lug') || lo.includes('watchcase_crowntube') || lo.includes('watchcase_pushertube') || lo.includes('watchcase_bezel') || lo.includes('watchcase_frontcrystal')) return ['frontCrystal'];
       if (lo.includes('mainplate_') || lo === 'mainplate') return ['mainplate'];
-      if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet') || lo.includes('0012_354_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
+      if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet') || lo.includes('0012_354_pallet') || lo.includes('923_600_pallet') || lo.includes('922_820_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
       if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1') || lo.includes('0012_354_auto_top')) return ['autoBridgeScrew1'];
@@ -1246,25 +1251,25 @@
       if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500') || lo.includes('screw_column_wheel')) return ['chronoShoulderScrews'];
       if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
       if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
-      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('0012_100_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
-      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc')) return ['balanceComplete'];
+      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('0012_100_balance') || lo.includes('924_460_balance') || lo.includes('923_998_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
+      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('balance_stud') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc')) return ['balanceComplete'];
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('pallet_bridge')) return ['palletBridge'];
       if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
-      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left')) return ['trainBridgeScrew1'];
-      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot')) return ['trainBridgeScrew2'];
-      if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3')) return ['trainBridgeScrew3'];
+      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left') || lo.includes('924_460_train_right') || lo.includes('923_998_train_right')) return ['trainBridgeScrew1'];
+      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot') || lo.includes('924_460_train_bot') || lo.includes('923_998_train_top')) return ['trainBridgeScrew2'];
+      if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3') || lo.includes('923_600_train_top') || lo.includes('923_998_train_left')) return ['trainBridgeScrew3'];
       if (lo.includes('5106') || lo.includes('901_train') || lo.includes('902_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
       if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top')) return ['barrelBridgeScrew1'];
       if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right')) return ['barrelBridgeScrew2'];
       if (lo.includes('901_barrel') || lo.includes('902_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
       if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('barrel_and_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center')) return ['trainBridge'];
       if (lo.includes('barrel_bridge')) return ['barrelBridge'];
-      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415') || lo.includes('0012_919_ratchet')) return ['ratchetScrew'];
+      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415') || lo.includes('0012_919_ratchet') || lo.includes('923_600_ratchet') || lo.includes('923_998_ratchet')) return ['ratchetScrew'];
       if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
       if (lo.includes('crown_screw') || lo.includes('902_crown') || lo.includes('903_crown') || lo.includes('5423') || lo.includes('screw_crown_wheel')) return ['crownScrew'];
       if (lo.includes('crown_wheel')) return ['crownWheel'];
-      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('904_click') || lo.includes('0012_168_click')) return ['clickScrew'];
+      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('904_click') || lo.includes('0012_168_click') || lo.includes('924_460_click') || lo.includes('922_820_click')) return ['clickScrew'];
       if (lo.includes('click_pawl') || lo.includes('click_spring')) return ['clickPawl', 'clickReturnSpring'];
       if (lo.includes('escape_wheel') || lo.includes('escape_pinion') || lo.includes('jewel_escape')) return ['escapeWheel'];
       if (lo.includes('fourth_wheel') || lo.includes('second_wheel_12') || lo.includes('second_wheel_pinion') || lo.includes('jewel_fourth')) return ['fourthWheel'];
@@ -1913,14 +1918,14 @@
         if (mat.emissive) { mat.emissive.setHex(0x605e56); mat.emissiveIntensity = 0.50; }
       } else if (isJewelMesh) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.68, 0.01, 0.14);
-        mat.metalness = 0.05; mat.roughness = 0.14; mat.envMapIntensity = 0.65;
-        if (mat.emissive) { mat.emissive.setHex(0x4a0014); mat.emissiveIntensity = 0.42; }
+        mat.color.setRGB(0.66, 0.01, 0.14);
+        mat.metalness = 0.04; mat.roughness = 0.24; mat.envMapIntensity = 0.40;
+        if (mat.emissive) { mat.emissive.setHex(0x520016); mat.emissiveIntensity = 0.48; }
       } else if (nm.includes('oscillating_weight_body')) {
         const set = getRotorTex(activeCaliberKey());
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00072; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(1.0, 1.0, 1.0);
-        mat.metalness = 0.86; mat.roughness = 0.72; mat.envMapIntensity = 1.12;
+        mat.metalness = 0.86; mat.roughness = activeCaliberKey().startsWith('miyota-') ? 0.78 : 0.72; mat.envMapIntensity = activeCaliberKey().startsWith('miyota-') ? 0.86 : 1.12;
       } else if (nm.includes('oscillating_weight_rim_inner')) {
         const set = PBR_SETS.radialDark;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
