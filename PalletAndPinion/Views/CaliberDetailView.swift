@@ -8,7 +8,7 @@ struct CaliberDetailView: View {
     @State private var selectedSubAssembly: SubAssemblyID?
     @State private var inspectedPart: PartItem?
     @State private var showRescue = false
-    @State private var heroMode: HeroDisplayMode = .usdz
+    @State private var heroMode: HeroDisplayMode = .cad
     @State private var selectedUSDZPart: String? = nil
     @State private var showRotor: Bool = true
     @State private var webResetToken: Int = 0
@@ -24,30 +24,20 @@ struct CaliberDetailView: View {
     }
 
     enum HeroDisplayMode: String, CaseIterable, Identifiable {
-        case macro = "Macro Studio"
-        case usdz = "Blender CAD"
-        case model3D = "3D Explode"
+        case macro = "Photo"
+        case cad = "3D CAD"
         var id: String { rawValue }
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                // Sleek Macro Studio ↔ Blender CAD (.usdz) ↔ 3D Explode Hero Switcher
+                // Clean 2-tab switcher: Photo ↔ unified interactive 3D CAD (orbit, 2-finger pan/zoom, 0–100% explode)
                 Picker("Hero View", selection: $heroMode) {
                     Text(HeroDisplayMode.macro.rawValue).tag(HeroDisplayMode.macro)
-                    if bundledGLB != nil || bundledUSDZ != nil {
-                        Text(HeroDisplayMode.usdz.rawValue).tag(HeroDisplayMode.usdz)
-                    }
-                    Text(HeroDisplayMode.model3D.rawValue).tag(HeroDisplayMode.model3D)
+                    Text(HeroDisplayMode.cad.rawValue).tag(HeroDisplayMode.cad)
                 }
                 .pickerStyle(.segmented)
-                .onChange(of: heroMode) { _, nextMode in
-                    if bundledGLB != nil && nextMode == .model3D && explodeAmount < 0.05 {
-                        explodeAmount = 0.65
-                        webResetToken += 1
-                    }
-                }
 
                 if heroMode == .macro {
                     InteractiveMacroHeroView(caliber: caliber) { sub in
@@ -62,14 +52,14 @@ struct CaliberDetailView: View {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
                     )
-                } else if (heroMode == .usdz || heroMode == .model3D), let glbFile = bundledGLB {
+                } else if heroMode == .cad, let glbFile = bundledGLB {
                     ZStack(alignment: .bottom) {
                         WatchGLBViewer(
                             modelFileName: glbFile,
                             explodeAmount: explodeAmount,
                             showRotor: showRotor,
                             highlightSubAssembly: selectedSubAssembly?.rawValue,
-                            preset: heroMode == .model3D ? "hero34" : "overhead",
+                            preset: "overhead",
                             resetToken: webResetToken,
                             rotorAngleRad: (WatchGLBViewer.hasAutomaticRotor(for: caliber.id) && gravity.isEnabled && showRotor) ? gravity.angleRadians : nil,
                             onSelectPart: { partName in
@@ -219,7 +209,7 @@ struct CaliberDetailView: View {
                                 .stroke((mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.45), lineWidth: 0.9)
                         )
                     }
-                } else if heroMode == .usdz, let usdzInfo = USDZMovementView.resolvedModelInfo(for: caliber.id) {
+                } else if heroMode == .cad, let usdzInfo = USDZMovementView.resolvedModelInfo(for: caliber.id) {
                     ZStack(alignment: .bottom) {
                         USDZMovementView(
                             usdzURL: usdzInfo.url,
@@ -577,7 +567,7 @@ struct CaliberDetailView: View {
                     explodeAmount: explodeAmount,
                     showRotor: showRotor,
                     highlightSubAssembly: selectedSubAssembly?.rawValue,
-                    preset: heroMode == .model3D ? "hero34" : "overhead"
+                    preset: "overhead"
                 )
             }
         }

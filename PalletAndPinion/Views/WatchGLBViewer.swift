@@ -91,36 +91,27 @@ struct WatchGLBViewer: UIViewRepresentable {
         }
     }
 
+    /// Calibers whose 3D CAD contours have been photo-traced directly over real manufacturer
+    /// movement photographs/PDFs and verified side-by-side. Every other movement is explicitly
+    /// labeled as a simplified diagram until its blueprint rebuild completes.
+    static let photoTracedCalibers: Set<String> = []
+
     static func badgeTitle(for caliberID: String) -> String {
-        if caliberID == "tmi-nh35a" { return "TMI 25062025 BLUEPRINT · MOVEMENT SIDE" }
+        if photoTracedCalibers.contains(caliberID) {
+            return "PHOTO-TRACED 3D CAD · MOVEMENT SIDE"
+        }
         let base = familyBaseMap[caliberID] ?? caliberID
         if mismatchWarning(for: caliberID)?.hasPrefix("REPRESENTATIVE BASE") == true {
-            return "⚠ REPRESENTATIVE ONLY (\(base.uppercased()))"
+            return "⚠ SIMPLIFIED BASE ONLY (\(base.uppercased()))"
         }
-        if base != caliberID {
-            return "FAMILY BASE (\(base.uppercased())) · MOVEMENT SIDE"
-        }
-        return "SCULPTED FAMILY CAD · MOVEMENT SIDE"
+        return "SIMPLIFIED DIAGRAM · REBUILD IN PROGRESS"
     }
 
     static func honestySubtitle(for caliberID: String) -> String {
-        let base = familyBaseMap[caliberID] ?? caliberID
-        if caliberID == "tmi-nh35a" {
-            return "15T escape exact · Spron alloy hairspring · no dial side in GLB"
+        if photoTracedCalibers.contains(caliberID) {
+            return "Contoured from real photo · 1-finger orbit · 2-finger pan/zoom"
         }
-        if base == "eta-6497-1" || base == "eta-6498-1" {
-            return "96T barrel · 15T escape · pallet fork · no dial side in GLB"
-        }
-        if base == "omega-565" {
-            return "Smooth Glucydur balance · 15T escape · pallet fork · no dial side"
-        }
-        if base == "miyota-9015" {
-            return "3 rotor screws (923-999) · Parashock wire · pallet fork · no dial side"
-        }
-        if screwedBalanceBases.contains(base) {
-            return "15T escape · pallet fork · screwed balance · no dial side in GLB"
-        }
-        return "15T escape · pallet fork · pinions & clips · no dial side in GLB"
+        return "Not yet photo-traced · verify layout vs factory sheet · 2-finger pan"
     }
 
     static func resolvedBundleURL(for relativeName: String) -> URL? {
