@@ -386,98 +386,180 @@
     }
 
     // Crisp 1024x1024 offline Dial, Day Disc & Date Ring CanvasTextures (ZERO baked-in numbers inside punched apertures!)
+    const CALIBER_SPECS = {
+      'valjoux-7750':   { dia: 30.0, layout: 'chrono_daydate', dateR: 11.65, title: 'CHRONOGRAPH',     sub: 'AUTOMATIC · 25 JEWELS', foot: 'CAL. 7750 · SWISS MADE' },
+      'eta-2824-sw200': { dia: 25.6, layout: 'three_hand_date', dateR: 10.15, title: 'AUTOMATIC',      sub: '25 JEWELS · 28,800 vph', foot: 'CAL. 2824-2 · SWISS MADE' },
+      'eta-2892-a2':    { dia: 25.6, layout: 'three_hand_date', dateR: 10.15, title: 'AUTOMATIC',      sub: '21 JEWELS · SLIM',       foot: 'CAL. 2892A2 · SWISS MADE' },
+      'eta-6497-1':     { dia: 36.6, layout: 'small_sec_9',     dateR: 14.50, title: 'MECHANICAL',     sub: '17 JEWELS · MANUAL',     foot: 'CAL. 6497-1 · SWISS MADE' },
+      'eta-6498-1':     { dia: 36.6, layout: 'small_sec_6',     dateR: 14.50, title: 'MECHANICAL',     sub: '17 JEWELS · MANUAL',     foot: 'CAL. 6498-1 · SWISS MADE' },
+      'eta-7001':       { dia: 23.3, layout: 'small_sec_6',     dateR:  9.20, title: 'EXTRA FLAT',     sub: '17 JEWELS · MANUAL',     foot: 'CAL. 7001 · SWISS MADE' },
+      'miyota-9015':    { dia: 26.0, layout: 'three_hand_date', dateR: 10.30, title: 'AUTOMATIC',      sub: '24 JEWELS · HI-BEAT',    foot: 'CAL. 9015 · JAPAN' },
+      'miyota-8215':    { dia: 26.0, layout: 'three_hand_date', dateR: 10.30, title: 'AUTOMATIC',      sub: '21 JEWELS',              foot: 'CAL. 8215 · JAPAN' },
+      'tmi-nh35a':      { dia: 27.4, layout: 'three_hand_date', dateR: 10.85, title: 'AUTOMATIC',      sub: '24 JEWELS · DIASHOCK',   foot: 'CAL. NH35A · JAPAN' },
+      'as-1130':        { dia: 29.4, layout: 'small_sec_6',     dateR: 11.60, title: 'WEHRMACHTSWERK', sub: '17 JEWELS · MANUAL',     foot: 'CAL. AS 1130 · SWISS' },
+      'omega-565':      { dia: 27.9, layout: 'three_hand_date', dateR: 11.05, title: 'CHRONOMETER',    sub: '24 JEWELS · ADJUSTED',   foot: 'CAL. 565 · SWISS MADE' },
+      'valjoux-72':     { dia: 29.5, layout: 'chrono_3compax',  dateR: 11.60, title: 'CHRONOGRAPH',    sub: 'COLUMN WHEEL · 17J',     foot: 'CAL. 72 · SWISS MADE' },
+      'seagull-st1901': { dia: 31.3, layout: 'chrono_2compax',  dateR: 12.40, title: 'CHRONOGRAPH',    sub: '21 JEWELS · COLUMN WHL', foot: 'CAL. ST1901' },
+      'vostok-2416b':   { dia: 24.0, layout: 'three_hand_date', dateR:  9.50, title: 'AUTOMATIC',      sub: '31 JEWELS',              foot: 'CAL. 2416B · CHISTOPOL' },
+    };
+    function activeCaliberKey() {
+      const u = (currentModelURL || '').toLowerCase();
+      for (const k of Object.keys(CALIBER_SPECS)) {
+        if (u.includes(k)) return k;
+      }
+      return 'valjoux-7750';
+    }
+    function activeCaliberSpec() {
+      return CALIBER_SPECS[activeCaliberKey()];
+    }
+
     function makeDialFaceTexture(calKey) {
-      const size = 1024, cx = 512, cy = 512, k = size / 30.0;
+      const spec = CALIBER_SPECS[calKey] || CALIBER_SPECS['valjoux-7750'];
+      const D = spec.dia;
+      const size = 1024, cx = 512, cy = 512, k = size / D;
       const cv = document.createElement('canvas'); cv.width = cv.height = size;
       const ctx = cv.getContext('2d');
       // Rich matte sunburst navy-anthracite dial
       const bg = ctx.createRadialGradient(cx, cy - 80, 40, cx, cy, 520);
-      bg.addColorStop(0.0, '#1e2636');
-      bg.addColorStop(0.55, '#121824');
-      bg.addColorStop(1.0, '#0a0e16');
+      if (spec.layout === 'three_hand_date') {
+        bg.addColorStop(0.0, '#222b3d'); bg.addColorStop(0.55, '#131926'); bg.addColorStop(1.0, '#090d14');
+      } else if (spec.layout.startsWith('small_sec')) {
+        bg.addColorStop(0.0, '#2a241d'); bg.addColorStop(0.55, '#171411'); bg.addColorStop(1.0, '#0c0a08');
+      } else {
+        bg.addColorStop(0.0, '#1e2636'); bg.addColorStop(0.55, '#121824'); bg.addColorStop(1.0, '#0a0e16');
+      }
       ctx.fillStyle = bg; ctx.fillRect(0, 0, size, size);
-      // Fine radial brushing lines
       for (let i = 0; i < 360; i++) {
         const a = (i / 360) * Math.PI * 2;
         ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,0.018)' : 'rgba(0,0,0,0.03)';
         ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy);
         ctx.lineTo(cx + Math.cos(a) * 520, cy + Math.sin(a) * 520); ctx.stroke();
       }
-      // Outer 1/4-second chronograph minute track (4 ticks per second!)
+      // Outer minute/seconds track scaled proportionally to caliber diameter
+      const rEdge = D * 0.478;
       for (let t = 0; t < 240; t++) {
         const a = (t / 240) * Math.PI * 2 - Math.PI / 2;
         const isHr = (t % 20 === 0), isSec = (t % 4 === 0);
-        const r1 = 14.35 * k, r0 = (isHr ? 13.0 : (isSec ? 13.6 : 13.95)) * k;
+        const r1 = rEdge * k, r0 = (rEdge - (isHr ? D * 0.044 : (isSec ? D * 0.025 : D * 0.013))) * k;
         ctx.strokeStyle = isHr ? '#e6c882' : (isSec ? '#e2e6ef' : 'rgba(220,225,235,0.45)');
-        ctx.lineWidth = isHr ? 5.0 : (isSec ? 2.2 : 1.0);
+        ctx.lineWidth = isHr ? 5.2 : (isSec ? 2.2 : 1.0);
         ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
         ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
       }
-      // Hour numerals (clean crisp horology serif/sans — omit 3/6/9/12 where sub-dials or day-date window sit!)
+      // Hour numerals (omit numerals occluded by apertures or sub-dials)
       ctx.fillStyle = '#f2f0e8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = 'bold 54px -apple-system, Helvetica, sans-serif';
       for (let h = 1; h <= 12; h++) {
-        if (calKey === 'valjoux-7750' && (h === 3 || h === 6 || h === 9 || h === 12)) continue;
+        if (spec.layout === 'chrono_daydate' && (h === 3 || h === 6 || h === 9 || h === 12)) continue;
+        if (spec.layout === 'chrono_3compax' && (h === 3 || h === 6 || h === 9)) continue;
+        if (spec.layout === 'chrono_2compax' && (h === 3 || h === 9)) continue;
+        if (spec.layout === 'three_hand_date' && h === 3) continue;
+        if (spec.layout === 'small_sec_9' && h === 9) continue;
+        if (spec.layout === 'small_sec_6' && h === 6) continue;
         const a = (h / 12) * Math.PI * 2 - Math.PI / 2;
-        ctx.fillText(String(h), cx + Math.cos(a) * 11.45 * k, cy + Math.sin(a) * 11.45 * k);
+        ctx.fillText(String(h), cx + Math.cos(a) * (D * 0.378) * k, cy + Math.sin(a) * (D * 0.378) * k);
       }
-      if (calKey === 'valjoux-7750') {
-        const drawSubDial = (sx, sy, rMm, labels, stepTicks, title) => {
-          const px = cx + sx * k, py = cy + sy * k, rr = rMm * k;
-          const sg = ctx.createRadialGradient(px, py, 4, px, py, rr);
-          sg.addColorStop(0.0, '#192130'); sg.addColorStop(0.88, '#101622'); sg.addColorStop(1.0, '#2b3446');
-          ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.fill();
-          // Concentric snailed grooves
-          ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1.0;
-          for (let g = 18; g < rr - 4; g += 7) {
-            ctx.beginPath(); ctx.arc(px, py, g, 0, Math.PI * 2); ctx.stroke();
-          }
-          ctx.strokeStyle = '#c8aa6e'; ctx.lineWidth = 2.6;
-          ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.stroke();
-          for (let i = 0; i < stepTicks; i++) {
-            const a = (i / stepTicks) * Math.PI * 2 - Math.PI / 2;
-            const maj = (i % (stepTicks / labels.length) === 0);
-            const r0 = rr - (maj ? 16 : 9);
-            ctx.strokeStyle = maj ? '#f2f0e8' : 'rgba(230,235,245,0.5)';
-            ctx.lineWidth = maj ? 2.4 : 1.1;
-            ctx.beginPath(); ctx.moveTo(px + Math.cos(a) * r0, py + Math.sin(a) * r0);
-            ctx.lineTo(px + Math.cos(a) * (rr - 2), py + Math.sin(a) * (rr - 2)); ctx.stroke();
-          }
-          ctx.fillStyle = '#e8eaf0'; ctx.font = 'bold 26px -apple-system, Helvetica, sans-serif';
-          labels.forEach((lb, idx) => {
-            const a = (idx / labels.length) * Math.PI * 2 - Math.PI / 2;
-            ctx.fillText(lb, px + Math.cos(a) * (rr * 0.64), py + Math.sin(a) * (rr * 0.64));
-          });
-          ctx.fillStyle = 'rgba(200,170,110,0.85)'; ctx.font = '600 13px -apple-system, sans-serif';
-          ctx.fillText(title, px, py + rr * 0.30);
-        };
+      const drawSubDial = (sx, sy, rMm, labels, stepTicks, title) => {
+        const px = cx + sx * k, py = cy + sy * k, rr = rMm * k;
+        const sg = ctx.createRadialGradient(px, py, 4, px, py, rr);
+        sg.addColorStop(0.0, '#192130'); sg.addColorStop(0.88, '#101622'); sg.addColorStop(1.0, '#2b3446');
+        ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 1.0;
+        for (let g = 18; g < rr - 4; g += 7) { ctx.beginPath(); ctx.arc(px, py, g, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.strokeStyle = '#c8aa6e'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.stroke();
+        for (let i = 0; i < stepTicks; i++) {
+          const a = (i / stepTicks) * Math.PI * 2 - Math.PI / 2;
+          const maj = (i % Math.max(1, Math.round(stepTicks / labels.length)) === 0);
+          const r0 = rr - (maj ? 16 : 9);
+          ctx.strokeStyle = maj ? '#f2f0e8' : 'rgba(230,235,245,0.5)';
+          ctx.lineWidth = maj ? 2.4 : 1.1;
+          ctx.beginPath(); ctx.moveTo(px + Math.cos(a) * r0, py + Math.sin(a) * r0);
+          ctx.lineTo(px + Math.cos(a) * (rr - 2), py + Math.sin(a) * (rr - 2)); ctx.stroke();
+        }
+        ctx.fillStyle = '#e8eaf0'; ctx.font = 'bold 26px -apple-system, Helvetica, sans-serif';
+        labels.forEach((lb, idx) => {
+          const a = (idx / labels.length) * Math.PI * 2 - Math.PI / 2;
+          ctx.fillText(lb, px + Math.cos(a) * (rr * 0.64), py + Math.sin(a) * (rr * 0.64));
+        });
+        ctx.fillStyle = 'rgba(200,170,110,0.85)'; ctx.font = '600 13px -apple-system, sans-serif';
+        ctx.fillText(title, px, py + rr * 0.30);
+      };
+      if (spec.layout === 'chrono_daydate') {
         drawSubDial(-0.09, -7.99, 3.65, ['30', '5', '10', '15', '20', '25'], 30, 'MIN');
         drawSubDial(-8.19,  0.01, 3.35, ['60', '20', '40'], 12, 'SEC');
         drawSubDial( 0.00,  8.00, 3.65, ['12', '3', '6', '9'], 12, 'HOUR');
         ctx.fillStyle = '#e6c882'; ctx.font = 'bold 20px -apple-system, sans-serif';
-        ctx.fillText('CHRONOGRAPH', cx - 6.0 * k, cy + 5.2 * k);
+        ctx.fillText(spec.title, cx - 6.0 * k, cy + 5.2 * k);
         ctx.fillStyle = '#cfd5e0'; ctx.font = '600 15px -apple-system, sans-serif';
-        ctx.fillText('AUTOMATIC · 25 JEWELS', cx + 6.0 * k, cy + 5.2 * k);
+        ctx.fillText(spec.sub, cx + 6.0 * k, cy + 5.2 * k);
         ctx.fillStyle = '#9aa3b2'; ctx.font = '600 14px -apple-system, sans-serif';
-        ctx.fillText('CAL. 7750 · SWISS MADE', cx, cy + 12.6 * k);
+        ctx.fillText(spec.foot, cx, cy + 12.6 * k);
+      } else if (spec.layout === 'chrono_3compax') {
+        drawSubDial( D * 0.25, 0, D * 0.118, ['30', '10', '20'], 15, 'MIN');
+        drawSubDial(-D * 0.25, 0, D * 0.118, ['60', '20', '40'], 12, 'SEC');
+        drawSubDial(0, D * 0.25, D * 0.118, ['12', '3', '6', '9'], 12, 'HOUR');
+        ctx.fillStyle = '#e6c882'; ctx.font = 'bold 26px -apple-system, sans-serif';
+        ctx.fillText(spec.title, cx, cy - D * 0.18 * k);
+        ctx.fillStyle = '#cfd5e0'; ctx.font = '600 16px -apple-system, sans-serif';
+        ctx.fillText(spec.sub, cx, cy - D * 0.13 * k);
+        ctx.fillStyle = '#9aa3b2'; ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText(spec.foot, cx, cy + D * 0.41 * k);
+      } else if (spec.layout === 'chrono_2compax') {
+        drawSubDial( D * 0.24, 0, D * 0.125, ['30', '10', '20'], 15, 'MIN');
+        drawSubDial(-D * 0.24, 0, D * 0.125, ['60', '20', '40'], 12, 'SEC');
+        ctx.fillStyle = '#e6c882'; ctx.font = 'bold 28px -apple-system, sans-serif';
+        ctx.fillText(spec.title, cx, cy - D * 0.19 * k);
+        ctx.fillStyle = '#cfd5e0'; ctx.font = '600 17px -apple-system, sans-serif';
+        ctx.fillText(spec.sub, cx, cy + D * 0.19 * k);
+        ctx.fillStyle = '#9aa3b2'; ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText(spec.foot, cx, cy + D * 0.27 * k);
+      } else if (spec.layout === 'small_sec_9') {
+        drawSubDial(-D * 0.278, 0, D * 0.118, ['60', '20', '40'], 12, 'SEC');
+        ctx.fillStyle = '#e6c882'; ctx.font = 'bold 28px -apple-system, sans-serif';
+        ctx.fillText(spec.title, cx, cy - D * 0.18 * k);
+        ctx.fillStyle = '#cfd5e0'; ctx.font = '600 18px -apple-system, sans-serif';
+        ctx.fillText(spec.sub, cx, cy + D * 0.18 * k);
+        ctx.fillStyle = '#9aa3b2'; ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText(spec.foot, cx, cy + D * 0.26 * k);
+      } else if (spec.layout === 'small_sec_6') {
+        drawSubDial(0, D * 0.245, D * 0.122, ['60', '20', '40'], 12, 'SEC');
+        ctx.fillStyle = '#e6c882'; ctx.font = 'bold 28px -apple-system, sans-serif';
+        ctx.fillText(spec.title, cx, cy - D * 0.18 * k);
+        ctx.fillStyle = '#cfd5e0'; ctx.font = '600 18px -apple-system, sans-serif';
+        ctx.fillText(spec.sub, cx, cy - D * 0.11 * k);
+        ctx.fillStyle = '#9aa3b2'; ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText(spec.foot, cx, cy + D * 0.42 * k);
+      } else {
+        // three_hand_date — clean Swiss/Japanese layout, NO baked-in number inside 3:00 punched aperture!
+        ctx.fillStyle = '#e6c882'; ctx.font = 'bold 28px -apple-system, sans-serif';
+        ctx.fillText(spec.title, cx, cy - D * 0.175 * k);
+        ctx.fillStyle = '#cfd5e0'; ctx.font = '600 18px -apple-system, sans-serif';
+        ctx.fillText(spec.sub, cx, cy + D * 0.185 * k);
+        ctx.fillStyle = '#9aa3b2'; ctx.font = '600 15px -apple-system, sans-serif';
+        ctx.fillText(spec.foot, cx, cy + D * 0.265 * k);
       }
       const tex = new THREE.CanvasTexture(cv);
       tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = maxAniso;
       return tex;
     }
 
-    function makeDateRingTexture() {
-      const size = 1024, cx = 512, cy = 512, k = size / 30.0;
+    function makeDateRingTexture(calKey) {
+      const spec = CALIBER_SPECS[calKey] || CALIBER_SPECS['valjoux-7750'];
+      const D = spec.dia;
+      const size = 1024, cx = 512, cy = 512, k = size / D;
       const cv = document.createElement('canvas'); cv.width = cv.height = size;
       const ctx = cv.getContext('2d');
       ctx.fillStyle = '#f2efe6'; ctx.fillRect(0, 0, size, size);
-      // Subtle ring borders
+      const rTxtMm = spec.dateR;
+      const rOuter = (rTxtMm + D * 0.063) * k;
+      const rInner = (rTxtMm - D * 0.056) * k;
       ctx.strokeStyle = '#c8c3b6'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(cx, cy, 13.55 * k, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx, cy, 9.95 * k, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, rOuter, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, rInner, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#14171f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = 'bold 38px -apple-system, Helvetica, sans-serif';
-      const rTxt = 11.65 * k;
+      ctx.font = `bold ${Math.round(38 * (30.0 / D) * (D / 30.0))}px -apple-system, Helvetica, sans-serif`;
+      const rTxt = rTxtMm * k;
       // Place "15" dead at angle 0 (3:00 RIGHT = inside punched Date Window!)
       for (let d = 1; d <= 31; d++) {
         const a = ((d - 15) / 31) * Math.PI * 2;
@@ -504,7 +586,6 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = 'bold 42px -apple-system, Helvetica, sans-serif';
       const rTxt = 7.50 * k;
-      // "WED" dead at angle 0 (3:00 RIGHT = inside punched Day Window!), "SUN" red!
       days.forEach((lbl, i) => {
         const a = (i / 7) * Math.PI * 2;
         ctx.save();
@@ -519,6 +600,17 @@
       return tex;
     }
 
+    const dialTexCache = {};
+    const dateTexCache = {};
+    function getDialTex(calKey) {
+      if (!dialTexCache[calKey]) dialTexCache[calKey] = makeDialFaceTexture(calKey);
+      return dialTexCache[calKey];
+    }
+    function getDateTex(calKey) {
+      if (!dateTexCache[calKey]) dateTexCache[calKey] = makeDateRingTexture(calKey);
+      return dateTexCache[calKey];
+    }
+
     const PBR_SETS = {
       brushedBridge: makeLinearBrushedMaps({ base: 168, contrast: 58, angleDeg: 18, seed: 11, warm: 3, cool: 5 }),
       brushedAlt:    makeLinearBrushedMaps({ base: 150, contrast: 60, angleDeg: -34, seed: 29, warm: 0, cool: 6 }),
@@ -528,8 +620,6 @@
       radialSun:     makeRadialSunburstMaps({ base: 166, contrast: 58, seed: 99 }),
       radialDark:    makeRadialSunburstMaps({ base: 132, contrast: 50, seed: 121 }),
       perlage:       makePerlageMaps({ base: 152, seed: 41 }),
-      dial7750:      makeDialFaceTexture('valjoux-7750'),
-      dateRingTex:   makeDateRingTexture(),
       dayDiscTex:    makeDayDiscTexture(),
     };
 
@@ -694,8 +784,8 @@
     function explodeVectorFor(rawName) {
       const lo = rawName.toLowerCase();
       const s = maxSpan / MODEL_SCALE;
-      const crownSign = ((currentModelURL || '').toLowerCase().includes('valjoux-7750') || (currentModelURL || '').toLowerCase().includes('eta-2824')) ? -1 : 1;
-      if (lo.includes('mainplate_100') || lo.includes('mainplate_well') || lo.includes('mainplate_hole') || lo.includes('mainplate_jewel') || lo === 'mainplate') return new THREE.Vector3(0, 0, 0);
+      const crownSign = -1; // All v6 two-sided models orient crown at 9:00 (-X)
+      if (lo.includes('mainplate_') || lo === 'mainplate') return new THREE.Vector3(0, 0, 0);
       if (lo.includes('hands_')) return new THREE.Vector3(0, -s * 0.72, 0);
       if (lo.includes('watch_dial') || lo.includes('dial_window')) return new THREE.Vector3(0, -s * 0.56, 0);
       if (lo.includes('date_ring') || lo.includes('day_disc')) return new THREE.Vector3(0, -s * 0.40, 0);
@@ -827,48 +917,49 @@
 
     function pieceKeysForMesh(rawName) {
       const lo = (rawName || '').toLowerCase();
+      if (lo.includes('mainplate_') || lo === 'mainplate') return ['mainplate'];
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
       if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
       if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
       if (lo.includes('51142') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
-      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive')) return ['autoBridge'];
+      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
       if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500')) return ['chronoShoulderScrews'];
       if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
       if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
-      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
-      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc')) return ['balanceComplete'];
-      if (lo.includes('pallet_bridge_screw') || lo.includes('5125')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
+      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
+      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc')) return ['balanceComplete'];
+      if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('pallet_bridge')) return ['palletBridge'];
       if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
-      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('train_bridge_screw_1')) return ['trainBridgeScrew1'];
-      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('train_bridge_screw_2')) return ['trainBridgeScrew2'];
+      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1')) return ['trainBridgeScrew1'];
+      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2')) return ['trainBridgeScrew2'];
       if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3')) return ['trainBridgeScrew3'];
-      if (lo.includes('5106') || lo.includes('901_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
-      if (lo.includes('901_barrel_left')) return ['barrelBridgeScrew1'];
-      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot')) return ['barrelBridgeScrew2'];
-      if (lo.includes('901_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
-      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge')) return ['trainBridge'];
+      if (lo.includes('5106') || lo.includes('901_train') || lo.includes('902_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
+      if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top')) return ['barrelBridgeScrew1'];
+      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right')) return ['barrelBridgeScrew2'];
+      if (lo.includes('901_barrel') || lo.includes('902_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
+      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center')) return ['trainBridge'];
       if (lo.includes('barrel_bridge')) return ['barrelBridge'];
-      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('5415')) return ['ratchetScrew'];
+      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415')) return ['ratchetScrew'];
       if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
-      if (lo.includes('crown_screw') || lo.includes('5423')) return ['crownScrew'];
+      if (lo.includes('crown_screw') || lo.includes('902_crown') || lo.includes('903_crown') || lo.includes('5423')) return ['crownScrew'];
       if (lo.includes('crown_wheel')) return ['crownWheel'];
-      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw')) return ['clickScrew'];
+      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('904_click')) return ['clickScrew'];
       if (lo.includes('click_pawl') || lo.includes('click_spring')) return ['clickPawl', 'clickReturnSpring'];
-      if (lo.includes('escape_wheel') || lo.includes('jewel_escape')) return ['escapeWheel'];
-      if (lo.includes('fourth_wheel') || lo.includes('jewel_fourth')) return ['fourthWheel'];
+      if (lo.includes('escape_wheel') || lo.includes('escape_pinion') || lo.includes('jewel_escape')) return ['escapeWheel'];
+      if (lo.includes('fourth_wheel') || lo.includes('second_wheel_12') || lo.includes('second_wheel_pinion') || lo.includes('jewel_fourth')) return ['fourthWheel'];
       if (lo.includes('third_wheel') || lo.includes('jewel_train_third')) return ['thirdWheel'];
-      if (lo.includes('center_wheel') || lo.includes('chrono_wheel') || lo.includes('minute_counter') || lo.includes('minute_driving')) return ['centerWheel'];
+      if (lo.includes('center_wheel') || lo.includes('intermediate_wheel_10') || lo.includes('intermediate_pinion') || lo.includes('chrono_wheel') || lo.includes('minute_counter') || lo.includes('minute_driving')) return ['centerWheel'];
       if (lo.includes('hands_')) return ['handsStack'];
       if (lo.includes('watch_dial') || lo.includes('dial_window')) return ['watchDial'];
       if (lo.includes('date_ring')) return ['dateRing'];
       if (lo.includes('day_disc')) return ['dayWheelCClip'];
       if (lo.includes('dial_cannon') || lo.includes('dial_minute') || lo.includes('dial_hour')) return ['cannonPinionAndMinute'];
       if (lo.includes('keyless_')) return ['yokeAndYokeSpring'];
-      if (lo.includes('barrel_lid') || lo.includes('mainspring_coil')) return ['barrelLidAndMainspring'];
-      if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_arbor')) return ['mainspringBarrel'];
+      if (lo.includes('barrel_lid')) return ['barrelLidAndMainspring'];
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_arbor') || lo.includes('mainspring_coil')) return ['mainspringBarrel'];
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('sliding_pinion') || lo.includes('winding_pinion')) return ['windingStem'];
       if (lo.includes('setting_lever')) return ['settingLeverScrew'];
       return ['mainplate'];
@@ -1037,11 +1128,11 @@
          nm.includes('jewel') || /^[a-z]{0,2}j\d*(_\d+)?$|^cj|^tj|^fj/.test(nm));
 
       if (lo.includes('watch_dial')) {
-        mat.map = PBR_SETS.dial7750; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.map = getDialTex(activeCaliberKey()); mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(1.0, 1.0, 1.0);
         mat.metalness = 0.24; mat.roughness = 0.34; mat.envMapIntensity = 0.72;
       } else if (lo.includes('date_ring')) {
-        mat.map = PBR_SETS.dateRingTex; mat.bumpMap = null; mat.roughnessMap = null;
+        mat.map = getDateTex(activeCaliberKey()); mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(1.0, 1.0, 1.0);
         mat.metalness = 0.0; mat.roughness = 0.48; mat.envMapIntensity = 0.90;
         if (mat.emissive) { mat.emissive.setHex(0x282622); mat.emissiveIntensity = 0.35; }
@@ -1052,8 +1143,9 @@
         if (mat.emissive) { mat.emissive.setHex(0x282622); mat.emissiveIntensity = 0.35; }
       } else if (isJewelMesh) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
-        mat.color.setRGB(0.36, 0.008, 0.065);
-        mat.metalness = 0.08; mat.roughness = 0.08; mat.envMapIntensity = 0.95;
+        mat.color.setRGB(0.68, 0.01, 0.14);
+        mat.metalness = 0.05; mat.roughness = 0.14; mat.envMapIntensity = 0.65;
+        if (mat.emissive) { mat.emissive.setHex(0x4a0014); mat.emissiveIntensity = 0.42; }
       } else if ((mn.includes('reverser') || nm.includes('reversing_wheel')) && !(currentModelURL || '').toLowerCase().includes('valjoux-7750')) {
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA 2824/2892 Teflon-coated crimson reversing wheels!
@@ -1190,12 +1282,13 @@
             if (!pos) return;
             const scX = Math.abs(mesh.scale.x) || 1.0;
             const scZ = Math.abs(mesh.scale.z) || 1.0;
+            const diaM = activeCaliberSpec().dia * 0.001;
             const uvs = new Float32Array(pos.count * 2);
             for (let i = 0; i < pos.count; i++) {
               const vx = pos.getX(i) * scX + mesh.position.x;
               const vz = pos.getZ(i) * scZ + mesh.position.z;
-              uvs[i * 2] = 0.5 - vx / 0.030;
-              uvs[i * 2 + 1] = 0.5 - vz / 0.030;
+              uvs[i * 2] = 0.5 - vx / diaM;
+              uvs[i * 2 + 1] = 0.5 - vz / diaM;
             }
             g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
           };
