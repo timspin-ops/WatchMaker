@@ -86,6 +86,9 @@ jobs:
           assert ctype == 2, f"Expected RGB (no alpha, color_type=2), got {ctype}"
           PY
 
+      - name: Validate calibers.json strict Swift Codable schema
+        run: python3 scripts/validate_calibers_json.py
+
       - name: Generate Xcode project
         run: xcodegen generate
 

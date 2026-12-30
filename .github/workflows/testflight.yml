@@ -91,6 +91,9 @@ jobs:
             echo "::warning::One or more TestFlight secrets are missing (APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64). Will verify unsigned release build only."
           fi
 
+      - name: Validate calibers.json strict Swift Codable schema
+        run: python3 scripts/validate_calibers_json.py
+
       - name: Generate Xcode project
         run: xcodegen generate
 
