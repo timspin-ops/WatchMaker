@@ -381,7 +381,7 @@ struct PieceByPieceBenchView: View {
     @State private var sideFlipVersion: Int = 0
     @State private var activeLiftAmount: Double = 0.0
     @State private var useCADViewer: Bool = true
-    @State private var cadExplodeAmount: Double = 0.28
+    @State private var cadExplodeAmount: Double = 0.0
     @State private var selectedCADPart: String? = nil
     @State private var showFullScreenCAD: Bool = false
 
@@ -502,9 +502,12 @@ struct PieceByPieceBenchView: View {
                                 WatchGLBViewer(
                                     modelFileName: glbFile,
                                     explodeAmount: cadExplodeAmount,
-                                    showRotor: cadShowRotor,
+                                    showRotor: !removed.contains(.rotor),
                                     highlightSubAssembly: cadHighlightSub,
                                     preset: "overhead",
+                                    resetToken: sideFlipVersion,
+                                    hiddenPieceKeys: Array(removed.map(\.rawValue)).sorted(),
+                                    targetPieceKey: currentActiveTarget?.rawValue,
                                     onSelectPart: { partName in selectedCADPart = partName }
                                 )
                                 .frame(height: 335)
@@ -931,14 +934,15 @@ struct PieceByPieceBenchView: View {
         blockedFlash = nil
         lastActionPiece = nil
         removedHistory = []
+        sideFlipVersion += 1
         if mode == .teardown {
             removed = []
-            message = "Tap the glowing piece/screw directly on the 3D watch (or press Remove Next) — one tap moves it right into your basket & carousel!"
+            message = "Tap the glowing piece/screw or press Remove Next — follow the gold pointer arrow! Camera resets overhead each step."
             messageColor = BenchTheme.brassBright
         } else {
             removed = Set(activePieces.filter { $0 != .mainplate })
             if mode == .rebuild {
-                message = "Reverse Rebuild ready! Tap Install Next (or pick directly from baskets)."
+                message = "Build Up starts from the bare Mainplate! Tap Install Next to add each piece in order — oil & torque cues appear at every step."
                 messageColor = BenchTheme.emerald
             } else {
                 message = "BASKET CHALLENGE: Pick the next piece from the baskets to rebuild \(caliber.name) in order. Need help? Tap Hint!"

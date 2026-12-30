@@ -106,6 +106,8 @@
     const initialHighlight = params.get('highlight') || '';
     const initialCam = params.get('cam') ? params.get('cam').split(',').map(Number) : null;
     const initialRotorAngle = params.has('angle') ? Number(params.get('angle')) : 0.0;
+    const initialHidden = params.has('hide') ? params.get('hide').split(',').filter(Boolean) : null;
+    const initialTarget = params.get('target') || '';
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -489,7 +491,7 @@
     let currentModelURL = defaultModel;
     // Only show heat-blued screws on movements commonly finished w/ blued screws (e.g. dress/chrono showcases);
     // standard raw-steel ETA/SEIKO/MIYOTA/ST1901/V72 remain authentic polished steel!
-    const BLUED_SCREW_MODELS = ['eta-6497', 'eta-6498', 'eta-7001', 'valjoux-7750'];
+    const BLUED_SCREW_MODELS = ['eta-6497', 'eta-6498', 'eta-7001', 'valjoux-7750', 'eta-2824'];
     function useBluedScrews() {
       const u = (currentModelURL || '').toLowerCase();
       return BLUED_SCREW_MODELS.some((k) => u.includes(k));
@@ -557,8 +559,9 @@
     function explodeVectorFor(rawName) {
       const lo = rawName.toLowerCase();
       const s = maxSpan / MODEL_SCALE;
-      const crownSign = (currentModelURL || '').toLowerCase().includes('valjoux-7750') ? -1 : 1;
+      const crownSign = ((currentModelURL || '').toLowerCase().includes('valjoux-7750') || (currentModelURL || '').toLowerCase().includes('eta-2824')) ? -1 : 1;
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('pusher')) return new THREE.Vector3(crownSign * s * 0.28, 0, 0);
+      if (lo.includes('sliding_pinion') || lo.includes('winding_pinion')) return new THREE.Vector3(crownSign * s * 0.14, 0, 0);
       if (lo.includes('spacer') || lo.includes('outer_ring')) return new THREE.Vector3(0, -s * 0.14, 0);
       // Rotor assembly (topmost)
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw')) return new THREE.Vector3(0, s * 0.72, 0);
@@ -664,17 +667,150 @@
       renderOnce();
     }
 
+    let targetArrowGroup = null;
+    let targetHaloMesh = null;
+    let arrowBaseY = 0;
+    let currentHiddenKeys = initialHidden;
+    let currentTargetKey = initialTarget;
+
+    function pieceKeysForMesh(rawName) {
+      const lo = (rawName || '').toLowerCase();
+      if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906')) return ['rotorScrew'];
+      if (isRotorPart(lo)) return ['rotor'];
+      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('auto_bridge_screw_1')) return ['autoBridgeScrew1'];
+      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('auto_bridge_screw_2')) return ['autoBridgeScrew2'];
+      if (lo.includes('51142') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
+      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('reduction_wheel') || lo.includes('reversing_wheel')) return ['autoBridge'];
+      if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
+      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500')) return ['chronoShoulderScrews'];
+      if (lo.includes('operating_lever') || lo.includes('reset_hammer') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('column_wheel') || lo.includes('shuttle_cam')) return ['chronoBrakeAndJumper'];
+      if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
+      if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
+      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc')) return ['balanceComplete'];
+      if (lo.includes('pallet_bridge_screw')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
+      if (lo.includes('pallet_bridge')) return ['palletBridge'];
+      if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
+      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('train_bridge_screw_1')) return ['trainBridgeScrew1'];
+      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('train_bridge_screw_2')) return ['trainBridgeScrew2'];
+      if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3')) return ['trainBridgeScrew3'];
+      if (lo.includes('5106') || lo.includes('901_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
+      if (lo.includes('901_barrel_left')) return ['barrelBridgeScrew1'];
+      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot')) return ['barrelBridgeScrew2'];
+      if (lo.includes('901_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
+      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge')) return ['trainBridge'];
+      if (lo.includes('barrel_bridge')) return ['barrelBridge'];
+      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('5415')) return ['ratchetScrew'];
+      if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
+      if (lo.includes('crown_screw')) return ['crownScrew'];
+      if (lo.includes('crown_wheel')) return ['crownWheel'];
+      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw')) return ['clickScrew'];
+      if (lo.includes('click_pawl') || lo.includes('click_spring')) return ['clickPawl', 'clickReturnSpring'];
+      if (lo.includes('escape_wheel')) return ['escapeWheel'];
+      if (lo.includes('fourth_wheel')) return ['fourthWheel'];
+      if (lo.includes('third_wheel')) return ['thirdWheel'];
+      if (lo.includes('center_wheel') || lo.includes('chrono_wheel') || lo.includes('minute_counter')) return ['centerWheel'];
+      if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return ['mainspringBarrel', 'barrelLidAndMainspring'];
+      if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('sliding_pinion') || lo.includes('winding_pinion')) return ['windingStem'];
+      if (lo.includes('setting_lever')) return ['settingLeverScrew'];
+      return ['mainplate'];
+    }
+
+    function clearTargetGuide() {
+      if (targetArrowGroup) { scene.remove(targetArrowGroup); targetArrowGroup = null; }
+      if (targetHaloMesh) { scene.remove(targetHaloMesh); targetHaloMesh = null; }
+    }
+
+    function buildTargetGuide(targetMeshes) {
+      clearTargetGuide();
+      if (!targetMeshes.length) return;
+      const box = new THREE.Box3();
+      for (const m of targetMeshes) box.expandByObject(m);
+      if (box.isEmpty()) return;
+      const c = new THREE.Vector3(), sz = new THREE.Vector3();
+      box.getCenter(c); box.getSize(sz);
+      const r = Math.max(0.22, Math.min(Math.max(sz.x, sz.z) * 0.52, maxSpan * 0.48));
+
+      const goldMat = new THREE.MeshBasicMaterial({ color: 0xffdc3c, depthTest: false, transparent: true, opacity: 0.96 });
+      const haloGeo = new THREE.TorusGeometry(r, Math.max(0.022, maxSpan * 0.011), 12, 48);
+      haloGeo.rotateX(Math.PI / 2);
+      targetHaloMesh = new THREE.Mesh(haloGeo, goldMat);
+      targetHaloMesh.position.set(c.x, box.max.y + 0.018, c.z);
+      targetHaloMesh.renderOrder = 999;
+      scene.add(targetHaloMesh);
+
+      const g = new THREE.Group();
+      const coneR = Math.max(0.085, maxSpan * 0.036);
+      const coneH = coneR * 2.15;
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(coneR, coneH, 16), goldMat);
+      cone.rotation.x = Math.PI; // point straight DOWN at tip
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(coneR * 0.30, coneR * 0.30, coneH * 1.15, 12), goldMat);
+      shaft.position.y = coneH * 0.98;
+      g.add(cone); g.add(shaft);
+      g.rotation.z = -0.46; // gentle diagonal tilt so the pointer unmistakably reads as an arrow even dead-overhead!
+      arrowBaseY = box.max.y + coneH * 0.65;
+      g.position.set(c.x + coneH * 0.25, arrowBaseY, c.z);
+      g.renderOrder = 1000;
+      targetArrowGroup = g;
+      scene.add(g);
+    }
+
+    function applyTeardownState(hiddenKeys, targetKey) {
+      currentHiddenKeys = Array.isArray(hiddenKeys) ? hiddenKeys : null;
+      currentTargetKey = (targetKey || '').trim();
+      if (!currentHiddenKeys && !currentTargetKey) {
+        clearTargetGuide();
+        applyRotorVisible(rotorVisible);
+        applyHighlightSub(highlightSub);
+        return;
+      }
+      const hiddenSet = new Set(currentHiddenKeys || []);
+      const targetMeshes = [];
+      for (const p of parts) {
+        const keys = pieceKeysForMesh(p.rawName);
+        const isMain = keys.includes('mainplate');
+        const isTarget = Boolean(currentTargetKey) && keys.includes(currentTargetKey);
+        const isHidden = !isMain && hiddenSet.size > 0 && keys.every((k) => hiddenSet.has(k));
+
+        if (isTarget) {
+          p.mesh.visible = true;
+          targetMeshes.push(p.mesh);
+          for (const m of p.materials) {
+            m.transparent = isHidden;
+            m.opacity = isHidden ? 0.36 : 1.0; // translucent blueprint seat ONLY for the next part to install!
+            m.depthWrite = !isHidden;
+            if (m.emissive) { m.emissive.setHex(0xd4a020); m.emissiveIntensity = isHidden ? 0.45 : 0.32; }
+            m.needsUpdate = true;
+          }
+          if (p.edgeLine) p.edgeLine.material.opacity = isHidden ? 0.65 : p.edgeBaseOpacity;
+        } else {
+          p.mesh.visible = !isHidden && !(p.isRotorGroup && !rotorVisible);
+          for (const m of p.materials) {
+            m.transparent = false;
+            m.opacity = 1.0;
+            m.depthWrite = true;
+            if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
+            m.needsUpdate = true;
+          }
+          if (p.edgeLine) p.edgeLine.material.opacity = p.edgeBaseOpacity;
+        }
+      }
+      buildTargetGuide(targetMeshes);
+      renderOnce();
+    }
+
     function applyHighlightSub(sub) {
       highlightSub = (sub || '').trim().toLowerCase();
+      if (currentHiddenKeys || currentTargetKey) return;
       for (const p of parts) {
         const active = !highlightSub || p.subAssembly.toLowerCase() === highlightSub;
         for (const m of p.materials) {
+          // ZERO ghost-like invisibility: inactive layers remain crisp & solid-readable at 0.68 opacity!
           m.transparent = !active;
-          m.opacity = active ? 1.0 : 0.24;
-          m.depthWrite = active;
+          m.opacity = active ? 1.0 : 0.68;
+          m.depthWrite = true;
           m.needsUpdate = true;
         }
-        if (p.edgeLine) p.edgeLine.material.opacity = active ? p.edgeBaseOpacity : 0.06;
+        if (p.edgeLine) p.edgeLine.material.opacity = active ? p.edgeBaseOpacity : 0.14;
       }
       renderOnce();
     }
@@ -899,7 +1035,8 @@
           applyRotorVisible(rotorVisible);
           applyExplode(explodeAmount);
           if (currentRotorAngle !== 0) applyRotorAngle(currentRotorAngle);
-          if (highlightSub) applyHighlightSub(highlightSub);
+          if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey);
+          else if (highlightSub) applyHighlightSub(highlightSub);
           if (initialCam && initialCam.length === 6 && initialCam.every(Number.isFinite)) {
             controls.target.set(initialCam[3], initialCam[4], initialCam[5]);
             camera.position.set(initialCam[0], initialCam[1], initialCam[2]);
@@ -960,13 +1097,25 @@
     });
 
     function renderOnce() { renderer.render(scene, camera); }
-    function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+    function animate(t) {
+      requestAnimationFrame(animate);
+      if (targetArrowGroup) {
+        targetArrowGroup.position.y = arrowBaseY + Math.sin((t || 0) * 0.005) * (maxSpan * 0.045);
+      }
+      if (targetHaloMesh) {
+        const sc = 1.0 + Math.sin((t || 0) * 0.005) * 0.045;
+        targetHaloMesh.scale.set(sc, 1.0, sc);
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
     animate();
 
     window.setExplode = applyExplode;
     window.setRotorVisible = applyRotorVisible;
     window.setRotorAngle = applyRotorAngle;
     window.setHighlightSubAssembly = applyHighlightSub;
+    window.setTeardownState = applyTeardownState;
     window.setInteractionMode = setInteractionMode;
     window.zoomBy = zoomBy;
     window.setPreset = (p) => { currentPreset = p || 'overhead'; resetCamera(true); };

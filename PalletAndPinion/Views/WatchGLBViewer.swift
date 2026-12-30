@@ -13,6 +13,8 @@ struct WatchGLBViewer: UIViewRepresentable {
     var preset: String = "overhead"
     var resetToken: Int = 0
     var rotorAngleRad: Double? = nil
+    var hiddenPieceKeys: [String]? = nil
+    var targetPieceKey: String? = nil
     var onSelectPart: ((String?) -> Void)? = nil
 
     /// Honest mapping of all 35 calibers to our 14 sculpted offline WebGL `.glb` family models.
@@ -94,7 +96,7 @@ struct WatchGLBViewer: UIViewRepresentable {
     /// Calibers whose 3D CAD contours have been photo-traced directly over real manufacturer
     /// movement photographs/PDFs and verified side-by-side. Every other movement is explicitly
     /// labeled as a simplified diagram until its blueprint rebuild completes.
-    static let photoTracedCalibers: Set<String> = ["valjoux-7750"]
+    static let photoTracedCalibers: Set<String> = ["valjoux-7750", "eta-2824-sw200"]
 
     static func badgeTitle(for caliberID: String) -> String {
         if photoTracedCalibers.contains(caliberID) {
@@ -160,6 +162,14 @@ struct WatchGLBViewer: UIViewRepresentable {
         let safeHighlight = (highlightSubAssembly ?? "").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         var qs = "model=./\(modelFileName)&preset=\(preset)&rotor=\(showRotor ? "1" : "0")&explode=\(String(format: "%.3f", explodeAmount))"
         if !safeHighlight.isEmpty { qs += "&highlight=\(safeHighlight)" }
+        if let hk = hiddenPieceKeys, !hk.isEmpty {
+            let enc = hk.joined(separator: ",").addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+            qs += "&hide=\(enc)"
+        }
+        if let tk = targetPieceKey, !tk.isEmpty {
+            let enc = tk.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+            qs += "&target=\(enc)"
+        }
         if let url = URL(string: "watchbench://app/viewer.html?\(qs)") {
             webView.load(URLRequest(url: url))
         }
@@ -203,6 +213,19 @@ struct WatchGLBViewer: UIViewRepresentable {
             c.lastRotorAngle = ang
             uiView.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f);", ang))
         }
+        let nextHiddenCSV = hiddenPieceKeys?.sorted().joined(separator: ",") ?? "__NIL__"
+        let nextTargetKey = targetPieceKey ?? ""
+        if c.lastHiddenCSV != nextHiddenCSV || c.lastTargetKey != nextTargetKey {
+            c.lastHiddenCSV = nextHiddenCSV
+            c.lastTargetKey = nextTargetKey
+            if let hk = hiddenPieceKeys {
+                let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
+                let escT = nextTargetKey.replacingOccurrences(of: "'", with: "")
+                uiView.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)');")
+            } else {
+                uiView.evaluateJavaScript("window.setTeardownState(null, '');")
+            }
+        }
     }
 
     final class Coordinator: NSObject, WKScriptMessageHandler {
@@ -216,6 +239,8 @@ struct WatchGLBViewer: UIViewRepresentable {
         var lastPreset: String = "overhead"
         var lastResetToken: Int = 0
         var lastRotorAngle: Double = -999
+        var lastHiddenCSV: String = "__NIL__"
+        var lastTargetKey: String = ""
 
         init(_ parent: WatchGLBViewer) { self.parent = parent }
 
@@ -238,6 +263,13 @@ struct WatchGLBViewer: UIViewRepresentable {
                 if let ang = parent.rotorAngleRad {
                     lastRotorAngle = ang
                     webView?.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f);", ang))
+                }
+                if let hk = parent.hiddenPieceKeys {
+                    lastHiddenCSV = hk.sorted().joined(separator: ",")
+                    lastTargetKey = parent.targetPieceKey ?? ""
+                    let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
+                    let escT = lastTargetKey.replacingOccurrences(of: "'", with: "")
+                    webView?.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)');")
                 }
                 webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
             case "partSelected":
