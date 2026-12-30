@@ -204,7 +204,7 @@ enum CaliberPrimitives {
 // MARK: - 1. FLAGSHIP: Valjoux / ETA 7750 Full Cam Chronograph Architecture
 
 enum Valjoux7750Builder {
-    static func build(animated: Bool = true) -> WatchmakerSceneBuilder.BuiltWatch {
+    static func build(animated: Bool = true, isThreadedSettingLever: Bool = false) -> WatchmakerSceneBuilder.BuiltWatch {
         let scene = CaliberPrimitives.makeStandardSceneBase()
         var pieceNodes: [MovementPieceID: SCNNode] = [:]
         var baseY: [MovementPieceID: Float] = [:]
@@ -308,7 +308,7 @@ enum Valjoux7750Builder {
 
         // Bridge-side setting lever axle / detent beside 3:00 stem channel (NOT under the mainplate!)
         let slDetent = SCNNode()
-        if caliber.id == "valjoux-72" || caliber.id == "landeron-48" {
+        if isThreadedSettingLever {
             let slScrew = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.14, mat: HorologyMaterials.bluedSteel)
             slDetent.addChildNode(slScrew)
         } else {

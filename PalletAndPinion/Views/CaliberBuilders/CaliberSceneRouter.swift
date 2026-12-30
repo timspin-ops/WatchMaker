@@ -42,7 +42,7 @@ enum CaliberSceneRouter {
         let base: WatchmakerSceneBuilder.BuiltWatch = {
             switch caliber.id {
             case "valjoux-7750", "sellita-sw500", "eta-2894-2", "seagull-st1901", "landeron-48", "valjoux-72":
-                return Valjoux7750Builder.build(animated: animated)
+                return Valjoux7750Builder.build(animated: animated, isThreadedSettingLever: caliber.id == "valjoux-72" || caliber.id == "landeron-48")
             case "miyota-8215", "miyota-8205", "miyota-8315", "miyota-9015", "miyota-9039", "miyota-9075", "vostok-2416b":
                 return MiyotaBuilder.build(caliber: caliber, animated: animated)
             case "eta-2824-sw200", "eta-2836-2", "eta-2892-a2", "eta-2893-2", "pt5000", "ronda-r150", "soprod-m100", "omega-565":
