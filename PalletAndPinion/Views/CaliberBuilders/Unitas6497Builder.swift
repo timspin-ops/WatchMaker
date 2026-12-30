@@ -78,9 +78,10 @@ enum Unitas6497Builder {
         stem.addChildNode(CaliberPrimitives.makeYokeAndSpring(x: 1.12, z: -0.26))
         register(.windingStem, stem, y: -0.02)
 
-        let slSc = HorologyShapes.makeSlottedScrew(radius: 0.075, shaftLen: 0.16, mat: HorologyMaterials.bluedSteel)
-        slSc.position = SCNVector3(1.38, 0, 0.34)
-        register(.settingLeverScrew, slSc, y: plateBot - 0.03)
+        // Bridge-side threaded setting lever screw #5443 beside 3:00 stem channel (NOT under the mainplate!)
+        let slSc = HorologyShapes.makeSlottedScrew(radius: 0.075, shaftLen: 0.14, mat: HorologyMaterials.bluedSteel)
+        slSc.position = SCNVector3(1.54, 0, 0.30)
+        register(.settingLeverScrew, slSc, y: plateTop + 0.025)
 
         // Massive Barrel & Gear Train
         let wy: Float = 0.19

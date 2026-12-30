@@ -50,11 +50,54 @@
       padding: 12px;
       font-size: 11px;
     }
+    #nav-hud {
+      position: fixed;
+      bottom: 62px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      z-index: 20;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(14, 17, 23, 0.78);
+      border: 1px solid rgba(200, 170, 110, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      touch-action: manipulation;
+    }
+    #nav-hud button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #e9ecf1;
+      font: 700 10px -apple-system, BlinkMacSystemFont, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.04em;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1;
+      min-width: 24px;
+    }
+    #nav-hud button.active {
+      background: #c8aa6e;
+      color: #0b0d11;
+    }
+    #nav-hud button:active {
+      opacity: 0.72;
+    }
   </style>
 </head>
 <body>
   <div id="loading">Loading precision CAD…</div>
   <div id="error"></div>
+  <div id="nav-hud" aria-label="3D view controls">
+    <button id="btn-orbit" class="active" title="Drag to rotate">ORBIT</button>
+    <button id="btn-pan" title="Drag to move / pan">MOVE</button>
+    <button id="btn-zoom-out" title="Zoom out">−</button>
+    <button id="btn-zoom-in" title="Zoom in">+</button>
+    <button id="btn-reset" title="Reset view">↺</button>
+  </div>
 
   <script type="module">
     import * as THREE from './three.module.min.js';
@@ -94,11 +137,54 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.075;
     controls.enablePan = true;
+    controls.screenSpacePanning = true;
+    controls.panSpeed = 1.05;
     controls.rotateSpeed = 0.85;
-    controls.zoomSpeed = 0.95;
-    controls.minDistance = 1.5;
-    controls.maxDistance = 32.0;
+    controls.zoomSpeed = 1.05;
+    controls.minDistance = 0.9;
+    controls.maxDistance = 40.0;
     controls.maxPolarAngle = Math.PI - 0.02;
+    controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+    controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+
+    let interactionMode = 'orbit';
+    function setInteractionMode(mode) {
+      interactionMode = (mode === 'pan') ? 'pan' : 'orbit';
+      if (interactionMode === 'pan') {
+        controls.touches.ONE = THREE.TOUCH.PAN;
+        controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
+      } else {
+        controls.touches.ONE = THREE.TOUCH.ROTATE;
+        controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+      }
+      const bo = document.getElementById('btn-orbit');
+      const bp = document.getElementById('btn-pan');
+      if (bo && bp) {
+        bo.classList.toggle('active', interactionMode === 'orbit');
+        bp.classList.toggle('active', interactionMode === 'pan');
+      }
+    }
+
+    function zoomBy(factor) {
+      const dir = camera.position.clone().sub(controls.target);
+      const nextLen = Math.min(controls.maxDistance, Math.max(controls.minDistance, dir.length() * factor));
+      dir.setLength(nextLen);
+      camera.position.copy(controls.target).add(dir);
+      controls.update();
+      renderOnce();
+    }
+
+    const hudEl = document.getElementById('nav-hud');
+    if (hudEl) {
+      ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click'].forEach((ev) => {
+        hudEl.addEventListener(ev, (e) => e.stopPropagation());
+      });
+      document.getElementById('btn-orbit')?.addEventListener('click', () => setInteractionMode('orbit'));
+      document.getElementById('btn-pan')?.addEventListener('click', () => setInteractionMode('pan'));
+      document.getElementById('btn-zoom-in')?.addEventListener('click', () => zoomBy(0.78));
+      document.getElementById('btn-zoom-out')?.addEventListener('click', () => zoomBy(1.28));
+      document.getElementById('btn-reset')?.addEventListener('click', () => resetCamera(true));
+    }
 
     // -------------------------------------------------------------------------
     // Procedural 1024×1024 Horological Macro PBR Textures (100% Offline!)
@@ -768,6 +854,8 @@
     window.setExplode = applyExplode;
     window.setRotorVisible = applyRotorVisible;
     window.setHighlightSubAssembly = applyHighlightSub;
+    window.setInteractionMode = setInteractionMode;
+    window.zoomBy = zoomBy;
     window.setPreset = (p) => { currentPreset = p || 'overhead'; resetCamera(true); };
     window.resetCamera = () => resetCamera(true);
     window.loadModel = loadModel;
@@ -781,7 +869,7 @@
       ready: Boolean(window.watchBenchReady),
       parts: parts.length,
       visibleParts: parts.filter((p) => p.mesh.visible).length,
-      rotorVisible, explodeAmount, highlightSub,
+      rotorVisible, explodeAmount, highlightSub, interactionMode,
       center: modelCenter.toArray().map((v) => Number(v.toFixed(3))),
       size: modelSize.toArray().map((v) => Number(v.toFixed(3))),
       cameraPos: camera.position.toArray().map((v) => Number(v.toFixed(3))),

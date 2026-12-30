@@ -52,8 +52,14 @@ enum ETA2824Builder {
         let crown = HorologyShapes.makeFlutedCrown(radius: 0.22, height: 0.20, mat: HorologyMaterials.goldWheel); crown.position = SCNVector3(2.18, 0, 0); stem.addChildNode(crown)
         stem.addChildNode(CaliberPrimitives.makeYokeAndSpring(x: 0.90, z: -0.22))
         register(.windingStem, stem, y: -0.015)
-        let slSc = HorologyShapes.makeSlottedScrew(radius: 0.06, shaftLen: 0.13, mat: HorologyMaterials.bluedSteel); slSc.position = SCNVector3(1.10, 0, 0.26)
-        register(.settingLeverScrew, slSc, y: plateBot - 0.03)
+        // Bridge-side recessed push-detent button beside 3:00 stem channel (NOT under the mainplate!)
+        let detent = SCNNode()
+        let collar = SCNNode(geometry: SCNTube(innerRadius: 0.062, outerRadius: 0.098, height: 0.028))
+        collar.geometry?.materials = [HorologyMaterials.gunmetal]; detent.addChildNode(collar)
+        let btn = SCNNode(geometry: SCNCylinder(radius: 0.056, height: 0.05))
+        btn.geometry?.materials = [HorologyMaterials.polishedSteel]; btn.position.y = 0.008; detent.addChildNode(btn)
+        detent.position = SCNVector3(1.50, 0, 0.24)
+        register(.settingLeverScrew, detent, y: plateTop + 0.018)
 
         let wy: Float = 0.18
         let bx: Float = -0.72; let bz: Float = -0.40

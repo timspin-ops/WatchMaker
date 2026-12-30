@@ -56,8 +56,14 @@ enum MiyotaBuilder {
         let crown = HorologyShapes.makeFlutedCrown(radius: 0.22, height: 0.20, mat: HorologyMaterials.goldWheel); crown.position = SCNVector3(2.20, 0, 0); stem.addChildNode(crown)
         stem.addChildNode(CaliberPrimitives.makeYokeAndSpring(x: 0.92, z: -0.22))
         register(.windingStem, stem, y: -0.01)
-        let slSc = HorologyShapes.makeSlottedScrew(radius: 0.06, shaftLen: 0.12, mat: HorologyMaterials.polishedSteel); slSc.position = SCNVector3(1.12, 0, 0.26)
-        register(.settingLeverScrew, slSc, y: plateBot - 0.025)
+        // Bridge-side recessed push-detent button beside 3:00 stem channel (NOT a screw under the mainplate!)
+        let detent = SCNNode()
+        let collar = SCNNode(geometry: SCNTube(innerRadius: 0.062, outerRadius: 0.098, height: 0.028))
+        collar.geometry?.materials = [HorologyMaterials.gunmetal]; detent.addChildNode(collar)
+        let btn = SCNNode(geometry: SCNCylinder(radius: 0.056, height: 0.05))
+        btn.geometry?.materials = [HorologyMaterials.polishedSteel]; btn.position.y = 0.008; detent.addChildNode(btn)
+        detent.position = SCNVector3(1.52, 0, 0.24)
+        register(.settingLeverScrew, detent, y: plateTop + 0.018)
 
         let wy: Float = plateTop + 0.075 * tMul
         let bx: Float = -0.74; let bz: Float = -0.42

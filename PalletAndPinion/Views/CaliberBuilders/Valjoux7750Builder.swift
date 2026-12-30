@@ -306,9 +306,19 @@ enum Valjoux7750Builder {
         stemGrp.addChildNode(CaliberPrimitives.makeYokeAndSpring(x: 1.04, z: -0.26))
         register(.windingStem, stemGrp, y: -0.02)
 
-        let slScrew = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.14, mat: HorologyMaterials.bluedSteel)
-        slScrew.position = SCNVector3(1.28 * rf, 0, 0.30 * rf)
-        register(.settingLeverScrew, slScrew, y: plateBot - 0.04)
+        // Bridge-side setting lever axle / detent beside 3:00 stem channel (NOT under the mainplate!)
+        let slDetent = SCNNode()
+        if caliber.id == "valjoux-72" || caliber.id == "landeron-48" {
+            let slScrew = HorologyShapes.makeSlottedScrew(radius: 0.068, shaftLen: 0.14, mat: HorologyMaterials.bluedSteel)
+            slDetent.addChildNode(slScrew)
+        } else {
+            let collar = SCNNode(geometry: SCNTube(innerRadius: 0.064, outerRadius: 0.10, height: 0.028))
+            collar.geometry?.materials = [HorologyMaterials.gunmetal]; slDetent.addChildNode(collar)
+            let btn = SCNNode(geometry: SCNCylinder(radius: 0.058, height: 0.05))
+            btn.geometry?.materials = [HorologyMaterials.polishedSteel]; btn.position.y = 0.008; slDetent.addChildNode(btn)
+        }
+        slDetent.position = SCNVector3(1.48 * rf, 0, 0.28 * rf)
+        register(.settingLeverScrew, slDetent, y: plateTop + 0.02)
 
         // TRAIN & BARREL (Seated strictly at Y=0.22 inside [0.14, 0.30])
         let wheelY: Float = 0.22

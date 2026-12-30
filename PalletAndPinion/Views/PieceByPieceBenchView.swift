@@ -137,7 +137,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 let by = baseY[id] ?? 0
                 let isDialSide = Self.dialSidePieces.contains(id)
                 if id == highlight && !removed.contains(id) {
-                    // User-controlled Lift / Slide — NO automatic bobbing eating up the screen!
+                    // User-controlled Lift / Slide / Press / Unscrew — realistic travel heights!
                     node.removeAction(forKey: "pulse")
                     node.opacity = 1.0
                     SCNTransaction.begin()
@@ -145,6 +145,14 @@ struct PieceByPiece3DView: UIViewRepresentable {
                     if id == .windingStem || id == .chronoPushers {
                         node.position.x = lift * 1.95
                         node.position.y = by
+                    } else if id == .settingLeverScrew {
+                        if id.isPushDetent(for: parent.caliber) {
+                            // Push-button detent depresses GENTLY downward (~0.5 mm) — NEVER pulled upward!
+                            node.position.y = by - lift * 0.055
+                        } else {
+                            // Threaded #5443 backs out ONLY 1–1.5 turns (~0.20) — NEVER yanked out!
+                            node.position.y = by + lift * 0.20
+                        }
                     } else {
                         node.position.y = by + (isDialSide ? -lift * 1.75 : lift * 1.75)
                     }
@@ -163,6 +171,12 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 }
                 if removed.contains(id) {
                     node.removeAction(forKey: "pulse")
+                    // Push-detent & captive #5443 stay physically seated in the mainplate — never fly out!
+                    if id == .settingLeverScrew {
+                        node.position.y = by
+                        node.opacity = 1.0
+                        continue
+                    }
                     // SWISH previous hovered pieces smoothly away into the basket when user advances to the next piece!
                     if animated && node.opacity > 0.05 {
                         let isThreadedScrew = id.isScrew && !id.isPushDetent(for: parent.caliber)
@@ -204,9 +218,10 @@ struct PieceByPiece3DView: UIViewRepresentable {
                         SCNTransaction.begin()
                         SCNTransaction.animationDuration = animated ? 0.32 : 0.0
                         node.position.y = by
-                        // Keep the heavy rotor ghosted (translucent) whenever you're trying to see screws/arrows underneath it!
+                        // Completely hide the rotor while pressing the detent / releasing #5443 so nothing blocks the view!
                         let rotorBlockingView = (id == .rotor && highlight != .rotor && highlight != .rotorScrew && highlight != .caseBackPlate && highlight != .casebackGasket)
-                        node.opacity = (blocked == id) ? 0.42 : (rotorBlockingView ? 0.24 : 1.0)
+                        let hideRotorCompletely = (id == .rotor && (highlight == .settingLeverScrew || highlight == .windingStem))
+                        node.opacity = (blocked == id) ? 0.42 : (hideRotorCompletely ? 0.0 : (rotorBlockingView ? 0.20 : 1.0))
                         SCNTransaction.commit()
                     }
                 }
@@ -269,7 +284,13 @@ struct PieceByPiece3DView: UIViewRepresentable {
                 shaft.position.y = isDial ? -0.30 : 0.30
                 arrow.addChildNode(cone)
                 arrow.addChildNode(shaft)
-                let liftedOffset = (focus == .windingStem || focus == .chronoPushers) ? 0.0 : ((isDial ? -lift : lift) * 1.75)
+                let liftedOffset: Float = {
+                    if focus == .windingStem || focus == .chronoPushers { return 0.0 }
+                    if focus == .settingLeverScrew {
+                        return focus.isPushDetent(for: parent.caliber) ? -lift * 0.055 : lift * 0.20
+                    }
+                    return (isDial ? -lift : lift) * 1.75
+                }()
                 let aBaseY = seatY + liftedOffset + (isDial ? -0.52 : 0.52)
                 arrow.position = SCNVector3(arrowX, aBaseY, wp.z)
                 let bUp = SCNAction.moveBy(x: 0, y: isDial ? -0.22 : 0.22, z: 0, duration: 0.50); bUp.timingMode = .easeInEaseOut
@@ -359,6 +380,24 @@ struct PieceByPieceBenchView: View {
     @State private var checkedBOMIDs: Set<String> = []
     @State private var sideFlipVersion: Int = 0
     @State private var activeLiftAmount: Double = 0.0
+    @State private var useCADViewer: Bool = true
+    @State private var cadExplodeAmount: Double = 0.28
+    @State private var selectedCADPart: String? = nil
+
+    private var bundledGLB: String? {
+        WatchGLBViewer.bundledGLBFileName(for: caliber.id)
+    }
+
+    private var cadHighlightSub: String? {
+        guard let target = currentActiveTarget else { return nil }
+        return MovementScene3DView.subAssembly(for: target).rawValue
+    }
+
+    private var cadShowRotor: Bool {
+        if removed.contains(.rotor) { return false }
+        guard let target = currentActiveTarget else { return true }
+        return target == .rotor || target == .rotorScrew || target == .caseBackPlate || target == .casebackGasket
+    }
 
     private var activePieces: [MovementPieceID] {
         MovementPieceID.allCases.filter { p in
@@ -426,12 +465,21 @@ struct PieceByPieceBenchView: View {
                     // 3D Watch Stage (Maximum clear viewport!)
                     VStack(spacing: 8) {
                         HStack {
-                            Text("TAP 3D PIECE · ORBIT · PINCH TO ZOOM")
-                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                .foregroundStyle(BenchTheme.pearl)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(BenchTheme.slateSurface, in: Capsule())
+                            if bundledGLB != nil {
+                                Picker("3D Engine", selection: $useCADViewer) {
+                                    Text("Blender CAD").tag(true)
+                                    Text("Tap Rig").tag(false)
+                                }
+                                .pickerStyle(.segmented)
+                                .frame(maxWidth: 210)
+                            } else {
+                                Text("TAP 3D PIECE · ORBIT · ZOOM")
+                                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 5)
+                                    .background(BenchTheme.slateSurface, in: Capsule())
+                            }
 
                             Spacer()
 
@@ -448,54 +496,41 @@ struct PieceByPieceBenchView: View {
                             }
                         }
 
-                        let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
-                        if arch.isSharedBase {
-                            HStack(spacing: 6) {
-                                Image(systemName: "info.circle")
-                                    .font(.caption2)
-                                    .foregroundStyle(BenchTheme.brassBright)
-                                Text("Family Base Architecture (\(arch.familyName)) — shared 3D bridge contour")
-                                    .font(BenchTheme.monoSpec(9.5, weight: .semibold))
-                                    .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
-                                Spacer()
-                            }
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(BenchTheme.brass.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
-                        }
+                        if useCADViewer, let glbFile = bundledGLB {
+                            WatchGLBViewer(
+                                modelFileName: glbFile,
+                                explodeAmount: cadExplodeAmount,
+                                showRotor: cadShowRotor,
+                                highlightSubAssembly: cadHighlightSub,
+                                preset: cadExplodeAmount > 0.35 ? "hero34" : "overhead",
+                                onSelectPart: { partName in selectedCADPart = partName }
+                            )
+                            .frame(height: 335)
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                    .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
+                            )
 
-                        PieceByPiece3DView(
-                            caliber: caliber,
-                            removedPieces: removed,
-                            hoveringPiece: nil,
-                            activeHighlight: currentActiveTarget,
-                            blockedFlash: blockedFlash,
-                            sideFlipVersion: sideFlipVersion,
-                            activeLiftAmount: activeLiftAmount,
-                            onTapPiece: { piece in
-                                if mode == .teardown { attemptRemove(piece) }
+                            if let part = selectedCADPart {
+                                Text("SELECTED: \(part.uppercased())")
+                                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                    .foregroundStyle(BenchTheme.obsidian)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 4)
+                                    .background(BenchTheme.brass, in: Capsule())
                             }
-                        )
-                        .frame(height: 335)
-                        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                                .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
-                        )
 
-                        // Interactive Finger Lift / Slide Control for the active piece (no annoying auto-bobbing!)
-                        if let active = currentActiveTarget {
-                            let isSideSlide = (active == .windingStem || active == .chronoPushers)
                             HStack(spacing: 10) {
-                                Image(systemName: isSideSlide ? "arrow.left.and.right" : "arrow.up.and.down")
+                                Image(systemName: "square.stack.3d.down.right")
                                     .font(.caption.weight(.bold))
                                     .foregroundStyle(BenchTheme.brassBright)
-                                Text(isSideSlide ? "SLIDE" : "LIFT")
-                                    .font(BenchTheme.monoSpec(10, weight: .bold))
+                                Text("EXPLODE")
+                                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
                                     .foregroundStyle(BenchTheme.pearl.opacity(0.9))
-                                Slider(value: $activeLiftAmount, in: 0...1)
+                                Slider(value: $cadExplodeAmount, in: 0...1)
                                     .tint(BenchTheme.brass)
-                                Text("\(Int(activeLiftAmount * 100))%")
+                                Text("\(Int(cadExplodeAmount * 100))%")
                                     .font(BenchTheme.monoSpec(10, weight: .semibold))
                                     .foregroundStyle(BenchTheme.brassBright)
                                     .frame(width: 34, alignment: .trailing)
@@ -504,6 +539,85 @@ struct PieceByPieceBenchView: View {
                             .padding(.vertical, 7)
                             .background(BenchTheme.obsidian.opacity(0.86), in: Capsule())
                             .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.28), lineWidth: 0.8))
+
+                            if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id) {
+                                HStack(alignment: .top, spacing: 6) {
+                                    Image(systemName: "exclamationmark.triangle.fill")
+                                        .font(.caption2)
+                                        .foregroundStyle(mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn)
+                                    Text(mismatch)
+                                        .font(BenchTheme.monoSpec(8.8, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.pearl.opacity(0.90))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 6)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(
+                                    (mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.13),
+                                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                )
+                            }
+                        } else {
+                            let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
+                            if arch.isSharedBase {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "info.circle")
+                                        .font(.caption2)
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                    Text("Family Base Architecture (\(arch.familyName)) — shared 3D bridge contour")
+                                        .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                    Spacer()
+                                }
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(BenchTheme.brass.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
+                            }
+
+                            PieceByPiece3DView(
+                                caliber: caliber,
+                                removedPieces: removed,
+                                hoveringPiece: nil,
+                                activeHighlight: currentActiveTarget,
+                                blockedFlash: blockedFlash,
+                                sideFlipVersion: sideFlipVersion,
+                                activeLiftAmount: activeLiftAmount,
+                                onTapPiece: { piece in
+                                    if mode == .teardown { attemptRemove(piece) }
+                                }
+                            )
+                            .frame(height: 335)
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                    .stroke(BenchTheme.brass.opacity(0.32), lineWidth: 1)
+                            )
+
+                            // Interactive Finger Lift / Slide / Press / Unscrew Control
+                            if let active = currentActiveTarget {
+                                let isSideSlide = (active == .windingStem || active == .chronoPushers)
+                                let isDetent = (active == .settingLeverScrew && active.isPushDetent(for: caliber))
+                                let isCaptiveScrew = (active == .settingLeverScrew && !isDetent)
+                                HStack(spacing: 10) {
+                                    Image(systemName: isSideSlide ? "arrow.left.and.right" : (isDetent ? "arrow.down.circle" : "arrow.up.and.down"))
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                    Text(isSideSlide ? "SLIDE" : (isDetent ? "PRESS" : (isCaptiveScrew ? "1–1.5T" : "LIFT")))
+                                        .font(BenchTheme.monoSpec(10, weight: .bold))
+                                        .foregroundStyle(BenchTheme.pearl.opacity(0.9))
+                                    Slider(value: $activeLiftAmount, in: 0...1)
+                                        .tint(BenchTheme.brass)
+                                    Text("\(Int(activeLiftAmount * 100))%")
+                                        .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                        .frame(width: 34, alignment: .trailing)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 7)
+                                .background(BenchTheme.obsidian.opacity(0.86), in: Capsule())
+                                .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.28), lineWidth: 0.8))
+                            }
                         }
 
                         // ONE-TAP Primary Action Button
@@ -528,10 +642,17 @@ struct PieceByPieceBenchView: View {
                                     .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
                             }
                         } else if let target = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
+                            let isDetentRelease = (mode == .teardown && target == .settingLeverScrew && target.isPushDetent(for: caliber))
+                            let isCaptiveUnscrew = (mode == .teardown && target == .settingLeverScrew && !target.isPushDetent(for: caliber))
+                            let btnTitle = isDetentRelease
+                                ? "Press Detent to Release Stem"
+                                : (isCaptiveUnscrew
+                                   ? "Loosen #5443 (1–1.5 Turns Only)"
+                                   : (mode == .teardown ? "Remove Next: \(target.displayName(for: caliber))" : "Install Next: \(target.displayName(for: caliber))"))
                             Button {
                                 if mode == .teardown { attemptRemove(target) } else { attemptInstall(target) }
                             } label: {
-                                Label(mode == .teardown ? "Remove Next: \(target.displayName(for: caliber))" : "Install Next: \(target.displayName(for: caliber))", systemImage: mode == .teardown ? "arrow.up.circle.fill" : "arrow.down.circle.fill")
+                                Label(btnTitle, systemImage: isDetentRelease ? "hand.tap.fill" : (mode == .teardown ? "arrow.up.circle.fill" : "arrow.down.circle.fill"))
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(BenchTheme.obsidian)
                                     .lineLimit(1)
@@ -810,7 +931,15 @@ struct PieceByPieceBenchView: View {
         selectedBasketTab = piece.basket
         sideFlipVersion += 1
         messageColor = BenchTheme.emerald
-        message = "Removed \(piece.displayName(for: caliber)) → tap it in the carousel below anytime for full-screen 3D!"
+        if piece == .settingLeverScrew {
+            if piece.isPushDetent(for: caliber) {
+                message = "Detent pressed gently (~0.5 mm) — button stays IN the movement! Now pull the winding stem straight out."
+            } else {
+                message = "#5443 backed out 1–1.5 turns CCW — screw stays IN the movement! Now pull the winding stem straight out."
+            }
+        } else {
+            message = "Removed \(piece.displayName(for: caliber)) → tap it in the carousel below anytime for full-screen 3D!"
+        }
     }
 
     private func attemptInstall(_ piece: MovementPieceID) {

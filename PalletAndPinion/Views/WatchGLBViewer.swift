@@ -151,6 +151,8 @@ struct WatchGLBViewer: UIViewRepresentable {
         webView.backgroundColor = UIColor(red: 0.055, green: 0.063, blue: 0.082, alpha: 1.0)
         webView.scrollView.isScrollEnabled = false
         webView.scrollView.bounces = false
+        webView.scrollView.panGestureRecognizer.isEnabled = false
+        webView.scrollView.pinchGestureRecognizer?.isEnabled = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         #if DEBUG
         if #available(iOS 16.4, *) {
@@ -181,7 +183,7 @@ struct WatchGLBViewer: UIViewRepresentable {
             c.loadedModel = modelFileName
             uiView.evaluateJavaScript("window.loadModel('./\(modelFileName)');")
         }
-        if abs(c.lastExplode - explodeAmount) > 0.002 {
+        if abs(c.lastExplode - explodeAmount) > 0.001 {
             c.lastExplode = explodeAmount
             uiView.evaluateJavaScript(String(format: "window.setExplode(%.4f);", explodeAmount))
         }

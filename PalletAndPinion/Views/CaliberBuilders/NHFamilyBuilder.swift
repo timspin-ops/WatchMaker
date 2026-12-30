@@ -100,8 +100,14 @@ enum NHFamilyBuilder {
         stem.addChildNode(CaliberPrimitives.makeYokeAndSpring(x: 0.96, z: -0.24))
         register(.windingStem, stem, y: -0.02)
 
-        let slSc = HorologyShapes.makeSlottedScrew(radius: 0.064, shaftLen: 0.14, mat: HorologyMaterials.polishedSteel); slSc.position = SCNVector3(1.18, 0, 0.28)
-        register(.settingLeverScrew, slSc, y: plateBot - 0.03)
+        // Push-button detent ("A" dot on bridge side — NOT a screw underneath the dial/rotor!)
+        let detent = SCNNode()
+        let collar = SCNNode(geometry: SCNTube(innerRadius: 0.068, outerRadius: 0.105, height: 0.03))
+        collar.geometry?.materials = [HorologyMaterials.gunmetal]; detent.addChildNode(collar)
+        let btn = SCNNode(geometry: SCNCylinder(radius: 0.062, height: 0.055))
+        btn.geometry?.materials = [HorologyMaterials.polishedSteel]; btn.position.y = 0.01; detent.addChildNode(btn)
+        detent.position = SCNVector3(1.58, 0, 0.24)
+        register(.settingLeverScrew, detent, y: plateTop + 0.018)
 
         // Barrel & Gear Train
         let wy: Float = 0.185
