@@ -125,7 +125,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.96;
+    renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     if (transparentBg) renderer.setClearColor(0x000000, 0);
@@ -825,55 +825,50 @@
     };
 
     // -------------------------------------------------------------------------
-    // Bright All-Angle Horology Light-Tent (ZERO dark exploded caves!)
-    // Includes strong soft bottom bounce + camera-mounted headlamp fill so every
-    // bridge underside, screw shank, thread ridge, pinion, and clip gleams!
+    // Bright All-Angle Diffused Watchmaker Light-Tent (ZERO dark exploded caves!)
+    // Seamless luminous softbox dome eliminates dark bands reflected on brushed steel
+    // and lights up inner gear trains, undersides, pushers, and case walls evenly!
     // -------------------------------------------------------------------------
-    // High-Contrast Horological Dark-Tent Studio Environment (like luxury Geneva macro photography!)
-    // Deep charcoal studio dome (#0b1014 -> #1a2124) with sharp warm/cool HDR light strips
-    // creates unmistakable bright specular steel gleams right next to rich dark metallic gradients.
-    // Modest mid-grey nadir bounce (#3c4648) keeps exploded undersides clearly readable without washing out top surfaces!
     function buildStudioEnvironment() {
       const w = 1024, h = 512;
       const cv = document.createElement('canvas');
       cv.width = w; cv.height = h;
       const ctx = cv.getContext('2d');
 
-      // Balanced pewter-graphite softbox tent (NOT pitch black #0c1013 and NOT washed-out white!)
-      // Eliminates black dead reflections on tilted/dial/exploded steel while preserving crisp Geneva contrast.
+      // Seamless bright-neutral diffused horology softbox tent (no pitch-dark gaps!)
       const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0.00, '#444e53');
-      bg.addColorStop(0.24, '#2d3539');
-      bg.addColorStop(0.46, '#4c5756');
-      bg.addColorStop(0.55, '#2f3936');
-      bg.addColorStop(0.78, '#53605d');
-      bg.addColorStop(1.00, '#667470');
+      bg.addColorStop(0.00, '#e2e6e9');
+      bg.addColorStop(0.22, '#c8d0d4');
+      bg.addColorStop(0.48, '#d4dbda');
+      bg.addColorStop(0.62, '#c0c9c6');
+      bg.addColorStop(0.84, '#cdd5d2');
+      bg.addColorStop(1.00, '#dce2e0');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const addStrip = (x, y, rw, rh, rotDeg, color) => {
+      const addSoftbox = (x, y, rw, rh, rotDeg, color) => {
         ctx.save();
         ctx.translate(x * w, y * h);
         ctx.rotate((rotDeg * Math.PI) / 180);
         const g = ctx.createLinearGradient(-rw * w * 0.5, 0, rw * w * 0.5, 0);
         g.addColorStop(0.00, 'rgba(255,255,255,0)');
-        g.addColorStop(0.18, color);
-        g.addColorStop(0.50, '#ffffff');
-        g.addColorStop(0.82, color);
+        g.addColorStop(0.22, color);
+        g.addColorStop(0.50, 'rgba(255,255,255,0.95)');
+        g.addColorStop(0.78, color);
         g.addColorStop(1.00, 'rgba(255,255,255,0)');
         ctx.fillStyle = g;
         ctx.fillRect(-rw * w * 0.5, -rh * h * 0.5, rw * w, rh * h);
         ctx.restore();
       };
-      // Crisp warm/cool HDR studio reflection blades for unmistakable bevel & Geneva-stripe drama
-      addStrip(0.22, 0.22, 0.22, 0.085, -14, 'rgba(255,244,218,0.92)');
-      addStrip(0.74, 0.24, 0.20, 0.075, 16, 'rgba(208,228,255,0.88)');
-      addStrip(0.50, 0.42, 0.46, 0.050, 0, 'rgba(255,250,240,0.84)');
-      addStrip(0.08, 0.46, 0.18, 0.055, 8, 'rgba(255,236,202,0.75)');
-      addStrip(0.92, 0.45, 0.18, 0.055, -6, 'rgba(198,222,255,0.75)');
-      // Balanced soft bounce cards on lower hemisphere so Dial Side (-Y) & exploded undersides gleam!
-      addStrip(0.32, 0.78, 0.36, 0.14, 10, 'rgba(224,234,230,0.68)');
-      addStrip(0.72, 0.82, 0.38, 0.15, -10, 'rgba(232,226,214,0.64)');
+      // Gentle warm/cool broad diffuser panels for clean metal shape without dark voids
+      addSoftbox(0.24, 0.22, 0.34, 0.16, -10, 'rgba(255,248,232,0.88)');
+      addSoftbox(0.74, 0.24, 0.34, 0.16, 12, 'rgba(222,236,255,0.84)');
+      addSoftbox(0.50, 0.45, 0.62, 0.14, 0, 'rgba(252,250,245,0.75)');
+      addSoftbox(0.10, 0.48, 0.26, 0.16, 6, 'rgba(255,244,224,0.68)');
+      addSoftbox(0.90, 0.48, 0.26, 0.16, -6, 'rgba(218,232,252,0.68)');
+      // Bright lower diffuser panels so dial side & exploded undersides stay evenly lit!
+      addSoftbox(0.32, 0.78, 0.48, 0.22, 6, 'rgba(236,242,240,0.78)');
+      addSoftbox(0.72, 0.80, 0.48, 0.22, -6, 'rgba(244,240,232,0.76)');
 
       const eqTex = new THREE.CanvasTexture(cv);
       eqTex.mapping = THREE.EquirectangularReflectionMapping;
@@ -888,10 +883,14 @@
 
     scene.environment = buildStudioEnvironment();
 
-    const hemiLight = new THREE.HemisphereLight(0xe4ecf4, 0x5c6965, 0.38);
+    // Soft multi-angle diffuse fill rig — brightens exploded bridge cavities without harsh black shadows
+    const hemiLight = new THREE.HemisphereLight(0xf6f9fc, 0xa8b4b0, 0.92);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d8, 1.35);
+    const ambientFill = new THREE.AmbientLight(0xf2f4f2, 0.34);
+    scene.add(ambientFill);
+
+    const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.05);
     keyLight.position.set(5.4, 6.2, 3.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -904,22 +903,26 @@
     keyLight.shadow.camera.bottom = -sc;
     keyLight.shadow.bias = -0.00040;
     keyLight.shadow.normalBias = 0.010;
+    keyLight.shadow.radius = 3.5;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xb6d2f8, 1.15);
+    const rimLight = new THREE.DirectionalLight(0xc8dcf8, 0.72);
     rimLight.position.set(-4.8, 3.4, -5.2);
     scene.add(rimLight);
 
-    const lowFill = new THREE.DirectionalLight(0xcdd8d4, 0.52);
+    const sideFillR = new THREE.DirectionalLight(0xf4efe4, 0.52);
+    sideFillR.position.set(5.5, 0.8, -1.8);
+    scene.add(sideFillR);
+
+    const lowFill = new THREE.DirectionalLight(0xdde6e3, 0.76);
     lowFill.position.set(-2.2, -6.2, 3.8);
     scene.add(lowFill);
 
-    // Watchmaker Headlamp Rig attached directly to the camera (tracks zoom & every orbit angle!):
-    // Balanced intensity so overhead rotors stay sculpted while deep undersides stay cleanly lit!
-    const headlamp = new THREE.DirectionalLight(0xfff9ee, 0.92);
+    // Balanced Watchmaker Headlamp Rig attached to camera (illuminates interiors at any zoom/orbit)
+    const headlamp = new THREE.DirectionalLight(0xfffaf2, 0.62);
     headlamp.position.set(0.65, 0.95, 0.55);
     camera.add(headlamp);
-    const headlampSide = new THREE.DirectionalLight(0xdce8f8, 0.35);
+    const headlampSide = new THREE.DirectionalLight(0xe4edf8, 0.34);
     headlampSide.position.set(-1.35, 0.15, 0.50);
     camera.add(headlampSide);
 
@@ -1123,12 +1126,18 @@
         else if (lo.includes('sliding_pinion')) { p.explodeVec.set(-0.34 * s, 0, 0); laterals.push(p); }
         else if (lo.includes('winding_pinion')) { p.explodeVec.set(-0.18 * s, 0, 0); laterals.push(p); }
         else if (lo.includes('pusher_')) {
-          const isReset = lo.includes('reset') || (!lo.includes('start') && (bboxXZ.get(p.rawName)?.cz ?? 0) < 0);
-          const zSign = isReset ? -1 : 1;
-          const yStep = isReset ? -0.02 * s : 0.09 * s;
-          if (lo.includes('return_spring')) p.explodeVec.set(-0.24 * s, yStep + 0.02 * s, zSign * 0.16 * s);
-          else if (lo.includes('shaft')) p.explodeVec.set(-0.40 * s, yStep + 0.04 * s, zSign * 0.24 * s);
-          else p.explodeVec.set(-0.58 * s, yStep + 0.06 * s, zSign * 0.34 * s);
+          // Explode each chronograph pusher + spring + shaft straight out along its TRUE radial axis (cx, cz)!
+          // Prevents reversed Z crossing over the winding stem (180°) or crossing the opposite pusher!
+          const b = bboxXZ.get(p.rawName);
+          const cx = b?.cx ?? -1;
+          const cz = b?.cz ?? (lo.includes('reset') ? 1 : -1);
+          const rLen = Math.hypot(cx, cz) || 1.0;
+          const ux = cx / rLen;
+          const uz = cz / rLen;
+          let dist = 0.62 * s;
+          if (lo.includes('return_spring')) dist = 0.24 * s;
+          else if (lo.includes('shaft')) dist = 0.42 * s;
+          p.explodeVec.set(ux * dist, 0, uz * dist);
           laterals.push(p);
         }
       }
@@ -1236,9 +1245,10 @@
       const tanV = Math.tan(vFov / 2);
       const tanH = tanV * aspect;
       const caseBoost = caseEnabled ? 1.24 : 1.0;
-      const halfW = (modelSize.x * 0.5) * effPad * caseBoost;
+      const lateralBoost = explodeAmount > 0.05 ? (1.0 + explodeAmount * 0.30) : 1.0;
+      const halfW = (modelSize.x * 0.5) * effPad * caseBoost * lateralBoost;
       const halfD = (modelSize.z * 0.5) * effPad * caseBoost;
-      const explodeH = (typeof explodedMaxY === 'number' && explodeAmount > 0.05) ? (explodedMaxY * explodeAmount * 0.92) : 0;
+      const explodeH = (typeof explodedMaxY === 'number' && explodeAmount > 0.05) ? (explodedMaxY * explodeAmount * 1.06) : 0;
       const liftH = (typeof currentLiftAmount === 'number' && currentLiftAmount > 0.05 && currentTargetKey) ? (maxSpan * 0.34 * currentLiftAmount) : 0;
       return Math.max(halfD / tanV, halfW / tanH, (explodeH + liftH) / tanV, 5.8);
     }
@@ -1344,6 +1354,8 @@
 
     function applyExplode(t) {
       explodeAmount = Math.min(Math.max(Number(t) || 0, 0), 1);
+      // Disable harsh inter-bridge shadow casting when exploded so deep interior gears stay brightly lit!
+      keyLight.castShadow = explodeAmount < 0.08;
       for (const p of parts) {
         const hv = p.heldVec || { x: 0, y: 0, z: 0 };
         p.mesh.position.set(
@@ -2107,7 +2119,15 @@
             const isScrew = MANUAL_DETENT_MODELS.some((m) => u.includes(m));
             p.heldVec = { x: 0, y: (isScrew ? 0.055 : -0.025) * unitSpan * currentLiftAmount, z: 0 };
           } else if (isSideSlide) {
-            p.heldVec = { x: -0.24 * unitSpan * currentLiftAmount, y: 0, z: 0 };
+            const loN = p.rawName.toLowerCase();
+            if (loN.includes('pusher_')) {
+              const bb = new THREE.Box3().setFromObject(p.mesh);
+              const cc = new THREE.Vector3(); bb.getCenter(cc);
+              const rLen = Math.hypot(cc.x, cc.z) || 1.0;
+              p.heldVec = { x: (cc.x / rLen) * 0.24 * unitSpan * currentLiftAmount, y: 0, z: (cc.z / rLen) * 0.24 * unitSpan * currentLiftAmount };
+            } else {
+              p.heldVec = { x: -0.24 * unitSpan * currentLiftAmount, y: 0, z: 0 };
+            }
           } else {
             p.heldVec = { x: 0, y: (isDialTarget ? -0.28 : 0.28) * unitSpan * currentLiftAmount, z: 0 };
           }
@@ -2157,19 +2177,20 @@
               m.opacity = (m.userData.__baseOpacity ?? 0.14) * 0.65;
               m.depthWrite = false;
             } else {
-              // SOLID (zero ghosting!) but gently muted so the active target pops unmistakably!
+              // SOLID (zero ghosting!) and brightly readable — NEVER crushed dark!
+              // Multiplying BOTH color (0.46) and envMap (0.36) dropped metals to 16% pitch black before.
               m.transparent = false;
               m.opacity = 1.0;
               m.depthWrite = true;
-              if (m.__origColor && m.color) m.color.copy(m.__origColor).multiplyScalar(0.46);
-              if (typeof m.__origEnvMapIntensity === 'number') m.envMapIntensity = m.__origEnvMapIntensity * 0.36;
+              if (m.__origColor && m.color) m.color.copy(m.__origColor).multiplyScalar(0.84);
+              if (typeof m.__origEnvMapIntensity === 'number') m.envMapIntensity = m.__origEnvMapIntensity * 0.78;
             }
             if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
             m.needsUpdate = true;
           }
           if (p.edgeLine) {
             p.edgeLine.material.color.setHex(0x080a0e);
-            p.edgeLine.material.opacity = p.edgeBaseOpacity * 0.45;
+            p.edgeLine.material.opacity = p.edgeBaseOpacity * 0.55;
           }
         }
       }

@@ -519,6 +519,33 @@ struct PieceByPieceBenchView: View {
                         }
                     }
 
+                    // Compact Top Instruction Card — sits RIGHT ABOVE the 3D watch so the user always reads what to do first (fits completely, never truncated!)
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(spacing: 6) {
+                            Image(systemName: messageColor == BenchTheme.ruby ? "lock.fill" : (mode == .teardown ? "arrow.down.circle.fill" : (mode == .rebuild ? "arrow.up.circle.fill" : "trophy.fill")))
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(messageColor)
+                            Text(messageColor == BenchTheme.ruby ? "OUT OF SEQUENCE" : (mode == .teardown ? "NEXT STEP · TEAR DOWN" : (mode == .rebuild ? "NEXT STEP · BUILD UP" : "BASKET CHALLENGE")))
+                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                .foregroundStyle(messageColor)
+                            Spacer()
+                            if mode != .challenge, let piece = currentActiveTarget {
+                                Text(piece.displayName(for: caliber))
+                                    .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                    .lineLimit(1)
+                            }
+                        }
+                        Text(message)
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(BenchTheme.pearl)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .benchCard(cornerRadius: 12, border: messageColor.opacity(0.50))
+
                     // 3D Watch Stage (Maximum clear viewport!)
                     VStack(spacing: 8) {
                         HStack {
@@ -663,44 +690,6 @@ struct PieceByPieceBenchView: View {
                                 .padding(.vertical, 7)
                                 .background(BenchTheme.obsidian.opacity(0.92), in: Capsule())
                                 .overlay(Capsule().stroke(BenchTheme.brassBright.opacity(0.45), lineWidth: 1.0))
-                            }
-
-                            HStack(spacing: 10) {
-                                Image(systemName: "square.stack.3d.down.right")
-                                    .font(.caption2.weight(.bold))
-                                    .foregroundStyle(BenchTheme.pewter)
-                                Text("FULL EXPLODE")
-                                    .font(BenchTheme.monoSpec(8.8, weight: .bold))
-                                    .foregroundStyle(BenchTheme.pewter)
-                                Slider(value: $cadExplodeAmount, in: 0...1)
-                                    .tint(BenchTheme.brass.opacity(0.75))
-                                Text("\(Int(cadExplodeAmount * 100))%")
-                                    .font(BenchTheme.monoSpec(9.2, weight: .semibold))
-                                    .foregroundStyle(BenchTheme.pewter)
-                                    .frame(width: 34, alignment: .trailing)
-                            }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 5)
-                            .background(BenchTheme.obsidian.opacity(0.68), in: Capsule())
-                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.20), lineWidth: 0.7))
-
-                            if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id) {
-                                HStack(alignment: .top, spacing: 6) {
-                                    Image(systemName: "exclamationmark.triangle.fill")
-                                        .font(.caption2)
-                                        .foregroundStyle(mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn)
-                                    Text(mismatch)
-                                        .font(BenchTheme.monoSpec(8.8, weight: .semibold))
-                                        .foregroundStyle(BenchTheme.pearl.opacity(0.90))
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 6)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(
-                                    (mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.13),
-                                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                )
                             }
                         } else {
                             let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
@@ -856,6 +845,46 @@ struct PieceByPieceBenchView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
                             }
                         }
+
+                        if useCADViewer && bundledGLB != nil {
+                            HStack(spacing: 10) {
+                                Image(systemName: "square.stack.3d.down.right")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(BenchTheme.pewter)
+                                Text("FULL EXPLODE")
+                                    .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                                    .foregroundStyle(BenchTheme.pewter)
+                                Slider(value: $cadExplodeAmount, in: 0...1)
+                                    .tint(BenchTheme.brass.opacity(0.75))
+                                Text("\(Int(cadExplodeAmount * 100))%")
+                                    .font(BenchTheme.monoSpec(9.2, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.pewter)
+                                    .frame(width: 34, alignment: .trailing)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(BenchTheme.obsidian.opacity(0.68), in: Capsule())
+                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.20), lineWidth: 0.7))
+
+                            if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id) {
+                                HStack(alignment: .top, spacing: 6) {
+                                    Image(systemName: "exclamationmark.triangle.fill")
+                                        .font(.caption2)
+                                        .foregroundStyle(mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn)
+                                    Text(mismatch)
+                                        .font(BenchTheme.monoSpec(8.8, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.pearl.opacity(0.90))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 6)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .background(
+                                    (mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.13),
+                                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                )
+                            }
+                        }
                     }
 
                     // Visual 3D Carousel of Removed Pieces (Teardown) or Next Pieces (Rebuild) — tap any item for full-screen 3D!
@@ -963,21 +992,18 @@ struct PieceByPieceBenchView: View {
                         }
                     }
 
-                    // Bench Cue HUD (Exact Tool, Blade Grade, Torque & Oil!)
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Image(systemName: messageColor == BenchTheme.ruby ? "lock.fill" : "wrench.and.screwdriver.fill")
-                                .foregroundStyle(messageColor)
-                            Text(messageColor == BenchTheme.ruby ? "OUT OF SEQUENCE" : "WATCHMAKER BENCH CUE")
-                                .font(BenchTheme.monoSpec(10, weight: .bold))
-                                .foregroundStyle(messageColor)
-                        }
-                        Text(message)
-                            .font(.subheadline)
-                            .foregroundStyle(BenchTheme.pearl)
-
-                        if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
-                            let matched = Self.matchingPart(for: piece, in: caliber)
+                    // Technical Reference Details (Part, Mfg Ref, Tool, Torque, Oil)
+                    if mode != .challenge, let piece = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
+                        let matched = Self.matchingPart(for: piece, in: caliber)
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack(spacing: 6) {
+                                Image(systemName: "wrench.and.screwdriver.fill")
+                                    .font(.caption2)
+                                    .foregroundStyle(BenchTheme.brass)
+                                Text("TOOL, TORQUE & OIL SPEC")
+                                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                    .foregroundStyle(BenchTheme.brass)
+                            }
                             if let unitNote = piece.unitNote {
                                 HStack(alignment: .top, spacing: 7) {
                                     Image(systemName: "square.stack.3d.up.fill")
@@ -1013,10 +1039,10 @@ struct PieceByPieceBenchView: View {
                                 .font(BenchTheme.monoSpec(10))
                                 .foregroundStyle(BenchTheme.pewter)
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                        .benchCard(cornerRadius: 14, border: BenchTheme.brass.opacity(0.32))
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(14)
-                    .benchCard(cornerRadius: 16, border: messageColor.opacity(0.45))
 
                     // Readable Full-Width Tabbed Cleaning Baskets
                     VStack(alignment: .leading, spacing: 10) {
