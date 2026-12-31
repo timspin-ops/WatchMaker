@@ -1,9 +1,11 @@
 import SwiftUI
+import UIKit
 
-/// Simple guided Dual-Device Camera Controller & Resizable Split-Screen Bench:
-/// - 3-step setup wizard (Role -> Connect or Solo Demo -> Split Bench)
-/// - Draggable middle divider bar to resize Camera vs 3D Teardown & Instructions (25%–75%)
-/// - Adjustable AR-style semi-transparent alignment overlay (Opacity, Scale, Rotate, Tilt X/Y perspective, Drag nudge)
+/// Peer-to-peer iPad ↔ iPhone Companion & Overhead Camera Bench (NO iPhone-to-iPhone):
+/// - Auto-detects iPad vs iPhone and searches strictly for the opposite device class.
+/// - Displays live discovered peers + clear Local Network / Camera permission diagnostics.
+/// - iPad Landscape split bench uses the real WebGL 3D CAD viewer (`WatchGLBViewer`),
+///   fixed drag-divider gesture, adjustable alignment overlay, and synced caliber selection.
 struct CameraControllerView: View {
     @EnvironmentObject private var store: BenchStore
     @Environment(\.dismiss) private var dismiss
@@ -12,30 +14,25 @@ struct CameraControllerView: View {
     @State private var selectedCaliberID: String = ""
     @State private var stepIndex: Int = 0
     @State private var explodeAmount: Double = 0.0
-    @State private var selectedSubAssembly: SubAssemblyID?
+    @State private var resetToken: Int = 0
 
-    // Wizard state
     @State private var inSplitBench = false
-    @State private var wizardStep = 1 // 1=role, 2=connect/demo, 3=frame check
 
-    // Draggable divider ratio (0.25 ... 0.75)
-    @State private var splitRatio: CGFloat = 0.50
+    // Fixed non-runaway split ratio dragging
+    @State private var splitRatio: CGFloat = 0.54
+    @GestureState private var dragDelta: CGFloat = 0
 
-    // Stream / Record source mode & recording state
     enum CaptureSourceMode: String, CaseIterable, Identifiable {
         case both = "Both"
         case cameraOnly = "Camera"
-        case modelOnly = "3D Model"
+        case modelOnly = "3D CAD"
         var id: String { rawValue }
     }
     @State private var captureMode: CaptureSourceMode = .both
-    @State private var isRecording = false
-    @State private var recordStart: Date?
-    @State private var recordStatusNote: String?
 
-    // Adjustable AR-style overlay controls (handles off-angle overhead cameras!)
+    // Adjustable alignment overlay (handles off-angle overhead stands)
     @State private var showOverlayControls = false
-    @State private var overlayOpacity: Double = 0.38
+    @State private var overlayOpacity: Double = 0.35
     @State private var overlayScale: Double = 1.0
     @State private var overlayRotation: Double = 0.0
     @State private var overlayTiltX: Double = 0.0
@@ -50,23 +47,22 @@ struct CameraControllerView: View {
         NavigationStack {
             Group {
                 if !inSplitBench {
-                    wizardView
-                } else if cam.role == .camera {
+                    pairingView
+                } else if cam.myDevice == .iphone && cam.role == .camera {
                     cameraHostView
                 } else if let cal = activeCaliber {
                     resizableSplitBench(for: cal)
                 }
             }
             .benchBackdrop()
-            .navigationTitle(inSplitBench ? "Dual-Device Bench" : "Camera Setup Wizard")
+            .navigationTitle(inSplitBench ? (cam.role == .camera ? "iPhone Overhead Camera" : "iPad Dual Camera Bench") : "Connect \(cam.myDevice.peerTarget.label)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if inSplitBench {
-                        Button("Setup") {
+                        Button("Pairing") {
                             cam.stop()
                             inSplitBench = false
-                            wizardStep = 1
                         }
                         .foregroundStyle(BenchTheme.brass)
                     }
@@ -84,6 +80,19 @@ struct CameraControllerView: View {
                 if selectedCaliberID.isEmpty {
                     selectedCaliberID = store.calibers.first?.id ?? ""
                 }
+                // Start opposite-device discovery automatically when opening!
+                cam.startDiscovery()
+            }
+            .onChange(of: cam.state) { _, newState in
+                if case .connected = newState {
+                    inSplitBench = true
+                }
+            }
+            .onChange(of: cam.syncedCaliberID) { _, newID in
+                if let newID, store.calibers.contains(where: { $0.id == newID }) {
+                    selectedCaliberID = newID
+                    stepIndex = 0
+                }
             }
             .onDisappear {
                 UIApplication.shared.isIdleTimerDisabled = false
@@ -92,59 +101,123 @@ struct CameraControllerView: View {
         }
     }
 
-    // MARK: - 3-Step Guided Setup Wizard
-    private var wizardView: some View {
+    // MARK: - Clean iPad ↔ iPhone Pairing Screen (NO iPhone-to-iPhone!)
+    private var pairingView: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 8) {
-                    ForEach(1...3, id: \.self) { n in
-                        Capsule()
-                            .fill(n <= wizardStep ? BenchTheme.brass : BenchTheme.slateBorder)
-                            .frame(height: 5)
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 12) {
+                    Image(systemName: cam.myDevice == .ipad ? "ipad.landscape" : "iphone")
+                        .font(.title2)
+                        .foregroundStyle(BenchTheme.brassBright)
+                        .frame(width: 48, height: 48)
+                        .background(BenchTheme.slateSurface, in: Circle())
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("This device: \(cam.myDevice.label)")
+                            .font(BenchTheme.displayTitle(20))
+                            .foregroundStyle(BenchTheme.pearl)
+                        Text("Looking strictly for a nearby \(cam.myDevice.peerTarget.label) (no iPhone-to-iPhone).")
+                            .font(.caption)
+                            .foregroundStyle(BenchTheme.pewter)
                     }
                 }
 
-                if wizardStep == 1 {
-                    Text("Step 1 of 3 · Pick This Device’s Role")
-                        .font(BenchTheme.displayTitle(24))
-                        .foregroundStyle(BenchTheme.pearl)
-                    Text("Keep it simple: mount an iPhone overhead on a stand, and hold your iPad (or 2nd iPhone) on the bench as the guide & controller.")
-                        .font(.subheadline)
-                        .foregroundStyle(BenchTheme.pewter)
+                // Live discovery status banner
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 8) {
+                        if case .searching = cam.state {
+                            ProgressView().tint(BenchTheme.brassBright).scaleEffect(0.85)
+                        } else if case .error = cam.state {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(BenchTheme.ruby)
+                        } else {
+                            Image(systemName: "dot.radiowaves.left.and.right").foregroundStyle(BenchTheme.emerald)
+                        }
+                        Text(cam.statusNote)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(BenchTheme.pearl)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
-                    roleCard(role: .controller, icon: "ipad.landscape", title: "iPad / Controller Screen", desc: "Shows split view: live camera + 3D teardown + step hints + oil cues + AR overlay.")
-                    roleCard(role: .camera, icon: "iphone.rear.camera", title: "Overhead Camera iPhone", desc: "Streams macro video with dimmed battery-saver screen. Controlled remotely.")
+                    if case .error = cam.state {
+                        Button("Open iOS Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        }
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(BenchTheme.brassBright)
+                    }
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.38))
 
+                // Discovered opposite-type devices list
+                if !cam.discoveredPeers.isEmpty {
+                    Text("NEARBY \(cam.myDevice.peerTarget.label.uppercased())S")
+                        .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                        .foregroundStyle(BenchTheme.brass)
+
+                    VStack(spacing: 8) {
+                        ForEach(cam.discoveredPeers) { peer in
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.45)
+                                cam.connect(to: peer)
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: peer.deviceKind == "ipad" ? "ipad.landscape" : "iphone.rear.camera")
+                                        .font(.title3)
+                                        .foregroundStyle(BenchTheme.onAccent)
+                                        .frame(width: 40, height: 40)
+                                        .background(BenchTheme.brass, in: Circle())
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(peer.displayName)
+                                            .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(BenchTheme.pearl)
+                                        Text("\(peer.deviceKind.uppercased()) · Tap to connect")
+                                            .font(.caption2)
+                                            .foregroundStyle(BenchTheme.emerald)
+                                    }
+                                    Spacer()
+                                    Text("Connect")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.onAccent)
+                                        .padding(.horizontal, 12).padding(.vertical, 6)
+                                        .background(BenchTheme.emerald, in: Capsule())
+                                }
+                                .padding(12)
+                                .benchCard(cornerRadius: 12, border: BenchTheme.emerald.opacity(0.5))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+
+                // Helpful checklist when nothing is found yet
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("WHY A DEVICE MIGHT NOT APPEAR")
+                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                        .foregroundStyle(BenchTheme.brass)
+                    Text("1. Both your iPad and iPhone need WatchBench open on this screen at the same time.")
+                        .font(.caption).foregroundStyle(BenchTheme.pewter)
+                    Text("2. Allow Local Network access for WatchBench on BOTH devices (iOS Settings → WatchBench → Local Network ON).")
+                        .font(.caption).foregroundStyle(BenchTheme.pewter)
+                    Text("3. Keep Wi-Fi and Bluetooth ON (some office/guest Wi-Fi routers block peer-to-peer Multipeer traffic; try turning Wi-Fi to personal hotspot or off so AWDL/Bluetooth pairs directly).")
+                        .font(.caption).foregroundStyle(BenchTheme.pewter)
+                }
+                .padding(14)
+                .benchCard(cornerRadius: 12)
+
+                HStack(spacing: 10) {
                     Button {
                         HapticsManager.shared.detent(intensity: 0.45)
-                        wizardStep = 2
+                        cam.startDiscovery()
                     } label: {
-                        Text("Next: Connect or Try Demo")
-                            .font(.headline)
+                        Label("Rescan", systemImage: "arrow.clockwise")
+                            .font(.subheadline.weight(.bold))
                             .foregroundStyle(BenchTheme.onAccent)
                             .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 14))
-                    }
-                } else if wizardStep == 2 {
-                    Text("Step 2 of 3 · Pair or Test Solo")
-                        .font(BenchTheme.displayTitle(24))
-                        .foregroundStyle(BenchTheme.pearl)
-                    Text("No cables, no accounts, no internet needed. Both devices just need WatchBench open on the same Wi-Fi or Bluetooth.")
-                        .font(.subheadline)
-                        .foregroundStyle(BenchTheme.pewter)
-
-                    Button {
-                        HapticsManager.shared.detent(intensity: 0.5)
-                        cam.start(as: cam.role)
-                        wizardStep = 3
-                    } label: {
-                        Label(cam.role == .camera ? "Start Overhead Camera Stream" : "Search for Overhead Camera", systemImage: "antenna.radiowaves.left.and.right")
-                            .font(.headline)
-                            .foregroundStyle(BenchTheme.onAccent)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 14))
+                            .frame(height: 48)
+                            .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
                     }
 
                     Button {
@@ -152,90 +225,20 @@ struct CameraControllerView: View {
                         cam.startDemoMode()
                         inSplitBench = true
                     } label: {
-                        Label("No Watch / 2nd Phone? Try Demo Preview", systemImage: "sparkles.tv")
+                        Label("Demo Split View", systemImage: "sparkles.tv")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(BenchTheme.pearl)
                             .frame(maxWidth: .infinity)
                             .frame(height: 48)
-                            .benchCard(cornerRadius: 14, border: BenchTheme.emerald.opacity(0.55))
+                            .benchCard(cornerRadius: 12, border: BenchTheme.emerald.opacity(0.55))
                     }
-
-                    Button("← Back") { wizardStep = 1 }
-                        .foregroundStyle(BenchTheme.pewter)
-                } else {
-                    Text("Step 3 of 3 · Ready to Frame")
-                        .font(BenchTheme.displayTitle(24))
-                        .foregroundStyle(BenchTheme.pearl)
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        Label(cam.statusNote, systemImage: "dot.radiowaves.left.and.right")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(BenchTheme.emerald)
-                        Text("Tip: Once inside, drag the middle gold bar to resize the camera vs. 3D teardown, and tap AR Overlay to adjust opacity, rotation, or X/Y tilt if your stand isn’t dead-level.")
-                            .font(.caption)
-                            .foregroundStyle(BenchTheme.pewter)
-                    }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .benchCard(cornerRadius: 14)
-
-                    Button {
-                        inSplitBench = true
-                    } label: {
-                        Text(cam.role == .camera ? "Open Dimmed Camera View" : "Open Split Bench View")
-                            .font(.headline)
-                            .foregroundStyle(BenchTheme.onAccent)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 50)
-                            .background(BenchTheme.emerald, in: RoundedRectangle(cornerRadius: 14))
-                    }
-
-                    Button("Try Demo Preview Instead") {
-                        cam.startDemoMode()
-                        inSplitBench = true
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(BenchTheme.brass)
                 }
             }
             .padding(20)
         }
     }
 
-    private func roleCard(role: BenchCameraRole, icon: String, title: String, desc: String) -> some View {
-        let selected = (cam.role == role)
-        return Button {
-            HapticsManager.shared.detent(intensity: 0.4)
-            cam.role = role
-        } label: {
-            HStack(spacing: 14) {
-                Image(systemName: icon)
-                    .font(.title2)
-                    .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.brass)
-                    .frame(width: 48, height: 48)
-                    .background(selected ? BenchTheme.brass : BenchTheme.slateSurface, in: Circle())
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title)
-                        .font(.headline)
-                        .foregroundStyle(BenchTheme.pearl)
-                    Text(desc)
-                        .font(.caption)
-                        .foregroundStyle(BenchTheme.pewter)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer()
-                if selected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(BenchTheme.brass)
-                }
-            }
-            .padding(14)
-            .benchCard(cornerRadius: 16, border: selected ? BenchTheme.brass : BenchTheme.slateBorder)
-        }
-        .buttonStyle(.plain)
-    }
-
-    // MARK: - Dimmed Overhead Camera Screen (Mounted iPhone)
+    // MARK: - Dimmed Overhead Camera Screen (iPhone)
     private var cameraHostView: some View {
         ZStack {
             Color.black.ignoresSafeArea()
@@ -243,74 +246,88 @@ struct CameraControllerView: View {
                 Image(uiImage: img)
                     .resizable()
                     .scaledToFit()
-                    .opacity(0.35) // dimmed battery-saver preview
+                    .opacity(0.45)
             }
             VStack(spacing: 14) {
-                Label(cam.statusNote, systemImage: "video.fill")
+                Label(cam.statusNote, systemImage: cam.isCameraStreaming ? "video.fill" : "video.slash")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(BenchTheme.emerald)
+                    .foregroundStyle(cam.isCameraStreaming ? BenchTheme.emerald : BenchTheme.amberWarn)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
-                    .background(BenchTheme.obsidian.opacity(0.85), in: Capsule())
-                Text("Screen dimmed to save battery & reduce glare overhead.")
-                    .font(.caption)
-                    .foregroundStyle(BenchTheme.pewter)
-                Button("Toggle Torch") { cam.sendToggleTorch() }
-                    .buttonStyle(.borderedProminent)
-                    .tint(BenchTheme.brass)
+                    .background(BenchTheme.obsidian.opacity(0.88), in: Capsule())
+
+                if let err = cam.cameraError {
+                    Text(err)
+                        .font(.caption)
+                        .foregroundStyle(BenchTheme.ruby)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                } else {
+                    Text("Screen dimmed to save battery & reduce glare overhead.")
+                        .font(.caption)
+                        .foregroundStyle(BenchTheme.pewter)
+                }
+
+                HStack(spacing: 12) {
+                    Button(cam.torchOn ? "Torch Off" : "Torch On") { cam.sendToggleTorch() }
+                        .buttonStyle(.borderedProminent)
+                        .tint(BenchTheme.brass)
+
+                    Button(cam.isCameraStreaming ? "Pause Cam" : "Start Cam") {
+                        if cam.isCameraStreaming { cam.stopLocalCapture() } else { cam.startLocalCapture() }
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(BenchTheme.pearl)
+
+                    Button("Disconnect") {
+                        cam.stop()
+                        inSplitBench = false
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(BenchTheme.ruby)
+                }
             }
         }
     }
 
-    // MARK: - Draggable Resizable Split Bench (Side-by-Side on iPad Landscape, Top/Bottom on Portrait!)
+    // MARK: - Resizable Split Bench (Side-by-Side on iPad Landscape, Top/Bottom on Portrait!)
     private func resizableSplitBench(for cal: Caliber) -> some View {
         VStack(spacing: 0) {
-            // Stream / Record Source Bar (Camera Only · 3D Model Only · Both + REC toggle)
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 Picker("Source", selection: $captureMode) {
                     ForEach(CaptureSourceMode.allCases) { m in
                         Text(m.rawValue).tag(m)
                     }
                 }
                 .pickerStyle(.segmented)
+                .frame(maxWidth: 260)
+
+                Spacer()
+
+                Text(cam.statusNote)
+                    .font(BenchTheme.monoSpec(9.0))
+                    .foregroundStyle(cam.state == .demo ? BenchTheme.amberWarn : BenchTheme.emerald)
+                    .lineLimit(1)
 
                 Button {
-                    HapticsManager.shared.detent(intensity: 0.55)
-                    isRecording.toggle()
-                    if isRecording {
-                        recordStart = Date()
-                        recordStatusNote = "Recording \(captureMode.rawValue) session locally on device."
-                    } else {
-                        let secs = Int(Date().timeIntervalSince(recordStart ?? Date()))
-                        recordStatusNote = "Saved \(captureMode.rawValue) session marker (\(secs)s) locally."
-                        recordStart = nil
-                    }
+                    cam.sendSnapPhoto()
                 } label: {
-                    Label(isRecording ? "Stop" : "REC", systemImage: isRecording ? "stop.circle.fill" : "record.circle")
+                    Label("Snap", systemImage: "camera.fill")
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(isRecording ? .white : BenchTheme.obsidian)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(isRecording ? BenchTheme.ruby : BenchTheme.brass, in: Capsule())
+                        .foregroundStyle(BenchTheme.onAccent)
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .background(BenchTheme.brass, in: Capsule())
                 }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(BenchTheme.obsidian.opacity(0.95))
 
-            if let note = recordStatusNote {
-                Text(note)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(isRecording ? BenchTheme.ruby : BenchTheme.emerald)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 4)
-                    .background(BenchTheme.obsidian.opacity(0.95))
-            }
-
             GeometryReader { geo in
                 let isLandscape = geo.size.width > geo.size.height
                 let barThickness: CGFloat = 18
+                let total = isLandscape ? geo.size.width : geo.size.height
+                let liveRatio = min(0.75, max(0.25, splitRatio + dragDelta / max(total, 1)))
 
                 if captureMode == .cameraOnly {
                     cameraPane(for: cal)
@@ -319,7 +336,7 @@ struct CameraControllerView: View {
                     guideAnd3DPane(for: cal)
                         .frame(width: geo.size.width, height: geo.size.height)
                 } else if isLandscape {
-                    let leftW = (geo.size.width - barThickness) * splitRatio
+                    let leftW = (geo.size.width - barThickness) * liveRatio
                     let rightW = geo.size.width - barThickness - leftW
                     HStack(spacing: 0) {
                         cameraPane(for: cal)
@@ -329,7 +346,7 @@ struct CameraControllerView: View {
                             .frame(width: rightW, height: geo.size.height)
                     }
                 } else {
-                    let topH = (geo.size.height - barThickness) * splitRatio
+                    let topH = (geo.size.height - barThickness) * liveRatio
                     let botH = geo.size.height - barThickness - topH
                     VStack(spacing: 0) {
                         cameraPane(for: cal)
@@ -345,8 +362,7 @@ struct CameraControllerView: View {
 
     private func dividerBar(isVertical: Bool, total: CGFloat) -> some View {
         ZStack {
-            Rectangle()
-                .fill(BenchTheme.obsidian)
+            Rectangle().fill(BenchTheme.obsidian)
             RoundedRectangle(cornerRadius: 3)
                 .fill(BenchTheme.brass)
                 .frame(width: isVertical ? 5 : 54, height: isVertical ? 54 : 5)
@@ -355,15 +371,17 @@ struct CameraControllerView: View {
         .contentShape(Rectangle())
         .gesture(
             DragGesture()
-                .onChanged { value in
+                .updating($dragDelta) { value, state, _ in
+                    state = isVertical ? value.translation.width : value.translation.height
+                }
+                .onEnded { value in
                     let delta = isVertical ? value.translation.width : value.translation.height
-                    let proposed = splitRatio + delta / max(total, 1) * 0.25
-                    splitRatio = min(0.75, max(0.25, proposed))
+                    splitRatio = min(0.75, max(0.25, splitRatio + delta / max(total, 1)))
                 }
         )
     }
 
-    // MARK: - Pane A: Live / Demo Camera Feed + Adjustable AR-Style Overlay
+    // MARK: - Pane A: Live iPhone Camera Feed + Adjustable Alignment Overlay
     private func cameraPane(for cal: Caliber) -> some View {
         ZStack {
             Color(red: 0.04, green: 0.045, blue: 0.055)
@@ -373,35 +391,45 @@ struct CameraControllerView: View {
                     .resizable()
                     .scaledToFit()
             } else {
-                // Demo bench preview mat (so user can test immediately with NO watch & NO 2nd phone!)
                 VStack(spacing: 8) {
                     Image(CaliberHeroArt.imageName(for: cal))
                         .resizable()
                         .scaledToFit()
                         .padding(16)
-                    Text(cam.state == .demo ? "DEMO BENCH FEED · \(cal.name.uppercased())" : "WAITING FOR CAMERA FEED...")
+                    Text(cam.state == .demo ? "DEMO BENCH FEED · \(cal.name.uppercased())" : "WAITING FOR IPHONE CAMERA STREAM...")
                         .font(BenchTheme.monoSpec(9.5, weight: .bold))
                         .foregroundStyle(BenchTheme.brass)
                 }
             }
 
-            // Adjustable AR-style semi-transparent alignment overlay (handles off-angle cameras!)
-            Image("PartGearTrain")
-                .resizable()
-                .scaledToFit()
-                .opacity(overlayOpacity)
-                .scaleEffect(overlayScale)
-                .rotationEffect(.degrees(overlayRotation))
-                .rotation3DEffect(.degrees(overlayTiltX), axis: (x: 1, y: 0, z: 0))
-                .rotation3DEffect(.degrees(overlayTiltY), axis: (x: 0, y: 1, z: 0))
-                .offset(overlayOffset)
-                .allowsHitTesting(showOverlayControls)
-                .gesture(
-                    DragGesture()
-                        .onChanged { v in overlayOffset = v.translation }
-                )
+            if showOverlayControls || overlayOpacity > 0.01 {
+                if let snap = cam.lastSnapshot {
+                    Image(uiImage: snap)
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(overlayOpacity)
+                        .scaleEffect(overlayScale)
+                        .rotationEffect(.degrees(overlayRotation))
+                        .rotation3DEffect(.degrees(overlayTiltX), axis: (x: 1, y: 0, z: 0))
+                        .rotation3DEffect(.degrees(overlayTiltY), axis: (x: 0, y: 1, z: 0))
+                        .offset(overlayOffset)
+                        .allowsHitTesting(showOverlayControls)
+                        .gesture(DragGesture().onChanged { v in overlayOffset = v.translation })
+                } else if cam.state == .demo {
+                    Image("PartGearTrain")
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(overlayOpacity)
+                        .scaleEffect(overlayScale)
+                        .rotationEffect(.degrees(overlayRotation))
+                        .rotation3DEffect(.degrees(overlayTiltX), axis: (x: 1, y: 0, z: 0))
+                        .rotation3DEffect(.degrees(overlayTiltY), axis: (x: 0, y: 1, z: 0))
+                        .offset(overlayOffset)
+                        .allowsHitTesting(showOverlayControls)
+                        .gesture(DragGesture().onChanged { v in overlayOffset = v.translation })
+                }
+            }
 
-            // Bottom floating camera & AR overlay toolbar
             VStack {
                 Spacer()
                 if showOverlayControls {
@@ -412,7 +440,7 @@ struct CameraControllerView: View {
                         miniSlider("Tilt X", $overlayTiltX, range: -35...35)
                         miniSlider("Tilt Y", $overlayTiltY, range: -35...35)
                         Button("Reset Overlay") {
-                            overlayOpacity = 0.38; overlayScale = 1.0
+                            overlayOpacity = 0.35; overlayScale = 1.0
                             overlayRotation = 0; overlayTiltX = 0; overlayTiltY = 0; overlayOffset = .zero
                         }
                         .font(.caption2.weight(.bold))
@@ -424,9 +452,9 @@ struct CameraControllerView: View {
                 }
 
                 HStack(spacing: 8) {
-                    camPill("camera.fill", "Snap") { cam.sendSnapPhoto() }
+                    camPill("camera.fill", "Snap Ghost") { cam.sendSnapPhoto() }
                     camPill(cam.torchOn ? "flashlight.on.fill" : "flashlight.off.fill", "Torch") { cam.sendToggleTorch() }
-                    camPill("arkit", "AR Align") {
+                    camPill("square.on.square", "Ghost") {
                         withAnimation(.easeInOut(duration: 0.2)) { showOverlayControls.toggle() }
                     }
                     Button {
@@ -436,8 +464,7 @@ struct CameraControllerView: View {
                         Text("\(Int(cam.zoomFactor))×")
                             .font(BenchTheme.monoSpec(10.5, weight: .bold))
                             .foregroundStyle(BenchTheme.pearl)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
+                            .padding(.horizontal, 10).padding(.vertical, 7)
                             .background(.ultraThinMaterial, in: Capsule())
                     }
                 }
@@ -452,8 +479,7 @@ struct CameraControllerView: View {
             Label(label, systemImage: icon)
                 .font(.caption2.weight(.bold))
                 .foregroundStyle(BenchTheme.pearl)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 7)
+                .padding(.horizontal, 10).padding(.vertical, 7)
                 .background(.ultraThinMaterial, in: Capsule())
         }
     }
@@ -464,12 +490,11 @@ struct CameraControllerView: View {
                 .font(BenchTheme.monoSpec(9.5, weight: .bold))
                 .foregroundStyle(BenchTheme.pearl)
                 .frame(width: 52, alignment: .leading)
-            Slider(value: value, in: range)
-                .tint(BenchTheme.brass)
+            Slider(value: value, in: range).tint(BenchTheme.brass)
         }
     }
 
-    // MARK: - Pane B: 3D Teardown Model & Active Step Instructions / Oil Cues
+    // MARK: - Pane B: REAL WebGL 3D CAD Model + Active Step Guide (zero placeholder SceneKit rig!)
     private func guideAnd3DPane(for cal: Caliber) -> some View {
         let steps = cal.steps.sorted(by: { $0.order < $1.order })
         let safeIdx = min(max(stepIndex, 0), max(steps.count - 1, 0))
@@ -477,31 +502,57 @@ struct CameraControllerView: View {
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 10) {
-                Picker("Caliber", selection: $selectedCaliberID) {
-                    ForEach(store.calibers) { c in
-                        Text(c.name).tag(c.id)
+                HStack {
+                    Picker("Caliber", selection: $selectedCaliberID) {
+                        ForEach(store.calibers) { c in
+                            Text(c.name).tag(c.id)
+                        }
                     }
+                    .pickerStyle(.menu)
+                    .tint(BenchTheme.brass)
+                    .onChange(of: selectedCaliberID) { _, newID in
+                        stepIndex = 0
+                        cam.sendSyncCaliber(newID)
+                    }
+                    Spacer()
+                    Button {
+                        resetToken += 1
+                    } label: {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(BenchTheme.brassBright)
+                            .padding(6)
+                            .background(Color.black.opacity(0.32), in: Circle())
+                    }
+                    .buttonStyle(.plain)
                 }
-                .pickerStyle(.menu)
-                .tint(BenchTheme.brass)
-                .onChange(of: selectedCaliberID) { _, _ in stepIndex = 0 }
 
-                MovementScene3DView(
-                    caliber: cal,
-                    explodeAmount: $explodeAmount,
-                    selectedSubAssembly: $selectedSubAssembly,
-                    onTapSubAssembly: { _ in }
-                )
-                .frame(height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(BenchTheme.brass.opacity(0.3), lineWidth: 1))
+                if let glb = WatchGLBViewer.bundledGLBFileName(for: cal.id) {
+                    WatchGLBViewer(
+                        modelFileName: glb,
+                        explodeAmount: explodeAmount,
+                        showRotor: true,
+                        showCase: false,
+                        highlightSubAssembly: current?.subAssembly.rawValue,
+                        preset: "overhead",
+                        autoPreset: explodeAmount > 0.08 ? "hero34" : "overhead",
+                        resetToken: resetToken
+                    )
+                    .frame(height: 240)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(BenchTheme.brass.opacity(0.3), lineWidth: 1))
+                } else {
+                    Image(CaliberHeroArt.imageName(for: cal))
+                        .resizable().scaledToFit().frame(height: 200)
+                }
 
                 HStack {
                     Text("EXPLODE")
                         .font(BenchTheme.monoSpec(9.5, weight: .bold))
                         .foregroundStyle(BenchTheme.brass)
-                    Slider(value: $explodeAmount, in: 0...1)
-                        .tint(BenchTheme.brass)
+                    Slider(value: $explodeAmount, in: 0...1).tint(BenchTheme.brass)
+                    Text("\(Int(explodeAmount * 100))%")
+                        .font(BenchTheme.monoSpec(9.5)).foregroundStyle(BenchTheme.brassBright)
                 }
 
                 if let st = current {
@@ -509,23 +560,16 @@ struct CameraControllerView: View {
                         Text("STEP \(st.order) OF \(steps.count)")
                             .font(BenchTheme.monoSpec(10, weight: .bold))
                             .foregroundStyle(BenchTheme.brass)
-                        Text(st.title)
-                            .font(.headline)
-                            .foregroundStyle(BenchTheme.pearl)
-                        Text(st.instruction)
-                            .font(.caption)
-                            .foregroundStyle(BenchTheme.pearl.opacity(0.9))
+                        Text(st.title).font(.headline).foregroundStyle(BenchTheme.pearl)
+                        Text(st.instruction).font(.caption).foregroundStyle(BenchTheme.pearl.opacity(0.9))
                         Divider().overlay(BenchTheme.slateBorder)
                         Text("TOOLS: \(st.tools.joined(separator: ", "))")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(BenchTheme.brass)
+                            .font(.caption2.weight(.semibold)).foregroundStyle(BenchTheme.brass)
                         Text("OIL: \(st.rebuildOilCue)")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(BenchTheme.bluedSteel)
+                            .font(.caption2.weight(.semibold)).foregroundStyle(BenchTheme.bluedSteel)
                         if let caution = st.caution {
                             Text("⚠︎ \(caution)")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(BenchTheme.ruby)
+                                .font(.caption2.weight(.semibold)).foregroundStyle(BenchTheme.ruby)
                         }
                     }
                     .padding(12)
@@ -536,7 +580,7 @@ struct CameraControllerView: View {
                         Button {
                             if stepIndex > 0 { stepIndex -= 1 }
                         } label: {
-                            Label("Prev", systemImage: "chevron.left")
+                            Label("Back", systemImage: "chevron.left")
                                 .font(.caption.weight(.bold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 10)

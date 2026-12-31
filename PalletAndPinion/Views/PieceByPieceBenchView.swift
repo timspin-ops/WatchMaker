@@ -118,7 +118,7 @@ struct PieceByPiece3DView: UIViewRepresentable {
         private static let largeCoverPieces: Set<MovementPieceID> = [
             .caseBackPlate, .casebackGasket, .movementHolderRing, .frontCrystal,
             .watchDial, .rotor, .dateCoverPlate, .dateRing, .barrelBridge,
-            .trainBridge, .autoBridge, .mainplate
+            .trainBridge, .autoBridge, .chronoBridge, .mainplate
         ]
 
         func sync(removed: Set<MovementPieceID>, hovering: MovementPieceID?, highlight: MovementPieceID?, blocked: MovementPieceID?, sideFlipVersion: Int, liftAmount: Double, animated: Bool) {
@@ -382,7 +382,16 @@ struct PieceByPieceBenchView: View {
     @State private var lastActionPiece: MovementPieceID?
     @State private var heldPiece: MovementPieceID? = nil
     @State private var removedHistory: [MovementPieceID] = []
+    @State private var installedHistory: [MovementPieceID] = []
+    @State private var padRightTab: PadRightTab = .guide
     @State private var inspectingPiece: MovementPieceID?
+
+    enum PadRightTab: String, CaseIterable, Identifiable {
+        case guide = "Part & Spec"
+        case baskets = "Baskets"
+        case bom = "BOM"
+        var id: String { rawValue }
+    }
     @State private var selectedBasketTab: CleaningBasket = .platesBridges
     @State private var showFullBOMSheet = false
     @State private var checkedBOMIDs: Set<String> = []
@@ -425,12 +434,24 @@ struct PieceByPieceBenchView: View {
         .shockLyreSpring, .capJewelEndstone, .barrelLidAndMainspring
     ]
 
+    private static let glbPieceManifest: [String: Set<String>] = {
+        guard let url = Bundle.main.url(forResource: "glb_piece_manifest", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode([String: [String]].self, from: data) else {
+            return [:]
+        }
+        return decoded.mapValues { Set($0) }
+    }()
+
     private var activePieces: [MovementPieceID] {
-        MovementPieceID.allCases.filter { p in
+        let baseID = WatchGLBViewer.baseFamilyID(for: caliber.id)
+        let manifestKeys = (useCADViewer && bundledGLB != nil) ? Self.glbPieceManifest[baseID] : nil
+
+        return MovementPieceID.allCases.filter { p in
             // Coupled assemblies stay intact in the basket during main teardown/build up!
             // Users open their dedicated optional Off-Watch Sub-Assembly sheet whenever ready.
             if Self.offWatchOnlyPieces.contains(p) { return false }
-            if !caliber.layer3D.hasRotor && [.rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge].contains(p) {
+            if !caliber.layer3D.hasRotor && [.rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge, .autoWindingWheels].contains(p) {
                 return false
             }
             if !caliber.layer3D.hasCalendar && [.dateRing, .dateCoverPlate, .dateCoverScrews].contains(p) {
@@ -439,10 +460,24 @@ struct PieceByPieceBenchView: View {
             if !caliber.layer3D.hasDayWheel && p == .dayWheelCClip {
                 return false
             }
-            if !caliber.layer3D.hasChronograph && [.chronoPushers, .pusherSpringsAndClips, .chronoShoulderScrews, .chronoBrakeAndJumper].contains(p) {
+            if !caliber.layer3D.hasChronograph && [.chronoPushers, .pusherSpringsAndClips, .chronoShoulderScrews, .chronoBridge, .chronoBrakeAndJumper, .chronoCamAndClutch, .chronoRunners].contains(p) {
                 return false
             }
+            // Eliminate phantom zero-mesh steps when using the bundled GLB CAD viewer!
+            // Always keep mainplate and the stem-release detent/screw step so the watchmaker never skips stem release.
+            if let keys = manifestKeys, p != .mainplate && p != .settingLeverScrew {
+                if !keys.contains(p.rawValue) { return false }
+            }
             return true
+        }
+    }
+
+    private var canStepBack: Bool {
+        switch mode {
+        case .teardown:
+            return heldPiece != nil || activeLiftAmount > 0.05 || !removedHistory.isEmpty
+        case .rebuild, .challenge:
+            return !installedHistory.isEmpty
         }
     }
 
@@ -475,6 +510,742 @@ struct PieceByPieceBenchView: View {
     }
 
     var body: some View {
+        GeometryReader { geo in
+            let isPadLandscape = geo.size.width >= 760 && geo.size.width > geo.size.height
+            Group {
+                if isPadLandscape {
+                    iPadLandscapeBench(size: geo.size)
+                } else {
+                    iPhonePortraitBench
+                }
+            }
+        }
+        .benchBackdrop()
+        .navigationTitle(caliber.name)
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: mode) { _, _ in setupMode() }
+        .onChange(of: useCADViewer) { _, _ in setupMode() }
+        .onAppear { setupMode() }
+        .sheet(item: $inspectingPiece) { piece in
+            InspectMovementPieceSheet(piece: piece, caliber: caliber)
+        }
+        .sheet(isPresented: $showFullBOMSheet) {
+            FullBOMChecklistSheet(caliber: caliber, checkedIDs: $checkedBOMIDs)
+        }
+        .sheet(isPresented: $showScrewTraySheet) {
+            ScrewCompareSheet(
+                caliber: caliber,
+                targetPiece: currentActiveTarget,
+                removed: removed
+            )
+        }
+        .sheet(isPresented: $showSettingsSheet) {
+            SettingsView()
+        }
+        .sheet(item: $activeSubAssemblyBench) { kind in
+            OffWatchSubAssemblySheet(kind: kind, caliber: caliber)
+        }
+        .fullScreenCover(isPresented: $showFullScreenCAD) {
+            if let glbFile = bundledGLB {
+                FullScreenCADExplorerView(
+                    caliber: caliber,
+                    modelFileName: glbFile,
+                    explodeAmount: cadExplodeAmount,
+                    showRotor: cadShowRotor,
+                    highlightSubAssembly: cadHighlightSub,
+                    preset: "overhead"
+                )
+            }
+        }
+    }
+
+    // MARK: - iPad Landscape ZERO-SCROLL Dual View + Unified Top Action Bar
+    private func iPadLandscapeBench(size: CGSize) -> some View {
+        VStack(spacing: 8) {
+            // SINGLE PINNED TOP BAR: [ ← Back ] | [ WHAT TO DO ] | [ SLIDER ] | [ NEXT → ]
+            HStack(spacing: 12) {
+                Button {
+                    stepBack()
+                } label: {
+                    Label("Back", systemImage: "chevron.left")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(canStepBack ? BenchTheme.pearl : BenchTheme.pewter.opacity(0.45))
+                        .padding(.horizontal, 12)
+                        .frame(height: 44)
+                        .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 10))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(BenchTheme.brass.opacity(canStepBack ? 0.45 : 0.16), lineWidth: 0.8))
+                }
+                .buttonStyle(.plain)
+                .disabled(!canStepBack)
+
+                // What to do (always visible, never wraps off-screen)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Image(systemName: messageColor == BenchTheme.ruby ? "lock.fill" : (mode == .teardown ? "arrow.down.circle.fill" : (mode == .rebuild ? "arrow.up.circle.fill" : "trophy.fill")))
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(messageColor)
+                        Text(mode == .teardown
+                             ? "TEAR DOWN · \(removed.count)/\(activePieces.count)"
+                             : (mode == .rebuild
+                                ? "BUILD UP · \(activePieces.count - removed.count)/\(activePieces.count)"
+                                : "CHALLENGE · \(activePieces.count - removed.count)/\(activePieces.count)"))
+                            .font(BenchTheme.monoSpec(9.2, weight: .bold))
+                            .foregroundStyle(messageColor)
+                        if mode != .challenge, let piece = currentActiveTarget {
+                            Text("· \(piece.displayName(for: caliber))")
+                                .font(BenchTheme.monoSpec(9.2, weight: .bold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                                .lineLimit(1)
+                        }
+                    }
+                    Text(message)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(BenchTheme.pearl)
+                        .lineLimit(2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+                // Inline Slider right next to Next!
+                if let active = currentActiveTarget {
+                    let isSideSlide = (active == .windingStem || active == .chronoPushers)
+                    let isDetent = (active == .settingLeverScrew && active.isPushDetent(for: caliber))
+                    let isCaptiveScrew = (active == .settingLeverScrew && !isDetent)
+                    let isScrew = active.isScrew && !isDetent
+                    let liftTitle = isSideSlide ? "SLIDE" : (isDetent ? "PRESS" : (isCaptiveScrew ? "1–1.5T" : (isScrew ? "UNSCRW" : "LIFT")))
+                    HStack(spacing: 8) {
+                        Text(liftTitle)
+                            .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                            .foregroundStyle(BenchTheme.brassBright)
+                        Slider(
+                            value: Binding(
+                                get: { activeLiftAmount },
+                                set: { val in
+                                    liftAnimTask?.cancel()
+                                    activeLiftAmount = val
+                                    if mode == .teardown {
+                                        heldPiece = val >= 0.45 ? active : nil
+                                    }
+                                }
+                            ),
+                            in: 0...1
+                        )
+                        .tint(BenchTheme.brassBright)
+                        .frame(width: 150)
+                        Text("\(Int(activeLiftAmount * 100))%")
+                            .font(BenchTheme.monoSpec(9.2, weight: .semibold))
+                            .foregroundStyle(BenchTheme.brassBright)
+                            .frame(width: 34, alignment: .trailing)
+                    }
+                    .padding(.horizontal, 10)
+                    .frame(height: 44)
+                    .background(BenchTheme.obsidian.opacity(0.86), in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(BenchTheme.brass.opacity(0.38), lineWidth: 0.8))
+                }
+
+                // Primary Next / Action Button right beside Slider!
+                topPrimaryActionButton(compact: true)
+                    .frame(minWidth: 165, maxWidth: 220)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(BenchTheme.obsidian.opacity(0.92), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(messageColor.opacity(0.45), lineWidth: 0.85))
+            .padding(.horizontal, 12)
+            .padding(.top, 6)
+
+            // DUAL VIEW BODY (fills remaining height with ZERO outer scrolling!)
+            HStack(spacing: 12) {
+                // LEFT (~58%): Live Interactive 3D CAD Working Stage
+                ZStack {
+                    if useCADViewer, let glbFile = bundledGLB {
+                        WatchGLBViewer(
+                            modelFileName: glbFile,
+                            explodeAmount: cadExplodeAmount,
+                            showRotor: !removed.contains(.rotor),
+                            showCase: true,
+                            highlightSubAssembly: cadHighlightSub,
+                            preset: "overhead",
+                            autoPreset: cadExplodeAmount > 0.08 ? "hero34" : (activeLiftAmount > 0.06 ? "lift34" : "overhead"),
+                            resetToken: cadResetToken,
+                            hiddenPieceKeys: Array(removed.map(\.rawValue)).sorted(),
+                            targetPieceKey: currentActiveTarget?.rawValue,
+                            heldPiece: (heldPiece != nil && heldPiece == currentActiveTarget),
+                            liftAmount: activeLiftAmount,
+                            showTool: showGuideTool,
+                            onSelectPart: { partName in selectedCADPart = partName },
+                            onTapPieceKey: { key in
+                                if mode == .teardown, let piece = MovementPieceID(rawValue: key) {
+                                    if activeLiftAmount >= 0.85 || heldPiece == piece {
+                                        commitRemoveToBasket(piece)
+                                    } else {
+                                        attemptRemove(piece)
+                                    }
+                                }
+                            }
+                        )
+                    } else {
+                        PieceByPiece3DView(
+                            caliber: caliber,
+                            removedPieces: removed,
+                            hoveringPiece: nil,
+                            activeHighlight: currentActiveTarget,
+                            blockedFlash: blockedFlash,
+                            sideFlipVersion: sideFlipVersion,
+                            activeLiftAmount: activeLiftAmount,
+                            onTapPiece: { piece in
+                                if mode == .teardown { attemptRemove(piece) }
+                            }
+                        )
+                    }
+
+                    // Minimal floating controls inside the 3D stage corners
+                    VStack {
+                        HStack(spacing: 8) {
+                            if bundledGLB != nil {
+                                Picker("3D Engine", selection: $useCADViewer) {
+                                    Text("3D CAD").tag(true)
+                                    Text("Tap Rig").tag(false)
+                                }
+                                .pickerStyle(.segmented)
+                                .frame(width: 150)
+                            }
+                            Spacer()
+                            if useCADViewer && bundledGLB != nil {
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.35)
+                                    showGuideTool.toggle()
+                                } label: {
+                                    Label(showGuideTool ? "Tool" : "No Tool", systemImage: showGuideTool ? "wrench.and.screwdriver.fill" : "eye.slash")
+                                        .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                                        .foregroundStyle(showGuideTool ? BenchTheme.onAccent : BenchTheme.pearl)
+                                        .padding(.horizontal, 9).padding(.vertical, 6)
+                                        .background(showGuideTool ? BenchTheme.brass.opacity(0.92) : BenchTheme.obsidian.opacity(0.84), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.4)
+                                    showFullScreenCAD = true
+                                } label: {
+                                    Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
+                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                        .foregroundStyle(BenchTheme.onAccent)
+                                        .padding(.horizontal, 9).padding(.vertical, 6)
+                                        .background(BenchTheme.brassBright, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.5)
+                                cadResetToken += 1
+                                setupMode()
+                            } label: {
+                                Label("Reset", systemImage: "arrow.counterclockwise")
+                                    .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                    .padding(.horizontal, 9).padding(.vertical, 6)
+                                    .background(BenchTheme.obsidian.opacity(0.82), in: Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(10)
+
+                        Spacer()
+
+                        if useCADViewer && bundledGLB != nil {
+                            HStack(spacing: 10) {
+                                if let part = selectedCADPart {
+                                    Text(part.uppercased())
+                                        .font(BenchTheme.monoSpec(8.6, weight: .bold))
+                                        .foregroundStyle(BenchTheme.onAccent)
+                                        .padding(.horizontal, 8).padding(.vertical, 4)
+                                        .background(BenchTheme.brass, in: Capsule())
+                                        .lineLimit(1)
+                                }
+                                Image(systemName: "square.stack.3d.down.right")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                Text("EXPLODE")
+                                    .font(BenchTheme.monoSpec(8.6, weight: .bold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                Slider(value: $cadExplodeAmount, in: 0...1)
+                                    .tint(BenchTheme.brass)
+                                Text("\(Int(cadExplodeAmount * 100))%")
+                                    .font(BenchTheme.monoSpec(9.0, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.brassBright)
+                                    .frame(width: 34, alignment: .trailing)
+                            }
+                            .padding(.horizontal, 12).padding(.vertical, 7)
+                            .background(BenchTheme.obsidian.opacity(0.82), in: Capsule())
+                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.32), lineWidth: 0.8))
+                            .padding(.horizontal, 12).padding(.bottom, 10)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1))
+
+                // RIGHT (~40%): Dual-View Companion Pane (3D Active Part + Spec / Baskets / BOM)
+                VStack(spacing: 8) {
+                    Picker("Companion View", selection: $padRightTab) {
+                        ForEach(PadRightTab.allCases) { tab in
+                            Text(tab.rawValue).tag(tab)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) {
+                            if padRightTab == .guide {
+                                padGuideRightPane
+                            } else if padRightTab == .baskets {
+                                basketsCard
+                                offWatchSubAssembliesCard
+                            } else {
+                                bomAndCarouselPane
+                            }
+                        }
+                        .padding(2)
+                    }
+
+                    // Slim integrated Mode Switcher inside right pane bottom (zero wasted bar height!)
+                    modeDockBar(compact: true)
+                }
+                .frame(width: min(max(size.width * 0.37, 320), 430))
+                .frame(maxHeight: .infinity)
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, 10)
+        }
+    }
+
+    @ViewBuilder
+    private var padGuideRightPane: some View {
+        if mode != .challenge, let piece = currentActiveTarget {
+            // Companion 3D close-up of the EXACT active part / screw alongside the full watch!
+            ZStack(alignment: .topLeading) {
+                IndividualPart3DView(part: proxyPart(for: piece), interactive: true)
+                    .frame(height: 175)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(BenchTheme.brass.opacity(0.35), lineWidth: 0.9))
+
+                HStack {
+                    Text("ACTIVE PART 3D")
+                        .font(BenchTheme.monoSpec(8.2, weight: .bold))
+                        .foregroundStyle(BenchTheme.pearl)
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(.ultraThinMaterial, in: Capsule())
+                    Spacer()
+                    Button {
+                        inspectingPiece = piece
+                    } label: {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(BenchTheme.onAccent)
+                            .padding(6)
+                            .background(BenchTheme.brassBright, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(8)
+            }
+
+            if mode == .rebuild && piece.isScrew && !piece.isPushDetent(for: caliber) {
+                ScrewInlineStrip(
+                    caliber: caliber,
+                    targetPiece: piece,
+                    removed: removed,
+                    onOpenFullTray: {
+                        HapticsManager.shared.detent(intensity: 0.35)
+                        showScrewTraySheet = true
+                    }
+                )
+            }
+
+            techSpecCard(for: piece)
+        } else if mode == .challenge {
+            Text("Basket Challenge active — switch to Baskets to tap the next piece in sequence, or tap Hint at the top!")
+                .font(.subheadline)
+                .foregroundStyle(BenchTheme.pearl)
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .benchCard(cornerRadius: 12)
+            basketsCard
+        } else {
+            VStack(spacing: 8) {
+                Image(systemName: "checkmark.seal.fill").font(.title).foregroundStyle(BenchTheme.emerald)
+                Text(mode == .teardown ? "Teardown Complete!" : "Build Up Complete!")
+                    .font(BenchTheme.displayTitle(20)).foregroundStyle(BenchTheme.pearl)
+                Text("Only the bare Mainplate chassis remains. Switch to Build Up or open Off-Watch Sub-Assemblies.")
+                    .font(.caption).foregroundStyle(BenchTheme.pewter).multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity).padding(16)
+            .benchCard(cornerRadius: 12, border: BenchTheme.emerald.opacity(0.45))
+            offWatchSubAssembliesCard
+        }
+
+        if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id), useCADViewer && bundledGLB != nil {
+            HStack(alignment: .top, spacing: 6) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.caption2)
+                    .foregroundStyle(mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn)
+                Text(mismatch)
+                    .font(BenchTheme.monoSpec(8.6, weight: .semibold))
+                    .foregroundStyle(BenchTheme.pearl.opacity(0.90))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background((mismatch.hasPrefix("REPRESENTATIVE BASE") ? BenchTheme.ruby : BenchTheme.amberWarn).opacity(0.13), in: RoundedRectangle(cornerRadius: 10))
+        }
+    }
+
+    @ViewBuilder
+    private var bomAndCarouselPane: some View {
+        Button {
+            HapticsManager.shared.detent(intensity: 0.4)
+            showFullBOMSheet = true
+        } label: {
+            HStack {
+                Image(systemName: "checklist").foregroundStyle(BenchTheme.brass)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Full Audited BOM (\(checkedBOMIDs.count)/\(caliber.parts.count))")
+                        .font(.caption.weight(.bold)).foregroundStyle(BenchTheme.pearl)
+                    Text("All \(caliber.parts.reduce(0) { $0 + $1.quantity }) pieces · oil cues & 3D inspect")
+                        .font(.caption2).foregroundStyle(BenchTheme.pewter)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(BenchTheme.brass)
+            }
+            .padding(12)
+            .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.35))
+        }
+        .buttonStyle(.plain)
+
+        let remainingScrews = ScrewTrayCatalog.remainingScrews(for: caliber, removed: removed)
+        if !remainingScrews.isEmpty {
+            Button {
+                HapticsManager.shared.detent(intensity: 0.35)
+                showScrewTraySheet = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "scope").font(.caption.weight(.semibold)).foregroundStyle(BenchTheme.brassBright)
+                    Text("Compare Screws (\(remainingScrews.count) remaining)")
+                        .font(.caption.weight(.semibold)).foregroundStyle(BenchTheme.pearl)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(BenchTheme.brass)
+                }
+                .padding(12)
+                .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.32))
+            }
+            .buttonStyle(.plain)
+        }
+
+        let carouselItems: [MovementPieceID] = mode == .teardown
+            ? Array(removedHistory.reversed().prefix(8))
+            : Array(activePieces.reversed().filter { removed.contains($0) }.prefix(8))
+        if !carouselItems.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(mode == .teardown ? "JUST REMOVED" : "UP NEXT TO INSTALL")
+                    .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                    .foregroundStyle(BenchTheme.brass)
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                    ForEach(carouselItems) { item in
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.4)
+                            inspectingPiece = item
+                        } label: {
+                            VStack(spacing: 4) {
+                                IndividualPart3DView(part: proxyPart(for: item), interactive: false)
+                                    .frame(height: 62)
+                                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                                Text(item.displayName(for: caliber))
+                                    .font(.system(size: 9.5, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.pearl)
+                                    .lineLimit(2)
+                                    .multilineTextAlignment(.center)
+                            }
+                            .padding(6)
+                            .benchCard(cornerRadius: 10, border: item == lastActionPiece ? BenchTheme.brassBright : BenchTheme.slateBorder)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func topPrimaryActionButton(compact: Bool) -> some View {
+        if mode == .challenge {
+            Button {
+                HapticsManager.shared.detent(intensity: 0.45)
+                hintLevel = min(hintLevel + 1, 2)
+                if let nxt = nextRebuildPiece {
+                    if hintLevel == 1 {
+                        message = "HINT 1: Pick up \(nxt.displayName(for: caliber)) from \(nxt.basket.rawValue). OIL: \(nxt.oilCue)"
+                    } else {
+                        message = "HINT 2: Place \(nxt.displayName(for: caliber)) on the gold halo! OIL: \(nxt.oilCue)"
+                    }
+                    messageColor = BenchTheme.brassBright
+                }
+            } label: {
+                Label(hintLevel == 0 ? "Hint" : (hintLevel == 1 ? "Show Spot" : "Hint On"), systemImage: "lightbulb.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(BenchTheme.onAccent)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+                    .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 10))
+            }
+        } else if let target = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
+            let isDetentRelease = (mode == .teardown && target == .settingLeverScrew && target.isPushDetent(for: caliber))
+            let isCaptiveUnscrew = (mode == .teardown && target == .settingLeverScrew && !target.isPushDetent(for: caliber))
+            let isHoldingThis = (heldPiece == target) || (mode == .teardown && activeLiftAmount >= 0.45)
+            let isScrewTarget = target.isScrew && !isDetentRelease
+            let btnTitle: String = {
+                if mode == .teardown {
+                    if isHoldingThis { return (target == .settingLeverScrew) ? "Leave & Next →" : "Basket & Next →" }
+                    if isDetentRelease { return "Press Detent" }
+                    if isCaptiveUnscrew { return "Loosen 1–1.5T" }
+                    return compact ? (isScrewTarget ? "Unscrew & Hold" : "Pick Out & Hold")
+                        : (isScrewTarget ? "Unscrew & Hold: \(target.displayName(for: caliber))" : "Pick Out & Hold: \(target.displayName(for: caliber))")
+                } else {
+                    return compact ? (isScrewTarget ? "Lower & Tighten" : "Seat & Next →")
+                        : (isScrewTarget ? "Lower & Tighten: \(target.displayName(for: caliber))" : "Seat & Next: \(target.displayName(for: caliber))")
+                }
+            }()
+            let btnIcon: String = {
+                if mode == .teardown {
+                    if isHoldingThis { return "tray.and.arrow.down.fill" }
+                    return isDetentRelease ? "hand.tap.fill" : "wrench.and.screwdriver.fill"
+                }
+                return "arrow.down.circle.fill"
+            }()
+            Button {
+                if mode == .teardown {
+                    if isHoldingThis { commitRemoveToBasket(target) }
+                    else { attemptRemove(target) }
+                } else {
+                    attemptInstall(target)
+                }
+            } label: {
+                Label(btnTitle, systemImage: btnIcon)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(BenchTheme.onAccent)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+                    .padding(.horizontal, 10)
+                    .background(
+                        mode == .teardown ? (isHoldingThis ? BenchTheme.emerald : BenchTheme.brass) : BenchTheme.emerald,
+                        in: RoundedRectangle(cornerRadius: 10)
+                    )
+            }
+        } else {
+            Text(mode == .teardown ? "Finished" : "Complete")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(BenchTheme.emerald)
+                .frame(maxWidth: .infinity)
+                .frame(height: 44)
+                .background(BenchTheme.emerald.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
+        }
+    }
+
+    private func techSpecCard(for piece: MovementPieceID) -> some View {
+        let matched = Self.matchingPart(for: piece, in: caliber)
+        return VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 6) {
+                Image(systemName: "wrench.and.screwdriver.fill").font(.caption2).foregroundStyle(BenchTheme.brass)
+                Text("TOOL, TORQUE & OIL SPEC").font(BenchTheme.monoSpec(9.5, weight: .bold)).foregroundStyle(BenchTheme.brass)
+            }
+            if let unitNote = piece.unitNote {
+                HStack(alignment: .top, spacing: 7) {
+                    Image(systemName: "square.stack.3d.up.fill").font(.caption).foregroundStyle(BenchTheme.amberWarn).padding(.top, 1)
+                    Text(unitNote).font(.caption2.weight(.semibold)).foregroundStyle(BenchTheme.pearl).fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(8).frame(maxWidth: .infinity, alignment: .leading)
+                .background(BenchTheme.amberWarn.opacity(0.15), in: RoundedRectangle(cornerRadius: 8))
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(BenchTheme.amberWarn.opacity(0.50), lineWidth: 0.7))
+            }
+            Divider().overlay(BenchTheme.slateBorder).padding(.vertical, 2)
+            Text("PART: \(piece.displayName(for: caliber))").font(BenchTheme.monoSpec(10.0, weight: .bold)).foregroundStyle(BenchTheme.pearl)
+            if let ref = matched?.referenceCode, !ref.isEmpty {
+                Text("MFG REF: \(ref)").font(BenchTheme.monoSpec(10.0, weight: .bold)).foregroundStyle(BenchTheme.brassBright)
+            }
+            Text("TOOL: \(piece.toolSpec(for: caliber))").font(BenchTheme.monoSpec(10.0, weight: .semibold)).foregroundStyle(BenchTheme.brass)
+            Text("TORQUE: \(piece.torqueCue)").font(BenchTheme.monoSpec(9.6, weight: .medium)).foregroundStyle(BenchTheme.emerald)
+            Text("OIL: \(piece.oilCue)").font(BenchTheme.monoSpec(9.6)).foregroundStyle(BenchTheme.pewter)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.32))
+    }
+
+    private var basketsCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(mode == .teardown ? "CLEANING BASKETS (REMOVED PIECES)" : "TAP NEXT PIECE IN BASKET TO INSTALL")
+                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                .foregroundStyle(BenchTheme.brass)
+
+            HStack(spacing: 6) {
+                ForEach([CleaningBasket.handCleanOnly, .wheelsPinions, .platesBridges]) { b in
+                    let count = activePieces.filter { removed.contains($0) && $0.basket == b }.count
+                    let active = selectedBasketTab == b
+                    Button {
+                        HapticsManager.shared.detent(intensity: 0.35)
+                        selectedBasketTab = b
+                    } label: {
+                        Text(b == .handCleanOnly ? "Hand (\(count))" : (b == .wheelsPinions ? "Wheels (\(count))" : "Plates (\(count))"))
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(active ? BenchTheme.onAccent : b.color)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
+                            .background(active ? b.color : b.color.opacity(0.14), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            let basketItems = activePieces.filter { removed.contains($0) && $0.basket == selectedBasketTab }
+            if basketItems.isEmpty {
+                Text("Basket is empty.")
+                    .font(.subheadline)
+                    .foregroundStyle(BenchTheme.pewter.opacity(0.7))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+            } else {
+                VStack(spacing: 8) {
+                    ForEach(basketItems) { item in
+                        let isHinted = (mode == .challenge && hintLevel >= 1 && item == nextRebuildPiece)
+                        HStack(spacing: 10) {
+                            Button {
+                                if mode == .teardown { inspectingPiece = item } else { attemptInstall(item) }
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.displayName(for: caliber))
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(isHinted ? BenchTheme.onAccent : BenchTheme.pearl)
+                                    if let ref = Self.matchingPart(for: item, in: caliber)?.referenceCode, !ref.isEmpty {
+                                        Text("REF: \(ref)")
+                                            .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                            .foregroundStyle(isHinted ? BenchTheme.onAccent.opacity(0.85) : BenchTheme.brassBright)
+                                            .lineLimit(1)
+                                    }
+                                    Text(item.toolSpec(for: caliber))
+                                        .font(.caption2)
+                                        .foregroundStyle(isHinted ? BenchTheme.onAccent.opacity(0.8) : BenchTheme.pewter)
+                                        .lineLimit(1)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .buttonStyle(.plain)
+
+                            if item == .balanceComplete || item == .mainspringBarrel {
+                                Button {
+                                    HapticsManager.shared.detent(intensity: 0.4)
+                                    activeSubAssemblyBench = (item == .balanceComplete) ? .balanceShock : .mainspringBarrel
+                                } label: {
+                                    Text("Service Unit")
+                                        .font(BenchTheme.monoSpec(8.2, weight: .bold))
+                                        .foregroundStyle(BenchTheme.onAccent)
+                                        .padding(.horizontal, 8).padding(.vertical, 5)
+                                        .background(BenchTheme.brassBright, in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+
+                            Button {
+                                inspectingPiece = item
+                            } label: {
+                                Image(systemName: "cube.transparent")
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(isHinted ? BenchTheme.onAccent : BenchTheme.brass)
+                                    .padding(8)
+                                    .background((isHinted ? Color.black.opacity(0.12) : BenchTheme.slateSurface), in: Circle())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(10)
+                        .background(isHinted ? BenchTheme.brassBright : BenchTheme.slateDeep.opacity(0.85), in: RoundedRectangle(cornerRadius: 12))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(isHinted ? BenchTheme.brassBright : selectedBasketTab.color.opacity(0.45), lineWidth: 1))
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .benchCard(cornerRadius: 14)
+    }
+
+    private var offWatchSubAssembliesCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("OPTIONAL OFF-WATCH SUB-ASSEMBLIES")
+                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                .foregroundStyle(BenchTheme.brass)
+            Text("Coupled sections stay intact during main teardown/build-up. Open either unit below whenever ready.")
+                .font(.caption2)
+                .foregroundStyle(BenchTheme.pewter)
+
+            HStack(spacing: 8) {
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.4)
+                    activeSubAssemblyBench = .balanceShock
+                } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Balance Shock Jewel").font(.caption.weight(.bold)).foregroundStyle(BenchTheme.pearl)
+                        Text("Lyre spring · Endstone").font(.caption2).foregroundStyle(BenchTheme.pewter)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                    .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(BenchTheme.ruby.opacity(0.45), lineWidth: 0.8))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.4)
+                    activeSubAssemblyBench = .mainspringBarrel
+                } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Mainspring Barrel").font(.caption.weight(.bold)).foregroundStyle(BenchTheme.pearl)
+                        Text("Open lid · Rewind spring").font(.caption2).foregroundStyle(BenchTheme.pewter)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                    .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 10))
+                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(BenchTheme.amberWarn.opacity(0.45), lineWidth: 0.8))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(12)
+        .benchCard(cornerRadius: 14, border: BenchTheme.brass.opacity(0.30))
+    }
+
+    private func modeDockBar(compact: Bool) -> some View {
+        HStack(spacing: 8) {
+            ForEach(BenchActionMode.allCases) { m in
+                let selected = (mode == m)
+                Button {
+                    HapticsManager.shared.detent(intensity: 0.4)
+                    mode = m
+                } label: {
+                    Label(
+                        m.rawValue,
+                        systemImage: m == .teardown ? "arrow.up.circle.fill" : (m == .rebuild ? "arrow.down.circle.fill" : "trophy.fill")
+                    )
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.pearl)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, compact ? 8 : 10)
+                    .background(selected ? (m == .rebuild ? BenchTheme.emerald : BenchTheme.brass) : BenchTheme.slateSurface, in: Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    // MARK: - iPhone Portrait Layout (Compact Top Controls + Back Button!)
+    private var iPhonePortraitBench: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
@@ -753,97 +1524,23 @@ struct PieceByPieceBenchView: View {
                             }
                         }
 
-                        // ONE-TAP Primary Action Button
-                        if mode == .challenge {
+                        // Inline [ ← Back ] + Primary Action Button Row (iPhone Portrait)
+                        HStack(spacing: 8) {
                             Button {
-                                HapticsManager.shared.detent(intensity: 0.45)
-                                hintLevel = min(hintLevel + 1, 2)
-                                if let nxt = nextRebuildPiece {
-                                    if hintLevel == 1 {
-                                        message = "HINT 1: Pick up \(nxt.displayName(for: caliber)) from the \(nxt.basket.rawValue) basket.\nOIL POINT: \(nxt.oilCue)"
-                                    } else {
-                                        message = "HINT 2: Look at the glowing gold halo on the 3D watch — place \(nxt.displayName(for: caliber)) right there!\nOIL POINT: \(nxt.oilCue)"
-                                    }
-                                    messageColor = BenchTheme.brassBright
-                                }
+                                stepBack()
                             } label: {
-                                Label(hintLevel == 0 ? "Hint: Which Piece?" : (hintLevel == 1 ? "Hint: Where On Watch?" : "Hint Active"), systemImage: "lightbulb.fill")
+                                Label("Back", systemImage: "chevron.left")
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(BenchTheme.onAccent)
-                                    .frame(maxWidth: .infinity)
+                                    .foregroundStyle(canStepBack ? BenchTheme.pearl : BenchTheme.pewter.opacity(0.45))
+                                    .padding(.horizontal, 12)
                                     .frame(height: 44)
-                                    .background(BenchTheme.brass, in: RoundedRectangle(cornerRadius: 12))
+                                    .background(Color.black.opacity(0.32), in: RoundedRectangle(cornerRadius: 12))
+                                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(BenchTheme.brass.opacity(canStepBack ? 0.45 : 0.16), lineWidth: 0.8))
                             }
-                        } else if let target = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
-                            let isDetentRelease = (mode == .teardown && target == .settingLeverScrew && target.isPushDetent(for: caliber))
-                            let isCaptiveUnscrew = (mode == .teardown && target == .settingLeverScrew && !target.isPushDetent(for: caliber))
-                            let isHoldingThis = (heldPiece == target) || (mode == .teardown && activeLiftAmount >= 0.45)
-                            let isScrewTarget = target.isScrew && !isDetentRelease
-                            let btnTitle: String = {
-                                if mode == .teardown {
-                                    if isHoldingThis {
-                                        return (target == .settingLeverScrew)
-                                            ? "Leave Seated & Next →"
-                                            : "Put in Basket & Next →"
-                                    }
-                                    if isDetentRelease { return "Press Detent & Hold" }
-                                    if isCaptiveUnscrew { return "Loosen #5443 (1–1.5 Turns)" }
-                                    return isScrewTarget
-                                        ? "Unscrew & Hold: \(target.displayName(for: caliber))"
-                                        : "Pick Out & Hold: \(target.displayName(for: caliber))"
-                                } else {
-                                    return isScrewTarget
-                                        ? "Lower & Tighten: \(target.displayName(for: caliber))"
-                                        : "Seat & Next: \(target.displayName(for: caliber))"
-                                }
-                            }()
-                            let btnIcon: String = {
-                                if mode == .teardown {
-                                    if isHoldingThis { return "tray.and.arrow.down.fill" }
-                                    return isDetentRelease ? "hand.tap.fill" : "wrench.and.screwdriver.fill"
-                                }
-                                return "arrow.down.circle.fill"
-                            }()
-                            Button {
-                                if mode == .teardown {
-                                    if isHoldingThis { commitRemoveToBasket(target) }
-                                    else { attemptRemove(target) }
-                                } else {
-                                    attemptInstall(target)
-                                }
-                            } label: {
-                                Label(btnTitle, systemImage: btnIcon)
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(BenchTheme.onAccent)
-                                    .lineLimit(1)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 44)
-                                    .padding(.horizontal, 10)
-                                    .background(
-                                        mode == .teardown
-                                            ? (isHoldingThis ? BenchTheme.emerald : BenchTheme.brass)
-                                            : BenchTheme.emerald,
-                                        in: RoundedRectangle(cornerRadius: 12)
-                                    )
-                            }
-                            if isHoldingThis || (mode == .rebuild && target == heldPiece) {
-                                HStack(spacing: 6) {
-                                    Image(systemName: "hand.draw.fill")
-                                        .font(.caption2)
-                                        .foregroundStyle(BenchTheme.brassBright)
-                                    Text(mode == .teardown
-                                         ? "Slide back & forth to check its exact seat — orbit to inspect, then tap Put in Basket & Next →"
-                                         : "Slide down to 0% to test-fit in its hole, compare screws, then tap Seat & Next!")
-                                        .font(.caption2.weight(.medium))
-                                        .foregroundStyle(BenchTheme.pearl.opacity(0.9))
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(BenchTheme.brass.opacity(0.14), in: RoundedRectangle(cornerRadius: 8))
-                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(BenchTheme.brass.opacity(0.45), lineWidth: 0.7))
-                            }
+                            .buttonStyle(.plain)
+                            .disabled(!canStepBack)
+
+                            topPrimaryActionButton(compact: false)
                         }
 
                         if useCADViewer && bundledGLB != nil {
@@ -1199,68 +1896,13 @@ struct PieceByPieceBenchView: View {
             }
 
             // BOTTOM MODE DOCK (frees up the entire top of the screen!)
-            HStack(spacing: 8) {
-                ForEach(BenchActionMode.allCases) { m in
-                    let selected = (mode == m)
-                    Button {
-                        HapticsManager.shared.detent(intensity: 0.4)
-                        mode = m
-                    } label: {
-                        Label(
-                            m.rawValue,
-                            systemImage: m == .teardown ? "arrow.up.circle.fill" : (m == .rebuild ? "arrow.down.circle.fill" : "trophy.fill")
-                        )
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(selected ? BenchTheme.onAccent : BenchTheme.pearl)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(selected ? (m == .rebuild ? BenchTheme.emerald : BenchTheme.brass) : BenchTheme.slateSurface, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
+            modeDockBar(compact: false)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(BenchTheme.obsidian.opacity(0.95))
+                .overlay(alignment: .top) {
+                    Divider().overlay(BenchTheme.slateBorder)
                 }
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .background(BenchTheme.obsidian.opacity(0.95))
-            .overlay(alignment: .top) {
-                Divider().overlay(BenchTheme.slateBorder)
-            }
-        }
-        .benchBackdrop()
-        .navigationTitle(caliber.name)
-        .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: mode) { _, _ in setupMode() }
-        .onAppear { setupMode() }
-        .sheet(item: $inspectingPiece) { piece in
-            InspectMovementPieceSheet(piece: piece, caliber: caliber)
-        }
-        .sheet(isPresented: $showFullBOMSheet) {
-            FullBOMChecklistSheet(caliber: caliber, checkedIDs: $checkedBOMIDs)
-        }
-        .sheet(isPresented: $showScrewTraySheet) {
-            ScrewCompareSheet(
-                caliber: caliber,
-                targetPiece: currentActiveTarget,
-                removed: removed
-            )
-        }
-        .sheet(isPresented: $showSettingsSheet) {
-            SettingsView()
-        }
-        .sheet(item: $activeSubAssemblyBench) { kind in
-            OffWatchSubAssemblySheet(kind: kind, caliber: caliber)
-        }
-        .fullScreenCover(isPresented: $showFullScreenCAD) {
-            if let glbFile = bundledGLB {
-                FullScreenCADExplorerView(
-                    caliber: caliber,
-                    modelFileName: glbFile,
-                    explodeAmount: cadExplodeAmount,
-                    showRotor: cadShowRotor,
-                    highlightSubAssembly: cadHighlightSub,
-                    preset: "overhead"
-                )
-            }
         }
     }
 
@@ -1292,6 +1934,7 @@ struct PieceByPieceBenchView: View {
         blockedFlash = nil
         lastActionPiece = nil
         removedHistory = []
+        installedHistory = []
         sideFlipVersion += 1
         if mode == .teardown {
             removed = []
@@ -1379,6 +2022,41 @@ struct PieceByPieceBenchView: View {
         }
     }
 
+    private func stepBack() {
+        liftAnimTask?.cancel()
+        HapticsManager.shared.detent(intensity: 0.45)
+        blockedFlash = nil
+        hintLevel = 0
+        if mode == .teardown {
+            if heldPiece != nil || activeLiftAmount > 0.05 {
+                heldPiece = nil
+                animateLift(to: 0.0, duration: 0.30)
+                messageColor = BenchTheme.brassBright
+                if let t = nextTeardownPiece {
+                    message = "Returned \(t.displayName(for: caliber)) to its seated position."
+                }
+                return
+            }
+            guard let prev = removedHistory.popLast() else { return }
+            removed.remove(prev)
+            heldPiece = nil
+            activeLiftAmount = 0.0
+            lastActionPiece = prev
+            sideFlipVersion += 1
+            messageColor = BenchTheme.brassBright
+            message = "Stepped back: restored \(prev.displayName(for: caliber)) onto the watch."
+        } else {
+            guard let prev = installedHistory.popLast() else { return }
+            removed.insert(prev)
+            heldPiece = prev
+            activeLiftAmount = 1.0
+            lastActionPiece = prev
+            sideFlipVersion += 1
+            messageColor = BenchTheme.brassBright
+            message = "Stepped back: lifted \(prev.displayName(for: caliber)) back into the basket."
+        }
+    }
+
     private func attemptInstall(_ piece: MovementPieceID) {
         liftAnimTask?.cancel()
         guard let expected = nextRebuildPiece else { return }
@@ -1393,6 +2071,7 @@ struct PieceByPieceBenchView: View {
         }
         HapticsManager.shared.doubleClick()
         removed.remove(piece)
+        installedHistory.append(piece)
         lastActionPiece = piece
         hintLevel = 0
         sideFlipVersion += 1

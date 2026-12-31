@@ -11,11 +11,15 @@ struct SplashOverlayView: View {
         ZStack {
             BenchTheme.obsidian.ignoresSafeArea()
 
-            Image("BenchBackdrop")
-                .resizable()
-                .scaledToFill()
-                .ignoresSafeArea()
-                .opacity(0.60)
+            GeometryReader { geo in
+                Image("BenchBackdrop")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+                    .opacity(0.60)
+            }
+            .ignoresSafeArea()
 
             RadialGradient(
                 colors: [BenchTheme.brass.opacity(0.18), .clear],

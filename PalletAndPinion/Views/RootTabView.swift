@@ -100,27 +100,51 @@ struct CaliberLibraryView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 10) {
-                    atelierMasthead
+            GeometryReader { geo in
+                let isPadLandscape = geo.size.width >= 760 && geo.size.width > geo.size.height
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        atelierMasthead
 
-                    if showSearchBar || !searchText.isEmpty {
-                        collapsibleSearchRow
-                    }
+                        if showSearchBar || !searchText.isEmpty {
+                            collapsibleSearchRow
+                        }
 
-                    if let hero = activeHeroCaliber {
-                        heroStageOnMat(for: hero)
-                        heroExplodeBar
-                        switcherAndSpecs(for: hero)
-                        assemblyTextStrip(for: hero)
-                        primaryActions(for: hero)
-                    } else if store.loadError == nil {
-                        emptySearchCard
-                    }
+                        if let hero = activeHeroCaliber {
+                            if isPadLandscape {
+                                // iPad Landscape: Dual-column Hero (3D CAD left, Dropdown/Carousel/Controls right — ZERO scroll to launch!)
+                                HStack(alignment: .center, spacing: 18) {
+                                    VStack(spacing: 8) {
+                                        heroStageOnMat(for: hero, height: min(max(geo.size.height - 235, 340), 520))
+                                        heroExplodeBar
+                                    }
+                                    .frame(maxWidth: .infinity)
 
-                    utilityRow
+                                    VStack(spacing: 12) {
+                                        switcherAndSpecs(for: hero)
+                                        movementCarousel
+                                        assemblyTextStrip(for: hero)
+                                        primaryActions(for: hero)
+                                        utilityRow
+                                    }
+                                    .frame(width: min(max(geo.size.width * 0.40, 340), 460))
+                                }
+                                .padding(.horizontal, 18)
+                            } else {
+                                heroStageOnMat(for: hero, height: 300)
+                                heroExplodeBar
+                                switcherAndSpecs(for: hero)
+                                movementCarousel
+                                assemblyTextStrip(for: hero)
+                                primaryActions(for: hero)
+                                utilityRow
+                            }
+                        } else if store.loadError == nil {
+                            emptySearchCard
+                            utilityRow
+                        }
 
-                    // Below the fold: quiet library section
+                        // Below the fold: quiet library section
                     Rectangle()
                         .fill(BenchTheme.brass.opacity(0.24))
                         .frame(height: 0.6)
@@ -149,6 +173,7 @@ struct CaliberLibraryView: View {
                 }
                 .padding(.top, 6)
                 .padding(.bottom, 22)
+            }
             }
             .benchBackdrop()
             .toolbar(.hidden, for: .navigationBar)
@@ -324,7 +349,7 @@ struct CaliberLibraryView: View {
 
     // MARK: - 2. Borderless Live 3D CAD Movement Directly on the Green Leather Mat!
 
-    private func heroStageOnMat(for hero: Caliber) -> some View {
+    private func heroStageOnMat(for hero: Caliber, height: CGFloat = 300) -> some View {
         let glbFile = WatchGLBViewer.bundledGLBFileName(for: hero.id)
         let hasRotor = WatchGLBViewer.hasAutomaticRotor(for: hero.id)
 
@@ -386,7 +411,7 @@ struct CaliberLibraryView: View {
                 }
             }
         }
-        .frame(height: 320)
+        .frame(height: height)
     }
 
     private var heroExplodeBar: some View {
@@ -428,11 +453,11 @@ struct CaliberLibraryView: View {
         .accessibilityLabel(label)
     }
 
-    // MARK: - 3. Elegant Switcher Pill + Single Whisper-Clean Spec Line
+    // MARK: - 3. Dropdown Switcher Pill + Visual Thumbnail Carousel + Whisper-Clean Spec Line
 
     private func switcherAndSpecs(for hero: Caliber) -> some View {
         VStack(spacing: 7) {
-            HStack(spacing: 10) {
+            HStack(spacing: 6) {
                 Button { stepHero(by: -1) } label: {
                     Image(systemName: "chevron.left")
                         .font(.caption2.weight(.semibold))
@@ -441,10 +466,40 @@ struct CaliberLibraryView: View {
                 }
                 .buttonStyle(.plain)
 
-                Text(hero.name)
-                    .font(BenchTheme.displayTitle(16, weight: .medium))
-                    .foregroundStyle(BenchTheme.pearl)
-                    .lineLimit(1)
+                // Grouped Dropdown Menu — jump straight to ANY of the 35 movements in 1 tap!
+                Menu {
+                    ForEach(WindingType.allCases) { wt in
+                        let group = filteredCalibers.filter { $0.windingType == wt }
+                        if !group.isEmpty {
+                            Section(wt.rawValue) {
+                                ForEach(group) { cal in
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.35)
+                                        selectedHeroID = cal.id
+                                    } label: {
+                                        HStack {
+                                            Text("\(cal.name)  (\(cal.specs.diameterMM) · \(cal.specs.jewels)J)")
+                                            if cal.id == hero.id {
+                                                Image(systemName: "checkmark")
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Text(hero.name)
+                            .font(BenchTheme.displayTitle(16, weight: .medium))
+                            .foregroundStyle(BenchTheme.pearl)
+                            .lineLimit(1)
+                        Image(systemName: "chevron.down")
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(BenchTheme.brassBright)
+                    }
+                    .padding(.horizontal, 6)
+                }
 
                 Button { stepHero(by: 1) } label: {
                     Image(systemName: "chevron.right")
@@ -454,10 +509,10 @@ struct CaliberLibraryView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, 8)
-            .frame(height: 34)
-            .background(Color.black.opacity(0.34), in: Capsule())
-            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.50), lineWidth: 0.75))
+            .padding(.horizontal, 6)
+            .frame(height: 36)
+            .background(Color.black.opacity(0.36), in: Capsule())
+            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.55), lineWidth: 0.8))
 
             Text("\(hero.specs.diameterMM)  ·  \(hero.specs.heightMM)  ·  \(hero.specs.vph) vph  ·  \(hero.specs.jewels)J  ·  \(activeHeroIndex + 1)/\(max(filteredCalibers.count, 1))")
                 .font(BenchTheme.monoSpec(9.0, weight: .regular))
@@ -465,6 +520,58 @@ struct CaliberLibraryView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 18)
+    }
+
+    private var movementCarousel: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(filteredCalibers) { cal in
+                        let isSel = cal.id == activeHeroCaliber?.id
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.32)
+                            withAnimation(.easeInOut(duration: 0.2)) {
+                                selectedHeroID = cal.id
+                            }
+                        } label: {
+                            VStack(spacing: 4) {
+                                Image(CaliberHeroArt.imageName(for: cal))
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 56, height: 40)
+                                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                            .stroke(isSel ? BenchTheme.brassBright : BenchTheme.brass.opacity(0.22), lineWidth: isSel ? 1.5 : 0.7)
+                                    )
+                                Text(cal.name
+                                    .replacingOccurrences(of: "Valjoux / ETA ", with: "")
+                                    .replacingOccurrences(of: "ETA / Unitas ", with: "Unitas ")
+                                    .replacingOccurrences(of: "ETA / Peseux ", with: "Peseux ")
+                                    .replacingOccurrences(of: "Seiko / TMI ", with: "")
+                                    .replacingOccurrences(of: " / Sellita ", with: "/"))
+                                    .font(BenchTheme.monoSpec(7.8, weight: isSel ? .bold : .medium))
+                                    .foregroundStyle(isSel ? BenchTheme.brassBright : BenchTheme.pearl.opacity(0.78))
+                                    .lineLimit(1)
+                                    .frame(width: 68)
+                            }
+                            .padding(.vertical, 5)
+                            .padding(.horizontal, 4)
+                            .background(Color.black.opacity(isSel ? 0.44 : 0.20), in: RoundedRectangle(cornerRadius: 8))
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(isSel ? BenchTheme.brass : Color.clear, lineWidth: 0.9))
+                        }
+                        .buttonStyle(.plain)
+                        .id(cal.id)
+                    }
+                }
+                .padding(.horizontal, 18)
+            }
+            .onChange(of: selectedHeroID) { _, newID in
+                withAnimation(.easeInOut(duration: 0.25)) {
+                    proxy.scrollTo(newID, anchor: .center)
+                }
+            }
+        }
     }
 
     // MARK: - 4. Borderless Sub-Assembly Text Underline Strip

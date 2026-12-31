@@ -29,8 +29,11 @@ struct PalletAndPinionApp: App {
 
                 if showSplash {
                     SplashOverlayView {
-                        showSplash = false
+                        withAnimation(.easeOut(duration: 0.18)) {
+                            showSplash = false
+                        }
                     }
+                    .ignoresSafeArea()
                     .transition(.opacity)
                     .zIndex(10)
                 }

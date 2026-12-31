@@ -71,9 +71,9 @@ struct MovementScene3DView: UIViewRepresentable {
         switch piece {
         case .caseBackPlate, .casebackGasket, .chronoPushers, .pusherSpringsAndClips, .movementHolderRing, .frontCrystal, .mainplate:
             return .mainplate
-        case .rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge:
+        case .rotorScrew, .rotor, .autoBridgeScrew1, .autoBridgeScrew2, .autoBridge, .autoWindingWheels:
             return .rotor
-        case .chronoShoulderScrews, .chronoBrakeAndJumper:
+        case .chronoShoulderScrews, .chronoBridge, .chronoBrakeAndJumper, .chronoCamAndClutch, .chronoRunners:
             return .chronograph
         case .shockLyreSpring, .capJewelEndstone, .balanceCockScrew, .balanceComplete:
             return .balance

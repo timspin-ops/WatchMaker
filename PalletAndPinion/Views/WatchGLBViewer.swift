@@ -348,13 +348,18 @@ struct WatchGLBViewer: UIViewRepresentable {
                 lastShowCase = parent.showCase
                 lastHighlight = parent.highlightSubAssembly ?? ""
                 lastPreset = parent.preset
-                let escaped = lastHighlight.replacingOccurrences(of: "'", with: "")
-                webView?.evaluateJavaScript("window.setCaseVisible(\(parent.showCase ? "true" : "false"));")
-                webView?.evaluateJavaScript("window.setRotorVisible(\(parent.showRotor ? "true" : "false"));")
-                webView?.evaluateJavaScript("window.setHighlightSubAssembly('\(escaped)');")
+                lastAutoPreset = parent.autoPreset ?? ""
+                lastShowTool = parent.showTool
+                var initDict: [String: Any] = [
+                    "showCase": parent.showCase,
+                    "showRotor": parent.showRotor,
+                    "highlight": lastHighlight,
+                    "explode": parent.explodeAmount,
+                    "showTool": parent.showTool,
+                ]
                 if let ang = parent.rotorAngleRad {
                     lastRotorAngle = ang
-                    webView?.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f, true);", ang))
+                    initDict["rotorAngle"] = ang
                 }
                 if let hk = parent.hiddenPieceKeys {
                     let effLift = parent.liftAmount > 0.001 ? parent.liftAmount : (parent.heldPiece ? 1.0 : 0.0)
@@ -362,12 +367,14 @@ struct WatchGLBViewer: UIViewRepresentable {
                     lastTargetKey = parent.targetPieceKey ?? ""
                     lastHeldPiece = effLift >= 0.95
                     lastLiftAmount = effLift
-                    lastShowTool = parent.showTool
-                    let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
-                    let escT = lastTargetKey.replacingOccurrences(of: "'", with: "")
-                    webView?.evaluateJavaScript(String(format: "window.setTeardownState(%@, '%@', %.4f, %@);", jsArr, escT, effLift, parent.showTool ? "true" : "false"))
+                    initDict["hiddenKeys"] = hk
+                    initDict["targetKey"] = lastTargetKey
+                    initDict["liftAmount"] = effLift
                 }
-                webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
+                if let data = try? JSONSerialization.data(withJSONObject: initDict),
+                   let json = String(data: data, encoding: .utf8) {
+                    webView?.evaluateJavaScript("window.applyInitialState(\(json));")
+                }
             case "pieceTapped":
                 let key = (message.body as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
                 if !key.isEmpty {

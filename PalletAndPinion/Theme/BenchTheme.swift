@@ -76,27 +76,34 @@ struct GlassCardModifier: ViewModifier {
 
 /// WatchBench workbench backdrop: stitched forest-green leather mat on dark oiled walnut
 /// with shallow-DOF vintage brass watchmaker tools framing the upper margins.
+/// Uses GeometryReader so `.scaledToFill()` NEVER expands SwiftUI layout width or causes
+/// iPhone startup jitter after the splash screen fades out.
 struct BenchBackdropModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .scrollContentBackground(.hidden)
             .background {
-                ZStack {
-                    Color(red: 0.055, green: 0.086, blue: 0.071)
-                    Image("BenchAtelierBackdrop")
-                        .resizable()
-                        .scaledToFill()
-                    LinearGradient(
-                        colors: [
-                            Color.black.opacity(0.22),
-                            Color.black.opacity(0.02),
-                            Color.black.opacity(0.46)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
+                GeometryReader { geo in
+                    ZStack {
+                        Color(red: 0.055, green: 0.086, blue: 0.071)
+                        Image("BenchAtelierBackdrop")
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .clipped()
+                        LinearGradient(
+                            colors: [
+                                Color.black.opacity(0.22),
+                                Color.black.opacity(0.02),
+                                Color.black.opacity(0.46)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    }
                 }
                 .ignoresSafeArea()
+                .allowsHitTesting(false)
             }
     }
 }
