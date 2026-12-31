@@ -109,6 +109,8 @@
     const initialHidden = params.has('hide') ? params.get('hide').split(',').filter(Boolean) : null;
     const initialTarget = params.get('target') || '';
     const initialHold = params.get('hold') === '1';
+    const initialLift = params.has('lift') ? Math.min(Math.max(Number(params.get('lift')) || 0, 0), 1) : (initialHold ? 1.0 : 0.0);
+    const initialShowTool = params.get('tools') !== '0';
     const initialSide = params.get('side') || ''; // '', 'caseback', 'dial'
     const transparentBg = params.get('transparent') === '1';
     const caseParam = params.get('case');
@@ -1237,19 +1239,26 @@
       const halfW = (modelSize.x * 0.5) * effPad * caseBoost;
       const halfD = (modelSize.z * 0.5) * effPad * caseBoost;
       const explodeH = (typeof explodedMaxY === 'number' && explodeAmount > 0.05) ? (explodedMaxY * explodeAmount * 0.92) : 0;
-      return Math.max(halfD / tanV, halfW / tanH, explodeH / tanV, 5.8);
+      const liftH = (typeof currentLiftAmount === 'number' && currentLiftAmount > 0.05 && currentTargetKey) ? (maxSpan * 0.34 * currentLiftAmount) : 0;
+      return Math.max(halfD / tanV, halfW / tanH, (explodeH + liftH) / tanV, 5.8);
     }
 
     const DIAL_SIDE_KEYS = new Set(['handsStack', 'dialFootScrews', 'watchDial', 'dialWasher', 'cannonPinionAndMinute', 'dateCoverScrews', 'dateCoverPlate', 'dateRing', 'dayWheelCClip', 'yokeAndYokeSpring', 'frontCrystal']);
+    const RING_TARGET_KEYS = new Set(['caseBackPlate', 'casebackGasket', 'movementHolderRing', 'frontCrystal', 'dateRing', 'dayWheelCClip', 'dialWasher']);
     let currentSide = initialSide || (DIAL_SIDE_KEYS.has(initialTarget) ? 'dial' : 'caseback');
     let lastAutoFlipTarget = initialTarget;
     let watchCaseGroup = null;
 
     function computePresetPose() {
-      const extraPad = 1.46 + explodeAmount * 0.48;
+      const liftBoost = (typeof currentLiftAmount === 'number' && currentLiftAmount > 0.05 && currentTargetKey) ? (currentLiftAmount * 0.24) : 0;
+      const extraPad = 1.46 + explodeAmount * 0.48 + liftBoost;
       baseOverheadDist = computeOverheadDistance(extraPad);
+      const isDial = currentSide === 'dial';
+      const liftBiasY = (typeof currentLiftAmount === 'number' && currentLiftAmount > 0.05 && currentTargetKey)
+        ? ((isDial ? -1 : 1) * maxSpan * 0.11 * currentLiftAmount)
+        : 0;
       const tx = modelCenter.x + explodeAmount * maxSpan * 0.10;
-      const ty = modelCenter.y + explodeAmount * maxSpan * 0.12;
+      const ty = modelCenter.y + explodeAmount * maxSpan * 0.12 + liftBiasY;
       const tz = modelCenter.z;
       const target = new THREE.Vector3(tx, ty, tz);
       const up = new THREE.Vector3(0, 1, 0);
@@ -1257,7 +1266,15 @@
       if (currentPreset === 'hero34' && explodeAmount > 0.05) {
         const d = baseOverheadDist * 0.94;
         pos = new THREE.Vector3(tx + d * 0.36, ty + d * 0.64, tz + d * 0.72);
-      } else if (currentSide === 'dial') {
+      } else if (currentPreset === 'lift34' && currentLiftAmount > 0.05) {
+        const d = baseOverheadDist * 0.98;
+        if (isDial) {
+          up.set(0, 0, -1);
+          pos = new THREE.Vector3(tx + d * 0.30, ty - d * 0.78, tz + d * 0.56);
+        } else {
+          pos = new THREE.Vector3(tx + d * 0.30, ty + d * 0.78, tz + d * 0.56);
+        }
+      } else if (isDial) {
         up.set(0, 0, -1); // 12:00 (-Z) UP, 3:00 crown (-X) RIGHT, 9:00 (+X) LEFT!
         pos = new THREE.Vector3(tx, ty - baseOverheadDist, tz + 0.001);
       } else {
@@ -1353,9 +1370,13 @@
     let targetTetherMesh = null;
     let arrowBaseY = 0;
     let currentToolKind = 'tweezers';
+    let currentToolSign = 1;
+    let currentToolIsGrabbing = false;
     let currentHiddenKeys = initialHidden;
     let currentTargetKey = initialTarget;
-    let currentHeldFlag = initialHold;
+    let currentLiftAmount = initialLift;
+    let currentHeldFlag = initialLift >= 0.95;
+    let currentShowTool = initialShowTool;
 
     const SCREW_TARGET_KEYS = new Set([
       'rotorScrew', 'autoBridgeScrew1', 'autoBridgeScrew2', 'chronoShoulderScrews',
@@ -1459,68 +1480,50 @@
       const midCenterY = (yBack - 0.010 + yDial) * 0.5;
       const isChrono = spec.layout.startsWith('chrono_');
 
-      const steelMat = () => {
-        const m = new THREE.MeshStandardMaterial({
-          color: 0xdce0e8,
-          metalness: 0.92,
-          roughness: 0.28,
-          map: PBR_SETS.brushedBridge.map,
-          bumpMap: PBR_SETS.brushedBridge.bumpMap,
-          bumpScale: 0.00040,
-          roughnessMap: PBR_SETS.brushedBridge.roughnessMap,
-          envMapIntensity: 1.32,
-          side: THREE.DoubleSide,
-        });
+      const saveOrig = (m) => {
         m.__origEmissive = new THREE.Color(0x000000);
         m.__origEmissiveIntensity = 0;
+        m.__origColor = m.color.clone();
+        m.__origEnvMapIntensity = m.envMapIntensity ?? 1.0;
         return m;
       };
-      const polishedSteelMat = () => {
-        const m = new THREE.MeshStandardMaterial({
-          color: 0xebeff6,
-          metalness: 0.95,
-          roughness: 0.12,
-          envMapIntensity: 1.50,
-          side: THREE.DoubleSide,
-        });
-        m.__origEmissive = new THREE.Color(0x000000);
-        m.__origEmissiveIntensity = 0;
-        return m;
-      };
-      const spacerMat = () => {
-        const m = new THREE.MeshStandardMaterial({
-          color: 0x454d5b,
-          metalness: 0.68,
-          roughness: 0.38,
-          envMapIntensity: 0.95,
-          side: THREE.DoubleSide,
-        });
-        m.__origEmissive = new THREE.Color(0x000000);
-        m.__origEmissiveIntensity = 0;
-        return m;
-      };
-      const gasketMat = () => {
-        const m = new THREE.MeshStandardMaterial({
-          color: 0x15181e,
-          metalness: 0.05,
-          roughness: 0.78,
-          envMapIntensity: 0.35,
-        });
-        m.__origEmissive = new THREE.Color(0x000000);
-        m.__origEmissiveIntensity = 0;
-        return m;
-      };
-      const bluedScrewMat = () => {
-        const m = new THREE.MeshStandardMaterial({
-          color: 0x0b42a0,
-          metalness: 0.92,
-          roughness: 0.20,
-          envMapIntensity: 1.05,
-        });
-        m.__origEmissive = new THREE.Color(0x000000);
-        m.__origEmissiveIntensity = 0;
-        return m;
-      };
+      const steelMat = () => saveOrig(new THREE.MeshStandardMaterial({
+        color: 0xdce0e8,
+        metalness: 0.92,
+        roughness: 0.28,
+        map: PBR_SETS.brushedBridge.map,
+        bumpMap: PBR_SETS.brushedBridge.bumpMap,
+        bumpScale: 0.00040,
+        roughnessMap: PBR_SETS.brushedBridge.roughnessMap,
+        envMapIntensity: 1.32,
+        side: THREE.DoubleSide,
+      }));
+      const polishedSteelMat = () => saveOrig(new THREE.MeshStandardMaterial({
+        color: 0xebeff6,
+        metalness: 0.95,
+        roughness: 0.12,
+        envMapIntensity: 1.50,
+        side: THREE.DoubleSide,
+      }));
+      const spacerMat = () => saveOrig(new THREE.MeshStandardMaterial({
+        color: 0x454d5b,
+        metalness: 0.68,
+        roughness: 0.38,
+        envMapIntensity: 0.95,
+        side: THREE.DoubleSide,
+      }));
+      const gasketMat = () => saveOrig(new THREE.MeshStandardMaterial({
+        color: 0x15181e,
+        metalness: 0.05,
+        roughness: 0.78,
+        envMapIntensity: 0.35,
+      }));
+      const bluedScrewMat = () => saveOrig(new THREE.MeshStandardMaterial({
+        color: 0x0b42a0,
+        metalness: 0.92,
+        roughness: 0.20,
+        envMapIntensity: 1.05,
+      }));
       const glassMat = (op) => {
         const m = new THREE.MeshPhysicalMaterial({
           color: 0xdbeeff,
@@ -1564,7 +1567,7 @@
           label: prettyLabel(rawName),
           subAssembly: 'case',
           basePos: mesh.position.clone(),
-          explodeVec: explodeVectorFor(rawName),
+          explodeVec: explodeVectorFor(rawName).multiplyScalar(MODEL_SCALE),
           isRotorGroup: false,
           isCasePart: true,
           materials: mats,
@@ -1747,166 +1750,344 @@
       return [];
     }
 
-    function buildTargetGuide(targetMeshes) {
+    function solidMeshesForGuide(useMeshes) {
+      // Prefer opaque metal/frame meshes over transparent sapphire glass for rim anchoring!
+      const solid = useMeshes.filter((m) => {
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        return mats.some((mat) => !(mat && mat.userData && mat.userData.__isGlass));
+      });
+      return solid.length ? solid : useMeshes;
+    }
+
+    function sampleRimAnchor(meshes, preferredAngleRad, sideDirY, centerX, centerZ) {
+      // Sample actual world-space mesh vertices near preferredAngleRad on the outer solid rim
+      // so tweezers physically touch metal on rings, C-clips, open bridges & bezels — NEVER empty center!
+      let bestScore = -Infinity;
+      let bestPt = null;
+      let maxR = 0;
+      const v = new THREE.Vector3();
+      const targetDirX = Math.cos(preferredAngleRad);
+      const targetDirZ = Math.sin(preferredAngleRad);
+      for (const m of meshes) {
+        const pos = m.geometry?.attributes?.position;
+        if (!pos) continue;
+        m.updateWorldMatrix(true, false);
+        const step = Math.max(1, Math.floor(pos.count / 900));
+        for (let i = 0; i < pos.count; i += step) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+          const dx = v.x - centerX;
+          const dz = v.z - centerZ;
+          const r = Math.hypot(dx, dz);
+          if (r > maxR) maxR = r;
+          if (r < 1e-4) continue;
+          const align = (dx * targetDirX + dz * targetDirZ) / r;
+          const score = r * 1.15 + align * r * 0.95 + (v.y * sideDirY) * 0.18;
+          if (score > bestScore) {
+            bestScore = score;
+            bestPt = v.clone();
+          }
+        }
+      }
+      return { point: bestPt, maxR };
+    }
+
+    function buildTargetGuide(targetEntries) {
       clearTargetGuide();
-      let useMeshes = targetMeshes;
-      if (!useMeshes.length && currentTargetKey) useMeshes = fallbackMeshesForTarget(currentTargetKey);
-      if (!useMeshes.length && currentTargetKey) useMeshes = parts.filter((p) => p.rawName.toLowerCase().includes('mainplate')).map((p) => p.mesh);
-      if (!useMeshes.length) return;
+      let useEntries = targetEntries;
+      if (!useEntries.length && currentTargetKey) {
+        const fMeshes = fallbackMeshesForTarget(currentTargetKey);
+        useEntries = fMeshes.map((m) => m.userData.__wbEntry).filter(Boolean);
+      }
+      if (!useEntries.length && currentTargetKey) {
+        useEntries = parts.filter((p) => p.rawName.toLowerCase().includes('mainplate'));
+      }
+      if (!useEntries.length) return;
+
+      const useMeshes = useEntries.map((p) => p.mesh);
+      const solidMeshes = solidMeshesForGuide(useMeshes);
       const box = new THREE.Box3();
       for (const m of useMeshes) box.expandByObject(m);
       if (box.isEmpty()) return;
+
+      // Compute TRUE un-lifted stationary seat box by subtracting each entry's live world lift offset!
+      const refEntry = useEntries[0];
+      const worldHv = new THREE.Vector3();
+      if (refEntry && refEntry.heldVec) {
+        const sc = refEntry.isCasePart ? 1.0 : MODEL_SCALE;
+        worldHv.set(refEntry.heldVec.x * sc, refEntry.heldVec.y * sc, refEntry.heldVec.z * sc);
+      }
+      const seatBox = box.clone().translate(worldHv.clone().negate());
+
       const c = new THREE.Vector3(), sz = new THREE.Vector3();
       box.getCenter(c); box.getSize(sz);
-      let r = Math.max(0.16, Math.min(Math.max(sz.x, sz.z) * 0.56, maxSpan * 0.44));
-      // For handsStack / dialWasher, focus cleanly on center pinion (0, y, 0)!
+      const scPt = new THREE.Vector3();
+      seatBox.getCenter(scPt);
+
+      const isDialTarget = DIAL_SIDE_KEYS.has(currentTargetKey);
+      const isRingTarget = RING_TARGET_KEYS.has(currentTargetKey);
+      const isSideSlide = (currentTargetKey === 'windingStem' || currentTargetKey === 'chronoPushers');
+      const arrowSign = isDialTarget ? -1 : 1;
+      currentToolSign = arrowSign;
+      const liftVal = currentLiftAmount;
+      currentToolIsGrabbing = liftVal > 0.02;
+
+      let haloCenterX = scPt.x;
+      let haloCenterZ = scPt.z;
+      let haloR = Math.max(0.14, Math.min(Math.max(sz.x, sz.z) * 0.56, maxSpan * 0.44));
+      let seatY = isDialTarget ? seatBox.min.y : seatBox.max.y;
+      let liftedY = isDialTarget ? box.min.y : box.max.y;
+      let toolAnchor = new THREE.Vector3(c.x, liftedY, c.z);
+
       if (currentTargetKey === 'handsStack' || currentTargetKey === 'dialWasher') {
-        c.x = 0.0; c.z = 0.0;
-        r = Math.max(0.28, maxSpan * 0.13);
-      } else if (currentTargetKey === 'caseBackPlate' || currentTargetKey === 'movementHolderRing' || currentTargetKey === 'frontCrystal') {
+        haloCenterX = 0.0; haloCenterZ = 0.0;
+        haloR = currentTargetKey === 'dialWasher' ? Math.max(0.18, maxSpan * 0.095) : Math.max(0.24, maxSpan * 0.11);
+        if (currentTargetKey === 'dialWasher') {
+          const rim = sampleRimAnchor(solidMeshes, 0.62, arrowSign, 0.0, 0.0);
+          if (rim.point) {
+            haloR = Math.max(rim.maxR * 0.90, 0.16);
+            toolAnchor.set(rim.point.x, liftedY, rim.point.z);
+          } else {
+            toolAnchor.set(Math.cos(0.62) * haloR, liftedY, Math.sin(0.62) * haloR);
+          }
+        } else {
+          toolAnchor.set(0.0, liftedY, 0.0);
+        }
+      } else if (isRingTarget) {
         const spec = activeCaliberSpec();
-        c.x = 0.0; c.z = 0.0;
-        r = (spec.dia * 0.1) * 0.5 * (currentTargetKey === 'movementHolderRing' ? 1.07 : 1.09);
-      } else if (currentTargetKey === 'settingLeverScrew' && !targetMeshes.length) {
+        haloCenterX = 0.0; haloCenterZ = 0.0;
+        const rim = sampleRimAnchor(solidMeshes, isDialTarget ? -0.60 : 0.62, arrowSign, 0.0, 0.0);
+        if (rim.maxR > 0.05) haloR = rim.maxR * 0.93;
+        else haloR = (spec.dia * 0.1) * 0.5 * (currentTargetKey === 'movementHolderRing' ? 1.07 : 1.09);
+        if (rim.point) {
+          toolAnchor.set(rim.point.x, rim.point.y, rim.point.z);
+          toolAnchor.y = isDialTarget ? Math.min(rim.point.y, liftedY + 0.03) : Math.max(rim.point.y, liftedY - 0.03);
+        } else {
+          const ang = isDialTarget ? -0.60 : 0.62;
+          toolAnchor.set(Math.cos(ang) * haloR, liftedY, Math.sin(ang) * haloR);
+        }
+      } else if (isSideSlide) {
+        const grabX = box.min.x + Math.min(sz.x * 0.08, 0.06);
+        haloCenterX = seatBox.min.x + Math.min(sz.x * 0.10, 0.08);
+        haloCenterZ = scPt.z;
+        haloR = Math.max(0.14, Math.min(sz.z * 0.58, maxSpan * 0.095));
+        toolAnchor.set(grabX, c.y, c.z);
+      } else if (currentTargetKey === 'settingLeverScrew' && !targetEntries.length) {
         const spec = activeCaliberSpec();
-        c.x = -(spec.dia * 0.1) * 0.34; c.z = 0.0;
-        r = Math.max(0.20, maxSpan * 0.09);
+        haloCenterX = -(spec.dia * 0.1) * 0.34; haloCenterZ = 0.0;
+        haloR = Math.max(0.18, maxSpan * 0.085);
+        toolAnchor.set(haloCenterX, liftedY, haloCenterZ);
+      } else if (!SCREW_TARGET_KEYS.has(currentTargetKey) && Math.max(sz.x, sz.z) > maxSpan * 0.24) {
+        const rim = sampleRimAnchor(solidMeshes, isDialTarget ? -0.58 : 0.58, arrowSign, c.x, c.z);
+        if (rim.point) {
+          toolAnchor.set(rim.point.x, liftedY, rim.point.z);
+        }
       }
 
       const goldMat = new THREE.MeshBasicMaterial({ color: 0xffdc3c, depthTest: false, transparent: true, opacity: 0.96 });
-      const outlineMat = new THREE.MeshBasicMaterial({ color: 0x0b0d11, depthTest: false, transparent: true, opacity: 0.80 });
-      const isDialTarget = DIAL_SIDE_KEYS.has(currentTargetKey);
-      const arrowSign = isDialTarget ? -1 : 1;
+      const outlineMat = new THREE.MeshBasicMaterial({ color: 0x0b0d11, depthTest: false, transparent: true, opacity: 0.85 });
 
-      // Crisp seat halo directly at the mounting hole / rim (always grounded even when piece is held above!)
       const haloGroup = new THREE.Group();
-      const seatY = isDialTarget ? box.min.y : box.max.y;
-      const outerGeo = new THREE.TorusGeometry(r, Math.max(0.024, maxSpan * 0.011), 12, 48);
-      outerGeo.rotateX(Math.PI / 2);
-      const innerGeo = new THREE.TorusGeometry(r, Math.max(0.015, maxSpan * 0.0072), 12, 48);
-      innerGeo.rotateX(Math.PI / 2);
+      const outerGeo = new THREE.TorusGeometry(haloR, Math.max(0.022, maxSpan * 0.0105), 12, 64);
+      const innerGeo = new THREE.TorusGeometry(haloR, Math.max(0.013, maxSpan * 0.0064), 12, 64);
+      if (isSideSlide) {
+        outerGeo.rotateY(Math.PI / 2);
+        innerGeo.rotateY(Math.PI / 2);
+      } else {
+        outerGeo.rotateX(Math.PI / 2);
+        innerGeo.rotateX(Math.PI / 2);
+      }
       haloGroup.add(new THREE.Mesh(outerGeo, outlineMat));
       haloGroup.add(new THREE.Mesh(innerGeo, goldMat));
-      const seatOffsetY = currentHeldFlag ? (isDialTarget ? 0.25 * maxSpan : -0.25 * maxSpan) : 0;
-      const groundSeatY = (currentTargetKey === 'windingStem' || currentTargetKey === 'chronoPushers')
-        ? seatY
-        : seatY + seatOffsetY;
       haloGroup.position.set(
-        (currentHeldFlag && (currentTargetKey === 'windingStem' || currentTargetKey === 'chronoPushers')) ? (c.x + 0.20 * maxSpan) : c.x,
-        groundSeatY + (isDialTarget ? -0.022 : 0.022),
-        c.z
+        haloCenterX,
+        isSideSlide ? scPt.y : (seatY + (isDialTarget ? -0.016 : 0.016)),
+        haloCenterZ
       );
       haloGroup.renderOrder = 998;
       targetHaloMesh = haloGroup;
       scene.add(targetHaloMesh);
 
-      // Vertical alignment tether connecting a HELD piece back to its exact hole/seat!
-      if (currentHeldFlag && currentTargetKey !== 'windingStem' && currentTargetKey !== 'chronoPushers') {
-        const tetherH = Math.abs(seatY - groundSeatY);
-        if (tetherH > 0.05) {
-          const tGeo = new THREE.CylinderGeometry(Math.max(0.008, maxSpan * 0.0038), Math.max(0.008, maxSpan * 0.0038), tetherH, 10);
-          const tMat = new THREE.MeshBasicMaterial({ color: 0xffdc3c, transparent: true, opacity: 0.62, depthTest: false });
-          const tether = new THREE.Mesh(tGeo, tMat);
-          tether.position.set(c.x, (seatY + groundSeatY) * 0.5, c.z);
-          tether.renderOrder = 997;
-          targetTetherMesh = tether;
-          scene.add(tether);
+      const liftDist = worldHv.length();
+      if (liftDist > 0.03) {
+        // Bold Retina-safe dashed 3D cylinder segments (WebGL lineWidth is locked to 1px on Metal/Chromium!)
+        const guideMat = new THREE.MeshBasicMaterial({ color: 0xffe24d, transparent: true, opacity: 0.90, depthTest: false });
+        const guideOutMat = new THREE.MeshBasicMaterial({ color: 0x0b0d11, transparent: true, opacity: 0.65, depthTest: false });
+        const segR = Math.max(0.011, maxSpan * 0.0046);
+        const dashLen = Math.max(0.068, maxSpan * 0.028);
+        const gapLen = Math.max(0.052, maxSpan * 0.020);
+        const upAxis = new THREE.Vector3(0, 1, 0);
+        const guideGroup = new THREE.Group();
+        const addGuideLine = (pA, pB) => {
+          const delta = pB.clone().sub(pA);
+          const total = delta.length();
+          if (total < 0.02) return;
+          const dir = delta.clone().normalize();
+          const quat = new THREE.Quaternion().setFromUnitVectors(upAxis, dir);
+          for (let dist = 0; dist < total; dist += dashLen + gapLen) {
+            const len = Math.min(dashLen, total - dist);
+            if (len < 0.01) continue;
+            const mid = pA.clone().addScaledVector(dir, dist + len * 0.5);
+            const outer = new THREE.Mesh(new THREE.CylinderGeometry(segR * 1.45, segR * 1.45, len, 6), guideOutMat);
+            outer.position.copy(mid); outer.quaternion.copy(quat); outer.renderOrder = 996;
+            const inner = new THREE.Mesh(new THREE.CylinderGeometry(segR, segR, len, 6), guideMat);
+            inner.position.copy(mid); inner.quaternion.copy(quat); inner.renderOrder = 997;
+            guideGroup.add(outer, inner);
+          }
+        };
+        if (isSideSlide) {
+          addGuideLine(new THREE.Vector3(haloCenterX, scPt.y, haloCenterZ), new THREE.Vector3(box.min.x + Math.min(sz.x * 0.08, 0.06), c.y, c.z));
+        } else if (isRingTarget) {
+          [0.62, 2.19, 3.76, 5.33].forEach((ang) => {
+            const px = haloCenterX + Math.cos(ang) * haloR;
+            const pz = haloCenterZ + Math.sin(ang) * haloR;
+            addGuideLine(new THREE.Vector3(px, seatY + (isDialTarget ? -0.015 : 0.015), pz), new THREE.Vector3(px, liftedY, pz));
+          });
+        } else {
+          addGuideLine(new THREE.Vector3(haloCenterX, seatY + (isDialTarget ? -0.015 : 0.015), haloCenterZ), new THREE.Vector3(c.x, liftedY, c.z));
         }
+        targetTetherMesh = guideGroup;
+        scene.add(targetTetherMesh);
       }
 
-      // Authentic 3D Watchmaker's Tool: Screwdriver, Precision Tweezers, or Boxwood Pegwood!
+      if (!currentShowTool) return;
+
       currentToolKind = toolKindForTarget(currentTargetKey);
-      const S = Math.max(0.55, maxSpan * 0.26);
+      const S = Math.max(0.46, maxSpan * 0.21);
       const toolGroup = new THREE.Group();
-      const steelToolMat = new THREE.MeshStandardMaterial({ color: 0xe8edf4, metalness: 0.94, roughness: 0.20, envMapIntensity: 1.35 });
-      const brassToolMat = new THREE.MeshStandardMaterial({ color: 0xd0a858, metalness: 0.92, roughness: 0.26, envMapIntensity: 1.25 });
-      const capMat = new THREE.MeshStandardMaterial({ color: currentToolKind === 'screwdriver' ? 0xb43030 : 0x2f5f4f, metalness: 0.35, roughness: 0.35 });
+      const steelToolMat = new THREE.MeshStandardMaterial({ color: 0xeaf0f7, metalness: 0.92, roughness: 0.22, envMapIntensity: 1.38 });
+      const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x3b4452, metalness: 0.85, roughness: 0.36, envMapIntensity: 0.95 });
+      const brassToolMat = new THREE.MeshStandardMaterial({ color: 0xd0a858, metalness: 0.90, roughness: 0.28, envMapIntensity: 1.25 });
+      const capMat = new THREE.MeshStandardMaterial({ color: currentToolKind === 'screwdriver' ? 0x9b2828 : 0x2a5c4c, metalness: 0.28, roughness: 0.36 });
       const woodMat = new THREE.MeshStandardMaterial({ color: 0xc99c62, metalness: 0.04, roughness: 0.62 });
 
       if (currentToolKind === 'screwdriver') {
-        // Bergeon-style flat-blade watchmaker screwdriver (tip at local y = 0!)
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.078 * S, 0.16 * S, 0.018 * S), steelToolMat);
-        blade.position.y = arrowSign * 0.08 * S;
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.034 * S, 0.022 * S, 0.36 * S, 16), steelToolMat);
-        shaft.position.y = arrowSign * 0.34 * S;
-        const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.070 * S, 0.052 * S, 0.08 * S, 16), brassToolMat);
+        const bladeW = Math.min(Math.max(haloR * 0.72, 0.055 * S), 0.115 * S);
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(bladeW, 0.14 * S, 0.014 * S), darkSteelMat);
+        blade.position.y = arrowSign * 0.07 * S;
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.026 * S, 0.018 * S, 0.38 * S, 16), steelToolMat);
+        shaft.position.y = arrowSign * 0.33 * S;
+        const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.054 * S, 0.040 * S, 0.07 * S, 16), brassToolMat);
         ferrule.position.y = arrowSign * 0.55 * S;
-        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.084 * S, 0.074 * S, 0.58 * S, 20), brassToolMat);
-        handle.position.y = arrowSign * 0.87 * S;
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.098 * S, 0.084 * S, 0.10 * S, 20), capMat);
-        cap.position.y = arrowSign * 1.20 * S;
-        toolGroup.add(blade, shaft, ferrule, handle, cap);
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.060 * S, 0.054 * S, 0.62 * S, 12), brassToolMat);
+        handle.position.y = arrowSign * 0.89 * S;
+        const gripBand = new THREE.Mesh(new THREE.CylinderGeometry(0.064 * S, 0.064 * S, 0.05 * S, 16), darkSteelMat);
+        gripBand.position.y = arrowSign * 0.68 * S;
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.074 * S, 0.060 * S, 0.075 * S, 20), capMat);
+        cap.position.y = arrowSign * 1.24 * S;
+        toolGroup.add(blade, shaft, ferrule, gripBand, handle, cap);
       } else if (currentToolKind === 'pegwood') {
-        // Tapered watchmaker boxwood pegwood pusher (tip at local y = 0!)
-        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.055 * S, 0.26 * S, 16), woodMat);
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.040 * S, 0.24 * S, 16), woodMat);
         tip.rotation.x = isDialTarget ? 0 : Math.PI;
-        tip.position.y = arrowSign * 0.13 * S;
-        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.055 * S, 0.055 * S, 0.86 * S, 16), woodMat);
-        stick.position.y = arrowSign * 0.69 * S;
-        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.062 * S, 0.062 * S, 0.06 * S, 16), brassToolMat);
-        band.position.y = arrowSign * 0.38 * S;
-        toolGroup.add(tip, stick, band);
+        tip.position.y = arrowSign * 0.12 * S;
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.040 * S, 0.040 * S, 0.88 * S, 16), woodMat);
+        stick.position.y = arrowSign * 0.68 * S;
+        toolGroup.add(tip, stick);
       } else {
-        // Precision #5/#3 anti-magnetic watchmaker tweezers: exact symmetric V from tips (±gap, 0) to rear bridge (0, ±bladeLen)!
-        const gap = currentHeldFlag ? Math.min(Math.max(r * 0.36, 0.08 * S), 0.26 * S) : Math.min(Math.max(r * 0.48, 0.11 * S), 0.32 * S);
-        const bladeLen = 1.18 * S;
+        // Precision CLOSED Dumont #5 watchmaker tweezers: unmistakable sculpted tapered profile meeting cleanly at (0, 0, 0)!
+        const halfGap = liftVal > 0.02 ? (0.010 * S) : 0.001 * S;
+        const L = 1.38 * S;
         [-1, 1].forEach((sideSign) => {
-          const p0 = new THREE.Vector3(sideSign * gap, 0, 0);
-          const p1 = new THREE.Vector3(0, arrowSign * bladeLen, 0);
-          const mid = p0.clone().add(p1).multiplyScalar(0.5);
-          const dir = p1.clone().sub(p0);
-          const len = dir.length();
-          const prong = new THREE.Mesh(new THREE.BoxGeometry(0.026 * S, len, 0.072 * S), steelToolMat);
-          prong.position.copy(mid);
-          prong.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+          const sh = new THREE.Shape();
+          const xIn0 = sideSign * halfGap;
+          const xOut0 = sideSign * (halfGap + 0.018 * S);
+          const xMidIn = sideSign * (halfGap + 0.010 * S);
+          const xMidOut = sideSign * (0.105 * S);
+          const xBackIn = sideSign * (0.008 * S);
+          const xBackOut = sideSign * (0.078 * S);
+          if (sideSign > 0) {
+            sh.moveTo(xIn0, 0);
+            sh.lineTo(xOut0, 0);
+            sh.quadraticCurveTo(xMidOut, 0.50 * L, xBackOut, L);
+            sh.lineTo(xBackIn, L);
+            sh.quadraticCurveTo(xMidIn, 0.50 * L, xIn0, 0);
+          } else {
+            sh.moveTo(xOut0, 0);
+            sh.lineTo(xIn0, 0);
+            sh.quadraticCurveTo(xMidIn, 0.50 * L, xBackIn, L);
+            sh.lineTo(xBackOut, L);
+            sh.quadraticCurveTo(xMidOut, 0.50 * L, xOut0, 0);
+          }
+          const geom = new THREE.ExtrudeGeometry(sh, { depth: 0.068 * S, bevelEnabled: true, bevelThickness: 0.005 * S, bevelSize: 0.004 * S, bevelSegments: 1, curveSegments: 20 });
+          geom.translate(0, 0, -0.034 * S);
+          if (isDialTarget) geom.scale(1, -1, 1);
+          const prong = new THREE.Mesh(geom, steelToolMat);
           toolGroup.add(prong);
-          const nib = new THREE.Mesh(new THREE.BoxGeometry(0.022 * S, 0.11 * S, 0.044 * S), brassToolMat);
-          nib.position.set(sideSign * gap, arrowSign * 0.045 * S, 0);
-          nib.quaternion.copy(prong.quaternion);
-          toolGroup.add(nib);
         });
-        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.062 * S, 0.10 * S, 0.078 * S), steelToolMat);
-        bridge.position.set(0, arrowSign * bladeLen, 0);
-        toolGroup.add(bridge);
+        const seam = new THREE.Mesh(new THREE.BoxGeometry(0.012 * S, 0.62 * L, 0.074 * S), darkSteelMat);
+        seam.position.set(0, arrowSign * (0.48 * L), 0);
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.162 * S, 0.16 * S, 0.072 * S), darkSteelMat);
+        tail.position.set(0, arrowSign * (L - 0.05 * S), 0);
+        const collar = new THREE.Mesh(new THREE.BoxGeometry(0.184 * S, 0.042 * S, 0.080 * S), brassToolMat);
+        collar.position.set(0, arrowSign * (L - 0.22 * S), 0);
+        toolGroup.add(seam, tail, collar);
       }
+
       toolGroup.traverse((o) => { if (o.isMesh) o.renderOrder = 1000; });
-      const toolTilt = currentHeldFlag ? (isDialTarget ? 0.08 : -0.08) : (isDialTarget ? 0.42 : -0.42);
-      toolGroup.rotation.z = toolTilt;
-      arrowBaseY = seatY + (currentHeldFlag ? (isDialTarget ? -0.02 : 0.02) : (isDialTarget ? -0.09 : 0.09));
-      toolGroup.position.set(c.x, arrowBaseY, c.z);
+      if (isSideSlide) {
+        // Angle tweezers diagonally up-front off the crown edge so their iconic silhouette NEVER blends inline with the stem!
+        toolGroup.rotation.order = 'YXZ';
+        toolGroup.rotation.y = 0.52;
+        toolGroup.rotation.x = 0.58;
+        toolGroup.rotation.z = arrowSign * 0.42;
+      } else if (currentToolKind === 'screwdriver') {
+        toolGroup.rotation.z = 0.0;
+        toolGroup.rotation.y = (isDialTarget ? -1 : 1) * liftVal * Math.PI * 3.0;
+      } else {
+        // Slight outward tilt + yaw so the flat Dumont profile faces the viewer cleanly & never hides the target!
+        const dirX = toolAnchor.x >= 0 ? -1 : 1;
+        toolGroup.rotation.order = 'YXZ';
+        toolGroup.rotation.y = isDialTarget ? 0.28 : -0.28;
+        toolGroup.rotation.z = dirX * arrowSign * (isRingTarget ? 0.52 : 0.46);
+      }
+      arrowBaseY = toolAnchor.y + (currentToolIsGrabbing ? 0.0 : arrowSign * 0.028);
+      toolGroup.position.set(toolAnchor.x, arrowBaseY, toolAnchor.z);
       toolGroup.renderOrder = 1000;
       targetArrowGroup = toolGroup;
       scene.add(toolGroup);
     }
 
-    function applyTeardownState(hiddenKeys, targetKey, heldFlag = false) {
+    function applyTeardownState(hiddenKeys, targetKey, liftOrHold = 0.0, showToolFlag = undefined) {
       currentHiddenKeys = Array.isArray(hiddenKeys) ? hiddenKeys : null;
       const nextTarget = (targetKey || '').trim();
       const targetChanged = nextTarget !== lastAutoFlipTarget;
       currentTargetKey = nextTarget;
-      currentHeldFlag = Boolean(heldFlag) && Boolean(currentTargetKey);
+      if (typeof liftOrHold === 'boolean') currentLiftAmount = liftOrHold ? 1.0 : 0.0;
+      else currentLiftAmount = Math.min(Math.max(Number(liftOrHold) || 0.0, 0.0), 1.0);
+      currentHeldFlag = currentLiftAmount >= 0.95;
+      if (typeof showToolFlag === 'boolean') currentShowTool = showToolFlag;
+
       if (!currentHiddenKeys && !currentTargetKey) {
-        for (const p of parts) { p.heldVec = { x: 0, y: 0, z: 0 }; }
+        for (const p of parts) {
+          p.heldVec = { x: 0, y: 0, z: 0 };
+          for (const m of p.materials) {
+            if (m.__origColor && m.color) m.color.copy(m.__origColor);
+            if (typeof m.__origEnvMapIntensity === 'number') m.envMapIntensity = m.__origEnvMapIntensity;
+          }
+          if (p.edgeLine) p.edgeLine.material.color.setHex(0x080a0e);
+        }
         clearTargetGuide();
         applyRotorVisible(rotorVisible);
         applyHighlightSub(highlightSub);
         applyExplode(explodeAmount);
         return;
       }
+
       if (currentTargetKey && (targetChanged || !initialSide)) {
         const nextSide = DIAL_SIDE_KEYS.has(currentTargetKey) ? 'dial' : 'caseback';
         lastAutoFlipTarget = currentTargetKey;
         if (nextSide !== currentSide && !initialCam && !initialSide) {
           currentSide = nextSide;
           userMovedCamera = false;
-          resetCamera(true);
+          resetCamera(false, false, true);
         }
       }
+
       const hiddenSet = new Set(currentHiddenKeys || []);
       const isDialTarget = DIAL_SIDE_KEYS.has(currentTargetKey);
       const isSideSlide = (currentTargetKey === 'windingStem' || currentTargetKey === 'chronoPushers');
       const isCaptive = (currentTargetKey === 'settingLeverScrew');
-      const targetMeshes = [];
+      const targetEntries = [];
+
       for (const p of parts) {
         if (p.isLegacyCollar) { p.mesh.visible = false; continue; }
         const keys = pieceKeysForMesh(p.rawName);
@@ -1919,16 +2100,16 @@
         const isTarget = Boolean(currentTargetKey) && keys.includes(currentTargetKey);
         const isHidden = !isMain && hiddenSet.size > 0 && keys.every((k) => hiddenSet.has(k));
 
-        // Compute real 3D "pick out & hold" lift vector cleanly separated from explode!
-        if (isTarget && currentHeldFlag && !isMain) {
+        const unitSpan = p.isCasePart ? maxSpan : (maxSpan / MODEL_SCALE);
+        if (isTarget && currentLiftAmount > 0.0005 && !isMain) {
           if (isCaptive) {
             const u = (currentModelURL || '').toLowerCase();
             const isScrew = MANUAL_DETENT_MODELS.some((m) => u.includes(m));
-            p.heldVec = { x: 0, y: (isScrew ? 0.035 : -0.015) * maxSpan / MODEL_SCALE, z: 0 };
+            p.heldVec = { x: 0, y: (isScrew ? 0.055 : -0.025) * unitSpan * currentLiftAmount, z: 0 };
           } else if (isSideSlide) {
-            p.heldVec = { x: -0.20 * maxSpan / MODEL_SCALE, y: 0, z: 0 };
+            p.heldVec = { x: -0.24 * unitSpan * currentLiftAmount, y: 0, z: 0 };
           } else {
-            p.heldVec = { x: 0, y: (isDialTarget ? -0.25 : 0.25) * maxSpan / MODEL_SCALE, z: 0 };
+            p.heldVec = { x: 0, y: (isDialTarget ? -0.28 : 0.28) * unitSpan * currentLiftAmount, z: 0 };
           }
         } else {
           p.heldVec = { x: 0, y: 0, z: 0 };
@@ -1941,42 +2122,58 @@
 
         if (isTarget) {
           p.mesh.visible = true;
-          targetMeshes.push(p.mesh);
-          const showSolid = !isHidden || currentHeldFlag;
+          targetEntries.push(p);
+          const showSolid = !isHidden || currentLiftAmount > 0.02;
+          const loName = p.rawName.toLowerCase();
+          const isDarkTarget = loName.includes('gasket') || loName.includes('slot') || loName.includes('spacer') || loName.includes('spring') || loName.includes('screw');
           for (const m of p.materials) {
             if (m.userData && m.userData.__isGlass) {
               m.transparent = true;
-              m.opacity = showSolid ? (m.userData.__baseOpacity ?? 0.20) : 0.14;
+              m.opacity = showSolid ? 0.20 : 0.12;
               m.depthWrite = false;
               if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
             } else {
               m.transparent = !showSolid;
-              m.opacity = showSolid ? 1.0 : 0.44;
+              m.opacity = showSolid ? 1.0 : 0.46;
               m.depthWrite = showSolid;
-              if (m.emissive) { m.emissive.setHex(0xd4a020); m.emissiveIntensity = showSolid ? (currentHeldFlag ? 0.16 : 0.22) : 0.45; }
+              if (m.__origColor && m.color) m.color.copy(m.__origColor);
+              if (typeof m.__origEnvMapIntensity === 'number') m.envMapIntensity = Math.min(m.__origEnvMapIntensity * 1.18, 1.85);
+              if (m.emissive) {
+                m.emissive.setHex(0xe8a820);
+                m.emissiveIntensity = showSolid ? (isDarkTarget ? 0.42 : 0.30) : 0.46;
+              }
             }
             m.needsUpdate = true;
           }
-          if (p.edgeLine) p.edgeLine.material.opacity = showSolid ? p.edgeBaseOpacity : 0.72;
+          if (p.edgeLine) {
+            p.edgeLine.material.color.setHex(0xffdd44);
+            p.edgeLine.material.opacity = Math.max(p.edgeBaseOpacity, 0.92);
+          }
         } else {
           p.mesh.visible = !isHidden && !(p.isRotorGroup && !rotorVisible);
           for (const m of p.materials) {
             if (m.userData && m.userData.__isGlass) {
               m.transparent = true;
-              m.opacity = m.userData.__baseOpacity ?? 0.20;
+              m.opacity = (m.userData.__baseOpacity ?? 0.14) * 0.65;
               m.depthWrite = false;
             } else {
+              // SOLID (zero ghosting!) but gently muted so the active target pops unmistakably!
               m.transparent = false;
-              m.opacity = 1.0; // ZERO ghosting on installed parts!
+              m.opacity = 1.0;
               m.depthWrite = true;
+              if (m.__origColor && m.color) m.color.copy(m.__origColor).multiplyScalar(0.46);
+              if (typeof m.__origEnvMapIntensity === 'number') m.envMapIntensity = m.__origEnvMapIntensity * 0.36;
             }
             if (m.emissive && m.__origEmissive) { m.emissive.copy(m.__origEmissive); m.emissiveIntensity = m.__origEmissiveIntensity; }
             m.needsUpdate = true;
           }
-          if (p.edgeLine) p.edgeLine.material.opacity = p.edgeBaseOpacity;
+          if (p.edgeLine) {
+            p.edgeLine.material.color.setHex(0x080a0e);
+            p.edgeLine.material.opacity = p.edgeBaseOpacity * 0.45;
+          }
         }
       }
-      buildTargetGuide(targetMeshes);
+      buildTargetGuide(targetEntries);
       renderOnce();
     }
 
@@ -1986,7 +2183,7 @@
         if (p.isLegacyCollar) { p.mesh.visible = false; continue; }
         if (p.isCasePart) p.mesh.visible = caseEnabled && !(currentHiddenKeys && pieceKeysForMesh(p.rawName).every((k) => currentHiddenKeys.includes(k)));
       }
-      if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey);
+      if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey, currentLiftAmount, currentShowTool);
       resetCamera(true);
     }
 
@@ -2172,6 +2369,8 @@
         mat.__origEmissive = mat.emissive ? mat.emissive.clone() : new THREE.Color(0x000000);
         mat.__origEmissiveIntensity = mat.emissiveIntensity ?? 0;
       }
+      mat.__origColor = mat.color ? mat.color.clone() : null;
+      mat.__origEnvMapIntensity = mat.envMapIntensity ?? 1.0;
       mat.needsUpdate = true;
     }
 
@@ -2337,6 +2536,8 @@
                 });
             m.__origEmissive = new THREE.Color(0x000000);
             m.__origEmissiveIntensity = 0;
+            m.__origColor = m.color.clone();
+            m.__origEnvMapIntensity = m.envMapIntensity ?? 1.0;
             return m;
           };
 
@@ -2410,7 +2611,7 @@
           applyRotorVisible(rotorVisible);
           applyExplode(explodeAmount);
           if (currentRotorAngle !== 0) applyRotorAngle(currentRotorAngle);
-          if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey, currentHeldFlag);
+          if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey, currentLiftAmount, currentShowTool);
           else if (highlightSub) applyHighlightSub(highlightSub);
           if (initialCam && initialCam.length === 6 && initialCam.every(Number.isFinite)) {
             controls.target.set(initialCam[3], initialCam[4], initialCam[5]);
@@ -2548,10 +2749,11 @@
         if (raw >= 1) camAnim = null;
       }
       if (targetArrowGroup) {
-        const amp = currentHeldFlag ? (maxSpan * 0.010) : (maxSpan * 0.032);
-        targetArrowGroup.position.y = arrowBaseY + Math.sin((t || 0) * 0.0042) * amp;
-        if (currentToolKind === 'screwdriver' && currentHeldFlag) {
-          targetArrowGroup.rotation.y = (t || 0) * 0.0022;
+        if (!currentToolIsGrabbing) {
+          const amp = maxSpan * 0.014;
+          targetArrowGroup.position.y = arrowBaseY + (currentToolSign * Math.abs(Math.sin((t || 0) * 0.0040)) * amp);
+        } else {
+          targetArrowGroup.position.y = arrowBaseY;
         }
       }
       if (targetHaloMesh) {
@@ -2569,6 +2771,10 @@
     window.setRotorAngle = applyRotorAngle;
     window.setHighlightSubAssembly = applyHighlightSub;
     window.setTeardownState = applyTeardownState;
+    window.setShowTool = (flag) => {
+      currentShowTool = Boolean(flag);
+      if (currentHiddenKeys || currentTargetKey) applyTeardownState(currentHiddenKeys, currentTargetKey, currentLiftAmount, currentShowTool);
+    };
     window.setInteractionMode = setInteractionMode;
     window.zoomBy = zoomBy;
     window.setPreset = (p, onlyIfUntouched = false) => {

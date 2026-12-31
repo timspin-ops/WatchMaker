@@ -389,6 +389,8 @@ struct PieceByPieceBenchView: View {
     @State private var sideFlipVersion: Int = 0
     @State private var cadResetToken: Int = 0
     @State private var activeLiftAmount: Double = 0.0
+    @State private var showGuideTool: Bool = true
+    @State private var liftAnimTask: Task<Void, Never>? = nil
     @State private var useCADViewer: Bool = true
     @State private var cadExplodeAmount: Double = 0.0
     @State private var selectedCADPart: String? = nil
@@ -561,15 +563,17 @@ struct PieceByPieceBenchView: View {
                                     showCase: true,
                                     highlightSubAssembly: cadHighlightSub,
                                     preset: "overhead",
-                                    autoPreset: cadExplodeAmount > 0.08 ? "hero34" : "overhead",
+                                    autoPreset: cadExplodeAmount > 0.08 ? "hero34" : (activeLiftAmount > 0.06 ? "lift34" : "overhead"),
                                     resetToken: cadResetToken,
                                     hiddenPieceKeys: Array(removed.map(\.rawValue)).sorted(),
                                     targetPieceKey: currentActiveTarget?.rawValue,
                                     heldPiece: (heldPiece != nil && heldPiece == currentActiveTarget),
+                                    liftAmount: activeLiftAmount,
+                                    showTool: showGuideTool,
                                     onSelectPart: { partName in selectedCADPart = partName },
                                     onTapPieceKey: { key in
                                         if mode == .teardown, let piece = MovementPieceID(rawValue: key) {
-                                            if heldPiece == piece {
+                                            if activeLiftAmount >= 0.85 || heldPiece == piece {
                                                 commitRemoveToBasket(piece)
                                             } else {
                                                 attemptRemove(piece)
@@ -584,18 +588,33 @@ struct PieceByPieceBenchView: View {
                                         .stroke(BenchTheme.brass.opacity(0.38), lineWidth: 1)
                                 )
 
-                                Button {
-                                    HapticsManager.shared.detent(intensity: 0.4)
-                                    showFullScreenCAD = true
-                                } label: {
-                                    Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
-                                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
-                                        .foregroundStyle(BenchTheme.onAccent)
-                                        .padding(.horizontal, 9)
-                                        .padding(.vertical, 6)
-                                        .background(BenchTheme.brassBright, in: Capsule())
+                                HStack(spacing: 6) {
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.35)
+                                        showGuideTool.toggle()
+                                    } label: {
+                                        Label(showGuideTool ? "Tool" : "No Tool", systemImage: showGuideTool ? "wrench.and.screwdriver.fill" : "eye.slash")
+                                            .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                                            .foregroundStyle(showGuideTool ? BenchTheme.onAccent : BenchTheme.pearl)
+                                            .padding(.horizontal, 8)
+                                            .padding(.vertical, 6)
+                                            .background(showGuideTool ? BenchTheme.brass.opacity(0.92) : BenchTheme.obsidian.opacity(0.84), in: Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+
+                                    Button {
+                                        HapticsManager.shared.detent(intensity: 0.4)
+                                        showFullScreenCAD = true
+                                    } label: {
+                                        Label("Expand", systemImage: "arrow.up.left.and.arrow.down.right")
+                                            .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                            .foregroundStyle(BenchTheme.onAccent)
+                                            .padding(.horizontal, 9)
+                                            .padding(.vertical, 6)
+                                            .background(BenchTheme.brassBright, in: Capsule())
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                                 .padding(10)
                             }
 
@@ -608,24 +627,62 @@ struct PieceByPieceBenchView: View {
                                     .background(BenchTheme.brass, in: Capsule())
                             }
 
+                            if let active = currentActiveTarget {
+                                let isSideSlide = (active == .windingStem || active == .chronoPushers)
+                                let isDetent = (active == .settingLeverScrew && active.isPushDetent(for: caliber))
+                                let isCaptiveScrew = (active == .settingLeverScrew && !isDetent)
+                                let isScrew = active.isScrew && !isDetent
+                                let liftTitle = isSideSlide ? "SLIDE OUT" : (isDetent ? "PRESS" : (isCaptiveScrew ? "1–1.5T" : (isScrew ? "UNSCREW" : "LIFT PART")))
+                                HStack(spacing: 10) {
+                                    Image(systemName: isSideSlide ? "arrow.left.and.right" : (isDetent ? "arrow.down.circle" : "arrow.up.and.down"))
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                    Text(liftTitle)
+                                        .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                    Slider(
+                                        value: Binding(
+                                            get: { activeLiftAmount },
+                                            set: { val in
+                                                liftAnimTask?.cancel()
+                                                activeLiftAmount = val
+                                                if mode == .teardown {
+                                                    heldPiece = val >= 0.45 ? active : nil
+                                                }
+                                            }
+                                        ),
+                                        in: 0...1
+                                    )
+                                    .tint(BenchTheme.brassBright)
+                                    Text("\(Int(activeLiftAmount * 100))%")
+                                        .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                        .foregroundStyle(BenchTheme.brassBright)
+                                        .frame(width: 34, alignment: .trailing)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 7)
+                                .background(BenchTheme.obsidian.opacity(0.92), in: Capsule())
+                                .overlay(Capsule().stroke(BenchTheme.brassBright.opacity(0.45), lineWidth: 1.0))
+                            }
+
                             HStack(spacing: 10) {
                                 Image(systemName: "square.stack.3d.down.right")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(BenchTheme.brassBright)
-                                Text("EXPLODE")
-                                    .font(BenchTheme.monoSpec(9.5, weight: .bold))
-                                    .foregroundStyle(BenchTheme.pearl.opacity(0.9))
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(BenchTheme.pewter)
+                                Text("FULL EXPLODE")
+                                    .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                                    .foregroundStyle(BenchTheme.pewter)
                                 Slider(value: $cadExplodeAmount, in: 0...1)
-                                    .tint(BenchTheme.brass)
+                                    .tint(BenchTheme.brass.opacity(0.75))
                                 Text("\(Int(cadExplodeAmount * 100))%")
-                                    .font(BenchTheme.monoSpec(10, weight: .semibold))
-                                    .foregroundStyle(BenchTheme.brassBright)
+                                    .font(BenchTheme.monoSpec(9.2, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.pewter)
                                     .frame(width: 34, alignment: .trailing)
                             }
                             .padding(.horizontal, 12)
-                            .padding(.vertical, 7)
-                            .background(BenchTheme.obsidian.opacity(0.86), in: Capsule())
-                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.28), lineWidth: 0.8))
+                            .padding(.vertical, 5)
+                            .background(BenchTheme.obsidian.opacity(0.68), in: Capsule())
+                            .overlay(Capsule().stroke(BenchTheme.brass.opacity(0.20), lineWidth: 0.7))
 
                             if let mismatch = WatchGLBViewer.mismatchWarning(for: caliber.id) {
                                 HStack(alignment: .top, spacing: 6) {
@@ -731,7 +788,7 @@ struct PieceByPieceBenchView: View {
                         } else if let target = (mode == .teardown ? nextTeardownPiece : nextRebuildPiece) {
                             let isDetentRelease = (mode == .teardown && target == .settingLeverScrew && target.isPushDetent(for: caliber))
                             let isCaptiveUnscrew = (mode == .teardown && target == .settingLeverScrew && !target.isPushDetent(for: caliber))
-                            let isHoldingThis = (heldPiece == target)
+                            let isHoldingThis = (heldPiece == target) || (mode == .teardown && activeLiftAmount >= 0.45)
                             let isScrewTarget = target.isScrew && !isDetentRelease
                             let btnTitle: String = {
                                 if mode == .teardown {
@@ -786,8 +843,8 @@ struct PieceByPieceBenchView: View {
                                         .font(.caption2)
                                         .foregroundStyle(BenchTheme.brassBright)
                                     Text(mode == .teardown
-                                         ? "Held above movement — orbit to examine, then tap Put in Basket & Next →"
-                                         : "Held above its mounting seat — inspect & compare screws, then tap to seat!")
+                                         ? "Slide back & forth to check its exact seat — orbit to inspect, then tap Put in Basket & Next →"
+                                         : "Slide down to 0% to test-fit in its hole, compare screws, then tap Seat & Next!")
                                         .font(.caption2.weight(.medium))
                                         .foregroundStyle(BenchTheme.pearl.opacity(0.9))
                                         .fixedSize(horizontal: false, vertical: true)
@@ -1181,8 +1238,29 @@ struct PieceByPieceBenchView: View {
         }
     }
 
+    private func animateLift(to target: Double, duration: Double = 0.42) {
+        liftAnimTask?.cancel()
+        let start = activeLiftAmount
+        guard abs(target - start) > 0.005 else {
+            activeLiftAmount = target
+            return
+        }
+        liftAnimTask = Task { @MainActor in
+            let steps = 22
+            let stepNs = UInt64((duration / Double(steps)) * 1_000_000_000)
+            for i in 1...steps {
+                if Task.isCancelled { return }
+                let t = Double(i) / Double(steps)
+                let eased = 1.0 - pow(1.0 - t, 3.0)
+                activeLiftAmount = start + (target - start) * eased
+                try? await Task.sleep(nanoseconds: stepNs)
+            }
+            activeLiftAmount = target
+        }
+    }
+
     private func setupMode() {
-        activeLiftAmount = 0.0
+        liftAnimTask?.cancel()
         hintLevel = 0
         mistakes = 0
         blockedFlash = nil
@@ -1192,13 +1270,15 @@ struct PieceByPieceBenchView: View {
         if mode == .teardown {
             removed = []
             heldPiece = nil
-            message = "Start from the Watch Case! The 3D screwdriver/tweezers guide each step — pick out & examine each piece, then tap Put in Basket & Next."
+            activeLiftAmount = 0.0
+            message = "Start from the Watch Case! Drag the Lift slider back & forth to preview where each part comes from, or tap Pick Out & Hold."
             messageColor = BenchTheme.brassBright
         } else {
             removed = Set(activePieces.filter { $0 != .mainplate })
             heldPiece = nextRebuildPiece
+            activeLiftAmount = (nextRebuildPiece != nil) ? 1.0 : 0.0
             if mode == .rebuild {
-                message = "Build Up starts from the bare Mainplate! The next piece is held above its exact seat — inspect it, compare screws, then tap to seat."
+                message = "Build Up starts from the bare Mainplate! Drag the slider toward 0% to test-fit each piece into its exact hole, then tap Seat & Next."
                 messageColor = BenchTheme.emerald
             } else {
                 message = "BASKET CHALLENGE: Pick the next piece from the baskets to rebuild \(caliber.name) in order. Need help? Tap Hint!"
@@ -1208,7 +1288,6 @@ struct PieceByPieceBenchView: View {
     }
 
     private func attemptRemove(_ piece: MovementPieceID) {
-        activeLiftAmount = 0.0
         let blockers = piece.blockers(
             hasRotor: caliber.layer3D.hasRotor,
             hasCalendar: caliber.layer3D.hasCalendar,
@@ -1224,20 +1303,21 @@ struct PieceByPieceBenchView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { if blockedFlash == piece { blockedFlash = nil } }
             return
         }
-        // Phase 1: Pick out & hold above the movement with 3D Screwdriver / Tweezers so user can examine!
-        if heldPiece != piece {
+        // Phase 1: Pick out & hold above the movement with 3D Screwdriver / Closed Tweezers (slider controllable!)
+        if heldPiece != piece && activeLiftAmount < 0.85 {
             HapticsManager.shared.detent(intensity: 0.55)
             heldPiece = piece
+            animateLift(to: 1.0, duration: 0.42)
             messageColor = BenchTheme.brassBright
             if piece == .settingLeverScrew {
                 if piece.isPushDetent(for: caliber) {
-                    message = "Holding push-detent lightly (~0.5 mm) — button stays IN the movement! Tap Leave Seated & Next → to pull the stem."
+                    message = "Holding push-detent lightly (~0.5 mm) — button stays IN the movement! Drag slider to verify, then tap Leave Seated & Next →."
                 } else {
-                    message = "#5443 backed out 1–1.5 turns CCW — screw stays IN the movement! Tap Leave Seated & Next → to pull the stem."
+                    message = "#5443 backed out 1–1.5 turns CCW — screw stays IN the movement! Drag slider to verify, then tap Leave Seated & Next →."
                 }
             } else {
-                let toolWord = piece.isScrew ? "screwdriver" : "tweezers"
-                message = "Holding \(piece.displayName(for: caliber)) on \(toolWord) — drag to orbit & inspect! Basket: \(piece.basket.rawValue). Tap Put in Basket & Next → when ready."
+                let toolWord = piece.isScrew ? "screwdriver" : "closed tweezers"
+                message = "Holding \(piece.displayName(for: caliber)) on \(toolWord) — slide back & forth to check its seat, or tap Put in Basket & Next →."
             }
             return
         }
@@ -1245,8 +1325,10 @@ struct PieceByPieceBenchView: View {
     }
 
     private func commitRemoveToBasket(_ piece: MovementPieceID) {
+        liftAnimTask?.cancel()
         HapticsManager.shared.doubleClick()
         heldPiece = nil
+        activeLiftAmount = 0.0
         removed.insert(piece)
         removedHistory.append(piece)
         lastActionPiece = piece
@@ -1272,7 +1354,7 @@ struct PieceByPieceBenchView: View {
     }
 
     private func attemptInstall(_ piece: MovementPieceID) {
-        activeLiftAmount = 0.0
+        liftAnimTask?.cancel()
         guard let expected = nextRebuildPiece else { return }
         if piece != expected {
             HapticsManager.shared.warning()
@@ -1289,6 +1371,7 @@ struct PieceByPieceBenchView: View {
         hintLevel = 0
         sideFlipVersion += 1
         heldPiece = nextRebuildPiece
+        activeLiftAmount = (nextRebuildPiece != nil) ? 1.0 : 0.0
         messageColor = BenchTheme.emerald
         if nextRebuildPiece == nil {
             message = "Complete! \(caliber.name) fully rebuilt & cased with \(mistakes) mistake\(mistakes == 1 ? "" : "s")!"

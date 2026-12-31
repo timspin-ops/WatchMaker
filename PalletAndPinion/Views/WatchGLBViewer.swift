@@ -22,6 +22,8 @@ struct WatchGLBViewer: UIViewRepresentable {
     var hiddenPieceKeys: [String]? = nil
     var targetPieceKey: String? = nil
     var heldPiece: Bool = false
+    var liftAmount: Double = 0.0
+    var showTool: Bool = true
     var onSelectPart: ((String?) -> Void)? = nil
     var onTapPieceKey: ((String) -> Void)? = nil
     var onCapturedPDFImage: ((UIImage?) -> Void)? = nil
@@ -189,8 +191,9 @@ struct WatchGLBViewer: UIViewRepresentable {
             qs += "&hide=\(enc)"
         }
         if let tk = targetPieceKey, !tk.isEmpty {
+            let effLift = liftAmount > 0.001 ? liftAmount : (heldPiece ? 1.0 : 0.0)
             let enc = tk.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-            qs += "&target=\(enc)&hold=\(heldPiece ? "1" : "0")"
+            qs += "&target=\(enc)&lift=\(String(format: "%.3f", effLift))&tools=\(showTool ? "1" : "0")"
         }
         if let url = URL(string: "watchbench://app/viewer.html?\(qs)") {
             webView.load(URLRequest(url: url))
@@ -283,16 +286,19 @@ struct WatchGLBViewer: UIViewRepresentable {
         }
         let nextHiddenCSV = hiddenPieceKeys?.sorted().joined(separator: ",") ?? "__NIL__"
         let nextTargetKey = targetPieceKey ?? ""
-        if c.lastHiddenCSV != nextHiddenCSV || c.lastTargetKey != nextTargetKey || c.lastHeldPiece != heldPiece {
+        let effLift = liftAmount > 0.001 ? liftAmount : (heldPiece ? 1.0 : 0.0)
+        if c.lastHiddenCSV != nextHiddenCSV || c.lastTargetKey != nextTargetKey || abs(c.lastLiftAmount - effLift) > 0.004 || c.lastShowTool != showTool {
             c.lastHiddenCSV = nextHiddenCSV
             c.lastTargetKey = nextTargetKey
-            c.lastHeldPiece = heldPiece
+            c.lastHeldPiece = effLift >= 0.95
+            c.lastLiftAmount = effLift
+            c.lastShowTool = showTool
             if let hk = hiddenPieceKeys {
                 let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
                 let escT = nextTargetKey.replacingOccurrences(of: "'", with: "")
-                uiView.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)', \(heldPiece ? "true" : "false"));")
+                uiView.evaluateJavaScript(String(format: "window.setTeardownState(%@, '%@', %.4f, %@);", jsArr, escT, effLift, showTool ? "true" : "false"))
             } else {
-                uiView.evaluateJavaScript("window.setTeardownState(null, '', false);")
+                uiView.evaluateJavaScript("window.setTeardownState(null, '', 0.0, \(showTool ? "true" : "false"));")
             }
         }
     }
@@ -316,6 +322,8 @@ struct WatchGLBViewer: UIViewRepresentable {
         var lastHiddenCSV: String = "__NIL__"
         var lastTargetKey: String = ""
         var lastHeldPiece: Bool = false
+        var lastLiftAmount: Double = -1.0
+        var lastShowTool: Bool = true
 
         init(_ parent: WatchGLBViewer) { self.parent = parent }
 
@@ -349,12 +357,15 @@ struct WatchGLBViewer: UIViewRepresentable {
                     webView?.evaluateJavaScript(String(format: "window.setRotorAngle(%.4f, true);", ang))
                 }
                 if let hk = parent.hiddenPieceKeys {
+                    let effLift = parent.liftAmount > 0.001 ? parent.liftAmount : (parent.heldPiece ? 1.0 : 0.0)
                     lastHiddenCSV = hk.sorted().joined(separator: ",")
                     lastTargetKey = parent.targetPieceKey ?? ""
-                    lastHeldPiece = parent.heldPiece
+                    lastHeldPiece = effLift >= 0.95
+                    lastLiftAmount = effLift
+                    lastShowTool = parent.showTool
                     let jsArr = "[" + hk.map { "'\($0.replacingOccurrences(of: "'", with: ""))'" }.joined(separator: ",") + "]"
                     let escT = lastTargetKey.replacingOccurrences(of: "'", with: "")
-                    webView?.evaluateJavaScript("window.setTeardownState(\(jsArr), '\(escT)', \(parent.heldPiece ? "true" : "false"));")
+                    webView?.evaluateJavaScript(String(format: "window.setTeardownState(%@, '%@', %.4f, %@);", jsArr, escT, effLift, parent.showTool ? "true" : "false"))
                 }
                 webView?.evaluateJavaScript(String(format: "window.setExplode(%.4f);", parent.explodeAmount))
             case "pieceTapped":
