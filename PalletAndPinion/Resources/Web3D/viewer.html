@@ -695,7 +695,7 @@
           rctx.fillStyle = rg; rctx.fillRect(x0, 0, sw + 1, size);
         }
       } else {
-        const baseR = isCopper ? 218 : (calKey.startsWith('miyota-') ? 174 : 194), baseG = isCopper ? 156 : (calKey.startsWith('miyota-') ? 178 : 198), baseB = isCopper ? 122 : (calKey.startsWith('miyota-') ? 184 : 204);
+        const baseR = isCopper ? 184 : (calKey.startsWith('miyota-') ? 174 : 194), baseG = isCopper ? 122 : (calKey.startsWith('miyota-') ? 178 : 198), baseB = isCopper ? 88 : (calKey.startsWith('miyota-') ? 184 : 204);
         ctx.fillStyle = `rgb(${baseR},${baseG},${baseB})`; ctx.fillRect(0, 0, size, size);
         bctx.fillStyle = 'rgb(128,128,128)'; bctx.fillRect(0, 0, size, size);
         rctx.fillStyle = 'rgb(74,74,74)'; rctx.fillRect(0, 0, size, size);
@@ -773,16 +773,13 @@
         drawArcText(ctx, 'TMI  ·  NH35A  ·  TWENTY-FOUR 24 JEWELS', c, c, 355, Math.PI * 0.5, 0.052, 'rgba(30,34,40,0.85)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
       } else if (calKey === 'omega-565') {
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = 'rgba(92,52,32,0.82)';
-        ctx.font = 'bold 42px Georgia, serif';
-        ctx.fillText('Ω', c, c + 278);
-        drawArcText(ctx, 'OMEGA  WATCH  CO  ·  SWISS', c, c, 326, Math.PI * 0.5, 0.068, 'rgba(84,48,28,0.82)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
+        ctx.fillStyle = 'rgba(84,42,22,0.88)';
+        ctx.font = 'bold 52px Georgia, serif';
+        ctx.fillText('Ω', c, c - 262);
+        drawArcText(ctx, 'OMEGA  WATCH  CO  ·  SWISS', c, c, 326, Math.PI * 1.5, 0.068, 'rgba(78,38,20,0.88)', 'bold 26px "Segoe UI", Arial, sans-serif', false);
       } else if (calKey === 'vostok-2416b') {
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = 'rgba(22,26,32,0.90)';
-        ctx.font = 'bold 34px "Segoe UI", Arial, sans-serif';
-        ctx.fillText('ВОСТОК', c, c + 215);
-        drawArcText(ctx, '31 (THIRTY ONE) JEWELS  RUSSIA', c, c, 324, Math.PI * 0.5, 0.064, 'rgba(22,26,32,0.86)', 'bold 26px "Segoe UI", Arial, sans-serif', true);
+        // Real 3D punched Cyrillic "В" oval cutout sits at (0,-5.9mm); place clean rim legend below it!
+        drawArcText(ctx, '31 (THIRTY ONE) JEWELS  ·  RUSSIA', c, c, 368, Math.PI * 0.5, 0.056, 'rgba(26,30,36,0.82)', 'bold 22px "Segoe UI", Arial, sans-serif', true);
       }
       ctx.restore();
 
@@ -939,6 +936,7 @@
     let modelSize = new THREE.Vector3(3.3, 0.6, 2.8);
     let maxSpan = 3.3;
     let explodeAmount = Number.isFinite(initialExplode) ? initialExplode : 0.0;
+    let explodedMaxY = 0.0;
     let rotorVisible = initialRotor;
     let highlightSub = initialHighlight;
     let selectedEntry = null;
@@ -1082,8 +1080,151 @@
       if (lo.includes('fourth_wheel') || lo.includes('sweep_fourth')) return new THREE.Vector3(0, s * 0.210, 0);
       if (lo.includes('escape_wheel') || lo.includes('pallet_fork') || lo.includes('pallet_arbor') || lo.includes('pallet_entry') || lo.includes('pallet_exit')) return new THREE.Vector3(0, s * 0.240, 0);
       if (lo.includes('setting_lever') || lo.includes('balance_stop_lever')) return new THREE.Vector3(0, s * 0.025, 0);
-      if (lo.includes('mainplate') || lo.includes('well_wall') || lo.includes('bore_shadows') || lo.includes('outer_flange')) return new THREE.Vector3(0, 0, 0);
+      if (lo.includes('mainplate') || lo === 'mainplate' || lo.includes('well_wall') || lo.includes('bore_shadows') || lo.includes('outer_flange')) return new THREE.Vector3(0, 0, 0);
       return new THREE.Vector3(0, s * 0.22, 0);
+    }
+
+    // Universal post-load explode de-clumper: guarantees EVERY physical screw, clip, spring,
+    // washer, lever, yoke, jumper, gear, pinion, jewel, bearing ball, bridge, dial & hand
+    // separates cleanly across ALL 14 GLBs! Cosmetic sub-meshes (_Slot_Dark, _Counterbore,
+    // _Chaton_Gold, _Chaton) stay bonded to their physical parent.
+    function assignUniqueExplodeOffsets(allParts) {
+      const s = maxSpan / MODEL_SCALE;
+      const byName = new Map();
+      const bboxXZ = new Map();
+      const tmpBox = new THREE.Box3();
+      for (const p of allParts) {
+        byName.set(p.rawName, p);
+        p.mesh.updateWorldMatrix(true, false);
+        tmpBox.setFromObject(p.mesh);
+        bboxXZ.set(p.rawName, {
+          minX: tmpBox.min.x, maxX: tmpBox.max.x,
+          minZ: tmpBox.min.z, maxZ: tmpBox.max.z,
+          cx: (tmpBox.min.x + tmpBox.max.x) * 0.5,
+          cz: (tmpBox.min.z + tmpBox.max.z) * 0.5,
+        });
+      }
+      function ownerNameOf(nm) {
+        if (nm.endsWith('_Slot_Dark')) return nm.slice(0, -10);
+        if (nm.endsWith('_Counterbore')) return nm.slice(0, -12);
+        if (nm.endsWith('_Chaton_Gold')) return nm.slice(0, -12);
+        if (nm.endsWith('_Chaton')) return nm.slice(0, -7);
+        return null;
+      }
+      // 1. Explicit lateral crown/stem/pusher separation (zero clumping along -X!)
+      const laterals = [];
+      for (const p of allParts) {
+        const lo = p.rawName.toLowerCase();
+        if (ownerNameOf(p.rawName) || p.isCasePart) continue;
+        if (lo.includes('winding_crown')) { p.explodeVec.set(-0.74 * s, 0, 0); laterals.push(p); }
+        else if (lo.includes('winding_stem')) { p.explodeVec.set(-0.52 * s, 0, 0); laterals.push(p); }
+        else if (lo.includes('sliding_pinion')) { p.explodeVec.set(-0.34 * s, 0, 0); laterals.push(p); }
+        else if (lo.includes('winding_pinion')) { p.explodeVec.set(-0.18 * s, 0, 0); laterals.push(p); }
+        else if (lo.includes('pusher_')) {
+          const isReset = lo.includes('reset') || (!lo.includes('start') && (bboxXZ.get(p.rawName)?.cz ?? 0) < 0);
+          const zSign = isReset ? -1 : 1;
+          const yStep = isReset ? -0.02 * s : 0.09 * s;
+          if (lo.includes('return_spring')) p.explodeVec.set(-0.24 * s, yStep + 0.02 * s, zSign * 0.16 * s);
+          else if (lo.includes('shaft')) p.explodeVec.set(-0.40 * s, yStep + 0.04 * s, zSign * 0.24 * s);
+          else p.explodeVec.set(-0.58 * s, yStep + 0.06 * s, zSign * 0.34 * s);
+          laterals.push(p);
+        }
+      }
+      // 2. Partition vertical independent physical parts (caseback >= 0 vs dial < 0)
+      const latSet = new Set(laterals);
+      const posList = [], negList = [];
+      for (const p of allParts) {
+        if (p.isCasePart || p.isLegacyCollar || latSet.has(p) || ownerNameOf(p.rawName)) continue;
+        const lo = p.rawName.toLowerCase();
+        if ((lo.includes('mainplate') && !lo.includes('jewel')) || lo.includes('outer_flange') || lo.includes('well_wall') || lo.includes('bore_shadows')) {
+          p.explodeVec.set(0, 0, 0);
+          continue;
+        }
+        // Assign crisp semantic tier for newly named clips/springs/keyless/dial-washer/date-cover parts
+        if (lo.includes('hands_sub_')) p.explodeVec.set(0, -0.78 * s, 0);
+        else if (lo.includes('hands_chrono') || lo.includes('hands_seconds') || lo.includes('hands_sweep')) p.explodeVec.set(0, -0.84 * s, 0);
+        else if (lo.includes('hands_minute')) p.explodeVec.set(0, -0.72 * s, 0);
+        else if (lo.includes('hands_hour')) p.explodeVec.set(0, -0.66 * s, 0);
+        else if (lo.includes('watch_dial')) p.explodeVec.set(0, -0.58 * s, 0);
+        else if (lo.includes('date_cover_screw')) p.explodeVec.set(0, -0.54 * s, 0);
+        else if (lo.includes('date_cover_plate')) p.explodeVec.set(0, -0.50 * s, 0);
+        else if (lo.includes('day_disc')) p.explodeVec.set(0, -0.46 * s, 0);
+        else if (lo.includes('date_ring')) p.explodeVec.set(0, -0.42 * s, 0);
+        else if (lo.includes('date_jumper_spring')) p.explodeVec.set(0, -0.37 * s, 0);
+        else if (lo.includes('date_jumper')) p.explodeVec.set(0, -0.34 * s, 0);
+        else if (lo.includes('date_driving')) p.explodeVec.set(0, -0.31 * s, 0);
+        else if (lo.includes('dial_washer')) p.explodeVec.set(0, -0.27 * s, 0);
+        else if (lo.includes('dial_cannon')) p.explodeVec.set(0, -0.24 * s, 0);
+        else if (lo.includes('dial_hour')) p.explodeVec.set(0, -0.20 * s, 0);
+        else if (lo.includes('dial_minute')) p.explodeVec.set(0, -0.16 * s, 0);
+        else if (lo.includes('setting_lever_screw')) p.explodeVec.set(0, -0.13 * s, 0);
+        else if (lo.includes('keyless_yoke_spring')) p.explodeVec.set(0, -0.10 * s, 0);
+        else if (lo.includes('keyless_yoke')) p.explodeVec.set(0, -0.07 * s, 0);
+        else if (lo.includes('keyless_setting_lever')) p.explodeVec.set(0, -0.04 * s, 0);
+        else if (lo.includes('screw_click_spring')) p.explodeVec.set(0, 0.43 * s, 0);
+        else if (lo.includes('click_spring')) p.explodeVec.set(0, 0.39 * s, 0);
+        else if (lo.includes('screw_click_pivot')) p.explodeVec.set(0, 0.41 * s, 0);
+        else if (lo.includes('click_pawl')) p.explodeVec.set(0, 0.36 * s, 0);
+        else if (lo.includes('rotor_bearing_ball')) p.explodeVec.set(0, 0.56 * s, 0);
+        else if (lo.includes('rotor_bearing_race')) p.explodeVec.set(0, 0.52 * s, 0);
+        else if (lo.includes('rotor_bearing_hub')) p.explodeVec.set(0, 0.49 * s, 0);
+        else if (lo.includes('oscillating_weight_rim')) p.explodeVec.set(0, 0.65 * s, 0);
+        else if (lo.includes('oscillating_weight_body')) p.explodeVec.set(0, 0.61 * s, 0);
+        else if (lo.includes('rotor_center_screw') || lo.includes('rotor_screw')) p.explodeVec.set(0, 0.72 * s, 0);
+        else if (lo.includes('timing_screw')) {
+          const b = bboxXZ.get(p.rawName);
+          const ang = Math.atan2(b.cz - 0, b.cx - 0);
+          p.explodeVec.set(Math.cos(ang) * 0.11 * s, 0.29 * s, Math.sin(ang) * 0.11 * s);
+          continue;
+        } else if (lo.includes('column_pillar_')) {
+          p.explodeVec.set(0, 0.41 * s, 0);
+        }
+        // Subtle radial fan-out for identical multi-instance small hardware (bearing balls & 3-screw rotor hubs)
+        if (lo.includes('rotor_bearing_ball_')) {
+          const idx = parseInt((lo.match(/_(\d+)$/) || ['0','1'])[1], 10) - 1;
+          const ang = (idx / 7) * Math.PI * 2;
+          p.explodeVec.x = Math.cos(ang) * 0.14 * s;
+          p.explodeVec.z = Math.sin(ang) * 0.14 * s;
+          p.explodeVec.y = (0.54 + idx * 0.008) * s;
+          continue;
+        }
+        if (p.explodeVec.y >= 0) posList.push(p); else negList.push(p);
+      }
+      // 3. Enforce strict minimum vertical gap between ANY two overlapping XZ independent parts!
+      const overlapsXZ = (a, b) => {
+        const ba = bboxXZ.get(a.rawName), bb = bboxXZ.get(b.rawName);
+        if (!ba || !bb) return false;
+        const pad = 0.015 * s;
+        return !(ba.maxX + pad < bb.minX || bb.maxX + pad < ba.minX || ba.maxZ + pad < bb.minZ || bb.maxZ + pad < ba.minZ);
+      };
+      const deClump = (list, sign, minGap) => {
+        list.sort((a, b) => sign * (a.explodeVec.y - b.explodeVec.y) || a.rawName.localeCompare(b.rawName));
+        const placed = [];
+        for (const p of list) {
+          let ty = p.explodeVec.y;
+          // Check against all already-placed parts that overlap in XZ
+          for (const prev of placed) {
+            if (!overlapsXZ(p, prev)) continue;
+            if (sign > 0 && ty < prev.explodeVec.y + minGap) ty = prev.explodeVec.y + minGap;
+            if (sign < 0 && ty > prev.explodeVec.y - minGap) ty = prev.explodeVec.y - minGap;
+          }
+          p.explodeVec.y = ty;
+          placed.push(p);
+        }
+      };
+      deClump(posList, +1, 0.019 * s);
+      deClump(negList, -1, 0.020 * s);
+      // 4. Bond cosmetic sub-meshes (_Slot_Dark, _Counterbore, _Chaton_Gold, _Chaton) exactly to their parent!
+      let minEy = 0, maxEy = 0;
+      for (const p of allParts) {
+        const own = ownerNameOf(p.rawName);
+        if (own && byName.has(own)) p.explodeVec.copy(byName.get(own).explodeVec);
+        if (!p.isCasePart && !p.isLegacyCollar) {
+          minEy = Math.min(minEy, p.explodeVec.y);
+          maxEy = Math.max(maxEy, p.explodeVec.y);
+        }
+      }
+      explodedMaxY = Math.max(Math.abs(minEy), Math.abs(maxEy));
     }
 
     function computeOverheadDistance(padding = 1.46) {
@@ -1095,7 +1236,8 @@
       const caseBoost = caseEnabled ? 1.24 : 1.0;
       const halfW = (modelSize.x * 0.5) * effPad * caseBoost;
       const halfD = (modelSize.z * 0.5) * effPad * caseBoost;
-      return Math.max(halfD / tanV, halfW / tanH, 5.8);
+      const explodeH = (typeof explodedMaxY === 'number' && explodeAmount > 0.05) ? (explodedMaxY * explodeAmount * 0.92) : 0;
+      return Math.max(halfD / tanV, halfW / tanH, explodeH / tanV, 5.8);
     }
 
     const DIAL_SIDE_KEYS = new Set(['handsStack', 'dialFootScrews', 'watchDial', 'dialWasher', 'cannonPinionAndMinute', 'dateCoverScrews', 'dateCoverPlate', 'dateRing', 'dayWheelCClip', 'yokeAndYokeSpring', 'frontCrystal']);
@@ -1104,7 +1246,7 @@
     let watchCaseGroup = null;
 
     function computePresetPose() {
-      const extraPad = 1.46 + explodeAmount * 0.28;
+      const extraPad = 1.46 + explodeAmount * 0.48;
       baseOverheadDist = computeOverheadDistance(extraPad);
       const tx = modelCenter.x + explodeAmount * maxSpan * 0.10;
       const ty = modelCenter.y + explodeAmount * maxSpan * 0.12;
@@ -1243,12 +1385,12 @@
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet') || lo.includes('0012_354_pallet') || lo.includes('923_600_pallet') || lo.includes('922_820_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
-      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1') || lo.includes('0012_354_auto_top')) return ['autoBridgeScrew1'];
-      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2') || lo.includes('0012_354_auto_bot')) return ['autoBridgeScrew2'];
+      if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1') || lo.includes('0012_354_auto_top') || lo.includes('screw_auto_bridge_1')) return ['autoBridgeScrew1'];
+      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2') || lo.includes('0012_354_auto_bot') || lo.includes('screw_auto_bridge_2')) return ['autoBridgeScrew2'];
       if (lo.includes('51142') || lo.includes('51134') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
       if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('auto_magic_lever') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
-      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500') || lo.includes('screw_column_wheel')) return ['chronoShoulderScrews'];
+      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500') || lo.includes('screw_column_wheel') || lo.includes('screw_blocking')) return ['chronoShoulderScrews'];
       if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('blocking_lever') || lo.includes('stop_lever') || lo.includes('locking_lever') || lo.includes('chronograph_cam') || lo.includes('clutch_lever') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('oscillating_pinion') || lo.includes('heart_cam')) return ['chronoBrakeAndJumper'];
       if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
       if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('0012_100_balance') || lo.includes('924_460_balance') || lo.includes('923_998_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
@@ -1256,12 +1398,12 @@
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
       if (lo.includes('pallet_bridge')) return ['palletBridge'];
       if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
-      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left') || lo.includes('924_460_train_right') || lo.includes('923_998_train_right')) return ['trainBridgeScrew1'];
-      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot') || lo.includes('924_460_train_bot') || lo.includes('923_998_train_top')) return ['trainBridgeScrew2'];
+      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left') || lo.includes('924_460_train_right') || lo.includes('923_998_train_right') || lo.includes('901_train_topl') || lo.includes('screw_lower_plate_1')) return ['trainBridgeScrew1'];
+      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot') || lo.includes('924_460_train_bot') || lo.includes('923_998_train_top') || lo.includes('901_train_topr') || lo.includes('screw_lower_plate_2')) return ['trainBridgeScrew2'];
       if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3') || lo.includes('923_600_train_top') || lo.includes('923_998_train_left')) return ['trainBridgeScrew3'];
       if (lo.includes('5106') || lo.includes('901_train') || lo.includes('902_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
-      if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top')) return ['barrelBridgeScrew1'];
-      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right')) return ['barrelBridgeScrew2'];
+      if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top') || lo.includes('screw_barrel_left')) return ['barrelBridgeScrew1'];
+      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right') || lo.includes('screw_barrel_bot')) return ['barrelBridgeScrew2'];
       if (lo.includes('901_barrel') || lo.includes('902_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
       if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('barrel_and_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center')) return ['trainBridge'];
       if (lo.includes('barrel_bridge')) return ['barrelBridge'];
@@ -1269,7 +1411,7 @@
       if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
       if (lo.includes('crown_screw') || lo.includes('902_crown') || lo.includes('903_crown') || lo.includes('5423') || lo.includes('screw_crown_wheel')) return ['crownScrew'];
       if (lo.includes('crown_wheel')) return ['crownWheel'];
-      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('904_click') || lo.includes('0012_168_click') || lo.includes('924_460_click') || lo.includes('922_820_click')) return ['clickScrew'];
+      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('screw_click_') || lo.includes('904_click') || lo.includes('0012_168_click') || lo.includes('924_460_click') || lo.includes('922_820_click')) return ['clickScrew'];
       if (lo.includes('click_pawl') || lo.includes('click_spring')) return ['clickPawl', 'clickReturnSpring'];
       if (lo.includes('escape_wheel') || lo.includes('escape_pinion') || lo.includes('jewel_escape')) return ['escapeWheel'];
       if (lo.includes('fourth_wheel') || lo.includes('second_wheel_12') || lo.includes('second_wheel_pinion') || lo.includes('jewel_fourth')) return ['fourthWheel'];
@@ -1277,7 +1419,10 @@
       if (lo.includes('center_wheel') || lo.includes('intermediate_wheel_10') || lo.includes('intermediate_pinion') || lo.includes('chrono_wheel') || lo.includes('minute_counter') || lo.includes('minute_driving')) return ['centerWheel'];
       if (lo.includes('hands_')) return ['handsStack'];
       if (lo.includes('watch_dial') || lo.includes('dial_window')) return ['watchDial'];
-      if (lo.includes('date_ring')) return ['dateRing'];
+      if (lo.includes('date_cover_screw')) return ['dateCoverScrews'];
+      if (lo.includes('date_cover_plate')) return ['dateCoverPlate'];
+      if (lo.includes('date_jumper') || lo.includes('date_driving') || lo.includes('date_ring')) return ['dateRing'];
+      if (lo.includes('dial_washer')) return ['dialWasher'];
       if (lo.includes('day_disc')) return ['dayWheelCClip'];
       if (lo.includes('dial_cannon') || lo.includes('dial_minute') || lo.includes('dial_hour')) return ['cannonPinionAndMinute'];
       if (lo.includes('keyless_')) return ['yokeAndYokeSpring'];
@@ -1925,7 +2070,8 @@
         const set = getRotorTex(activeCaliberKey());
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00072; mat.roughnessMap = set.roughnessMap;
         mat.color.setRGB(1.0, 1.0, 1.0);
-        mat.metalness = 0.86; mat.roughness = activeCaliberKey().startsWith('miyota-') ? 0.78 : 0.72; mat.envMapIntensity = activeCaliberKey().startsWith('miyota-') ? 0.86 : 1.12;
+        const dimRot = activeCaliberKey().startsWith('miyota-') || activeCaliberKey() === 'omega-565';
+        mat.metalness = 0.86; mat.roughness = dimRot ? 0.78 : 0.72; mat.envMapIntensity = dimRot ? 0.84 : 1.12;
       } else if (nm.includes('oscillating_weight_rim_inner')) {
         const set = PBR_SETS.radialDark;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00050; mat.roughnessMap = set.roughnessMap;
@@ -1949,6 +2095,11 @@
         mat.map = null; mat.bumpMap = null; mat.roughnessMap = null;
         mat.color.setRGB(0.56, 0.09, 0.07); // Signature ETA/Omega/Vostok Teflon-coated crimson reversing wheels!
         mat.metalness = 0.35; mat.roughness = 0.34; mat.envMapIntensity = 0.90;
+      } else if (mn.includes('giltgold') || mn.includes('gilt_gold')) {
+        const set = PBR_SETS.genevaStripes;
+        mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00058; mat.roughnessMap = set.roughnessMap;
+        mat.color.setRGB(0.95, 0.76, 0.34); // Signature AS 1130 warm gilt-gold Geneva-striped bridges!
+        mat.metalness = 0.88; mat.roughness = 0.68; mat.envMapIntensity = 1.08;
       } else if (mn.includes('rosecopper') || mn.includes('copper') || nm.includes('rose_copper')) {
         const set = PBR_SETS.brushedBridge;
         mat.map = set.map; mat.bumpMap = set.bumpMap; mat.bumpScale = 0.00055; mat.roughnessMap = set.roughnessMap;
@@ -2255,6 +2406,7 @@
           }
 
           buildProceduralWatchCase();
+          assignUniqueExplodeOffsets(parts);
           applyRotorVisible(rotorVisible);
           applyExplode(explodeAmount);
           if (currentRotorAngle !== 0) applyRotorAngle(currentRotorAngle);
