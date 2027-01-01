@@ -53,10 +53,21 @@ private struct BenchCameraCommand: Codable {
         case startCameraStream
         case stopCameraStream
         case syncCaliber
+        case cameraState
     }
     let kind: Kind
     let value: Float?
+    let flag: Bool?
+    let maxVal: Float?
     let text: String?
+
+    init(kind: Kind, value: Float? = nil, flag: Bool? = nil, maxVal: Float? = nil, text: String? = nil) {
+        self.kind = kind
+        self.value = value
+        self.flag = flag
+        self.maxVal = maxVal
+        self.text = text
+    }
 }
 
 /// 100% offline peer-to-peer MultipeerConnectivity pairing strictly between iPad ↔ iPhone
@@ -81,7 +92,10 @@ final class CameraControllerService: NSObject, ObservableObject {
     @Published var latestFrame: UIImage?
     @Published var lastSnapshot: UIImage?
     @Published var torchOn = false
+    @Published var remoteHasTorch = true
     @Published var zoomFactor: CGFloat = 1.0
+    @Published var minZoomFactor: CGFloat = 1.0
+    @Published var maxZoomFactor: CGFloat = 5.0
     @Published var isCameraStreaming = false
     @Published var syncedCaliberID: String?
     @Published var cameraError: String?
@@ -213,30 +227,48 @@ final class CameraControllerService: NSObject, ObservableObject {
     func sendToggleTorch() {
         torchOn.toggle()
         if state == .demo {
-            statusNote = torchOn ? "Demo torch ON." : "Demo torch OFF."
+            statusNote = torchOn ? "Demo light ON." : "Demo light OFF."
             return
         }
         if role == .camera {
             applyTorch(torchOn)
+            reportCameraStateToController()
         } else {
-            send(BenchCameraCommand(kind: .toggleTorch, value: torchOn ? 1 : 0, text: nil))
+            statusNote = torchOn ? "Turning iPhone light ON..." : "Turning iPhone light OFF..."
+            send(BenchCameraCommand(kind: .toggleTorch, value: torchOn ? 1 : 0, flag: torchOn))
         }
     }
 
-    func sendZoom(_ z: CGFloat) {
-        zoomFactor = z
+    func sendZoom(_ z: CGFloat, liveDrag: Bool = false) {
+        let clamped = max(minZoomFactor, min(z, maxZoomFactor))
+        zoomFactor = clamped
         if state == .demo { return }
         if role == .camera {
-            applyZoom(z)
+            applyZoom(clamped)
+            if !liveDrag { reportCameraStateToController() }
         } else {
-            send(BenchCameraCommand(kind: .setZoom, value: Float(z), text: nil))
+            send(BenchCameraCommand(kind: .setZoom, value: Float(clamped)), reliable: !liveDrag)
         }
     }
 
-    private func send(_ cmd: BenchCameraCommand) {
+    private func reportCameraStateToController() {
+        guard myDevice == .iphone else { return }
+        let hasT = videoDevice?.hasTorch ?? false
+        let maxZ = Float(min(videoDevice?.activeFormat.videoMaxZoomFactor ?? 5.0, 8.0))
+        let minZ = Float(videoDevice?.minAvailableVideoZoomFactor ?? 1.0)
+        send(BenchCameraCommand(
+            kind: .cameraState,
+            value: Float(zoomFactor),
+            flag: torchOn,
+            maxVal: maxZ,
+            text: "\(hasT ? "1" : "0"):\(String(format: "%.2f", minZ))"
+        ))
+    }
+
+    private func send(_ cmd: BenchCameraCommand, reliable: Bool = true) {
         guard let session, !session.connectedPeers.isEmpty,
               let data = try? JSONEncoder().encode(cmd) else { return }
-        try? session.send(data, toPeers: session.connectedPeers, with: .reliable)
+        try? session.send(data, toPeers: session.connectedPeers, with: reliable ? .reliable : .unreliable)
     }
 
     // MARK: - Local Camera Capture (iPhone Overhead Macro Camera)
@@ -329,9 +361,16 @@ final class CameraControllerService: NSObject, ObservableObject {
             captureSession.startRunning()
         }
         isCameraRunning = true
+        let hasT = videoDevice?.hasTorch ?? false
+        let minZ = videoDevice?.minAvailableVideoZoomFactor ?? 1.0
+        let maxZ = min(videoDevice?.activeFormat.videoMaxZoomFactor ?? 5.0, 8.0)
         DispatchQueue.main.async {
             self.isCameraStreaming = true
             self.cameraError = nil
+            self.remoteHasTorch = hasT
+            self.minZoomFactor = minZ
+            self.maxZoomFactor = maxZ
+            self.reportCameraStateToController()
         }
     }
 
@@ -350,18 +389,48 @@ final class CameraControllerService: NSObject, ObservableObject {
     }
 
     private func applyTorch(_ on: Bool) {
-        guard let dev = videoDevice, dev.hasTorch else { return }
-        try? dev.lockForConfiguration()
-        dev.torchMode = on ? .on : .off
-        dev.unlockForConfiguration()
+        guard let dev = videoDevice, dev.hasTorch else {
+            DispatchQueue.main.async {
+                self.remoteHasTorch = false
+                self.torchOn = false
+            }
+            return
+        }
+        do {
+            try dev.lockForConfiguration()
+            if on {
+                try dev.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel)
+            } else {
+                dev.torchMode = .off
+            }
+            dev.unlockForConfiguration()
+        } catch {
+            try? dev.lockForConfiguration()
+            dev.torchMode = on ? .on : .off
+            dev.unlockForConfiguration()
+        }
     }
 
     private func applyZoom(_ factor: CGFloat) {
         guard let dev = videoDevice else { return }
-        let clamped = max(1.0, min(factor, min(dev.activeFormat.videoMaxZoomFactor, 5.0)))
-        try? dev.lockForConfiguration()
-        dev.videoZoomFactor = clamped
-        dev.unlockForConfiguration()
+        let minZ = dev.minAvailableVideoZoomFactor
+        let maxZ = min(dev.activeFormat.videoMaxZoomFactor, 8.0)
+        let clamped = max(minZ, min(factor, maxZ))
+        do {
+            try dev.lockForConfiguration()
+            dev.cancelVideoZoomRamp()
+            if abs(dev.videoZoomFactor - clamped) > 0.25 {
+                dev.ramp(toVideoZoomFactor: clamped, withRate: 10.0)
+            } else {
+                dev.videoZoomFactor = clamped
+            }
+            dev.unlockForConfiguration()
+            DispatchQueue.main.async {
+                self.zoomFactor = clamped
+                self.minZoomFactor = minZ
+                self.maxZoomFactor = maxZ
+            }
+        } catch {}
     }
 
     deinit {
@@ -405,9 +474,10 @@ extension CameraControllerService: MCSessionDelegate {
                     HapticsManager.shared.doubleClick()
                     if let img = self.latestFrame { self.lastSnapshot = img }
                 case .toggleTorch:
-                    let on = (cmd.value ?? 0) > 0.5
+                    let on = cmd.flag ?? ((cmd.value ?? 0) > 0.5)
                     self.torchOn = on
                     self.applyTorch(on)
+                    self.reportCameraStateToController()
                 case .setZoom:
                     let z = CGFloat(cmd.value ?? 1.0)
                     self.zoomFactor = z
@@ -416,12 +486,24 @@ extension CameraControllerService: MCSessionDelegate {
                     if self.myDevice == .iphone {
                         self.role = .camera
                         self.startLocalCapture()
+                        self.reportCameraStateToController()
                     }
                 case .stopCameraStream:
                     self.stopLocalCapture()
                 case .syncCaliber:
                     if let cid = cmd.text, !cid.isEmpty {
                         self.syncedCaliberID = cid
+                    }
+                case .cameraState:
+                    if let flag = cmd.flag { self.torchOn = flag }
+                    if let maxV = cmd.maxVal, maxV >= 1.0 { self.maxZoomFactor = CGFloat(maxV) }
+                    if let v = cmd.value { self.zoomFactor = CGFloat(v) }
+                    if let meta = cmd.text {
+                        let parts = meta.split(separator: ":")
+                        if parts.count >= 1 { self.remoteHasTorch = parts[0] == "1" }
+                        if parts.count >= 2, let minV = Double(parts[1]) {
+                            self.minZoomFactor = CGFloat(max(0.5, minV))
+                        }
                     }
                 }
             }

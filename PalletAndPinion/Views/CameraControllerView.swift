@@ -238,7 +238,7 @@ struct CameraControllerView: View {
         }
     }
 
-    // MARK: - Dimmed Overhead Camera Screen (iPhone)
+    // MARK: - Dimmed Overhead Camera Screen (iPhone — controlled remotely by iPad!)
     private var cameraHostView: some View {
         ZStack {
             Color.black.ignoresSafeArea()
@@ -256,6 +256,12 @@ struct CameraControllerView: View {
                     .padding(.vertical, 8)
                     .background(BenchTheme.obsidian.opacity(0.88), in: Capsule())
 
+                Text("Controlled by iPad · Light: \(cam.torchOn ? "ON" : "OFF") · Zoom: \(String(format: "%.1f×", cam.zoomFactor))")
+                    .font(BenchTheme.monoSpec(10.5, weight: .semibold))
+                    .foregroundStyle(BenchTheme.brassBright)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(BenchTheme.obsidian.opacity(0.75), in: Capsule())
+
                 if let err = cam.cameraError {
                     Text(err)
                         .font(.caption)
@@ -269,10 +275,6 @@ struct CameraControllerView: View {
                 }
 
                 HStack(spacing: 12) {
-                    Button(cam.torchOn ? "Torch Off" : "Torch On") { cam.sendToggleTorch() }
-                        .buttonStyle(.borderedProminent)
-                        .tint(BenchTheme.brass)
-
                     Button(cam.isCameraStreaming ? "Pause Cam" : "Start Cam") {
                         if cam.isCameraStreaming { cam.stopLocalCapture() } else { cam.startLocalCapture() }
                     }
@@ -290,68 +292,167 @@ struct CameraControllerView: View {
         }
     }
 
-    // MARK: - Resizable Split Bench (Side-by-Side on iPad Landscape, Top/Bottom on Portrait!)
+    // MARK: - Full-Screen Resizable Split Bench (Side-by-Side Landscape, Stacked Portrait!)
     private func resizableSplitBench(for cal: Caliber) -> some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                Picker("Source", selection: $captureMode) {
-                    ForEach(CaptureSourceMode.allCases) { m in
-                        Text(m.rawValue).tag(m)
+        GeometryReader { geo in
+            let isLandscape = geo.size.width > geo.size.height
+            let barThickness: CGFloat = 18
+            let headerH: CGFloat = isLandscape ? 52 : 84
+            let bodyH = max(geo.size.height - headerH, 200)
+            let total = isLandscape ? geo.size.width : bodyH
+            let liveRatio = min(0.75, max(0.25, splitRatio + dragDelta / max(total, 1)))
+
+            VStack(spacing: 0) {
+                // iPad Controller Top Bar (always shows Light ON/OFF, Zoom, Snap & View Mode!)
+                if isLandscape {
+                    HStack(spacing: 10) {
+                        Picker("Source", selection: $captureMode) {
+                            ForEach(CaptureSourceMode.allCases) { m in
+                                Text(m.rawValue).tag(m)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .frame(maxWidth: 240)
+
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.45)
+                            cam.sendToggleTorch()
+                        } label: {
+                            Label(cam.torchOn ? "Light ON" : "Light OFF", systemImage: cam.torchOn ? "flashlight.on.fill" : "flashlight.off.fill")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(cam.torchOn ? BenchTheme.onAccent : BenchTheme.pearl)
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(cam.torchOn ? BenchTheme.brassBright : BenchTheme.slateSurface, in: Capsule())
+                        }
+                        .disabled(!cam.remoteHasTorch && cam.state != .demo)
+
+                        HStack(spacing: 6) {
+                            Image(systemName: "magnifyingglass")
+                                .font(.caption2.weight(.bold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                            Slider(
+                                value: Binding(
+                                    get: { Double(cam.zoomFactor) },
+                                    set: { cam.sendZoom(CGFloat($0), liveDrag: true) }
+                                ),
+                                in: Double(cam.minZoomFactor)...Double(max(cam.maxZoomFactor, cam.minZoomFactor + 0.5)),
+                                onEditingChanged: { editing in
+                                    if !editing { cam.sendZoom(cam.zoomFactor, liveDrag: false) }
+                                }
+                            )
+                            .tint(BenchTheme.brassBright)
+                            .frame(width: 120)
+                            Text(String(format: "%.1f×", cam.zoomFactor))
+                                .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                                .frame(width: 36, alignment: .trailing)
+                        }
+                        .padding(.horizontal, 10).padding(.vertical, 5)
+                        .background(Color.black.opacity(0.35), in: Capsule())
+
+                        Spacer()
+
+                        Text(cam.statusNote)
+                            .font(BenchTheme.monoSpec(8.8))
+                            .foregroundStyle(cam.state == .demo ? BenchTheme.amberWarn : BenchTheme.emerald)
+                            .lineLimit(1)
+
+                        Button {
+                            cam.sendSnapPhoto()
+                        } label: {
+                            Label("Snap", systemImage: "camera.fill")
+                                .font(.caption.weight(.bold))
+                                .foregroundStyle(BenchTheme.onAccent)
+                                .padding(.horizontal, 12).padding(.vertical, 7)
+                                .background(BenchTheme.brass, in: Capsule())
+                        }
                     }
+                    .padding(.horizontal, 12)
+                    .frame(height: headerH)
+                    .background(BenchTheme.obsidian.opacity(0.95))
+                } else {
+                    VStack(spacing: 6) {
+                        HStack(spacing: 8) {
+                            Picker("Source", selection: $captureMode) {
+                                ForEach(CaptureSourceMode.allCases) { m in
+                                    Text(m.rawValue).tag(m)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+
+                            Button {
+                                HapticsManager.shared.detent(intensity: 0.45)
+                                cam.sendToggleTorch()
+                            } label: {
+                                Label(cam.torchOn ? "ON" : "Light", systemImage: cam.torchOn ? "flashlight.on.fill" : "flashlight.off.fill")
+                                    .font(.caption2.weight(.bold))
+                                    .foregroundStyle(cam.torchOn ? BenchTheme.onAccent : BenchTheme.pearl)
+                                    .padding(.horizontal, 10).padding(.vertical, 6)
+                                    .background(cam.torchOn ? BenchTheme.brassBright : BenchTheme.slateSurface, in: Capsule())
+                            }
+                            .disabled(!cam.remoteHasTorch && cam.state != .demo)
+
+                            Button {
+                                cam.sendSnapPhoto()
+                            } label: {
+                                Image(systemName: "camera.fill")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(BenchTheme.onAccent)
+                                    .padding(7)
+                                    .background(BenchTheme.brass, in: Circle())
+                            }
+                        }
+
+                        HStack(spacing: 8) {
+                            Text("ZOOM")
+                                .font(BenchTheme.monoSpec(8.8, weight: .bold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                            Slider(
+                                value: Binding(
+                                    get: { Double(cam.zoomFactor) },
+                                    set: { cam.sendZoom(CGFloat($0), liveDrag: true) }
+                                ),
+                                in: Double(cam.minZoomFactor)...Double(max(cam.maxZoomFactor, cam.minZoomFactor + 0.5)),
+                                onEditingChanged: { editing in
+                                    if !editing { cam.sendZoom(cam.zoomFactor, liveDrag: false) }
+                                }
+                            )
+                            .tint(BenchTheme.brassBright)
+                            Text(String(format: "%.1f×", cam.zoomFactor))
+                                .font(BenchTheme.monoSpec(9.5, weight: .bold))
+                                .foregroundStyle(BenchTheme.brassBright)
+                                .frame(width: 34, alignment: .trailing)
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .frame(height: headerH)
+                    .background(BenchTheme.obsidian.opacity(0.95))
                 }
-                .pickerStyle(.segmented)
-                .frame(maxWidth: 260)
-
-                Spacer()
-
-                Text(cam.statusNote)
-                    .font(BenchTheme.monoSpec(9.0))
-                    .foregroundStyle(cam.state == .demo ? BenchTheme.amberWarn : BenchTheme.emerald)
-                    .lineLimit(1)
-
-                Button {
-                    cam.sendSnapPhoto()
-                } label: {
-                    Label("Snap", systemImage: "camera.fill")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(BenchTheme.onAccent)
-                        .padding(.horizontal, 12).padding(.vertical, 7)
-                        .background(BenchTheme.brass, in: Capsule())
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(BenchTheme.obsidian.opacity(0.95))
-
-            GeometryReader { geo in
-                let isLandscape = geo.size.width > geo.size.height
-                let barThickness: CGFloat = 18
-                let total = isLandscape ? geo.size.width : geo.size.height
-                let liveRatio = min(0.75, max(0.25, splitRatio + dragDelta / max(total, 1)))
 
                 if captureMode == .cameraOnly {
                     cameraPane(for: cal)
-                        .frame(width: geo.size.width, height: geo.size.height)
+                        .frame(width: geo.size.width, height: bodyH)
                 } else if captureMode == .modelOnly {
                     guideAnd3DPane(for: cal)
-                        .frame(width: geo.size.width, height: geo.size.height)
+                        .frame(width: geo.size.width, height: bodyH)
                 } else if isLandscape {
                     let leftW = (geo.size.width - barThickness) * liveRatio
                     let rightW = geo.size.width - barThickness - leftW
                     HStack(spacing: 0) {
                         cameraPane(for: cal)
-                            .frame(width: leftW, height: geo.size.height)
+                            .frame(width: leftW, height: bodyH)
                         dividerBar(isVertical: true, total: geo.size.width)
                         guideAnd3DPane(for: cal)
-                            .frame(width: rightW, height: geo.size.height)
+                            .frame(width: rightW, height: bodyH)
                     }
                 } else {
-                    let topH = (geo.size.height - barThickness) * liveRatio
-                    let botH = geo.size.height - barThickness - topH
+                    let topH = (bodyH - barThickness) * liveRatio
+                    let botH = bodyH - barThickness - topH
                     VStack(spacing: 0) {
                         cameraPane(for: cal)
                             .frame(width: geo.size.width, height: topH)
-                        dividerBar(isVertical: false, total: geo.size.height)
+                        dividerBar(isVertical: false, total: bodyH)
                         guideAnd3DPane(for: cal)
                             .frame(width: geo.size.width, height: botH)
                     }
@@ -453,19 +554,21 @@ struct CameraControllerView: View {
 
                 HStack(spacing: 8) {
                     camPill("camera.fill", "Snap Ghost") { cam.sendSnapPhoto() }
-                    camPill(cam.torchOn ? "flashlight.on.fill" : "flashlight.off.fill", "Torch") { cam.sendToggleTorch() }
                     camPill("square.on.square", "Ghost") {
                         withAnimation(.easeInOut(duration: 0.2)) { showOverlayControls.toggle() }
                     }
-                    Button {
-                        let next: CGFloat = cam.zoomFactor < 1.5 ? 2.0 : (cam.zoomFactor < 2.5 ? 3.0 : 1.0)
-                        cam.sendZoom(next)
-                    } label: {
-                        Text("\(Int(cam.zoomFactor))×")
-                            .font(BenchTheme.monoSpec(10.5, weight: .bold))
-                            .foregroundStyle(BenchTheme.pearl)
-                            .padding(.horizontal, 10).padding(.vertical, 7)
-                            .background(.ultraThinMaterial, in: Capsule())
+                    ForEach([1.0, 2.0, 3.0, 5.0].filter { $0 <= Double(max(cam.maxZoomFactor, 1.0)) }, id: \.self) { z in
+                        let active = abs(Double(cam.zoomFactor) - z) < 0.25
+                        Button {
+                            HapticsManager.shared.detent(intensity: 0.35)
+                            cam.sendZoom(CGFloat(z))
+                        } label: {
+                            Text("\(Int(z))×")
+                                .font(BenchTheme.monoSpec(10.0, weight: .bold))
+                                .foregroundStyle(active ? BenchTheme.onAccent : BenchTheme.pearl)
+                                .padding(.horizontal, 9).padding(.vertical, 7)
+                                .background(active ? BenchTheme.brassBright : Color.black.opacity(0.42), in: Capsule())
+                        }
                     }
                 }
                 .padding(.bottom, 10)

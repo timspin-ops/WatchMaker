@@ -195,7 +195,7 @@ struct CaliberLibraryView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
-            .sheet(isPresented: $showCameraController) {
+            .fullScreenCover(isPresented: $showCameraController) {
                 CameraControllerView()
             }
             .sheet(isPresented: $showMovementID) {
