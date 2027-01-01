@@ -9,3 +9,10 @@ build/
 *.p8
 *.cer
 *.mobileprovision
+
+# Local Blender working files, auto-backups & scratch CAD renders (kept locally on disk)
+*.blend
+*.blend1
+cad/*.svg
+cad/*_blender.glb
+cad/*_cycles_*.png

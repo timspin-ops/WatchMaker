@@ -7,12 +7,14 @@ on:
       - "README.md"
       - "LAUNCH_KIT.md"
       - "docs/**"
+      - "cad/**"
   push:
     branches: [main]
     paths-ignore:
       - "README.md"
       - "LAUNCH_KIT.md"
       - "docs/**"
+      - "cad/**"
   workflow_dispatch:
 
 jobs:
