@@ -1,0 +1,829 @@
+{
+  "id": "omega-601",
+  "name": "Omega Cal. 601 (Manual Sweep)",
+  "compatibilityNote": "Independent reference based on published Omega TG-19-C-103 specifications (no affiliation with Omega SA).",
+  "summary": "Slim 12½-ligne (27.90 mm casing / 28.40 mm max × 3.35 mm tall) 17-jewel manual-wind movement with center sweep seconds and rose-copper plated bridges. Runs at 19,800 vph (2.75 Hz) with Incabloc shock protection and a clean no-date architecture.",
+  "windingType": "Manual",
+  "complications": [
+    "Sweep Seconds",
+    "Manual Wind",
+    "Ultra-Slim"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "27.90 mm casing (28.40 mm max)",
+    "heightMM": "3.35 mm",
+    "jewels": 17,
+    "vph": 19800,
+    "frequencyHz": "2.75 Hz",
+    "powerReserveHours": "38 h (48 h alt.)",
+    "liftAngleDeg": 49,
+    "stemTap": "Stem #5807 (1106)",
+    "screwCountApprox": 14,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.96,
+    "thicknessScale": 0.72,
+    "finish": "copper"
+  },
+  "parts": [
+    {
+      "id": "omega-601-case-middle",
+      "name": "Watch Case Body",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Classic Genève/Seamaster dress case."
+    },
+    {
+      "id": "omega-601-caseback",
+      "name": "Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Use properly fitted wrench or snap knife."
+    },
+    {
+      "id": "omega-601-gasket",
+      "name": "Caseback Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease",
+      "benchTip": "Inspect vintage seal."
+    },
+    {
+      "id": "omega-601-dial",
+      "name": "Dial (Center Sweep Seconds)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Handle by edge only."
+    },
+    {
+      "id": "omega-601-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from Omega 601 specs."
+    },
+    {
+      "id": "omega-601-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.80 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from Omega 601 specs."
+    },
+    {
+      "id": "omega-601-sweep-second-hand",
+      "name": "Center Sweep Seconds Hand",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.18 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from Omega 601 specs — lift straight up."
+    },
+    {
+      "id": "omega-601-dial-foot-screws",
+      "name": "Dial Foot Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Loosen lightly only."
+    },
+    {
+      "id": "omega-601-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on post",
+      "benchTip": "Watch dial washer below."
+    },
+    {
+      "id": "omega-601-dial-washer",
+      "name": "Dial Washer",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Keeps hour wheel seated."
+    },
+    {
+      "id": "omega-601-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 light film",
+      "benchTip": "Pull vertically."
+    },
+    {
+      "id": "omega-601-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on stud",
+      "benchTip": "Meshes with cannon pinion."
+    },
+    {
+      "id": "omega-601-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on stud",
+      "benchTip": "Keyless drive."
+    },
+    {
+      "id": "omega-601-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on pivot",
+      "benchTip": "Check jumper contact."
+    },
+    {
+      "id": "omega-601-setting-lever-screw",
+      "name": "Setting Lever Screw (Threaded)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Loosen ~1–1.5 turns CCW only to pull stem."
+    },
+    {
+      "id": "omega-601-yoke",
+      "name": "Yoke & Setting Jumper Bridge",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on tip",
+      "benchTip": "Covers keyless springs."
+    },
+    {
+      "id": "omega-601-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 micro-film",
+      "benchTip": "Shield with pegwood."
+    },
+    {
+      "id": "omega-601-keyless-screws",
+      "name": "Yoke / Jumper Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Store separately."
+    },
+    {
+      "id": "omega-601-winding-stem",
+      "name": "Winding Stem",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "5807 (1106)",
+      "dimensions": null,
+      "imageName": "PartStem",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on lands",
+      "benchTip": "Official Omega Cal. 601 stem ref #5807 / #1106."
+    },
+    {
+      "id": "omega-601-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on bore",
+      "benchTip": "Inspect bevels."
+    },
+    {
+      "id": "omega-601-clutch-wheel",
+      "name": "Clutch Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 in groove",
+      "benchTip": "Note tooth side."
+    },
+    {
+      "id": "omega-601-balance-cock",
+      "name": "Balance Cock (Rose-Copper Plated)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Distinctive rose-copper plating; handle with pegwood/finger cots to avoid smudges."
+    },
+    {
+      "id": "omega-601-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Confirm flat seat."
+    },
+    {
+      "id": "omega-601-incabloc",
+      "name": "Incabloc Shock Settings (Upper & Lower)",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 micro-drop on caps",
+      "benchTip": "Remove lyre springs ONLY after balance is out."
+    },
+    {
+      "id": "omega-601-balance-wheel",
+      "name": "Balance Wheel & Hairspring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "19,800 vph (2.75 Hz), 49° lift angle."
+    },
+    {
+      "id": "omega-601-balance-jewels",
+      "name": "Balance Hole, Cap & Impulse Jewels",
+      "subAssembly": "balance",
+      "quantity": 5,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9010 on caps",
+      "benchTip": "5 of 17 jewels."
+    },
+    {
+      "id": "omega-601-pallet-bridge",
+      "name": "Pallet Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Pin-aligned bridge."
+    },
+    {
+      "id": "omega-601-pallet-bridge-screw",
+      "name": "Pallet Bridge Screw",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Tighten gently after confirming fork freedom."
+    },
+    {
+      "id": "omega-601-pallet-fork",
+      "name": "Pallet Fork",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 exit stone",
+      "benchTip": "No ultrasonic."
+    },
+    {
+      "id": "omega-601-pallet-jewels",
+      "name": "Pallet Stones & Arbor Jewels",
+      "subAssembly": "pallet",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9415 impulse",
+      "benchTip": "4 of 17 jewels."
+    },
+    {
+      "id": "omega-601-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Unwind mainspring first."
+    },
+    {
+      "id": "omega-601-ratchet-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "CCW to loosen."
+    },
+    {
+      "id": "omega-601-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 under ring",
+      "benchTip": "Check core."
+    },
+    {
+      "id": "omega-601-crown-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Confirm handedness gently before torque."
+    },
+    {
+      "id": "omega-601-click-pawl",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504",
+      "benchTip": "Low-profile click inside thin 3.35 mm movement."
+    },
+    {
+      "id": "omega-601-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Restrain with pegwood."
+    },
+    {
+      "id": "omega-601-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Shoulder screw."
+    },
+    {
+      "id": "omega-601-barrel-bridge",
+      "name": "Barrel Bridge (Rose-Copper)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 arbor",
+      "benchTip": "Ultra-thin 3.35 mm profile."
+    },
+    {
+      "id": "omega-601-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Even torque."
+    },
+    {
+      "id": "omega-601-train-bridge",
+      "name": "Train Wheel Bridge (Rose-Copper)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify steady pins seated flush."
+    },
+    {
+      "id": "omega-601-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Align pivots carefully."
+    },
+    {
+      "id": "omega-601-center-wheel",
+      "name": "Center Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Hollow for center sweep-seconds arbor."
+    },
+    {
+      "id": "omega-601-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Going train intermediate."
+    },
+    {
+      "id": "omega-601-fourth-wheel",
+      "name": "Fourth Wheel (Center Sweep Seconds)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Drives sweep-second pinion through center wheel."
+    },
+    {
+      "id": "omega-601-sweep-friction-spring",
+      "name": "Sweep-Seconds Tension Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius 9010 tip",
+      "benchTip": "Eliminates seconds-hand stutter."
+    },
+    {
+      "id": "omega-601-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Inspect tooth tips."
+    },
+    {
+      "id": "omega-601-train-jewels",
+      "name": "Going Train Hole Jewels",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 center; 9010 others",
+      "benchTip": "8 of 17 jewels (upper+lower on center/3rd/4th/escape)."
+    },
+    {
+      "id": "omega-601-barrel-drum",
+      "name": "Mainspring Barrel Drum & Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBarrel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 on wall",
+      "benchTip": "Thin barrel — open evenly without warping lid."
+    },
+    {
+      "id": "omega-601-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Inspect hook."
+    },
+    {
+      "id": "omega-601-mainspring",
+      "name": "Mainspring (#1208 / GR 25351)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "1208 / GR 25351",
+      "dimensions": "1.05 × 0.12 × 360 mm",
+      "imageName": "PartMainspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 thin film",
+      "benchTip": "Do NOT substitute 1.20–1.30 mm springs — they bind inside the slim 601 barrel."
+    },
+    {
+      "id": "omega-601-mainplate",
+      "name": "Mainplate (Rose-Copper, 12½''')",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "27.90 mm casing / 28.40 mm max × 3.35 mm",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify all 17 jewels clean."
+    }
+  ],
+  "steps": [
+    {
+      "id": "omega-601-s1",
+      "order": 1,
+      "title": "Let Down Power & Remove Stem (#5807)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unwind the mainspring smoothly via crown and click. Loosen the setting lever screw ~1–1.5 turns CCW only and draw stem #5807 straight out.",
+      "hints": [
+        "Never unscrew setting lever screw fully."
+      ],
+      "caution": "Power down before removing bridges.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9504 on stem lands.",
+      "rebuildCheck": "Clean winding/setting detent."
+    },
+    {
+      "id": "omega-601-s2",
+      "order": 2,
+      "title": "Uncase, Lift Hands & Remove Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Remove caseback, lift the movement free, protect dial, pull sweep-seconds (0.18 mm), minute (0.80 mm), and hour (1.50 mm) hands vertically, loosen dial foot screws lightly, and lift dial.",
+      "hints": [
+        "Rose-copper plating mars easily with bare steel tweezers."
+      ],
+      "caution": "Lift sweep-seconds hand dead straight.",
+      "tools": [
+        "Hand Levers",
+        "Dial Protector",
+        "0.80 mm Screwdriver"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Straight hands and dial feet."
+    },
+    {
+      "id": "omega-601-s3",
+      "order": 3,
+      "title": "Remove Motion & Keyless Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift hour wheel, dial washer, cannon pinion, minute wheel, setting wheel, jumper bridge, yoke/spring, setting lever, clutch, and winding pinion.",
+      "hints": [
+        "Shield yoke spring with pegwood."
+      ],
+      "caution": "Never pry sideways on cannon pinion.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Pin Vise",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "9504 sliding points; HP 1300 studs.",
+      "rebuildCheck": "Smooth stem click."
+    },
+    {
+      "id": "omega-601-s4",
+      "order": 4,
+      "title": "Remove Balance Complete & Service Incabloc",
+      "subAssembly": "balance",
+      "instruction": "Remove balance cock screw and lift balance complete onto a foam cushion. Only AFTER balance is out, unlatch upper and lower Incabloc lyre springs to clean cap jewels.",
+      "hints": [
+        "19,800 vph, 49° lift angle."
+      ],
+      "caution": "Do not ultrasonic hairspring or shellac-set impulse jewel.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Balance Cushion",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9010 micro-drop on both cap jewels.",
+      "rebuildCheck": "Clean oscillation dial-up/down."
+    },
+    {
+      "id": "omega-601-s5",
+      "order": 5,
+      "title": "Remove Pallet Bridge & Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew pallet bridge screw, lift pallet bridge, and lift pallet fork free.",
+      "hints": [
+        "Check fork horns under loupe."
+      ],
+      "caution": "No ultrasonic — shellac-set stones.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9415 exit stone.",
+      "rebuildCheck": "Crisp fork snap."
+    },
+    {
+      "id": "omega-601-s6",
+      "order": 6,
+      "title": "Remove Ratchet, Crown Wheel, Click & Sweep Tension Spring",
+      "subAssembly": "geartrain",
+      "instruction": "Remove ratchet wheel/screw, crown wheel/screw, click/spring/screw, and the sweep-seconds tension spring.",
+      "hints": [
+        "Keep spring tension relieved before unscrewing."
+      ],
+      "caution": "Confirm crown screw thread direction gently.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light 9010 on sweep spring tip.",
+      "rebuildCheck": "Smooth seconds motion without stutter."
+    },
+    {
+      "id": "omega-601-s7",
+      "order": 7,
+      "title": "Remove Train Bridge, Going Train & Barrel Bridge",
+      "subAssembly": "geartrain",
+      "instruction": "Lift train bridge, escape, fourth (sweep), third, and center wheels, then barrel bridge and mainspring barrel.",
+      "hints": [
+        "Keep slim 3.35 mm parts flat during ultrasonic."
+      ],
+      "caution": "Never pry rose-copper bridges.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 center/barrel; 9010 3rd/4th/escape.",
+      "rebuildCheck": "Free spin on bare train."
+    },
+    {
+      "id": "omega-601-s8",
+      "order": 8,
+      "title": "Service Slim Barrel (#1208) & Inspect 17 Jewels",
+      "subAssembly": "mainplate",
+      "instruction": "Open barrel carefully, inspect mainspring #1208 / GR 25351 (1.05 × 0.12 × 360 mm), peg all 17 jewels, and rebuild in strict reverse order.",
+      "hints": [
+        "Use 1.05 mm height mainspring ONLY — taller springs bind in Cal. 601."
+      ],
+      "caution": "Wear eye protection.",
+      "tools": [
+        "Finger Cots",
+        "Mainspring Winder",
+        "Pegwood",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 8200 thin film on coils.",
+      "rebuildCheck": "All 17 jewels clean; lid flush."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "omega-601-t1",
+      "symptom": "Mainspring binds or power reserve drops below 30 hours",
+      "causeAndFix": "Check mainspring height: Cal. 601 requires 1.05 mm (#1208 / GR 25351). Taller 1.20–1.30 mm springs rub inside the slim 3.35 mm barrel.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "omega-601-t2",
+      "symptom": "Sweep-seconds hand stutters or jumps slightly",
+      "causeAndFix": "Inspect the sweep-seconds tension spring tip and verify a light film of Moebius 9010 prevents backlash.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "omega-601-t3",
+      "symptom": "Low amplitude after reassembly",
+      "causeAndFix": "Verify both Incabloc lyre springs are fully latched and cap jewels carry only one centered micro-drop of 9010.",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}

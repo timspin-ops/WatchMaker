@@ -85,14 +85,20 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         // All others use push-button stem release detents!
         let threadedScrewIDs: Set<String> = [
             "eta-6497-1", "eta-6498-1", "eta-7001", "seagull-st3600",
-            "as-1130", "landeron-48", "valjoux-72"
+            "as-1130", "landeron-48", "valjoux-72",
+            "bulova-10ak", "omega-601", "omega-265", "longines-30l"
         ]
+        if self == .settingLeverScrew && caliber.id == "hamilton-992b" { return false }
         return self == .settingLeverScrew && !threadedScrewIDs.contains(caliber.id)
     }
 
     /// Per-caliber stem release label & tool cue (push-detent button vs. threaded setting lever screw!)
     func displayName(for caliber: Caliber) -> String {
         if self == .settingLeverScrew {
+            if caliber.id == "hamilton-992b" { return "Lever-Set Pull-Out Setting Lever" }
+            if ["hermle-130", "regula-34", "westclox-big-ben", "seth-thomas-89"].contains(caliber.id) {
+                return "Rack, Snail & Warning Lever"
+            }
             return isPushDetent(for: caliber) ? "Stem Release Push-Detent Button" : "Setting Lever Screw"
         }
         if self == .dayWheelCClip {
@@ -112,6 +118,15 @@ enum MovementPieceID: String, CaseIterable, Identifiable {
         if self == .settingLeverScrew {
             if caliber.id == "eta-6497-1" || caliber.id == "eta-6498-1" || caliber.id == "eta-7001" || caliber.id == "valjoux-72" {
                 return "1.00 mm flat blade · Pull crown to Position 2, loosen #5443 screw 1–1.5 turns CCW ONLY (never remove fully!)"
+            }
+            if caliber.id == "hamilton-992b" {
+                return "Unscrew front bezel · Pull out lever-set tab near 1:00–2:00 to set time (NOT crown-set!)"
+            }
+            if ["bulova-10ak", "omega-601", "omega-265", "longines-30l"].contains(caliber.id) {
+                return "0.80–1.00 mm flat blade · Loosen setting lever screw ~1–2 turns CCW ONLY (never remove fully!)"
+            }
+            if ["hermle-130", "regula-34", "westclox-big-ben", "seth-thomas-89"].contains(caliber.id) {
+                return "No wristwatch stem — let down mainsprings or unhook weights FIRST before servicing rack & levers!"
             }
             if caliber.id == "seagull-st3600" || caliber.id == "as-1130" || caliber.id == "landeron-48" {
                 return "1.00 mm flat blade · Start in Position 0, loosen #5443 screw 1–1.5 turns CCW ONLY (never remove fully!)"

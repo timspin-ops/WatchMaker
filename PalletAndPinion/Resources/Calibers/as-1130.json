@@ -10,14 +10,14 @@
   ],
   "difficulty": "Beginner",
   "specs": {
-    "diameterMM": "29.40 mm",
-    "heightMM": "3.80 mm",
+    "diameterMM": "29.40 mm (29.00 mm casing)",
+    "heightMM": "3.85 mm (3.93 mm max)",
     "jewels": 17,
     "vph": 18000,
     "frequencyHz": "2.5 Hz",
     "powerReserveHours": "41–45 h",
     "liftAngleDeg": 49,
-    "stemTap": "Tap 7 (1.20 mm)",
+    "stemTap": "0.90 mm (Tap 10) or 1.20 mm (Tap 7) (#401)",
     "screwCountApprox": 16,
     "hacking": false,
     "handWinding": true

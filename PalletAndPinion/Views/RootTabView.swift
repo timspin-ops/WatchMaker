@@ -59,7 +59,9 @@ struct CaliberLibraryView: View {
         "valjoux-7750", "eta-6498-1", "eta-2824-sw200", "eta-6497-1",
         "eta-2892-a2", "eta-7001", "miyota-9015", "tmi-nh35a",
         "miyota-8215", "omega-565", "seagull-st1901", "valjoux-72",
-        "as-1130", "vostok-2416b"
+        "as-1130", "vostok-2416b", "hamilton-992b", "bulova-10ak",
+        "omega-601", "omega-265", "longines-30l",
+        "hermle-130", "regula-34", "westclox-big-ben", "seth-thomas-89"
     ]
 
     private var orderedCatalog: [Caliber] {

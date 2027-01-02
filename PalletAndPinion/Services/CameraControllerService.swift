@@ -116,10 +116,14 @@ final class CameraControllerService: NSObject, ObservableObject {
     // Camera capture (reuses ONE CIContext — never allocate per frame!)
     private let captureSession = AVCaptureSession()
     private let videoOutput = AVCaptureVideoDataOutput()
-    private let captureQueue = DispatchQueue(label: "watchbench.camera.queue")
-    private let ciContext = CIContext(options: [.useSoftwareRenderer: false])
+    private let captureQueue = DispatchQueue(label: "watchbench.camera.queue", qos: .userInteractive)
+    private let sendQueue = DispatchQueue(label: "watchbench.camera.send", qos: .userInteractive)
+    private let ciContext = CIContext(options: [.useSoftwareRenderer: false, .cacheIntermediates: false])
     private var videoDevice: AVCaptureDevice?
     private var lastFrameSentAt: TimeInterval = 0
+    private var sendInFlight = false
+    private var frameSeq: UInt32 = 0
+    private var lastReceivedSeq: UInt32 = 0
     private var isCameraRunning = false
     private var isConfigured = false
 
@@ -324,7 +328,12 @@ final class CameraControllerService: NSObject, ObservableObject {
     private func configureAndStartCapture() {
         if !isConfigured {
             captureSession.beginConfiguration()
-            captureSession.sessionPreset = .hd1280x720
+            // Low-latency VGA (640x480) slashes MultipeerConnectivity packet fragmentation from ~150KB to ~18KB per frame
+            if captureSession.canSetSessionPreset(.vga640x480) {
+                captureSession.sessionPreset = .vga640x480
+            } else {
+                captureSession.sessionPreset = .medium
+            }
             guard let device = bestMacroRearDevice(),
                   let input = try? AVCaptureDeviceInput(device: device),
                   captureSession.canAddInput(input) else {
@@ -509,6 +518,25 @@ extension CameraControllerService: MCSessionDelegate {
             }
             return
         }
+        if data.count > 4 {
+            // Fast binary frame packet: 4-byte big-endian sequence number + JPEG payload
+            // Drop stale out-of-order frames immediately so latency never builds up!
+            var beSeq: UInt32 = 0
+            _ = withUnsafeMutableBytes(of: &beSeq) { dst in
+                data.copyBytes(to: dst, from: data.startIndex..<data.index(data.startIndex, offsetBy: 4))
+            }
+            let seq = UInt32(bigEndian: beSeq)
+            let jpgData = data.subdata(in: data.index(data.startIndex, offsetBy: 4)..<data.endIndex)
+            if seq != 0, let image = UIImage(data: jpgData) {
+                DispatchQueue.main.async {
+                    if seq >= self.lastReceivedSeq || (self.lastReceivedSeq - seq) > 60 {
+                        self.lastReceivedSeq = seq
+                        self.latestFrame = image
+                    }
+                }
+                return
+            }
+        }
         if let image = UIImage(data: data) {
             DispatchQueue.main.async {
                 self.latestFrame = image
@@ -571,7 +599,7 @@ extension CameraControllerService: MCNearbyServiceBrowserDelegate {
 extension CameraControllerService: AVCaptureVideoDataOutputSampleBufferDelegate {
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         let now = Date().timeIntervalSince1970
-        guard now - lastFrameSentAt >= 0.09 else { return } // ~11 fps smooth & cool
+        guard now - lastFrameSentAt >= 0.05 else { return } // ~20 fps low-latency cap
         lastFrameSentAt = now
 
         guard let pb = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
@@ -582,9 +610,26 @@ extension CameraControllerService: AVCaptureVideoDataOutputSampleBufferDelegate 
         DispatchQueue.main.async {
             self.latestFrame = ui
         }
-        if let session, !session.connectedPeers.isEmpty,
-           let jpg = ui.jpegData(compressionQuality: 0.48) {
-            try? session.send(jpg, toPeers: session.connectedPeers, with: .unreliable)
+
+        // Backpressure drop-oldest: never queue JPEG frames behind an in-flight Multipeer send!
+        guard let session, !session.connectedPeers.isEmpty else { return }
+        let peers = session.connectedPeers
+        if sendInFlight { return }
+        sendInFlight = true
+        frameSeq &+= 1
+        let seq = frameSeq
+        sendQueue.async { [weak self] in
+            defer {
+                self?.captureQueue.async {
+                    self?.sendInFlight = false
+                }
+            }
+            guard let jpg = ui.jpegData(compressionQuality: 0.36) else { return }
+            var packet = Data(capacity: 4 + jpg.count)
+            var beSeq = seq.bigEndian
+            withUnsafeBytes(of: &beSeq) { packet.append(contentsOf: $0) }
+            packet.append(jpg)
+            try? session.send(packet, toPeers: peers, with: .unreliable)
         }
     }
 }

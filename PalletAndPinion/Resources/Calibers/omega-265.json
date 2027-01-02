@@ -1,0 +1,792 @@
+{
+  "id": "omega-265",
+  "name": "Omega Cal. 265 (30T2 Lineage)",
+  "compatibilityNote": "Independent reference based on published Omega 260/265/30T2 family parts sheets (no affiliation with Omega SA).",
+  "summary": "Legendary 13-ligne (30.50 mm Ø × 4.05 mm tall) 15-jewel manual-wind caliber descended from the 1939 Omega 30T2. Generous open sub-seconds layout at 6 o'clock, rose-copper plated bridges, Breguet overcoil hairspring, and official 260.xxxx interchangeability across 260/265/266.",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind",
+    "30mm Chronometer Lineage"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "30.50 mm (13''')",
+    "heightMM": "4.05 mm",
+    "jewels": 15,
+    "vph": 18000,
+    "frequencyHz": "2.5 Hz",
+    "powerReserveHours": "44–45 h",
+    "liftAngleDeg": 49,
+    "stemTap": "Stem 260.1106",
+    "screwCountApprox": 14,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.02,
+    "thicknessScale": 0.8,
+    "finish": "copper"
+  },
+  "parts": [
+    {
+      "id": "omega-265-case-middle",
+      "name": "Watch Case Body (30mm Family)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Classic vintage Omega dress/military 30mm case."
+    },
+    {
+      "id": "omega-265-caseback",
+      "name": "Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Snap or screw-down depending on ref."
+    },
+    {
+      "id": "omega-265-dial",
+      "name": "Dial (Small Seconds 6h)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Edge-handle vintage dial."
+    },
+    {
+      "id": "omega-265-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.40 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from 30T2/265 specs."
+    },
+    {
+      "id": "omega-265-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.75 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from 30T2/265 specs."
+    },
+    {
+      "id": "omega-265-sub-second-hand",
+      "name": "Small-Seconds Hand (6h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.19 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from 30T2/265 specs."
+    },
+    {
+      "id": "omega-265-dial-foot-screws",
+      "name": "Dial Foot Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Loosen lightly only."
+    },
+    {
+      "id": "omega-265-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on post",
+      "benchTip": "Sits above dial washer."
+    },
+    {
+      "id": "omega-265-dial-washer",
+      "name": "Dial Washer",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Maintains hour wheel engagement."
+    },
+    {
+      "id": "omega-265-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 light film",
+      "benchTip": "Pull straight upward."
+    },
+    {
+      "id": "omega-265-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on stud",
+      "benchTip": "Drives hour wheel."
+    },
+    {
+      "id": "omega-265-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1113",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on stud",
+      "benchTip": "Official Omega 260/265 family ref."
+    },
+    {
+      "id": "omega-265-setting-lever",
+      "name": "Setting Lever (Tirette)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1109",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on pivot",
+      "benchTip": "Official ref 260.1109."
+    },
+    {
+      "id": "omega-265-setting-lever-spring",
+      "name": "Setting Lever Spring (Ressort de tirette)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1110",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504",
+      "benchTip": "Official ref 260.1110."
+    },
+    {
+      "id": "omega-265-setting-lever-screw",
+      "name": "Setting Lever Screw",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Loosen ~1–1.5 turns CCW only."
+    },
+    {
+      "id": "omega-265-yoke",
+      "name": "Yoke / Bascule",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1111",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504",
+      "benchTip": "Official ref 260.1111."
+    },
+    {
+      "id": "omega-265-yoke-spring",
+      "name": "Yoke Spring (Ressort de bascule)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1112",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 micro-film",
+      "benchTip": "Official ref 260.1112; guard with pegwood."
+    },
+    {
+      "id": "omega-265-keyless-screws",
+      "name": "Setting Lever Spring / Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Store separately."
+    },
+    {
+      "id": "omega-265-winding-stem",
+      "name": "Winding Stem (Tige)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1106",
+      "dimensions": null,
+      "imageName": "PartStem",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on lands",
+      "benchTip": "Official ref 260.1106."
+    },
+    {
+      "id": "omega-265-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1108",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on bore",
+      "benchTip": "Official ref 260.1108."
+    },
+    {
+      "id": "omega-265-clutch-wheel",
+      "name": "Clutch Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "260.1107",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 in groove",
+      "benchTip": "Official ref 260.1107."
+    },
+    {
+      "id": "omega-265-balance-cock",
+      "name": "Balance Cock (Coq)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "260.1006",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Official ref 260.1006."
+    },
+    {
+      "id": "omega-265-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Seat flat before tightening."
+    },
+    {
+      "id": "omega-265-balance-wheel",
+      "name": "Large 30mm Balance Wheel & Breguet Hairspring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Early 30T2 non-shocked; later runs Incabloc."
+    },
+    {
+      "id": "omega-265-balance-jewels",
+      "name": "Balance Hole, Cap & Impulse Jewels",
+      "subAssembly": "balance",
+      "quantity": 5,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9010 micro-drop on caps",
+      "benchTip": "5 of 15 jewels."
+    },
+    {
+      "id": "omega-265-pallet-bridge",
+      "name": "Pallet Cock (Pont d'ancre)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "260.1005",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref 260.1005."
+    },
+    {
+      "id": "omega-265-pallet-bridge-screw",
+      "name": "Pallet Cock Screw",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Check fork snap."
+    },
+    {
+      "id": "omega-265-pallet-fork",
+      "name": "Pallet Fork",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 exit stone",
+      "benchTip": "No ultrasonic."
+    },
+    {
+      "id": "omega-265-pallet-jewels",
+      "name": "Pallet Stones & Arbor Jewels",
+      "subAssembly": "pallet",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9415 impulse",
+      "benchTip": "4 of 15 jewels."
+    },
+    {
+      "id": "omega-265-ratchet-wheel",
+      "name": "Ratchet Wheel (Rochet)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1100",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref 260.1100."
+    },
+    {
+      "id": "omega-265-ratchet-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Unwind mainspring first."
+    },
+    {
+      "id": "omega-265-crown-wheel",
+      "name": "Crown Wheel (Roue de couronne)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1101",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on core",
+      "benchTip": "Official ref 260.1101."
+    },
+    {
+      "id": "omega-265-crown-core",
+      "name": "Crown Wheel Core",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1102",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Official ref 260.1102."
+    },
+    {
+      "id": "omega-265-crown-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify thread direction gently."
+    },
+    {
+      "id": "omega-265-click-pawl",
+      "name": "Click (Cliquet)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1104",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504",
+      "benchTip": "Official ref 260.1104."
+    },
+    {
+      "id": "omega-265-click-spring",
+      "name": "Click Spring (Ressort de cliquet)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1105",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Official ref 260.1105."
+    },
+    {
+      "id": "omega-265-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Shoulder screw."
+    },
+    {
+      "id": "omega-265-barrel-bridge",
+      "name": "Barrel Bridge (Pont de barillet)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1001",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Official ref 260.1001."
+    },
+    {
+      "id": "omega-265-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Tighten evenly."
+    },
+    {
+      "id": "omega-265-train-bridge",
+      "name": "Train Wheel Bridge (Pont de rouage)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "260.1003",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref 260.1003."
+    },
+    {
+      "id": "omega-265-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Align pivots carefully."
+    },
+    {
+      "id": "omega-265-center-wheel",
+      "name": "Center Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 brass bushings",
+      "benchTip": "15J caliber: center rides in brass bushings."
+    },
+    {
+      "id": "omega-265-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Going train intermediate."
+    },
+    {
+      "id": "omega-265-fourth-wheel",
+      "name": "Fourth Wheel (6h Small Seconds)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Extended pivot carries 6:00 seconds hand."
+    },
+    {
+      "id": "omega-265-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Inspect tooth tips."
+    },
+    {
+      "id": "omega-265-train-jewels",
+      "name": "Going Train Jewels (3rd/4th/Escape)",
+      "subAssembly": "geartrain",
+      "quantity": 6,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010",
+      "benchTip": "6 of 15 jewels."
+    },
+    {
+      "id": "omega-265-barrel-drum",
+      "name": "Mainspring Barrel Drum & Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBarrel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 on wall",
+      "benchTip": "Large 30mm barrel — open evenly."
+    },
+    {
+      "id": "omega-265-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Inspect hook."
+    },
+    {
+      "id": "omega-265-mainspring",
+      "name": "Mainspring (30T2 / 265)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "GR 4227 / GR 4228",
+      "dimensions": "1.50 × 0.135 × 340 mm (0.13–0.14×320–360)",
+      "imageName": "PartMainspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 thin film",
+      "benchTip": "Confirm hooked vs slipping end style for your barrel."
+    },
+    {
+      "id": "omega-265-mainplate",
+      "name": "Mainplate (Platine, 13''')",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "260.1000",
+      "dimensions": "30.50 mm Ø × 4.05 mm",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref 260.1000."
+    }
+  ],
+  "steps": [
+    {
+      "id": "omega-265-s1",
+      "order": 1,
+      "title": "Let Down Power & Remove Stem (260.1106)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unwind mainspring via crown and click. Loosen setting lever screw 1–1.5 turns CCW only and pull stem 260.1106 straight out.",
+      "hints": [
+        "Verify whether your batch is plain-pivot or Incabloc before touching shock springs."
+      ],
+      "caution": "Power down BEFORE removing bridges.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9504 on stem.",
+      "rebuildCheck": "Clean winding/setting detent."
+    },
+    {
+      "id": "omega-265-s2",
+      "order": 2,
+      "title": "Uncase, Lift Hands & Remove Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Remove caseback, lift movement free, protect dial, pull 6:00 small-seconds (0.19 mm), minute (0.75 mm), and hour (1.40 mm) hands vertically, loosen dial foot screws lightly, and lift dial.",
+      "hints": [
+        "Protect rose-copper mainplate edge."
+      ],
+      "caution": "Lift small-seconds hand strictly vertically.",
+      "tools": [
+        "Hand Levers",
+        "Dial Protector",
+        "0.80 mm Screwdriver"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Straight dial feet and pivots."
+    },
+    {
+      "id": "omega-265-s3",
+      "order": 3,
+      "title": "Remove Motion & Keyless Works (260.1107–1113)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift hour wheel, dial washer, cannon pinion, minute wheel, setting wheel (260.1113), setting lever spring (260.1110), yoke/spring (260.1111/1112), setting lever (260.1109), clutch (260.1107), and winding pinion (260.1108).",
+      "hints": [
+        "Shield yoke spring 260.1112 with pegwood."
+      ],
+      "caution": "Never force cannon pinion sideways.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Pin Vise",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "9504 sliding faces; HP 1300 studs.",
+      "rebuildCheck": "Smooth click between Pos. 0 and Pos. 1."
+    },
+    {
+      "id": "omega-265-s4",
+      "order": 4,
+      "title": "Remove Balance Cock (260.1006) & Pallet Cock (260.1005)",
+      "subAssembly": "balance",
+      "instruction": "Unscrew balance cock 260.1006 and lift the large 30mm balance + Breguet overcoil onto a cushion (service Incabloc only if fitted). Unscrew pallet cock 260.1005 and lift pallet fork.",
+      "hints": [
+        "49° lift angle, 18,000 vph."
+      ],
+      "caution": "Never ultrasonic hairspring or pallet fork.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Balance Cushion",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9010 cap jewels; 9415 exit stone.",
+      "rebuildCheck": "Crisp balance oscillation."
+    },
+    {
+      "id": "omega-265-s5",
+      "order": 5,
+      "title": "Remove Ratchet (260.1100), Crown (260.1101) & Click (260.1104/1105)",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew ratchet wheel 260.1100, crown wheel 260.1101 (+ core 260.1102), and click 260.1104 / spring 260.1105.",
+      "hints": [
+        "Shield spring 260.1105 with pegwood."
+      ],
+      "caution": "Confirm crown screw handedness gently.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 crown core; 9504 click pivot.",
+      "rebuildCheck": "Ratchet locks cleanly."
+    },
+    {
+      "id": "omega-265-s6",
+      "order": 6,
+      "title": "Remove Train Bridge (260.1003) & Going Train",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew and lift train bridge 260.1003, then escape, fourth (6h), third, and center wheels.",
+      "hints": [
+        "Inspect brass center bushings for oval wear."
+      ],
+      "caution": "Lift strictly vertically off steady pins.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 center; 9010 3rd/4th/escape.",
+      "rebuildCheck": "Free spin on bare train."
+    },
+    {
+      "id": "omega-265-s7",
+      "order": 7,
+      "title": "Remove Barrel Bridge (260.1001) & Service Mainspring",
+      "subAssembly": "geartrain",
+      "instruction": "Lift barrel bridge 260.1001, open barrel, unwind mainspring (1.50 × 0.135 × 340 mm family) with finger cots, peg all 15 jewels on mainplate 260.1000, and rebuild in reverse order.",
+      "hints": [
+        "Confirm hook style inside barrel before ordering replacement spring."
+      ],
+      "caution": "Wear eye protection.",
+      "tools": [
+        "Finger Cots",
+        "Mainspring Winder",
+        "Pegwood",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 8200 thin film on coils.",
+      "rebuildCheck": "All 15 jewels clean; lid flush."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "omega-265-t1",
+      "symptom": "Shock-spring parts don't match 30T2 reference photo",
+      "causeAndFix": "Post-1943/44 30mm runs adopted Incabloc; earlier 30T2 movements have unshocked cap jewels. Always verify shock style before ordering balance staffs/jewels.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "omega-265-t2",
+      "symptom": "High beat error or erratic rate",
+      "causeAndFix": "Inspect the Breguet overcoil for radial touch and check brass center bushings for wear (15J spec).",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}

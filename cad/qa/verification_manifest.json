@@ -1,0 +1,1061 @@
+{
+  "schema": 1,
+  "calibers": [
+    {
+      "id": "eta-6497-1",
+      "glbSource": "eta-6497-1",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-6497-1.glb: floating=0, internal_conflicts=95 (non-decorative 65), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Workbench ortho renders verified visually vs CT 6497-1 FDE 482160 09 (p. 1, 6-20); formal calibrated mm overlay not yet performed."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-6498-1",
+      "glbSource": "eta-6498-1",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-6498-1.glb: floating=0, internal_conflicts=102 (non-decorative 71), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Ortho views inspected visually against CT 6498-1 FDE 482382 06 (pp. 1, 3, 5, 6, 8, 9); formal calibrated mm background overlay not yet performed."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "Hand fitting heights deferred in CT 6498-1 p. 10; screw dims and internal Z-tiers unverified pending donor micrometer measurements."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-7001",
+      "glbSource": "eta-7001",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-7001.glb: floating=0, internal_conflicts=110 (non-decorative 81), dial_conflicts=19"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Cycles ortho renders inspected vs ETA_7001.pdf (328 464, 18.12.2003, pp.1-6); no formal calibrated mm overlay yet."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "Screw dims, internal Z-tiers, XY pivots, 5423 thread hand, and p.6 3.23 vs p.1 2.50 discrepancy unverified pending donor micrometer measurements."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "as-1130",
+      "glbSource": "as-1130",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of as-1130.glb: floating=0, internal_conflicts=77 (non-decorative 71), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Official A. Schild 13''' 1130 (4.1953, 2 pp.) provided by user & applied to envelope/specs/screw catalog; no dimensioned plan drawing to overlay."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "No physical donor micrometer measurements available."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seagull-st3600",
+      "glbSource": "eta-6497-1",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-6497-1.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=95 (non-decorative 65), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "tmi-nh35a",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb: floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "visual side-by-side done against nh35_rotor_off_grid_9h.png & nh35_p2_movement_600dpi.png; bridge outlines still simplified, no calibrated mm overlay yet"
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "awaiting donor movement micrometer measurements (cad/qa/NH35A_CALIPER_SHEET.md)"
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "tmi-nh36a",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "tmi-nh34a",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "miyota-8215",
+      "glbSource": "miyota-8215",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of miyota-8215.glb: floating=0, internal_conflicts=114 (non-decorative 98), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Ortho renders inspected visually against 8215C020, 821AD000, and grid_8215.png; calibrated mm overlay not yet run."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "Screw dims, tooth counts, internal train XY pivots, and internal Z-tiers unverified pending donor micrometer measurements."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "miyota-8205",
+      "glbSource": "miyota-8215",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of miyota-8215.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=114 (non-decorative 98), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "miyota-8315",
+      "glbSource": "miyota-8215",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of miyota-8215.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=114 (non-decorative 98), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "miyota-9015",
+      "glbSource": "miyota-9015",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of miyota-9015.glb: floating=0, internal_conflicts=64 (non-decorative 55), dial_conflicts=14"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "4 Blender 5.3 ortho renders inspected visually vs grid_9015.png & m9015_tech.pdf (901500C0/901500D0/A05000S0); calibrated mm overlay not yet run."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "Internal Z-tiers, wheel XY/tooth counts, and screw dims (except thread S0.6) unverified pending donor micrometer measurement."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "miyota-9039",
+      "glbSource": "miyota-9015",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of miyota-9015.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=64 (non-decorative 55), dial_conflicts=14"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "miyota-9075",
+      "glbSource": "miyota-9015",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of miyota-9015.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=64 (non-decorative 55), dial_conflicts=14"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-2824-sw200",
+      "glbSource": "eta-2824-sw200",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2824-sw200.glb: floating=0, internal_conflicts=80 (non-decorative 67), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Blender 5.3 ortho renders inspected vs CT 2824-2 FDE 481688 20 (p.1,3-4,6-19); formal pixel-locked mm overlay not yet run."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-2836-2",
+      "glbSource": "eta-2824-sw200",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2824-sw200.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=80 (non-decorative 67), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-2892-a2",
+      "glbSource": "eta-2892-a2",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2892-a2.glb: floating=0, internal_conflicts=70 (non-decorative 53), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Ortho renders inspected vs ETA_2892A2.pdf (01.10.2004 / ETA / 04); no calibrated pixel-locked mm overlay yet."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "No donor movement micrometer measurements; internal Z-tiers, XY pivots, and screw dims are unverified."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-2893-2",
+      "glbSource": "eta-2892-a2",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2892-a2.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=70 (non-decorative 53), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "pt5000",
+      "glbSource": "eta-2824-sw200",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2824-sw200.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=80 (non-decorative 67), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "ronda-r150",
+      "glbSource": "eta-2892-a2",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2892-a2.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=70 (non-decorative 53), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "soprod-m100",
+      "glbSource": "eta-2892-a2",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of eta-2892-a2.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=70 (non-decorative 53), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seiko-7s26",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seiko-7s36",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seiko-4r36",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seiko-6r15",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seiko-6309",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "orient-f6922",
+      "glbSource": "tmi-nh35a",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of tmi-nh35a.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=32 (non-decorative 32), dial_conflicts=8"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "omega-565",
+      "glbSource": "omega-565",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of omega-565.glb: floating=0, internal_conflicts=73 (non-decorative 59), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Official Omega TG-19-C-097-FDES (10 pp.) provided by user & applied to envelope/specs/screw catalog; no dimensioned plan drawing to overlay."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "No physical donor micrometer measurements available."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "vostok-2416b",
+      "glbSource": "vostok-2416b",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of vostok-2416b.glb: floating=0, internal_conflicts=34 (non-decorative 29), dial_conflicts=4"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "No official Chistopol / Vostok 2416B factory passport PDF on disk."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "Awaiting official Vostok 2416B factory passport / service sheet and/or donor movement micrometer measurements."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "valjoux-7750",
+      "glbSource": "valjoux-7750",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of valjoux-7750.glb: floating=0, internal_conflicts=108 (non-decorative 72), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "6 Blender ortho renders inspected visually vs CT 7750 ESI 414230 04 (p. 10-14, 27); formal pixel-locked background-image empty overlay not yet performed."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "sellita-sw500",
+      "glbSource": "valjoux-7750",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of valjoux-7750.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=108 (non-decorative 72), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "eta-2894-2",
+      "glbSource": "valjoux-72",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of valjoux-72.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=75 (non-decorative 72), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seagull-st1901",
+      "glbSource": "seagull-st1901",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of seagull-st1901.glb: floating=0, internal_conflicts=45 (non-decorative 44), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Blocked: no official Tianjin Sea-Gull ST1901 or Ebauches SA Venus 175 manufacturer datasheet PDF on disk."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "landeron-48",
+      "glbSource": "seagull-st1901",
+      "sharedBase": true,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of seagull-st1901.glb (shared base, not this caliber's own geometry): floating=0, internal_conflicts=45 (non-decorative 44), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Blocked: shared base only; no Landeron 48 datasheet or dedicated geometry."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "valjoux-72",
+      "glbSource": "valjoux-72",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of valjoux-72.glb: floating=0, internal_conflicts=75 (non-decorative 72), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": "Official Valjoux TC No. 2 (2nd ed., 03/1953, 4 pp., base Cal. 23) + TC No. 11 (03/1953, 6 pp., Cal. 72/72c/88/90) on hand & applied to screw_catalog.json (incl. #5423/#5425/#5430/#58070/#58080/#58140/#58200/#58500; #8400/#8401/#8406 flagged eccentrics). Neither PDF states height or dimensioned plan coords."
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": "No physical donor micrometer measurements available (height conflict 6.25mm vs 6.90/6.95mm remains unresolved; not stated in TC No. 2 or TC No. 11)."
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "hamilton-992b",
+      "glbSource": "hamilton-992b",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of hamilton-992b.glb: floating=0, internal_conflicts=101 (non-decorative 92), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "bulova-10ak",
+      "glbSource": "bulova-10ak",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of bulova-10ak.glb: floating=0, internal_conflicts=81 (non-decorative 79), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "omega-601",
+      "glbSource": "omega-601",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of omega-601.glb: floating=0, internal_conflicts=97 (non-decorative 95), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "omega-265",
+      "glbSource": "omega-265",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of omega-265.glb: floating=0, internal_conflicts=81 (non-decorative 79), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "longines-30l",
+      "glbSource": "longines-30l",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of longines-30l.glb: floating=0, internal_conflicts=90 (non-decorative 88), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "hermle-130",
+      "glbSource": "hermle-130",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of hermle-130.glb: floating=0, internal_conflicts=27 (non-decorative 27), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "regula-34",
+      "glbSource": "regula-34",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of regula-34.glb: floating=0, internal_conflicts=20 (non-decorative 20), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "westclox-big-ben",
+      "glbSource": "westclox-big-ben",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of westclox-big-ben.glb: floating=0, internal_conflicts=36 (non-decorative 36), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    },
+    {
+      "id": "seth-thomas-89",
+      "glbSource": "seth-thomas-89",
+      "sharedBase": false,
+      "gates": {
+        "G1_zstack": {
+          "status": "fail",
+          "notes": "audit of seth-thomas-89.glb: floating=0, internal_conflicts=28 (non-decorative 28), dial_conflicts=0"
+        },
+        "G2_techsheet_overlay": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G3_caliper": {
+          "status": "not_run",
+          "notes": ""
+        },
+        "G4_watchmaker_signoff": {
+          "status": "not_run",
+          "notes": ""
+        }
+      },
+      "tier": "illustrativeCAD"
+    }
+  ]
+}

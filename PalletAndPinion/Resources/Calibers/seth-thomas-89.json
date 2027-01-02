@@ -1,0 +1,352 @@
+{
+  "id": "seth-thomas-89",
+  "name": "Seth Thomas #89 (8-Day Mantel Clock)",
+  "compatibilityNote": "Independent reference for antique American Seth Thomas No. 89 (89A/C/D/AL) 8-day brass time-and-strike mantel clock movements.",
+  "summary": "Classic American ~4 × 4 inch (~100 × 100 mm, 34.34 mm deep) 8-day brass time-and-strike mantel movement. Twin open loop-end 3/4\" × 108\" mainsprings, upper helper spring & lower hammer spring, strip-pallet recoil escapement with dogbone adjustment arms, and coiled wire cathedral gong.",
+  "windingType": "Manual",
+  "complications": [
+    "Clock",
+    "8-Day",
+    "Time & Strike",
+    "Gong Coil"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "~100.0 × 100.0 mm (~4 × 4 in)",
+    "heightMM": "34.34 mm (1.35 in frame depth)",
+    "jewels": 0,
+    "vph": 0,
+    "frequencyHz": "Pendulum (~7.5–9.25 in)",
+    "powerReserveHours": "192 h (8 days)",
+    "liftAngleDeg": 0,
+    "stemTap": "Key-wound (twin open-spring arbors)",
+    "screwCountApprox": 4,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.42,
+    "thicknessScale": 1.5,
+    "finish": "gilt"
+  },
+  "parts": [
+    {
+      "id": "seth-thomas-89-front-plate",
+      "name": "Front Square Brass Plate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~100 × 100 mm (~4×4 in)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Classic Seth Thomas #89 heavy brass plate."
+    },
+    {
+      "id": "seth-thomas-89-back-plate",
+      "name": "Back Square Brass Plate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~100 × 100 mm (~4×4 in)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect pivot holes (commonly re-bushed with 3.5 mm OD bushings)."
+    },
+    {
+      "id": "seth-thomas-89-pillars",
+      "name": "Brass Movement Pillars",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "34.34 mm (1.35 in) frame depth",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Threaded pillars keep heavy plates square."
+    },
+    {
+      "id": "seth-thomas-89-pillar-nuts",
+      "name": "Pillar Hex Nuts",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove ONLY after BOTH massive open mainsprings are safely clamped/let down!"
+    },
+    {
+      "id": "seth-thomas-89-helper-spring",
+      "name": "Upper Brass Helper Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "CRITICAL ST #89 step: unhook BEFORE lifting back plate!"
+    },
+    {
+      "id": "seth-thomas-89-hammer-spring",
+      "name": "Lower Strike Hammer Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "CRITICAL ST #89 step: unhook BEFORE lifting back plate!"
+    },
+    {
+      "id": "seth-thomas-89-gong-coil",
+      "name": "Coiled Wire Cathedral Gong & Iron Standard",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Mounted inside case back/floor; disconnect movement first."
+    },
+    {
+      "id": "seth-thomas-89-pendulum",
+      "name": "Pendulum Rod, Suspension Spring, Brass Bob & Reg Nut",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~1.75 in bob / ~7.5–9.25 in rod",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Check suspension spring for kinks."
+    },
+    {
+      "id": "seth-thomas-89-recoil-pallet",
+      "name": "Strip-Pallet Recoil Escapement, Dogbone Arms & Crutch",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pallets; oiled pivots",
+      "benchTip": "Signature Seth Thomas #89 dogbone brass arms adjust pallet depth."
+    },
+    {
+      "id": "seth-thomas-89-hands-set",
+      "name": "Hour & Minute Hands + Pin",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Hands are typically pinned or friction-fit."
+    },
+    {
+      "id": "seth-thomas-89-motion-work",
+      "name": "Cannon Pipe, Minute Wheel & Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on studs",
+      "benchTip": "Includes lift pins triggering strike warning."
+    },
+    {
+      "id": "seth-thomas-89-strike-rack",
+      "name": "Rack / Count Wheel & Warning Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots",
+      "benchTip": "Photograph alignment before disassembly."
+    },
+    {
+      "id": "seth-thomas-89-time-mainspring",
+      "name": "Time Open Loop-End Mainspring & Great Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "19.05 × 0.41 × 2,743 mm (3/4\" × .016\" × 108\")",
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Clock spring grease",
+      "benchTip": "MASSIVE open spring — clamp with let-down tool before splitting plates!"
+    },
+    {
+      "id": "seth-thomas-89-strike-mainspring",
+      "name": "Strike Open Loop-End Mainspring & Great Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "19.05 × 0.41 × 2,743 mm (3/4\" × .016\" × 108\")",
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Clock spring grease",
+      "benchTip": "MASSIVE open spring — replace fatigued springs with 0.016–0.0165\" modern stock."
+    },
+    {
+      "id": "seth-thomas-89-time-train",
+      "name": "Time Train Wheels (Center/3rd/Escape)",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots only",
+      "benchTip": "Dry brass teeth."
+    },
+    {
+      "id": "seth-thomas-89-strike-train",
+      "name": "Strike Train Wheels (Pin/Warning/Fly/Hammer)",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots only",
+      "benchTip": "Includes fan fly governor."
+    }
+  ],
+  "steps": [
+    {
+      "id": "seth-thomas-89-s1",
+      "order": 1,
+      "title": "SAFETY GATE: Clamp & Let Down BOTH 3/4\" Mainsprings",
+      "subAssembly": "geartrain",
+      "instruction": "Install heavy spring clamps (or use a heavy bench let-down key) to safely release ALL tension from BOTH the 108-inch time mainspring AND the 108-inch strike mainspring before touching any plate nut.",
+      "hints": [
+        "Inspect springs visually while clamped — cracked coils must be replaced."
+      ],
+      "caution": "CRITICAL SAFETY: Seth Thomas #89 open 3/4-inch mainsprings can shatter brass teeth and cause serious hand injury if released uncontrolled.",
+      "tools": [
+        "Heavy Let-Down Key",
+        "Mainspring Clamps",
+        "Heavy Gloves",
+        "Safety Glasses"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Zero stored torque on both arbors."
+    },
+    {
+      "id": "seth-thomas-89-s2",
+      "order": 2,
+      "title": "Remove Hands, Dial, Pendulum & Case Hardware",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Remove the pinned/friction hands, bezel/dial, pendulum bob, suspension spring, and mounting screws to clear the #89 movement from its mantel case.",
+      "hints": [
+        "Disconnect case-mounted coiled gong carefully."
+      ],
+      "caution": "Protect dial finish.",
+      "tools": [
+        "Pin Punch",
+        "Flat Screwdriver"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Suspension spring straight."
+    },
+    {
+      "id": "seth-thomas-89-s3",
+      "order": 3,
+      "title": "Unhook Helper Spring & Hammer Spring (ST #89 Gotcha!)",
+      "subAssembly": "geartrain",
+      "instruction": "Before loosening the pillar nuts, carefully unhook the upper brass helper spring and the lower strike hammer spring on the back plate, and remove the regulating rod assembly.",
+      "hints": [
+        "Skipping this step binds the strike train and can fling wheels sideways."
+      ],
+      "caution": "Hold tension gently with pliers as you unhook each spring.",
+      "tools": [
+        "Needle-Nose Pliers",
+        "Camera"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Both springs relaxed and tagged."
+    },
+    {
+      "id": "seth-thomas-89-s4",
+      "order": 4,
+      "title": "Split Brass Plates & Map Both Trains",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the 4 pillar hex nuts evenly, lift the back plate straight up, photograph gear placement, and lift the time train, strike train, recoil pallet escapement, and mainspring great wheels into separated trays.",
+      "hints": [
+        "Inspect pivot holes for oval wear (Bergeon 3.5 mm OD bushings common)."
+      ],
+      "caution": "Verify clamps/let-down are complete before separating plates.",
+      "tools": [
+        "Nut Driver",
+        "Tweezers",
+        "Camera"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Synthetic clock oil in pivot sinks ONLY after plates are bolted.",
+      "rebuildCheck": "Every pivot spins freely with crisp endshake."
+    },
+    {
+      "id": "seth-thomas-89-s5",
+      "order": 5,
+      "title": "Clean, Adjust Dogbone Recoil Pallet & Rebuild",
+      "subAssembly": "pallet",
+      "instruction": "Clean plates and wheels thoroughly (never spray-and-pray — old oil turns abrasive). Grease both springs sparingly, re-seat trains between plates, synchronize warning wheel/gathering pallet, tune recoil strip-pallet depth via the dogbone arms, and refit helper/hammer springs.",
+      "hints": [
+        "Check that escape teeth drop onto dead/lock faces rather than crashing onto impulse faces."
+      ],
+      "caution": "Always confirm smooth strike warning before tightening case mounts.",
+      "tools": [
+        "Pegwood",
+        "Synthetic Clock Oil",
+        "Clock Spring Winder"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Heavy clock grease on springs; synthetic clock oil on pivots.",
+      "rebuildCheck": "Even tick-tock & accurate hour/half-hour gong strike."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "seth-thomas-89-t1",
+      "symptom": "Back plate springs apart or binds during removal",
+      "causeAndFix": "Upper helper spring or lower hammer spring was still hooked — unhook both BEFORE lifting the back plate.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "seth-thomas-89-t2",
+      "symptom": "Weak strike or clock runs fast/hard on teeth",
+      "causeAndFix": "Verify modern replacement mainspring thickness is 0.016–0.0165\" (not overly stiff 0.018\"+), and inspect Bergeon-size brass bushings for oval wear.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "seth-thomas-89-t3",
+      "symptom": "Weak amplitude despite clean pivots",
+      "causeAndFix": "Adjust the internal dogbone brass arms controlling strip-pallet height so escape wheel teeth land correctly on the locking faces.",
+      "relatedSubAssembly": "pallet"
+    }
+  ]
+}

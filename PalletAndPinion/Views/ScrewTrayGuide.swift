@@ -5,12 +5,24 @@ struct ScrewSpec: Codable, Identifiable, Equatable {
     let label: String
     let ref: String
     let pieceKey: String
-    let diameterMM: Double
-    let heightMM: Double
+    let diameterMM: Double?
+    let heightMM: Double?
     let finish: String
     let leftHand: Bool
 
     var isBlued: Bool { finish == "blued" }
+    var hasDimensions: Bool { diameterMM != nil && heightMM != nil }
+    var diaLabel: String { diameterMM.map { String(format: "Ø%.2f", $0) } ?? "Ø?" }
+    var heightLabel: String { heightMM.map { String(format: "%.2f mm H", $0) } ?? "unverified" }
+    var dimsSummary: String {
+        if let d = diameterMM, let h = heightMM {
+            return String(format: "Ø%.2f mm × %.2f mm", d, h)
+        }
+        if let d = diameterMM {
+            return String(format: "Ø%.2f mm × unverified H", d)
+        }
+        return "dims unverified"
+    }
 
     var shortLabel: String {
         var s = label
@@ -39,8 +51,10 @@ struct ScrewSpec: Codable, Identifiable, Equatable {
             return pieceKey == "chronoShoulderScrews"
         case .balanceCockScrew:
             return pieceKey == "balanceCockScrew"
-        case .palletBridgeScrew1, .palletBridgeScrew2:
-            return pieceKey == "palletBridgeScrew"
+        case .palletBridgeScrew1:
+            return pieceKey == "palletBridgeScrew1" || pieceKey == "palletBridgeScrew"
+        case .palletBridgeScrew2:
+            return pieceKey == "palletBridgeScrew2" || pieceKey == "palletBridgeScrew"
         case .trainBridgeScrew1:
             return pieceKey == "trainBridgeScrew1" || pieceKey == "trainBridgeScrew"
         case .trainBridgeScrew2:
@@ -61,6 +75,21 @@ struct ScrewSpec: Codable, Identifiable, Equatable {
             return false
         }
     }
+}
+
+struct ScrewGroup: Identifiable, Equatable {
+    let id: String
+    let representative: ScrewSpec
+    let diameterMM: Double?
+    let heightMM: Double?
+    let finish: String
+    let leftHand: Bool
+    let count: Int
+
+    var isBlued: Bool { finish == "blued" }
+    var diaLabel: String { diameterMM.map { String(format: "Ø%.2f", $0) } ?? "Ø?" }
+    var heightLabel: String { heightMM.map { String(format: "%.2f mm H", $0) } ?? "unverified" }
+    let matches: [ScrewSpec]
 }
 
 enum ScrewTrayCatalog {
@@ -86,9 +115,55 @@ enum ScrewTrayCatalog {
         return all.filter { spec in
             uninstalledScrewPieces.contains(where: { spec.matchesPiece($0) })
         }.sorted { a, b in
-            if a.diameterMM != b.diameterMM { return a.diameterMM < b.diameterMM }
-            if a.heightMM != b.heightMM { return a.heightMM < b.heightMM }
+            let ad = a.diameterMM ?? .infinity
+            let bd = b.diameterMM ?? .infinity
+            if ad != bd { return ad < bd }
+            let ah = a.heightMM ?? .infinity
+            let bh = b.heightMM ?? .infinity
+            if ah != bh { return ah < bh }
             return a.label < b.label
+        }
+    }
+
+    /// Groups screws in the tray by unique physical size (head Ø × height × finish × LH),
+    /// sorted strictly smallest → biggest with live `count`!
+    /// - During Teardown, `removed` grows so counts INCREASE as screws come off the watch.
+    /// - During Build Up, `removed` shrinks so counts DECREASE as screws go back on the watch.
+    static func groupedRemainingScrews(for caliber: Caliber, removed: Set<MovementPieceID>) -> [ScrewGroup] {
+        let remaining = remainingScrews(for: caliber, removed: removed)
+        guard !remaining.isEmpty else { return [] }
+        var buckets: [String: [ScrewSpec]] = [:]
+        var order: [String] = []
+        for s in remaining {
+            let dk = s.diameterMM.map { String(format: "%.2f", $0) } ?? "na"
+            let hk = s.heightMM.map { String(format: "%.2f", $0) } ?? "na"
+            let key = "\(dk)_\(hk)_\(s.finish)_\(s.leftHand ? 1 : 0)"
+            if buckets[key] == nil {
+                buckets[key] = []
+                order.append(key)
+            }
+            buckets[key]?.append(s)
+        }
+        return order.compactMap { key -> ScrewGroup? in
+            guard let list = buckets[key], let first = list.first else { return nil }
+            return ScrewGroup(
+                id: key,
+                representative: first,
+                diameterMM: first.diameterMM,
+                heightMM: first.heightMM,
+                finish: first.finish,
+                leftHand: first.leftHand,
+                count: list.count,
+                matches: list
+            )
+        }.sorted { a, b in
+            let ad = a.diameterMM ?? .infinity
+            let bd = b.diameterMM ?? .infinity
+            if ad != bd { return ad < bd }
+            let ah = a.heightMM ?? .infinity
+            let bh = b.heightMM ?? .infinity
+            if ah != bh { return ah < bh }
+            return a.id < b.id
         }
     }
 
@@ -99,24 +174,27 @@ enum ScrewTrayCatalog {
     }
 
     static func relativeSizeCue(target: ScrewSpec, in sortedRemaining: [ScrewSpec]) -> String {
+        guard let td = target.diameterMM, let th = target.heightMM else {
+            return "\(target.dimsSummary) · \(target.finishText) · measure with micrometer before sorting"
+        }
         guard let idx = sortedRemaining.firstIndex(of: target) else {
-            return String(format: "Ø%.2f mm head · %.2f mm height · %@", target.diameterMM, target.heightMM, target.finishText)
+            return String(format: "Ø%.2f mm head · %.2f mm height · %@", td, th, target.finishText)
         }
         let rank = idx + 1
         let total = sortedRemaining.count
         var parts: [String] = ["#\(rank) of \(total) left (smallest → largest)"]
-        if idx > 0 {
+        if idx > 0, let smd = sortedRemaining[idx - 1].diameterMM {
             let sm = sortedRemaining[idx - 1]
-            let cmp = target.diameterMM > sm.diameterMM ? "wider than" : "same Ø as"
-            parts.append(String(format: "%@ %@ (Ø%.2f)", cmp, sm.shortLabel, sm.diameterMM))
-        } else {
+            let cmp = td > smd ? "wider than" : "same Ø as"
+            parts.append(String(format: "%@ %@ (Ø%.2f)", cmp, sm.shortLabel, smd))
+        } else if idx == 0 {
             parts.append("smallest screw left")
         }
-        if idx + 1 < total {
+        if idx + 1 < total, let lgd = sortedRemaining[idx + 1].diameterMM {
             let lg = sortedRemaining[idx + 1]
-            let cmp = target.diameterMM < lg.diameterMM ? "narrower than" : "same Ø as"
-            parts.append(String(format: "%@ %@ (Ø%.2f)", cmp, lg.shortLabel, lg.diameterMM))
-        } else if total > 1 {
+            let cmp = td < lgd ? "narrower than" : "same Ø as"
+            parts.append(String(format: "%@ %@ (Ø%.2f)", cmp, lg.shortLabel, lgd))
+        } else if total > 1 && idx + 1 == total {
             parts.append("largest screw left")
         }
         return parts.joined(separator: " · ")
@@ -132,8 +210,8 @@ struct ScrewSilhouetteGlyph: View {
     let isTarget: Bool
 
     var body: some View {
-        let diaRatio = max(0.28, min(1.0, spec.diameterMM / max(maxDiaMM, 0.5)))
-        let htRatio = max(0.32, min(1.0, spec.heightMM / max(maxHeightMM, 0.5)))
+        let diaRatio = spec.diameterMM.map { max(0.28, min(1.0, $0 / max(maxDiaMM, 0.5))) } ?? 0.56
+        let htRatio = spec.heightMM.map { max(0.32, min(1.0, $0 / max(maxHeightMM, 0.5))) } ?? 0.56
         let headSize = CGFloat(diaRatio) * 32.0
         let shankH = CGFloat(htRatio) * 20.0
         let shankW = max(CGFloat(diaRatio) * 11.0, 4.0)
@@ -176,6 +254,90 @@ struct ScrewSilhouetteGlyph: View {
     }
 }
 
+/// Horizontal scrollable lineup of ALL screws currently in the tray,
+/// ordered strictly SMALLEST → BIGGEST with proportional silhouettes,
+/// exact dimensions (Øhead × height), and live count (`×N`) underneath each screw!
+/// Works in both Teardown (counts go UP as removed) and Build Up (counts go DOWN as installed).
+struct ScrewLineupStrip: View {
+    let caliber: Caliber
+    let targetPiece: MovementPieceID?
+    let removed: Set<MovementPieceID>
+    let modeLabel: String
+    let onOpenFullTray: () -> Void
+
+    var body: some View {
+        let groups = ScrewTrayCatalog.groupedRemainingScrews(for: caliber, removed: removed)
+        let totalCount = groups.reduce(0) { $0 + $1.count }
+        let maxD = groups.compactMap(\.diameterMM).max() ?? 2.4
+        let maxH = groups.compactMap(\.heightMM).max() ?? 1.8
+
+        if !groups.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 8) {
+                    Label("SCREW LINEUP · SMALL → BIG (\(totalCount))", systemImage: "ruler")
+                        .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                        .foregroundStyle(BenchTheme.brassBright)
+                    Spacer()
+                    Button(action: onOpenFullTray) {
+                        Text("Full Tray →")
+                            .font(BenchTheme.monoSpec(8.8, weight: .semibold))
+                            .foregroundStyle(BenchTheme.onAccent)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 4)
+                            .background(BenchTheme.brassGradient, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .bottom, spacing: 8) {
+                        ForEach(groups) { grp in
+                            let isTarget = targetPiece.map { tp in grp.matches.contains(where: { $0.matchesPiece(tp) }) } ?? false
+                            VStack(spacing: 4) {
+                                ScrewSilhouetteGlyph(spec: grp.representative, maxDiaMM: maxD, maxHeightMM: maxH, isTarget: isTarget)
+                                Text(grp.diaLabel)
+                                    .font(BenchTheme.monoSpec(9.0, weight: .bold))
+                                    .foregroundStyle(isTarget ? BenchTheme.brassBright : BenchTheme.pearl)
+                                Text(grp.heightLabel)
+                                    .font(BenchTheme.monoSpec(7.8))
+                                    .foregroundStyle(BenchTheme.pewter)
+                                HStack(spacing: 3) {
+                                    Text("×\(grp.count)")
+                                        .font(BenchTheme.monoSpec(9.2, weight: .bold))
+                                        .foregroundStyle(isTarget ? BenchTheme.onAccent : BenchTheme.emerald)
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(isTarget ? BenchTheme.brassBright : BenchTheme.emerald.opacity(0.18), in: Capsule())
+                                    if grp.leftHand {
+                                        Text("LH")
+                                            .font(BenchTheme.monoSpec(7.2, weight: .bold))
+                                            .foregroundStyle(BenchTheme.onAccent)
+                                            .padding(.horizontal, 4)
+                                            .padding(.vertical, 2)
+                                            .background(BenchTheme.ruby, in: Capsule())
+                                    }
+                                }
+                            }
+                            .frame(width: 68)
+                            .padding(.vertical, 8)
+                            .padding(.horizontal, 4)
+                            .background(isTarget ? BenchTheme.brass.opacity(0.16) : Color.black.opacity(0.24), in: RoundedRectangle(cornerRadius: 10))
+                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(isTarget ? BenchTheme.brassBright : BenchTheme.slateBorder, lineWidth: isTarget ? 1.3 : 0.7))
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+
+                Text(modeLabel)
+                    .font(BenchTheme.monoSpec(8.0))
+                    .foregroundStyle(BenchTheme.pewter.opacity(0.88))
+            }
+            .padding(10)
+            .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.42))
+        }
+    }
+}
+
 /// Inline relative-size helper shown directly inside Build Up whenever a screw is next!
 struct ScrewInlineStrip: View {
     let caliber: Caliber
@@ -187,8 +349,8 @@ struct ScrewInlineStrip: View {
         let remaining = ScrewTrayCatalog.remainingScrews(for: caliber, removed: removed)
         if let target = ScrewTrayCatalog.targetScrew(for: targetPiece, in: remaining, caliberID: caliber.id),
            !remaining.isEmpty {
-            let maxD = remaining.map(\.diameterMM).max() ?? 2.4
-            let maxH = remaining.map(\.heightMM).max() ?? 1.8
+            let maxD = remaining.compactMap(\.diameterMM).max() ?? 2.4
+            let maxH = remaining.compactMap(\.heightMM).max() ?? 1.8
             let idx = remaining.firstIndex(of: target) ?? 0
             let neighbors: [ScrewSpec] = {
                 var arr: [ScrewSpec] = []
@@ -220,7 +382,7 @@ struct ScrewInlineStrip: View {
                         let isSel = (spec == target)
                         VStack(spacing: 3) {
                             ScrewSilhouetteGlyph(spec: spec, maxDiaMM: maxD, maxHeightMM: maxH, isTarget: isSel)
-                            Text(String(format: "Ø%.2f", spec.diameterMM))
+                            Text(spec.diaLabel)
                                 .font(BenchTheme.monoSpec(9.5, weight: isSel ? .bold : .regular))
                                 .foregroundStyle(isSel ? BenchTheme.brassBright : BenchTheme.pewter)
                             Text(isSel ? "USE THIS" : (remaining.firstIndex(of: spec) ?? 0) < idx ? "Smaller" : "Larger")
@@ -256,8 +418,8 @@ struct ScrewCompareSheet: View {
     var body: some View {
         let remaining = ScrewTrayCatalog.remainingScrews(for: caliber, removed: removed)
         let targetSpec = targetPiece.flatMap { ScrewTrayCatalog.targetScrew(for: $0, in: remaining, caliberID: caliber.id) }
-        let maxD = remaining.map(\.diameterMM).max() ?? 2.4
-        let maxH = remaining.map(\.heightMM).max() ?? 1.8
+        let maxD = remaining.compactMap(\.diameterMM).max() ?? 2.4
+        let maxH = remaining.compactMap(\.heightMM).max() ?? 1.8
 
         NavigationStack {
             ScrollView {
@@ -284,7 +446,7 @@ struct ScrewCompareSheet: View {
                                 Text(target.shortLabel + (target.ref.isEmpty ? "" : " (#\(target.ref))"))
                                     .font(BenchTheme.displayTitle(17))
                                     .foregroundStyle(BenchTheme.pearl)
-                                Text(String(format: "Ø%.2f mm head · %.2f mm height · %@", target.diameterMM, target.heightMM, target.finishText))
+                                Text("\(target.dimsSummary) · \(target.finishText)")
                                     .font(BenchTheme.monoSpec(9.5))
                                     .foregroundStyle(BenchTheme.brassBright)
                                 Text(ScrewTrayCatalog.relativeSizeCue(target: target, in: remaining))
@@ -340,7 +502,7 @@ struct ScrewCompareSheet: View {
                                                     .background(BenchTheme.emerald, in: Capsule())
                                             }
                                         }
-                                        Text(String(format: "Ø%.2f mm × %.2f mm · %@%@", spec.diameterMM, spec.heightMM, spec.finishText, spec.ref.isEmpty ? "" : " · #\(spec.ref)"))
+                                        Text("\(spec.dimsSummary) · \(spec.finishText)\(spec.ref.isEmpty ? "" : " · #\(spec.ref)")")
                                             .font(BenchTheme.monoSpec(9.2))
                                             .foregroundStyle(isSel ? BenchTheme.brassBright : BenchTheme.pewter)
                                     }

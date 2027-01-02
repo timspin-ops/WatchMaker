@@ -1,0 +1,799 @@
+{
+  "id": "longines-30l",
+  "name": "Longines Cal. 30L (Small Seconds)",
+  "compatibilityNote": "Independent reference based on published Longines 30L/30LS spare-parts list & technical specs (no affiliation with Longines).",
+  "summary": "Celebrated 13¼-ligne (30.00 mm Ø × 4.00 mm tall) 17-jewel manual-wind dress caliber produced 1955–1967. Features crisp sub-seconds at 6 o'clock, 44° lift angle, Incabloc or KIF shock protection, and Longines' own bridge numbering (#105 plate, #110 balance, #121 barrel, #125 train).",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind",
+    "Vintage Dress"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "30.00 mm (13¼''')",
+    "heightMM": "4.00 mm",
+    "jewels": 17,
+    "vph": 18000,
+    "frequencyHz": "2.5 Hz",
+    "powerReserveHours": "~43 h",
+    "liftAngleDeg": 44,
+    "stemTap": "Stem #401 (401/LON 30L)",
+    "screwCountApprox": 16,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.0,
+    "thicknessScale": 0.8,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "longines-30l-case-middle",
+      "name": "Watch Case Body",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Classic Flagship / Conquest dress case."
+    },
+    {
+      "id": "longines-30l-caseback",
+      "name": "Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Snap or screw-down."
+    },
+    {
+      "id": "longines-30l-case-clamps",
+      "name": "Casing Clamps & Screws (#5166)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "5166 (screw)",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official Longines casing clamp screw ref #5166."
+    },
+    {
+      "id": "longines-30l-dial",
+      "name": "Dial (Small Seconds 6h)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Handle by edge only."
+    },
+    {
+      "id": "longines-30l-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.40 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from Longines 30L specs."
+    },
+    {
+      "id": "longines-30l-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.75 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from Longines 30L specs."
+    },
+    {
+      "id": "longines-30l-sub-second-hand",
+      "name": "Small-Seconds Hand (6h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "0.20 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verified from Longines 30L specs."
+    },
+    {
+      "id": "longines-30l-dial-foot-screws",
+      "name": "Dial Foot Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Loosen lightly only."
+    },
+    {
+      "id": "longines-30l-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on post",
+      "benchTip": "Watch dial washer below."
+    },
+    {
+      "id": "longines-30l-dial-washer",
+      "name": "Dial Washer",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Axial preload under hour wheel."
+    },
+    {
+      "id": "longines-30l-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 light film",
+      "benchTip": "Draw straight up."
+    },
+    {
+      "id": "longines-30l-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on stud",
+      "benchTip": "Drives hour wheel."
+    },
+    {
+      "id": "longines-30l-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on stud",
+      "benchTip": "Keyless drive."
+    },
+    {
+      "id": "longines-30l-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "443",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on pivot",
+      "benchTip": "Official ref 443/LON 30L."
+    },
+    {
+      "id": "longines-30l-setting-lever-screw",
+      "name": "Setting Lever Screw (#5443)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "5443",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref #5443 — loosen 1–1.5 turns CCW only."
+    },
+    {
+      "id": "longines-30l-yoke",
+      "name": "Yoke & Jumper Bridge",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504",
+      "benchTip": "Keep spring restrained."
+    },
+    {
+      "id": "longines-30l-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 micro-film",
+      "benchTip": "Guard with pegwood."
+    },
+    {
+      "id": "longines-30l-keyless-screws",
+      "name": "Jumper / Keyless Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Store separately."
+    },
+    {
+      "id": "longines-30l-winding-stem",
+      "name": "Winding Stem (#401)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "401 (401/LON 30L)",
+      "dimensions": null,
+      "imageName": "PartStem",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on lands",
+      "benchTip": "Official ref #401."
+    },
+    {
+      "id": "longines-30l-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on bore",
+      "benchTip": "Inspect bevels."
+    },
+    {
+      "id": "longines-30l-clutch-wheel",
+      "name": "Clutch Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 in groove",
+      "benchTip": "Note tooth orientation."
+    },
+    {
+      "id": "longines-30l-balance-cock",
+      "name": "Balance Bridge / Cock (#110)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "110",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Official Longines 30L ref #110 (note: numbering differs from Ebauches SA)."
+    },
+    {
+      "id": "longines-30l-balance-cock-screw",
+      "name": "Balance Bridge Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Seat flat."
+    },
+    {
+      "id": "longines-30l-balance-complete",
+      "name": "Balance Complete (#720, Incabloc/KIF)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "720",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Official ref #720; Incabloc or KIF depending on batch."
+    },
+    {
+      "id": "longines-30l-balance-jewels",
+      "name": "Balance Hole, Cap & Impulse Jewels",
+      "subAssembly": "balance",
+      "quantity": 5,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9010 micro-drop on caps",
+      "benchTip": "5 of 17 jewels."
+    },
+    {
+      "id": "longines-30l-pallet-bridge",
+      "name": "Pallet Cock",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove after balance."
+    },
+    {
+      "id": "longines-30l-pallet-bridge-screw",
+      "name": "Pallet Cock Screw",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify fork snap."
+    },
+    {
+      "id": "longines-30l-pallet-fork",
+      "name": "Pallet Fork",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 exit stone",
+      "benchTip": "No ultrasonic."
+    },
+    {
+      "id": "longines-30l-pallet-jewels",
+      "name": "Pallet Stones & Arbor Jewels",
+      "subAssembly": "pallet",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9415 impulse",
+      "benchTip": "4 of 17 jewels."
+    },
+    {
+      "id": "longines-30l-ratchet-wheel",
+      "name": "Ratchet Wheel (#415)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "415",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref #415."
+    },
+    {
+      "id": "longines-30l-ratchet-screw",
+      "name": "Ratchet Wheel Screw (#5415)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "5415",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref #5415 — unwind mainspring first."
+    },
+    {
+      "id": "longines-30l-crown-wheel",
+      "name": "Crown Wheel (#420)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "420",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Official ref #420."
+    },
+    {
+      "id": "longines-30l-crown-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify handedness gently before applying torque."
+    },
+    {
+      "id": "longines-30l-click-pawl",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504",
+      "benchTip": "Locks ratchet."
+    },
+    {
+      "id": "longines-30l-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Shield with pegwood."
+    },
+    {
+      "id": "longines-30l-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Shoulder screw."
+    },
+    {
+      "id": "longines-30l-barrel-bridge",
+      "name": "Barrel Bridge (#121)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "121",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 arbor",
+      "benchTip": "Official Longines 30L ref #121."
+    },
+    {
+      "id": "longines-30l-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws (#5105)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "5105",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref #5105."
+    },
+    {
+      "id": "longines-30l-train-bridge",
+      "name": "Train Wheel Bridge (#125)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "125",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official Longines 30L ref #125."
+    },
+    {
+      "id": "longines-30l-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws (#5110)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "5110",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official ref #5110."
+    },
+    {
+      "id": "longines-30l-center-wheel",
+      "name": "Center Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Center jeweled upper+lower (17J)."
+    },
+    {
+      "id": "longines-30l-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Going train intermediate."
+    },
+    {
+      "id": "longines-30l-fourth-wheel",
+      "name": "Fourth Wheel (6h Small Seconds)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Extended dial-side pivot."
+    },
+    {
+      "id": "longines-30l-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010",
+      "benchTip": "Inspect tooth tips."
+    },
+    {
+      "id": "longines-30l-train-jewels",
+      "name": "Going Train Hole Jewels",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 center; 9010 others",
+      "benchTip": "8 of 17 jewels."
+    },
+    {
+      "id": "longines-30l-barrel-drum",
+      "name": "Mainspring Barrel Drum & Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBarrel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 on wall",
+      "benchTip": "Large 30mm barrel."
+    },
+    {
+      "id": "longines-30l-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "Inspect hook."
+    },
+    {
+      "id": "longines-30l-mainspring",
+      "name": "Mainspring (Longines 30L)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1.50 × 0.135 × 400 mm (typ.)",
+      "imageName": "PartMainspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 thin film",
+      "benchTip": "Wear finger cots & eye protection."
+    },
+    {
+      "id": "longines-30l-mainplate",
+      "name": "Pillar Plate / Mainplate (#105, 13¼''')",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "105",
+      "dimensions": "30.00 mm Ø × 4.00 mm",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Official Longines 30L ref #105."
+    }
+  ],
+  "steps": [
+    {
+      "id": "longines-30l-s1",
+      "order": 1,
+      "title": "Let Down Power, Release Clamps (#5166) & Stem (#401)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unwind mainspring via crown and click. Loosen setting lever screw #5443 ~1–1.5 turns CCW only and pull stem #401. Remove casing clamp screws #5166 and uncase movement.",
+      "hints": [
+        "Longines uses its own bridge numbering (#105 plate, #110 balance, #121 barrel, #125 train)."
+      ],
+      "caution": "Never unscrew #5443 fully.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Moebius 9504 on stem lands.",
+      "rebuildCheck": "Clean stem click."
+    },
+    {
+      "id": "longines-30l-s2",
+      "order": 2,
+      "title": "Lift Hands & Remove Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Protect dial, lift 6:00 small-seconds (0.20 mm), minute (0.75 mm), and hour (1.40 mm) hands straight up, loosen dial foot screws lightly, and lift dial.",
+      "hints": [
+        "Use dial protector under metal levers."
+      ],
+      "caution": "Lift seconds hand strictly vertically.",
+      "tools": [
+        "Hand Levers",
+        "Dial Protector",
+        "0.80 mm Screwdriver"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Straight feet and pivots."
+    },
+    {
+      "id": "longines-30l-s3",
+      "order": 3,
+      "title": "Remove Motion & Keyless Works",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift hour wheel, dial washer, cannon pinion, minute wheel, setting wheel, jumper bridge, yoke/spring, setting lever #443, clutch, and winding pinion.",
+      "hints": [
+        "Shield yoke spring with pegwood."
+      ],
+      "caution": "Never pry cannon pinion sideways.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Pin Vise",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "9504 sliding contacts; HP 1300 studs.",
+      "rebuildCheck": "Crisp detent."
+    },
+    {
+      "id": "longines-30l-s4",
+      "order": 4,
+      "title": "Remove Balance Bridge (#110) & Complete (#720)",
+      "subAssembly": "balance",
+      "instruction": "Unscrew balance bridge #110 and lift balance complete #720 onto a cushion. Service Incabloc or KIF shock springs only AFTER balance is out.",
+      "hints": [
+        "44° lift angle, 18,000 vph."
+      ],
+      "caution": "No ultrasonic on hairspring.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Balance Cushion",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9010 micro-drop on cap jewels.",
+      "rebuildCheck": "Clean swing in all positions."
+    },
+    {
+      "id": "longines-30l-s5",
+      "order": 5,
+      "title": "Remove Pallet Cock & Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew pallet cock, lift straight off, and remove pallet fork with brass tweezers.",
+      "hints": [
+        "Check horns under loupe."
+      ],
+      "caution": "No ultrasonic — shellac-set stones.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9415 exit stone.",
+      "rebuildCheck": "Crisp fork snap."
+    },
+    {
+      "id": "longines-30l-s6",
+      "order": 6,
+      "title": "Remove Ratchet (#415), Crown (#420) & Click",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew ratchet screw #5415, lift ratchet #415, unscrew crown wheel #420, and remove click/spring/screw.",
+      "hints": [
+        "Confirm crown wheel screw handedness gently before applying torque."
+      ],
+      "caution": "Control click spring with pegwood.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 crown core; 9504 click.",
+      "rebuildCheck": "Ratchet locks cleanly."
+    },
+    {
+      "id": "longines-30l-s7",
+      "order": 7,
+      "title": "Remove Train Bridge (#125), Going Train & Barrel Bridge (#121)",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew #5110 screws, lift train bridge #125 and wheels; unscrew #5105 screws, lift barrel bridge #121 and barrel.",
+      "hints": [
+        "Use pegwood to align pivots on rebuild."
+      ],
+      "caution": "Never pry bridges.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 center/barrel; 9010 3rd/4th/escape.",
+      "rebuildCheck": "Free spin on bare train."
+    },
+    {
+      "id": "longines-30l-s8",
+      "order": 8,
+      "title": "Service Mainspring & Inspect Mainplate (#105, 17 Jewels)",
+      "subAssembly": "mainplate",
+      "instruction": "Open barrel, unwind mainspring (1.50 × 0.135 × 400 mm typ.) with finger cots, peg all 17 jewels clean, and rebuild in reverse order.",
+      "hints": [
+        "Cross-check #105/#110/#121/#125 refs when ordering parts."
+      ],
+      "caution": "Wear eye protection.",
+      "tools": [
+        "Finger Cots",
+        "Mainspring Winder",
+        "Pegwood",
+        "10x Loupe"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 8200 thin film on coils.",
+      "rebuildCheck": "All 17 jewels clean; lid flush."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "longines-30l-t1",
+      "symptom": "Ordering wrong bridge using Ebauches SA part numbers",
+      "causeAndFix": "Longines 30L uses its own numbering: #105 mainplate, #110 balance bridge, #121 barrel bridge, #125 train bridge. Never assume Ebauches SA 100/105/110/121 meanings.",
+      "relatedSubAssembly": "mainplate"
+    },
+    {
+      "id": "longines-30l-t2",
+      "symptom": "Low amplitude after service",
+      "causeAndFix": "Check whether your 30L carries Incabloc or KIF shock protection and verify correct lift angle (44°) on the timegrapher.",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}

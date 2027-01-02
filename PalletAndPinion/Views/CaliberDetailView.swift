@@ -339,29 +339,33 @@ struct CaliberDetailView: View {
 
                 // Title & Factual Attribution
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) {
-                        Text(caliber.difficulty.rawValue.uppercased())
-                            .font(BenchTheme.monoSpec(10, weight: .bold))
-                            .foregroundStyle(caliber.difficulty.color)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(caliber.difficulty.color.opacity(0.15), in: Capsule())
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            VerificationTierBadge(tier: caliber.effectiveVerificationTier)
 
-                        Text(caliber.windingType.rawValue.uppercased())
-                            .font(BenchTheme.monoSpec(10, weight: .semibold))
-                            .foregroundStyle(BenchTheme.pewter)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(BenchTheme.slateSurface, in: Capsule())
-
-                        let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
-                        if arch.isSharedBase {
-                            Text("FAMILY BASE · \(arch.familyName.uppercased())")
-                                .font(BenchTheme.monoSpec(9.5, weight: .semibold))
-                                .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                            Text(caliber.difficulty.rawValue.uppercased())
+                                .font(BenchTheme.monoSpec(10, weight: .bold))
+                                .foregroundStyle(caliber.difficulty.color)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 4)
-                                .background(BenchTheme.brass.opacity(0.14), in: Capsule())
+                                .background(caliber.difficulty.color.opacity(0.15), in: Capsule())
+
+                            Text(caliber.windingType.rawValue.uppercased())
+                                .font(BenchTheme.monoSpec(10, weight: .semibold))
+                                .foregroundStyle(BenchTheme.pewter)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(BenchTheme.slateSurface, in: Capsule())
+
+                            let arch = CaliberSceneRouter.familyArchitectureInfo(for: caliber.id)
+                            if arch.isSharedBase {
+                                Text("FAMILY BASE · \(arch.familyName.uppercased())")
+                                    .font(BenchTheme.monoSpec(9.5, weight: .semibold))
+                                    .foregroundStyle(BenchTheme.brassBright.opacity(0.92))
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(BenchTheme.brass.opacity(0.14), in: Capsule())
+                            }
                         }
                     }
 

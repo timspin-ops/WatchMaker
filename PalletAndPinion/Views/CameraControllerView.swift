@@ -503,7 +503,7 @@ struct CameraControllerView: View {
                 }
             }
 
-            if showOverlayControls || overlayOpacity > 0.01 {
+            if showOverlayControls || (overlayOpacity > 0.01 && (cam.lastSnapshot != nil || cam.state == .demo)) {
                 if let snap = cam.lastSnapshot {
                     Image(uiImage: snap)
                         .resizable()
@@ -516,8 +516,9 @@ struct CameraControllerView: View {
                         .offset(overlayOffset)
                         .allowsHitTesting(showOverlayControls)
                         .gesture(DragGesture().onChanged { v in overlayOffset = v.translation })
-                } else if cam.state == .demo {
-                    Image("PartGearTrain")
+                } else {
+                    // Fallback reference ghost overlay when connected without a frozen snapshot yet
+                    Image(CaliberHeroArt.imageName(for: cal))
                         .resizable()
                         .scaledToFit()
                         .opacity(overlayOpacity)
@@ -553,9 +554,20 @@ struct CameraControllerView: View {
                 }
 
                 HStack(spacing: 8) {
-                    camPill("camera.fill", "Snap Ghost") { cam.sendSnapPhoto() }
-                    camPill("square.on.square", "Ghost") {
-                        withAnimation(.easeInOut(duration: 0.2)) { showOverlayControls.toggle() }
+                    camPill("camera.fill", cam.lastSnapshot == nil ? "Snap Ghost" : "Update Ghost") {
+                        cam.sendSnapPhoto()
+                        if overlayOpacity < 0.05 { overlayOpacity = 0.38 }
+                    }
+                    camPill("square.on.square", showOverlayControls ? "Hide Ghost" : "Ghost") {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            showOverlayControls.toggle()
+                            if showOverlayControls {
+                                if overlayOpacity < 0.05 { overlayOpacity = 0.38 }
+                                if cam.lastSnapshot == nil, let live = cam.latestFrame {
+                                    cam.lastSnapshot = live
+                                }
+                            }
+                        }
                     }
                     ForEach([1.0, 2.0, 3.0, 5.0].filter { $0 <= Double(max(cam.maxZoomFactor, 1.0)) }, id: \.self) { z in
                         let active = abs(Double(cam.zoomFactor) - z) < 0.25

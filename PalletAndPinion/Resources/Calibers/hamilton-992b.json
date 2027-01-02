@@ -1,0 +1,897 @@
+{
+  "id": "hamilton-992b",
+  "name": "Hamilton Grade 992B (16s Railroad)",
+  "compatibilityNote": "Independent reference based on public-domain U.S. War Dept. TM 9-1575 (April 1945) & published Hamilton 992B specifications.",
+  "summary": "Iconic American 16-size (43.18 mm Ø, ~7.80 mm tall) 21-jewel railroad-grade lever-set pocket watch produced 1940–1969. Features an Elinvar-Extra hairspring, monometallic balance (unshocked), jeweled motor barrel (#534B / #718050), swan-neck micrometric regulator, and open-face small seconds at 6 o'clock.",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind",
+    "Lever-Set",
+    "Railroad Grade"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "43.18 mm (16 size / 1.700 in)",
+    "heightMM": "~7.80 mm (7.5–8.0 mm nominal)",
+    "jewels": 21,
+    "vph": 18000,
+    "frequencyHz": "2.5 Hz",
+    "powerReserveHours": "~42 h",
+    "liftAngleDeg": 44,
+    "stemTap": "Tap 3 (~1.50 mm, ~1.10 mm square; 16s)",
+    "screwCountApprox": 16,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.18,
+    "thicknessScale": 1.05,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "hamilton-992b-case-middle",
+      "name": "Pocket Watch Case Body (16s Open-Face)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Screw-bezel/screw-back open-face railroad case (approx. 50 mm outer). Keep clear of ultrasonic."
+    },
+    {
+      "id": "hamilton-992b-bezel-crystal",
+      "name": "Threaded Front Bezel & Crystal",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Unscrew front bezel to reach hands and the 1:00–2:00 setting lever."
+    },
+    {
+      "id": "hamilton-992b-caseback",
+      "name": "Threaded Rear Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Unscrew evenly using a rubber ball or fitted grip; never scratch caseback threads."
+    },
+    {
+      "id": "hamilton-992b-dial",
+      "name": "Open-Face Railroad Dial (Sub-Seconds 6h)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Many 992B dials are double-sunk enamel or melamine. Handle strictly by the edge."
+    },
+    {
+      "id": "hamilton-992b-hour-hand",
+      "name": "Hour Hand (Spade / Pointer)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~1.50 mm hole (16s standard)",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Classic heat-blued steel hand; protect dial with dial guard before lifting."
+    },
+    {
+      "id": "hamilton-992b-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~0.88 mm hole (16s standard)",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Lift strictly vertically to avoid bending the center cannon pinion."
+    },
+    {
+      "id": "hamilton-992b-sub-second-hand",
+      "name": "Small-Seconds Hand (6 o'clock)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~0.19 mm hole (16s standard)",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Lift straight up — fourth-wheel pivot is slim."
+    },
+    {
+      "id": "hamilton-992b-case-screws",
+      "name": "Case Mounting Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Keep case screws separate from movement bridge screws."
+    },
+    {
+      "id": "hamilton-992b-dial-foot-screws",
+      "name": "Dial Foot Screws (Edge/Contour)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "TM 9-1575: loosen about two turns only; leave seated in pillar plate so they do not get lost."
+    },
+    {
+      "id": "hamilton-992b-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on post",
+      "benchTip": "Sits directly over cannon pinion and curved dial washer."
+    },
+    {
+      "id": "hamilton-992b-dial-washer",
+      "name": "Curved Dial Washer (Shim)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Maintains gentle axial pressure under hour wheel."
+    },
+    {
+      "id": "hamilton-992b-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 light film",
+      "benchTip": "TM 9-1575: pull straight up using a pin vise or hand-safe puller to avoid bending the center arbor."
+    },
+    {
+      "id": "hamilton-992b-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on stud",
+      "benchTip": "Meshes with cannon pinion and hour wheel."
+    },
+    {
+      "id": "hamilton-992b-setting-lever",
+      "name": "Setting Lever (Pull-Out Lever-Set)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on pivot",
+      "benchTip": "Railroad lever-set: pull out near 1:00–2:00 under the bezel to shift into hand-setting position."
+    },
+    {
+      "id": "hamilton-992b-shipper-lever",
+      "name": "Shipper / Yoke Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on sliding contact",
+      "benchTip": "Engages clutch pinion teeth when setting lever is pulled."
+    },
+    {
+      "id": "hamilton-992b-yoke-spring",
+      "name": "Shipper / Setting Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Light Moebius 9504 on tip",
+      "benchTip": "Control with pegwood when removing so it never launches."
+    },
+    {
+      "id": "hamilton-992b-winding-stem",
+      "name": "Winding Stem (16s Pendant Stem)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Tap 3 (~1.50 mm) / ~1.10 mm square",
+      "imageName": "PartStem",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on lands",
+      "benchTip": "Pendant sleeve holds stem in case; verify square matches clutch."
+    },
+    {
+      "id": "hamilton-992b-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on bore",
+      "benchTip": "Bevel teeth drive the winding wheels."
+    },
+    {
+      "id": "hamilton-992b-clutch-wheel",
+      "name": "Clutch Wheel (Sliding Pinion)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 in groove",
+      "benchTip": "Note clutch tooth direction before removal."
+    },
+    {
+      "id": "hamilton-992b-setting-wheel",
+      "name": "Intermediate Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on stud",
+      "benchTip": "Bridges clutch to minute wheel when lever is out."
+    },
+    {
+      "id": "hamilton-992b-keyless-screws",
+      "name": "Setting / Shipper Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify exact count/length against pillar plate pockets."
+    },
+    {
+      "id": "hamilton-992b-balance-cock",
+      "name": "Balance Cock w/ Micrometrics (Swan-Neck)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (oil cap jewel separately)",
+      "benchTip": "Remove complete balance assembly FIRST after letting down power."
+    },
+    {
+      "id": "hamilton-992b-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Seat cock flat before snugging screw."
+    },
+    {
+      "id": "hamilton-992b-balance-wheel",
+      "name": "Monometallic Balance Wheel (Elinvar-Extra)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "No shock protection on 992B — pivots are exposed; handle delicately."
+    },
+    {
+      "id": "hamilton-992b-hairspring",
+      "name": "Elinvar-Extra Hairspring & Stud",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartHairspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (One-Dip only if oily)",
+      "benchTip": "Overcoil hairspring paired with monometallic balance for temperature compensation."
+    },
+    {
+      "id": "hamilton-992b-balance-cap-jewels",
+      "name": "Balance Upper & Lower Hole/Cap Jewels + Impulse",
+      "subAssembly": "balance",
+      "quantity": 5,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 micro-drop on caps",
+      "benchTip": "5 of 21 jewels: 2 hole + 2 cap + 1 roller/impulse jewel."
+    },
+    {
+      "id": "hamilton-992b-pallet-bridge",
+      "name": "Pallet Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Pin-aligned bridge covering pallet fork."
+    },
+    {
+      "id": "hamilton-992b-pallet-bridge-screws",
+      "name": "Pallet Bridge Screws",
+      "subAssembly": "pallet",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove pallet bridge only after balance assembly is safely stored."
+    },
+    {
+      "id": "hamilton-992b-pallet-fork",
+      "name": "Double-Roller Jeweled Pallet Fork",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 on exit stone only",
+      "benchTip": "Never ultrasonic shellac-set pallet stones."
+    },
+    {
+      "id": "hamilton-992b-pallet-jewels",
+      "name": "Pallet Stones & Arbor Hole Jewels",
+      "subAssembly": "pallet",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9415 impulse; pivots dry",
+      "benchTip": "4 of 21 jewels: 2 stones + 2 hole jewels."
+    },
+    {
+      "id": "hamilton-992b-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Let down power fully BEFORE unscrewing."
+    },
+    {
+      "id": "hamilton-992b-ratchet-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify thread direction gently; never force."
+    },
+    {
+      "id": "hamilton-992b-crown-wheel",
+      "name": "Crown / Winding Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 under ring",
+      "benchTip": "Check core shoulder before tightening."
+    },
+    {
+      "id": "hamilton-992b-crown-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Confirm handedness gently with fitted blade."
+    },
+    {
+      "id": "hamilton-992b-click-pawl",
+      "name": "Click Pawl",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 micro-film",
+      "benchTip": "Locks ratchet teeth against unwind."
+    },
+    {
+      "id": "hamilton-992b-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Restrain with pegwood during disassembly."
+    },
+    {
+      "id": "hamilton-992b-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Shoulder screw allows free click pivot."
+    },
+    {
+      "id": "hamilton-992b-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on arbor jewel",
+      "benchTip": "Holds motor barrel upper bearing and winding wheels."
+    },
+    {
+      "id": "hamilton-992b-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Tighten evenly only after pins seat flush."
+    },
+    {
+      "id": "hamilton-992b-train-bridge",
+      "name": "Train Wheel Bridge (Geneva-Striped)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (oil jewels after seating)",
+      "benchTip": "Check steady pins carefully — never pry against plate rim."
+    },
+    {
+      "id": "hamilton-992b-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Align pivots with pegwood before snugging."
+    },
+    {
+      "id": "hamilton-992b-center-wheel",
+      "name": "Center Wheel (60 min/rev)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on jewels",
+      "benchTip": "Drives cannon pinion via friction fit."
+    },
+    {
+      "id": "hamilton-992b-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on jewels",
+      "benchTip": "Intermediate step between center and fourth."
+    },
+    {
+      "id": "hamilton-992b-fourth-wheel",
+      "name": "Fourth Wheel (Sub-Seconds 6h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on jewels",
+      "benchTip": "Extended pivot carries 6:00 seconds hand."
+    },
+    {
+      "id": "hamilton-992b-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on cap/hole jewels",
+      "benchTip": "Handle delicately; inspect every tooth tip."
+    },
+    {
+      "id": "hamilton-992b-train-jewels",
+      "name": "Going Train Hole & Escape Cap Jewels",
+      "subAssembly": "geartrain",
+      "quantity": 10,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 center; 9010 others",
+      "benchTip": "10 of 21 jewels: 8 going-train hole jewels + 2 escape cap jewels (railroad 21J)."
+    },
+    {
+      "id": "hamilton-992b-barrel-drum",
+      "name": "Motor Barrel Drum & Cap",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBarrel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 on wall",
+      "benchTip": "TM 9-1575: pry cap gently off using anvil slot without distorting rim."
+    },
+    {
+      "id": "hamilton-992b-barrel-arbor",
+      "name": "Motor Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on bearings",
+      "benchTip": "Check hook tip for burrs."
+    },
+    {
+      "id": "hamilton-992b-mainspring",
+      "name": "Mainspring (Double-Bridle Motor Barrel)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "#534B / #718050 (JA-204)",
+      "dimensions": "3.00 × 0.155 × 597 mm",
+      "imageName": "PartMainspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 thin film",
+      "benchTip": "Wear finger cots & eye protection — 16s railroad mainspring stores high energy."
+    },
+    {
+      "id": "hamilton-992b-barrel-jewels",
+      "name": "Motor Barrel Upper & Lower Jewels",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300",
+      "benchTip": "2 of 21 jewels: classic 21J railroad jeweled motor barrel."
+    },
+    {
+      "id": "hamilton-992b-mainplate",
+      "name": "Pillar Plate / Mainplate (16s)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "43.18 mm Ø (1.700 in)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify all 21 jewels, steady pins, and threaded holes under 10x–20x loupe."
+    }
+  ],
+  "steps": [
+    {
+      "id": "hamilton-992b-s1",
+      "order": 1,
+      "title": "Unwind Mainspring Fully & Uncase Movement",
+      "subAssembly": "mainplate",
+      "instruction": "Unscrew front bezel and rear caseback. Release all mainspring power by holding the winding crown/stem firmly, easing back the click pawl, and letting power bleed slowly through your fingers. Remove case screws and lift the 16s movement free of its open-face case.",
+      "hints": [
+        "992B is lever-set — do not force the crown to try pulling out into a setting click."
+      ],
+      "caution": "NEVER loosen barrel bridge or ratchet screws with power stored in a 16s railroad mainspring.",
+      "tools": [
+        "Rubber Case Ball",
+        "1.40 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry case threads; clean gasket groove dry.",
+      "rebuildCheck": "Confirm zero wheel tension before touching hands or bridges."
+    },
+    {
+      "id": "hamilton-992b-s2",
+      "order": 2,
+      "title": "Remove Hands (6h Small Seconds First)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Place a dial protector over the enamel/melamine dial. Lift the 6:00 small-seconds hand straight up first, then lift the blued hour and minute hands evenly without twisting.",
+      "hints": [
+        "Double-sunk enamel dials crack easily under metal pry pressure."
+      ],
+      "caution": "Never lever directly against a vintage enamel dial surface.",
+      "tools": [
+        "Hand Levers",
+        "Dial Protector",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Confirm fourth-wheel seconds pivot and cannon pinion post remain dead straight."
+    },
+    {
+      "id": "hamilton-992b-s3",
+      "order": 3,
+      "title": "Loosen Dial Foot Screws & Lift Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Locate the dial foot screws along the outer contour/edge of the pillar plate. Per TM 9-1575, loosen each screw roughly TWO turns only — leave them seated in the plate — then lift the dial straight off.",
+      "hints": [
+        "Keeping dial foot screws captured prevents losing tiny 16s contour screws."
+      ],
+      "caution": "Do not flex enamel dials — pull straight along the foot axis.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Check both dial feet are intact and straight."
+    },
+    {
+      "id": "hamilton-992b-s4",
+      "order": 4,
+      "title": "Remove Hour Wheel, Dial Washer & Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift off the hour wheel and curved dial washer underneath. Grip the cannon pinion straight vertically with a pin vise (or hand-safe pinion puller) and draw it cleanly off the center wheel arbor.",
+      "hints": [
+        "TM 9-1575 explicitly warns against prying sideways on the cannon pinion."
+      ],
+      "caution": "Sideways force bends the center wheel arbor immediately.",
+      "tools": [
+        "Brass Tweezers",
+        "Pin Vise / Puller"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Light Moebius 9504 on cannon pinion post; HP 1300 on hour wheel.",
+      "rebuildCheck": "Verify friction tension on cannon pinion during rebuild."
+    },
+    {
+      "id": "hamilton-992b-s5",
+      "order": 5,
+      "title": "Remove Balance Cock & Balance Complete",
+      "subAssembly": "balance",
+      "instruction": "With power fully down, unscrew the balance cock screw and lift the swan-neck balance cock and Elinvar-Extra balance wheel straight up as a unit. Rest inverted on a dedicated foam pad.",
+      "hints": [
+        "992B has NO shock protection — the balance pivots are completely exposed."
+      ],
+      "caution": "Protect the Breguet/overcoil hairspring from tweezers or drafts.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Brass Tweezers",
+        "Balance Cushion"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Clean cap jewels carefully; one centered micro-drop of Moebius 9010 per cap jewel.",
+      "rebuildCheck": "Verify clean axial endshake and zero hairspring distortion."
+    },
+    {
+      "id": "hamilton-992b-s6",
+      "order": 6,
+      "title": "Remove Pallet Bridge & Double-Roller Pallet Fork",
+      "subAssembly": "pallet",
+      "instruction": "Unscrew the two pallet bridge screws, lift the pallet bridge straight up off its steady pins, and lift the jeweled pallet fork free with brass tweezers.",
+      "hints": [
+        "Store the pallet fork in a dry tray recess away from ultrasonic fluids."
+      ],
+      "caution": "Pallet stones are shellac-set — NO ultrasonic cleaning.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray B2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9415 on exit stone impulse face only.",
+      "rebuildCheck": "Verify crisp drop/snap before refitting balance cock."
+    },
+    {
+      "id": "hamilton-992b-s7",
+      "order": 7,
+      "title": "Remove Ratchet Wheel, Crown Wheel & Click Assembly",
+      "subAssembly": "geartrain",
+      "instruction": "Double-check the barrel is unwound. Unscrew and lift the ratchet wheel, crown wheel, click screw, click pawl, and click spring (shielding the spring with pegwood so it cannot launch).",
+      "hints": [
+        "Note the crown wheel core/washer orientation in a bench photo."
+      ],
+      "caution": "Restrain the click spring with pegwood before clearing the pivot.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 light film on click pivot; HP 1300 under crown wheel ring.",
+      "rebuildCheck": "Verify click engages ratchet cleanly without drag."
+    },
+    {
+      "id": "hamilton-992b-s8",
+      "order": 8,
+      "title": "Remove Train Bridge & Going Train Wheels",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the train bridge screws, lift the Geneva-striped train bridge strictly straight off its steady pins, then lift the escape, fourth, third, and center wheels in order.",
+      "hints": [
+        "Inspect all 10 going-train jewels (including escape cap jewels) under loupe."
+      ],
+      "caution": "Never lever the train bridge against the nickel plate edge.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Brass Tweezers",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 on center jewels; Moebius 9010 on 3rd, 4th, and escape jewels after seating bridge.",
+      "rebuildCheck": "Confirm free train spin and crisp recoil on unwind test."
+    },
+    {
+      "id": "hamilton-992b-s9",
+      "order": 9,
+      "title": "Remove Barrel Bridge & Service Motor Barrel (#534B)",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the barrel bridge screws, lift the barrel bridge straight off, and remove the motor barrel. Per TM 9-1575, rest the barrel on an anvil, pry the barrel cap off gently via its slot, remove the arbor, and unwind mainspring #534B / #718050 slowly with finger cots.",
+      "hints": [
+        "Inspect the double-bridle ends for cracking or set."
+      ],
+      "caution": "Wear eye protection and finger cots — 3.00 mm wide mainsprings carry substantial torque.",
+      "tools": [
+        "1.20 mm Screwdriver",
+        "Plastic Lever / Anvil",
+        "Mainspring Winder",
+        "Finger Cots"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 8200 thin uniform film on coils; HP 1300 on jeweled barrel arbor bearings.",
+      "rebuildCheck": "Snap cap dead flush around barrel rim; verify zero wobble."
+    },
+    {
+      "id": "hamilton-992b-s10",
+      "order": 10,
+      "title": "Strip Lever-Set Keyless Works on Pillar Plate",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Flip the pillar plate dial-side up. Control the shipper spring with pegwood, remove the setting/shipper bridge screws, and lift the setting lever, shipper lever, setting wheel, minute wheel, clutch wheel, winding pinion, and stem assembly.",
+      "hints": [
+        "Snap a macro photo of clutch tooth orientation and shipper engagement before lifting."
+      ],
+      "caution": "Shield the spring tip so it cannot flick across the bench.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 on sliding clutch groove, setting lever pivot, and winding pinion bore.",
+      "rebuildCheck": "Test lever-set pull/push clicks crisply into both winding and setting positions."
+    },
+    {
+      "id": "hamilton-992b-s11",
+      "order": 11,
+      "title": "Inspect Bare Pillar Plate, Steady Pins & All 21 Jewels",
+      "subAssembly": "mainplate",
+      "instruction": "Peg out old oil rings from every jewel countersink across the pillar plate, barrel bridge, train bridge, pallet bridge, and balance cock. Cross-check all 21 jewels and all 16 screws (14 movement + 2 case).",
+      "hints": [
+        "Reinstall the movement in strict reverse order: keyless works → motor barrel → train → pallet → balance → dial/hands."
+      ],
+      "caution": "Never insert steel broaches into ruby jewel holes — use freshly sharpened pegwood only.",
+      "tools": [
+        "10x–20x Loupe",
+        "Sharpened Pegwood",
+        "Cleaning Baskets"
+      ],
+      "recommendedTray": "Tray C4",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Spotlessly dry chassis ready for reverse rebuild.",
+      "rebuildCheck": "Zero lint, cracked jewels, or bent pins remain."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "hamilton-992b-t1",
+      "symptom": "Crown will not pull out to set the hands",
+      "causeAndFix": "Hamilton 992B is a railroad LEVER-SET movement, not crown-set. Unscrew the front bezel and gently pull out the setting lever near 1:00–2:00 before turning the crown.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "hamilton-992b-t2",
+      "symptom": "Balance wheel binds or stops in one position",
+      "causeAndFix": "Because the 992B lacks shock protection, inspect both exposed balance staff pivots and upper/lower cap jewels for bending, lint, or excess oil.",
+      "relatedSubAssembly": "balance"
+    },
+    {
+      "id": "hamilton-992b-t3",
+      "symptom": "Cannon pinion feels loose or hands lag behind time",
+      "causeAndFix": "Verify the cannon pinion heart indent grips the center wheel arbor firmly (gentle tightening only if experienced) and confirm the curved dial washer is installed under the hour wheel.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "hamilton-992b-t4",
+      "symptom": "Motor barrel cap pops slightly crooked after servicing",
+      "causeAndFix": "Never hammer the barrel cap. Check the mainspring double-bridle end sits properly inside the barrel recess, then press the cap evenly flat all around.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

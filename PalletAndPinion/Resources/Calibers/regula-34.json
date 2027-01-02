@@ -1,0 +1,411 @@
+{
+  "id": "regula-34",
+  "name": "Regula 34 (8-Day Cuckoo Clock)",
+  "compatibilityNote": "Independent reference for standard Black Forest Regula 34 (8-day) & related Regula 25 (1-day) two-weight cuckoo clock movements.",
+  "summary": "The world's most common 8-day Black Forest cuckoo clock movement (~85 × 76 mm brass plates). Driven by two 1,250–1,500 g weights on chains (zero coiled mainsprings), with rack-and-snail hour count, verge pallet escapement, bellows spike wheel, and cuckoo bird lift lever.",
+  "windingType": "Manual",
+  "complications": [
+    "Clock",
+    "8-Day",
+    "Cuckoo Strike",
+    "Weight-Driven"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "85.0 × 76.0 mm rectangular plates",
+    "heightMM": "~28.0 mm plate depth",
+    "jewels": 0,
+    "vph": 0,
+    "frequencyHz": "Pendulum (19.1 / 23.5 / 28.5 cm)",
+    "powerReserveHours": "192 h (8 days)",
+    "liftAngleDeg": 0,
+    "stemTap": "Chain & weight driven (2× 1,250–1,500 g)",
+    "screwCountApprox": 4,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.32,
+    "thicknessScale": 1.4,
+    "finish": "gilt"
+  },
+  "parts": [
+    {
+      "id": "regula-34-front-plate",
+      "name": "Front Rectangular Brass Plate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "85.0 × 76.0 mm (approx.)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Stamped '34' on back plate; '25' indicates 1-day sibling."
+    },
+    {
+      "id": "regula-34-back-plate",
+      "name": "Back Rectangular Brass Plate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "85.0 × 76.0 mm (approx.)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Check all pivot holes for oval wear (brass bushing candidates)."
+    },
+    {
+      "id": "regula-34-pillars",
+      "name": "Brass Movement Pillars",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~28.0 mm depth",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Hold rectangular plates parallel."
+    },
+    {
+      "id": "regula-34-pillar-nuts",
+      "name": "Pillar Nuts / Pins",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Remove only after weights and chains are completely off!"
+    },
+    {
+      "id": "regula-34-weights",
+      "name": "Cast-Iron Pine-Cone Weights (2×)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "1,250–1,500 g each (8-day)",
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Gravity-powered — ZERO dangerous coiled mainsprings!"
+    },
+    {
+      "id": "regula-34-chains",
+      "name": "Chain Sprockets & Brass Chains (2×)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry (never oil chains!)",
+      "benchTip": "Oiling chains attracts dust and jams sprockets."
+    },
+    {
+      "id": "regula-34-pendulum",
+      "name": "Pendulum Rod, Suspension Spring, Maple-Leaf Bob & Reg Nut",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "19.1 / 23.5 / 28.5 cm drop options",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify exact drop length stamped/matched to your case; slide bob up to speed up, down to slow down."
+    },
+    {
+      "id": "regula-34-verge-pallet",
+      "name": "Verge Pallet / Anchor & Crutch",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry pallets; tiny drop on arbor",
+      "benchTip": "Adjust pallet depth carefully on rebuild."
+    },
+    {
+      "id": "regula-34-hands-set",
+      "name": "Minute & Hour Hands + Retaining Nut",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "32–45 mm hand shaft",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Remove threaded nut straight off."
+    },
+    {
+      "id": "regula-34-motion-work",
+      "name": "Cannon Pinion, Minute Wheel & Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on studs",
+      "benchTip": "Check center hand-setting slip clutch."
+    },
+    {
+      "id": "regula-34-snail",
+      "name": "12-Step Hour Snail",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Controls full-hour cuckoo count."
+    },
+    {
+      "id": "regula-34-rack",
+      "name": "Strike Rack (Notched)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light synthetic oil on pivot",
+      "benchTip": "Drops onto snail during warning phase."
+    },
+    {
+      "id": "regula-34-rack-hook",
+      "name": "Rack Hook & Gathering Pallet",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivot",
+      "benchTip": "CRITICAL sync: gathers rack back up one tooth per cuckoo."
+    },
+    {
+      "id": "regula-34-lift-lever",
+      "name": "Lift Finger / Warning Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Coordinates 30-minute (1 call) and full-hour calls."
+    },
+    {
+      "id": "regula-34-bellows-crank",
+      "name": "Bellows Crank / Spike Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry pins; oiled pivot",
+      "benchTip": "Drives left & right cuckoo bellows wires."
+    },
+    {
+      "id": "regula-34-bird-lever",
+      "name": "Cuckoo Bird, Perch Lever & Hinged Door Arch",
+      "subAssembly": "mainplate",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Opens chalet door and pops cuckoo bird out synchronized with calls."
+    },
+    {
+      "id": "regula-34-bellows-pair",
+      "name": "Wooden Pleated Cuckoo Bellows, Pipes & Wire Rods (L+R)",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry (never oil bellows leather/paper!)",
+      "benchTip": "Twin wedge bellows produce the classic two-tone 'cuc-koo' call."
+    },
+    {
+      "id": "regula-34-regula-25-note",
+      "name": "Note: Regula 25 (1-Day Sibling Variant)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Regula 25 ref",
+      "dimensions": "Smaller 1-day plates; lighter weights",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Regula 25 uses the same rack/snail & bellows architecture with lighter 1-day weights (typically ~275–1,200 g)."
+    },
+    {
+      "id": "regula-34-time-train",
+      "name": "Time Train Wheels (Great/Center/3rd/Escape)",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil in pivot sinks",
+      "benchTip": "Dry teeth."
+    },
+    {
+      "id": "regula-34-strike-train",
+      "name": "Strike Train Wheels (Great/Pin/Warning/Fly)",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil in pivot sinks",
+      "benchTip": "Fan fly governs call tempo."
+    },
+    {
+      "id": "regula-34-spike-pins",
+      "name": "Bellows Spike Wheel Brass Lift Pins",
+      "subAssembly": "geartrain",
+      "quantity": 8,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Lifts left and right bellows wires in alternating sequence."
+    }
+  ],
+  "steps": [
+    {
+      "id": "regula-34-s1",
+      "order": 1,
+      "title": "Unhook Weights, Remove Pendulum & Uncase Movement",
+      "subAssembly": "mainplate",
+      "instruction": "Unhook BOTH cast-iron weights first, unhook the pendulum leaf from the leader, disconnect bellows wire rods & bird door wire, remove hands/nut, and lift the Regula 34 movement out of its wooden chalet.",
+      "hints": [
+        "No mainsprings inside — weight-driven movements are completely spring-safe!"
+      ],
+      "caution": "Support the movement cleanly so brass chains do not twist off sprockets.",
+      "tools": [
+        "Brass Tweezers",
+        "Small Pliers",
+        "Nut Driver"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Never oil brass chains.",
+      "rebuildCheck": "Chains hang straight without kinks."
+    },
+    {
+      "id": "regula-34-s2",
+      "order": 2,
+      "title": "Photograph & Remove Rack, Snail & Warning Levers",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Take sharp macro photos of the rack, rack hook, gathering pallet, lift finger, and hour snail positions BEFORE loosening a single clip. Remove cannon/minute/hour motion work, snail, rack, and levers.",
+      "hints": [
+        "Alignment between gathering pallet and rack teeth is the #1 rebuild gotcha."
+      ],
+      "caution": "Never bend delicate wire lifting fingers.",
+      "tools": [
+        "Camera",
+        "Tweezers",
+        "Small Clip Tool"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Minimal oil on studs only.",
+      "rebuildCheck": "Rack drops smoothly onto every snail step."
+    },
+    {
+      "id": "regula-34-s3",
+      "order": 3,
+      "title": "Remove Verge Pallet & Back-Side Bird/Bellows Levers",
+      "subAssembly": "pallet",
+      "instruction": "Remove the verge anchor/pallet and crutch assembly, then clear the external bellows crank arm and bird lift lever.",
+      "hints": [
+        "Note whether your model has a 3rd dancer/music activation post."
+      ],
+      "caution": "Check verge pallet faces for grooving.",
+      "tools": [
+        "Flat Screwdriver",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Pallets dry; light oil on arbor pivots.",
+      "rebuildCheck": "Smooth verge escape without excess drop."
+    },
+    {
+      "id": "regula-34-s4",
+      "order": 4,
+      "title": "Split Brass Plates & Lift Time + Strike Trains",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the 4 pillar nuts evenly, lift the front plate straight up, and remove the time train (with chain sprocket) and strike train (with spike wheel, pin wheel, warning wheel, and fan fly).",
+      "hints": [
+        "Keep time and strike trains in separate tray zones."
+      ],
+      "caution": "Lift plates strictly parallel so pivots never bend.",
+      "tools": [
+        "Nut Driver",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Oil pivot holes sparingly AFTER reassembly.",
+      "rebuildCheck": "All wheels spin freely."
+    },
+    {
+      "id": "regula-34-s5",
+      "order": 5,
+      "title": "Clean, Inspect Bushings & Synchronize Rebuild",
+      "subAssembly": "mainplate",
+      "instruction": "Ultrasonic/clean brass plates and wheels (chains clean & dry). Inspect brass pivot holes for oval wear. Reassemble trains between plates, set rack/snail/gathering-pallet timing, re-mount verge pallet, check escape depth, and reconnect bellows & bird wires.",
+      "hints": [
+        "Dry-test half-hour (1 call) and full-hour (1–12 calls) BEFORE reinstalling into the case."
+      ],
+      "caution": "Never force jammed rack teeth — re-check gathering pallet timing angle.",
+      "tools": [
+        "Pegwood",
+        "Synthetic Clock Oil",
+        "Nut Driver"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Tiny drop of synthetic clock oil per pivot hole; chains & teeth dry.",
+      "rebuildCheck": "Crisp 'cuc-koo' sync and steady pendulum beat."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "regula-34-t1",
+      "symptom": "Cuckoo calls endlessly or skips hours",
+      "causeAndFix": "Check gathering-pallet timing against the rack teeth and verify the rack hook drops cleanly onto the notch after each call.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "regula-34-t2",
+      "symptom": "Clock stops ticking shortly after starting",
+      "causeAndFix": "Re-check verge pallet depth, case level (even tick-tock beat), and confirm chains hang smoothly with matching 1,250–1,500 g weights.",
+      "relatedSubAssembly": "pallet"
+    },
+    {
+      "id": "regula-34-t3",
+      "symptom": "Bird door jams or bellows sound weak",
+      "causeAndFix": "Check wire rod bends and lift lever clearance — reconnect bellows wires at full closed stop before adjusting height.",
+      "relatedSubAssembly": "mainplate"
+    }
+  ]
+}

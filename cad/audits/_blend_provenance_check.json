@@ -1,0 +1,758 @@
+[
+  {
+    "blend": "as_1130_v2.blend",
+    "obj_count": 31,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "as_1130_v3.blend",
+    "obj_count": 44,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "as_1130_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "as_1130_v3_raw.blend",
+    "obj_count": 48,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_2824_sw200.blend",
+    "obj_count": 38,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_2824_sw200_v2.blend",
+    "obj_count": 33,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_2824_sw200_v3.blend",
+    "obj_count": 46,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "eta_2824_sw200_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "eta_2824_sw200_v3_raw.blend",
+    "obj_count": 50,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_2892_a2_v2.blend",
+    "obj_count": 31,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_2892_a2_v3.blend",
+    "obj_count": 43,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "eta_2892_a2_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "eta_2892_a2_v3_raw.blend",
+    "obj_count": 47,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6497_1.blend",
+    "obj_count": 42,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v2.blend",
+    "obj_count": 5,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Cube",
+      "FillSoftbox",
+      "KeySoftbox",
+      "MacroCam",
+      "RimStrip"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v2_pro.blend",
+    "obj_count": 59,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "MacroCam",
+      "RimStrip",
+      "StudioAssemblyRoot"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v2_staged.blend",
+    "obj_count": 62,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v2_updated.blend",
+    "obj_count": 62,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v3.blend",
+    "obj_count": 37,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v4.blend",
+    "obj_count": 47,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "eta_6497_1_v3_Part_1"
+    ]
+  },
+  {
+    "blend": "eta_6497_1_v4_raw.blend",
+    "obj_count": 51,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6498_1_v2.blend",
+    "obj_count": 31,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_6498_1_v3.blend",
+    "obj_count": 44,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "eta_6498_1_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "eta_6498_1_v3_raw.blend",
+    "obj_count": 48,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_7001_v2.blend",
+    "obj_count": 30,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "eta_7001_v3.blend",
+    "obj_count": 42,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "eta_7001_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "eta_7001_v3_raw.blend",
+    "obj_count": 46,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "miyota_8215.blend",
+    "obj_count": 29,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "miyota_8215_v2.blend",
+    "obj_count": 30,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "miyota_8215_v3.blend",
+    "obj_count": 42,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "miyota_8215_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "miyota_8215_v3_raw.blend",
+    "obj_count": 46,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "miyota_9015.blend",
+    "obj_count": 29,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "miyota_9015_v2.blend",
+    "obj_count": 30,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "miyota_9015_v3.blend",
+    "obj_count": 42,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "miyota_9015_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "miyota_9015_v3_raw.blend",
+    "obj_count": 46,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "omega_565_v2.blend",
+    "obj_count": 31,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "omega_565_v3.blend",
+    "obj_count": 43,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "omega_565_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "omega_565_v3_raw.blend",
+    "obj_count": 47,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "seagull_st1901_v2.blend",
+    "obj_count": 41,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "seagull_st1901_v3.blend",
+    "obj_count": 51,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "seagull_st1901_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "seagull_st1901_v3_raw.blend",
+    "obj_count": 55,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "tmi_nh35a.blend",
+    "obj_count": 35,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "tmi_nh35a_v2.blend",
+    "obj_count": 32,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "tmi_nh35a_v3.blend",
+    "obj_count": 44,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Area",
+      "Area.001",
+      "StudioAssemblyRoot",
+      "StudioCam",
+      "tmi_nh35a_v3_Part_1"
+    ]
+  },
+  {
+    "blend": "tmi_nh35a_v3_raw.blend",
+    "obj_count": 48,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "tmi_nh35a_v4.blend",
+    "obj_count": 56,
+    "best_glb": "eta-2824-sw200",
+    "overlap": 2,
+    "glb_count": 141,
+    "sample": [
+      "Automatic_Rotor_Counterweight",
+      "Automatic_Rotor_Skeleton",
+      "Balance_Cock_Diashock",
+      "Balance_Cock_Engraving",
+      "Balance_Cock_Screw"
+    ]
+  },
+  {
+    "blend": "tmi_nh35a_v5.blend",
+    "obj_count": 104,
+    "best_glb": "valjoux-7750",
+    "overlap": 7,
+    "glb_count": 189,
+    "sample": [
+      "Auto_Bridge_Screw_1_0012_354",
+      "Auto_Bridge_Screw_1_0012_354_Slot",
+      "Auto_Bridge_Screw_2_0012_354",
+      "Auto_Bridge_Screw_2_0012_354_Slot",
+      "Automatic_Train_Bridge_0191_183"
+    ]
+  },
+  {
+    "blend": "valjoux_72_v2.blend",
+    "obj_count": 43,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "valjoux_72_v3.blend",
+    "obj_count": 53,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "valjoux_72_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "valjoux_72_v3_raw.blend",
+    "obj_count": 57,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "valjoux_7750.blend",
+    "obj_count": 36,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "valjoux_7750_v2.blend",
+    "obj_count": 36,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "valjoux_7750_v3.blend",
+    "obj_count": 47,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "valjoux_7750_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "valjoux_7750_v3_raw.blend",
+    "obj_count": 51,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "vostok_2416b_v2.blend",
+    "obj_count": 31,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  },
+  {
+    "blend": "vostok_2416b_v3.blend",
+    "obj_count": 43,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "FillSoftbox",
+      "KeySoftbox",
+      "StudioAssemblyRoot",
+      "VerifyCam",
+      "vostok_2416b_v2_Part_1"
+    ]
+  },
+  {
+    "blend": "vostok_2416b_v3_raw.blend",
+    "obj_count": 47,
+    "best_glb": "",
+    "overlap": 0,
+    "glb_count": 0,
+    "sample": [
+      "Bg_Wash",
+      "Fill_Softbox",
+      "Key_Softbox",
+      "Left_Seam_Rim",
+      "Rim_BackLight"
+    ]
+  }
+]

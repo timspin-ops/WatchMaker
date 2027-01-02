@@ -56,6 +56,15 @@ struct USDZMovementView: UIViewRepresentable {
         "eta-2894-2": "valjoux-72",
         // Heritage / specialty automatics
         "omega-565": "omega-565",
+        "omega-601": "omega-601",
+        "omega-265": "omega-265",
+        "longines-30l": "longines-30l",
+        "hamilton-992b": "hamilton-992b",
+        "bulova-10ak": "bulova-10ak",
+        "hermle-130": "hermle-130",
+        "regula-34": "regula-34",
+        "westclox-big-ben": "westclox-big-ben",
+        "seth-thomas-89": "seth-thomas-89",
         "vostok-2416b": "vostok-2416b",
     ]
 

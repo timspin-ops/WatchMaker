@@ -16,3 +16,7 @@ build/
 cad/*.svg
 cad/*_blender.glb
 cad/*_cycles_*.png
+
+# Python bytecode cache
+__pycache__/
+*.pyc

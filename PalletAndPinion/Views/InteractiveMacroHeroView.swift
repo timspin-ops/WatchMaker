@@ -20,7 +20,7 @@ enum CaliberHeroArt {
         }
         if caliber.layer3D.hasChronograph { return "HeroChronograph" }
         if caliber.layer3D.hasGMTHand { return "HeroGMT" }
-        if caliber.id == "omega-565" { return "HeroVintageCopper" }
+        if caliber.id == "omega-565" || caliber.id == "omega-601" || caliber.id == "omega-265" { return "HeroVintageCopper" }
         if !caliber.layer3D.hasRotor { return "HeroManualDress" }
         if caliber.id.hasPrefix("tmi-") || caliber.id.hasPrefix("seiko-") || caliber.id.hasPrefix("orient-") {
             return "HeroAutoJapanese"

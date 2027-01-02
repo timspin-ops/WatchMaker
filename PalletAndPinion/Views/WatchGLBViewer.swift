@@ -48,15 +48,27 @@ struct WatchGLBViewer: UIViewRepresentable {
         "seagull-st1901": "seagull-st1901", "landeron-48": "seagull-st1901",
         "valjoux-72": "valjoux-72", "eta-2894-2": "valjoux-72",
         "omega-565": "omega-565",
+        "omega-601": "omega-601",
+        "omega-265": "omega-265",
+        "longines-30l": "longines-30l",
+        "hamilton-992b": "hamilton-992b",
+        "bulova-10ak": "bulova-10ak",
+        "hermle-130": "hermle-130",
+        "regula-34": "regula-34",
+        "westclox-big-ben": "westclox-big-ben",
+        "seth-thomas-89": "seth-thomas-89",
         "vostok-2416b": "vostok-2416b",
     ]
 
     private static let manualWindBases: Set<String> = [
-        "eta-6497-1", "eta-6498-1", "eta-7001", "as-1130", "seagull-st1901", "valjoux-72"
+        "eta-6497-1", "eta-6498-1", "eta-7001", "as-1130", "seagull-st1901", "valjoux-72",
+        "hamilton-992b", "bulova-10ak", "omega-601", "omega-265", "longines-30l",
+        "hermle-130", "regula-34", "westclox-big-ben", "seth-thomas-89"
     ]
 
     private static let screwedBalanceBases: Set<String> = [
-        "eta-6497-1", "eta-6498-1", "as-1130", "valjoux-72", "seagull-st1901"
+        "eta-6497-1", "eta-6498-1", "as-1130", "valjoux-72", "seagull-st1901",
+        "hamilton-992b", "bulova-10ak", "omega-265", "longines-30l"
     ]
 
     /// Returns the bundled `.glb` filename for any of the 35 calibers covered by our 14 offline family GLBs.
@@ -96,6 +108,10 @@ struct WatchGLBViewer: UIViewRepresentable {
             return "REPRESENTATIVE BASE ONLY: shares eta-2892-a2.glb (different jewels, regulator, bridges & stem release). Verify against factory sheet."
         case "seiko-7s26", "seiko-7s36", "seiko-6309":
             return "REPRESENTATIVE BASE ONLY: shares nh35a.glb (shows hacking/hand-wind parts NOT on auto-only 7S26/7S36/6309). Verify against Seiko sheet."
+        case "seiko-6r15":
+            return "REPRESENTATIVE BASE ONLY: shares nh35a.glb (6R15 has Spron 510 mainspring, 50 h reserve & different barrel/bridges/regulator). Verify against Seiko 6R15 sheet."
+        case "miyota-8315":
+            return "REPRESENTATIVE BASE ONLY: shares miyota-8215.glb (8315 has 60 h mainspring, blued screws & different barrel/bridge spec). Verify against Miyota 8315 sheet."
         case "orient-f6922":
             return "REPRESENTATIVE BASE ONLY: shares nh35a.glb w/ Seiko part codes (Orient/Epson YN56A differs; no public PDF). Verify on bench."
         case "seagull-st3600":
@@ -112,12 +128,11 @@ struct WatchGLBViewer: UIViewRepresentable {
     /// Calibers whose 3D CAD contours have been photo-traced directly over real manufacturer
     /// movement photographs/PDFs and verified side-by-side. Every other movement is explicitly
     /// labeled as a simplified diagram until its blueprint rebuild completes.
+    /// HONESTY FIX: only the NH35A has a build script that documents tracing from a manufacturer
+    /// technical guide (tmi_nh35a_v5_cad.py). The other 13 GLBs have no reference-trace evidence in
+    /// the repo and must not be labelled "traced" until a tech-sheet overlay check is recorded.
     static let photoTracedCalibers: Set<String> = [
-        "valjoux-7750", "eta-2824-sw200", "eta-2892-a2",
-        "eta-6497-1", "eta-6498-1", "eta-7001",
-        "tmi-nh35a", "miyota-8215", "miyota-9015",
-        "as-1130", "omega-565", "valjoux-72",
-        "seagull-st1901", "vostok-2416b"
+        "tmi-nh35a"
     ]
 
     static func badgeTitle(for caliberID: String) -> String {

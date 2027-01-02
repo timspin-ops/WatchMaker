@@ -1,0 +1,868 @@
+{
+  "id": "bulova-10ak",
+  "name": "Bulova Cal. 10AK (WWII Military)",
+  "compatibilityNote": "Independent reference based on public-domain U.S. War Dept. TM 9-1575 (April 1945) Ch. 2 Sec. VIII & published Bulova 10AK specs.",
+  "summary": "Compact 10½-ligne (23.80 mm Ø) 15-jewel manual-wind wristwatch documented in U.S. Army manual TM 9-1575. Features sub-seconds at 6 o'clock, brass center-wheel bushings (15J), Breguet hairspring, unshocked balance pivots, and waterproof dust-cover case architecture.",
+  "windingType": "Manual",
+  "complications": [
+    "Small Seconds",
+    "Manual Wind",
+    "Military Vintage"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "23.80 mm (10½''')",
+    "heightMM": "~4.20 mm (nominal; not in TM 9-1575)",
+    "jewels": 15,
+    "vph": 18000,
+    "frequencyHz": "2.5 Hz",
+    "powerReserveHours": "~38–42 h",
+    "liftAngleDeg": 49,
+    "stemTap": "Tap 8 (early mil.) / Tap 10 (later)",
+    "screwCountApprox": 16,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 0.88,
+    "thicknessScale": 0.82,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "bulova-10ak-case-middle",
+      "name": "Waterproof Case Middle (Bulova 10AK)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Remove spring bars first per TM 9-1575."
+    },
+    {
+      "id": "bulova-10ak-caseback",
+      "name": "Screw-Down Caseback",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Use fitted multi-pin case wrench."
+    },
+    {
+      "id": "bulova-10ak-gasket",
+      "name": "Caseback Sealing Gasket",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light silicone grease",
+      "benchTip": "Inspect vintage rubber gasket for cracks or flattening."
+    },
+    {
+      "id": "bulova-10ak-dust-cover",
+      "name": "Inner Anti-Magnetic Dust Cover",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "TM 9-1575 Sec. VIII: pop out inner dust cover after caseback and gasket."
+    },
+    {
+      "id": "bulova-10ak-container-ring",
+      "name": "Movement Container / Spacer Ring",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Separates from case once inverted gently."
+    },
+    {
+      "id": "bulova-10ak-movement-ring-screws",
+      "name": "Movement Ring Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "TM 9-1575: secure movement ring on dial side."
+    },
+    {
+      "id": "bulova-10ak-dial",
+      "name": "Dial (Small Seconds 6h)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Protect surface with tissue/film before lifting hands."
+    },
+    {
+      "id": "bulova-10ak-hour-hand",
+      "name": "Hour Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~1.25 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Remove after sub-seconds hand."
+    },
+    {
+      "id": "bulova-10ak-minute-hand",
+      "name": "Minute Hand",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~0.60 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Pull straight upward."
+    },
+    {
+      "id": "bulova-10ak-sub-second-hand",
+      "name": "Small-Seconds Hand (6h)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~0.22 mm hole",
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Lift vertically off fourth-wheel pivot."
+    },
+    {
+      "id": "bulova-10ak-dial-foot-screws",
+      "name": "Dial Foot Screws",
+      "subAssembly": "mainplate",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "TM 9-1575: loosen ~2 turns only; do not remove completely."
+    },
+    {
+      "id": "bulova-10ak-hour-wheel",
+      "name": "Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on post",
+      "benchTip": "Sits above brass dial washer."
+    },
+    {
+      "id": "bulova-10ak-dial-washer",
+      "name": "Brass Dial Washer",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Prevents hour wheel disengagement."
+    },
+    {
+      "id": "bulova-10ak-cannon-pinion",
+      "name": "Cannon Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 light film",
+      "benchTip": "Draw straight up using pin vise if tight."
+    },
+    {
+      "id": "bulova-10ak-setting-bridge",
+      "name": "Setting Bridge / Yoke Cover",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "TM 9-1575: unscrew to clear minute and setting wheels."
+    },
+    {
+      "id": "bulova-10ak-setting-bridge-screws",
+      "name": "Setting Bridge Screws",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Control yoke spring underneath."
+    },
+    {
+      "id": "bulova-10ak-minute-wheel",
+      "name": "Minute Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on stud",
+      "benchTip": "Drives hour wheel."
+    },
+    {
+      "id": "bulova-10ak-setting-wheel",
+      "name": "Setting Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on stud",
+      "benchTip": "Connects clutch wheel to minute wheel."
+    },
+    {
+      "id": "bulova-10ak-setting-lever",
+      "name": "Setting Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on pivot",
+      "benchTip": "Retained by threaded setting lever screw."
+    },
+    {
+      "id": "bulova-10ak-setting-lever-screw",
+      "name": "Setting Lever Screw (Threaded)",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "TM 9-1575: loosen ~2 turns only to pull stem."
+    },
+    {
+      "id": "bulova-10ak-yoke",
+      "name": "Yoke",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on sliding tip",
+      "benchTip": "Shifts clutch wheel between winding and setting."
+    },
+    {
+      "id": "bulova-10ak-yoke-spring",
+      "name": "Yoke Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9504 micro-film",
+      "benchTip": "Guard with pegwood during lift."
+    },
+    {
+      "id": "bulova-10ak-winding-stem",
+      "name": "Winding Stem & Crown",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "Tap 8 (early mil.) / Tap 10 (later)",
+      "imageName": "PartStem",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on lands",
+      "benchTip": "Release cleanly before uncasing."
+    },
+    {
+      "id": "bulova-10ak-winding-pinion",
+      "name": "Winding Pinion",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 on bore",
+      "benchTip": "Check bevel teeth for wear."
+    },
+    {
+      "id": "bulova-10ak-clutch-wheel",
+      "name": "Clutch Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 in groove",
+      "benchTip": "Note tooth orientation."
+    },
+    {
+      "id": "bulova-10ak-balance-cock",
+      "name": "Balance Cock",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Remove balance assembly first after letting down mainspring."
+    },
+    {
+      "id": "bulova-10ak-balance-cock-screw",
+      "name": "Balance Cock Screw",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Seat cock flat before snugging."
+    },
+    {
+      "id": "bulova-10ak-balance-wheel",
+      "name": "Balance Wheel",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Military 10AK lacks shock springs — protect pivots."
+    },
+    {
+      "id": "bulova-10ak-hairspring",
+      "name": "Breguet Hairspring & Stud",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartHairspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Handle carefully; never bend overcoil."
+    },
+    {
+      "id": "bulova-10ak-balance-jewels",
+      "name": "Balance Hole, Cap & Impulse Jewels",
+      "subAssembly": "balance",
+      "quantity": 5,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9010 micro-drop on caps",
+      "benchTip": "5 of 15 jewels."
+    },
+    {
+      "id": "bulova-10ak-pallet-bridge",
+      "name": "Pallet Bridge",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Clear balance first."
+    },
+    {
+      "id": "bulova-10ak-pallet-bridge-screw",
+      "name": "Pallet Bridge Screw",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Tighten only after fork pivots seat cleanly."
+    },
+    {
+      "id": "bulova-10ak-pallet-fork",
+      "name": "Pallet Fork",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 9415 exit stone",
+      "benchTip": "No ultrasonic (shellac-set stones)."
+    },
+    {
+      "id": "bulova-10ak-pallet-jewels",
+      "name": "Pallet Stones & Hole Jewels",
+      "subAssembly": "pallet",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "9415 impulse; pivots dry",
+      "benchTip": "4 of 15 jewels."
+    },
+    {
+      "id": "bulova-10ak-ratchet-wheel",
+      "name": "Ratchet Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Unwind mainspring first."
+    },
+    {
+      "id": "bulova-10ak-ratchet-screw",
+      "name": "Ratchet Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Confirm handedness gently."
+    },
+    {
+      "id": "bulova-10ak-crown-wheel",
+      "name": "Crown Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 under ring",
+      "benchTip": "Check core shoulder."
+    },
+    {
+      "id": "bulova-10ak-crown-screw",
+      "name": "Crown Wheel Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Confirm handedness gently (often LH on Swiss-style 10AK)."
+    },
+    {
+      "id": "bulova-10ak-click-pawl",
+      "name": "Click",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9504 micro-film",
+      "benchTip": "Blocks ratchet reversal."
+    },
+    {
+      "id": "bulova-10ak-click-spring",
+      "name": "Click Spring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartSpring",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Dry",
+      "benchTip": "Control with pegwood."
+    },
+    {
+      "id": "bulova-10ak-click-screw",
+      "name": "Click Screw",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Shoulder screw."
+    },
+    {
+      "id": "bulova-10ak-barrel-bridge",
+      "name": "Barrel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on arbor bearing",
+      "benchTip": "Carries upper barrel arbor & winding wheels."
+    },
+    {
+      "id": "bulova-10ak-barrel-bridge-screws",
+      "name": "Barrel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Seat pins flush before snugging."
+    },
+    {
+      "id": "bulova-10ak-train-bridge",
+      "name": "Train Wheel Bridge",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBridge",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Covers 3rd, 4th, and escape wheels."
+    },
+    {
+      "id": "bulova-10ak-train-bridge-screws",
+      "name": "Train Wheel Bridge Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify all pivots seated."
+    },
+    {
+      "id": "bulova-10ak-center-wheel",
+      "name": "Center Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 in brass bushings",
+      "benchTip": "15J caliber: center wheel rides in brass bushings, not jewels."
+    },
+    {
+      "id": "bulova-10ak-third-wheel",
+      "name": "Third Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on jewels",
+      "benchTip": "Intermediate wheel."
+    },
+    {
+      "id": "bulova-10ak-fourth-wheel",
+      "name": "Fourth Wheel (6h Small Seconds)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on jewels",
+      "benchTip": "Slim extended dial-side pivot."
+    },
+    {
+      "id": "bulova-10ak-escape-wheel",
+      "name": "Escape Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Fine Mesh Basket",
+      "oilType": "Moebius 9010 on jewels",
+      "benchTip": "Handle delicately."
+    },
+    {
+      "id": "bulova-10ak-train-jewels",
+      "name": "Going Train Jewels (3rd/4th/Escape)",
+      "subAssembly": "geartrain",
+      "quantity": 6,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartJewel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 9010",
+      "benchTip": "6 of 15 jewels (upper+lower on 3rd, 4th, escape)."
+    },
+    {
+      "id": "bulova-10ak-barrel-drum",
+      "name": "Mainspring Barrel Drum & Lid",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~9.0 mm Ø",
+      "imageName": "PartBarrel",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Moebius 8200 on wall",
+      "benchTip": "Open carefully without bending lid flange."
+    },
+    {
+      "id": "bulova-10ak-barrel-arbor",
+      "name": "Barrel Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "HP 1300 on bearings",
+      "benchTip": "Check hook condition."
+    },
+    {
+      "id": "bulova-10ak-mainspring",
+      "name": "Mainspring (GR 3254)",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "GR 3254",
+      "dimensions": "1.30 × 0.100 × 300 mm (alt. 1.40×305)",
+      "imageName": "PartMainspring",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Moebius 8200 thin film",
+      "benchTip": "Wear finger cots; use winder matched to ~9.0 mm barrel."
+    },
+    {
+      "id": "bulova-10ak-mainplate",
+      "name": "Mainplate (10½''')",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "23.80 mm Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify all 15 jewels and center brass bushings clean."
+    }
+  ],
+  "steps": [
+    {
+      "id": "bulova-10ak-s1",
+      "order": 1,
+      "title": "Open Waterproof Case & Remove Dust Cover",
+      "subAssembly": "mainplate",
+      "instruction": "Remove spring bars, unscrew the waterproof caseback, remove the sealing gasket, and pop out the inner dust cover (per TM 9-1575 Sec. VIII).",
+      "hints": [
+        "Dry-clean gasket groove carefully before reassembly."
+      ],
+      "caution": "Do not gouge caseback notches.",
+      "tools": [
+        "Spring Bar Tool",
+        "Case Wrench",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Light silicone grease on gasket.",
+      "rebuildCheck": "Case threads clean and smooth."
+    },
+    {
+      "id": "bulova-10ak-s2",
+      "order": 2,
+      "title": "Let Down Power & Remove Stem (Screw ~2 Turns)",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Hold the crown, ease back the click pawl, and let down mainspring tension slowly. Loosen the setting lever screw ~2 turns ONLY and withdraw stem and crown straight out.",
+      "hints": [
+        "Never unscrew the setting lever screw fully or the lever drops inside."
+      ],
+      "caution": "Power down BEFORE pulling stem or removing bridges.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Moebius 9504 on stem lands.",
+      "rebuildCheck": "Stem locks cleanly in winding and setting positions on rebuild."
+    },
+    {
+      "id": "bulova-10ak-s3",
+      "order": 3,
+      "title": "Uncase Movement, Remove Hands & Container Ring",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Invert case gently onto a cushion to drop movement and container ring out. Protect dial, lift 6:00 small-seconds, hour, and minute hands straight up, and remove the 2 movement ring screws.",
+      "hints": [
+        "Store the 2 ring screws in Tray A2 separate from dial screws."
+      ],
+      "caution": "Never lever directly on vintage painted/radium dials (wear proper dust precautions if lume is flaking).",
+      "tools": [
+        "Hand Levers",
+        "Dial Protector",
+        "0.80 mm Screwdriver"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Zero flaking lume disturbed; pivots straight."
+    },
+    {
+      "id": "bulova-10ak-s4",
+      "order": 4,
+      "title": "Loosen Dial Foot Screws & Lift Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Loosen the 2 dial foot screws ~2 turns only (do not remove fully) and lift the dial vertically off the mainplate.",
+      "hints": [
+        "TM 9-1575 explicitly keeps dial foot screws captured in plate."
+      ],
+      "caution": "Avoid twisting dial feet.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Rodico"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Dial feet clean and straight."
+    },
+    {
+      "id": "bulova-10ak-s5",
+      "order": 5,
+      "title": "Remove Motion Works & Setting Bridge",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift hour wheel, brass dial washer, and cannon pinion (using pin vise straight upward). Unscrew the setting bridge screws and lift the bridge, minute wheel, setting wheel, yoke, yoke spring, setting lever, clutch, and winding pinion.",
+      "hints": [
+        "Keep yoke spring shielded with pegwood."
+      ],
+      "caution": "Do not pry sideways on cannon pinion.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Pin Vise",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Moebius 9504 on sliding clutch/yoke; HP 1300 on minute/hour studs.",
+      "rebuildCheck": "Verify crisp winding/setting engagement."
+    },
+    {
+      "id": "bulova-10ak-s6",
+      "order": 6,
+      "title": "Remove Balance Complete & Pallet Assembly",
+      "subAssembly": "balance",
+      "instruction": "Flip movement-side up. Unscrew balance cock screw and lift balance cock + wheel (Breguet hairspring) onto a cushion. Unscrew pallet bridge screw, lift pallet bridge, and lift pallet fork.",
+      "hints": [
+        "No shock protection on classic 10AK — pivots are bare."
+      ],
+      "caution": "Keep pallet fork and hairspring strictly out of ultrasonic.",
+      "tools": [
+        "0.80 mm Screwdriver",
+        "Brass Tweezers",
+        "Balance Cushion"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "9010 micro-drop on balance cap jewels; 9415 exit stone.",
+      "rebuildCheck": "Crisp balance swing in dial-up and dial-down."
+    },
+    {
+      "id": "bulova-10ak-s7",
+      "order": 7,
+      "title": "Remove Ratchet, Crown Wheel, Click & Bridges",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew ratchet wheel, crown wheel, click screw/pawl/spring. Lift train bridge screws, train bridge, escape/fourth/third/center wheels, barrel bridge screws, barrel bridge, and barrel.",
+      "hints": [
+        "Confirm crown screw thread direction gently before applying torque."
+      ],
+      "caution": "Control click spring with pegwood.",
+      "tools": [
+        "1.00 mm Screwdriver",
+        "Pegwood",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "HP 1300 on center bushings & barrel arbor; 9010 on 3rd/4th/escape.",
+      "rebuildCheck": "Free spin on bare train before pallet refit."
+    },
+    {
+      "id": "bulova-10ak-s8",
+      "order": 8,
+      "title": "Service Mainspring (GR 3254) & Inspect 15 Jewels",
+      "subAssembly": "mainplate",
+      "instruction": "Open ~9.0 mm barrel carefully, remove arbor, and unwind mainspring GR 3254 (1.30 × 0.100 × 300 mm) with finger cots. Peg out all 15 jewels and center brass bushings before basket cleaning.",
+      "hints": [
+        "Rebuild in strict reverse order following TM 9-1575 Sec. VIII."
+      ],
+      "caution": "Use eye protection during mainspring removal.",
+      "tools": [
+        "Finger Cots",
+        "Mainspring Winder",
+        "10x Loupe",
+        "Pegwood"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Moebius 8200 thin film on coils.",
+      "rebuildCheck": "All 15 jewels clean; barrel lid flat."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "bulova-10ak-t1",
+      "symptom": "Setting lever slips loose after pulling stem",
+      "causeAndFix": "Setting lever screw was turned more than ~2 turns CCW. Remove dial and setting bridge to re-seat lever onto the screw pin.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "bulova-10ak-t2",
+      "symptom": "Low amplitude even after fresh cleaning",
+      "causeAndFix": "Check brass center-wheel bushings for oval wear (10AK is 15J) and inspect unshocked balance staff pivots for flat spots.",
+      "relatedSubAssembly": "geartrain"
+    },
+    {
+      "id": "bulova-10ak-t3",
+      "symptom": "Crown wheel screw resists CCW turning",
+      "causeAndFix": "Stop immediately — verify thread handedness gently; vintage Swiss-style 10AK variants vary.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

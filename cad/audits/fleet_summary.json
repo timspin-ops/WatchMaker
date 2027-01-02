@@ -1,0 +1,211 @@
+{
+  "calibers": {
+    "as-1130": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 77,
+      "internal_conflicts_nondecorative": 71,
+      "meshes": 112,
+      "total_height_mm": 5.07,
+      "unmapped": 0
+    },
+    "bulova-10ak": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 81,
+      "internal_conflicts_nondecorative": 79,
+      "meshes": 93,
+      "total_height_mm": 4.9558,
+      "unmapped": 0
+    },
+    "eta-2824-sw200": {
+      "dial_conflicts": 4,
+      "floating": 0,
+      "internal_conflicts": 80,
+      "internal_conflicts_nondecorative": 67,
+      "meshes": 150,
+      "total_height_mm": 5.58,
+      "unmapped": 0
+    },
+    "eta-2892-a2": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 70,
+      "internal_conflicts_nondecorative": 53,
+      "meshes": 144,
+      "total_height_mm": 5.2,
+      "unmapped": 0
+    },
+    "eta-6497-1": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 95,
+      "internal_conflicts_nondecorative": 65,
+      "meshes": 114,
+      "total_height_mm": 5.64,
+      "unmapped": 0
+    },
+    "eta-6498-1": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 102,
+      "internal_conflicts_nondecorative": 71,
+      "meshes": 130,
+      "total_height_mm": 6.34,
+      "unmapped": 0
+    },
+    "eta-7001": {
+      "dial_conflicts": 19,
+      "floating": 0,
+      "internal_conflicts": 110,
+      "internal_conflicts_nondecorative": 81,
+      "meshes": 125,
+      "total_height_mm": 3.74,
+      "unmapped": 1
+    },
+    "hamilton-992b": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 101,
+      "internal_conflicts_nondecorative": 92,
+      "meshes": 106,
+      "total_height_mm": 9.1394,
+      "unmapped": 0
+    },
+    "hermle-130": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 27,
+      "internal_conflicts_nondecorative": 27,
+      "meshes": 55,
+      "total_height_mm": 54.5,
+      "unmapped": 0
+    },
+    "longines-30l": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 90,
+      "internal_conflicts_nondecorative": 88,
+      "meshes": 97,
+      "total_height_mm": 5.1813,
+      "unmapped": 0
+    },
+    "miyota-8215": {
+      "dial_conflicts": 4,
+      "floating": 0,
+      "internal_conflicts": 114,
+      "internal_conflicts_nondecorative": 98,
+      "meshes": 148,
+      "total_height_mm": 7.92,
+      "unmapped": 0
+    },
+    "miyota-9015": {
+      "dial_conflicts": 14,
+      "floating": 0,
+      "internal_conflicts": 64,
+      "internal_conflicts_nondecorative": 55,
+      "meshes": 154,
+      "total_height_mm": 6.0,
+      "unmapped": 0
+    },
+    "omega-265": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 81,
+      "internal_conflicts_nondecorative": 79,
+      "meshes": 93,
+      "total_height_mm": 5.2539,
+      "unmapped": 0
+    },
+    "omega-565": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 73,
+      "internal_conflicts_nondecorative": 59,
+      "meshes": 116,
+      "total_height_mm": 6.65,
+      "unmapped": 0
+    },
+    "omega-601": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 97,
+      "internal_conflicts_nondecorative": 95,
+      "meshes": 99,
+      "total_height_mm": 4.5139,
+      "unmapped": 0
+    },
+    "regula-34": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 20,
+      "internal_conflicts_nondecorative": 20,
+      "meshes": 62,
+      "total_height_mm": 57.4222,
+      "unmapped": 0
+    },
+    "seagull-st1901": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 45,
+      "internal_conflicts_nondecorative": 44,
+      "meshes": 125,
+      "total_height_mm": 6.57,
+      "unmapped": 0
+    },
+    "seth-thomas-89": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 28,
+      "internal_conflicts_nondecorative": 28,
+      "meshes": 56,
+      "total_height_mm": 59.8067,
+      "unmapped": 0
+    },
+    "tmi-nh35a": {
+      "dial_conflicts": 8,
+      "floating": 0,
+      "internal_conflicts": 32,
+      "internal_conflicts_nondecorative": 32,
+      "meshes": 121,
+      "total_height_mm": 6.24,
+      "unmapped": 0
+    },
+    "valjoux-72": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 75,
+      "internal_conflicts_nondecorative": 72,
+      "meshes": 142,
+      "total_height_mm": 8.11,
+      "unmapped": 0
+    },
+    "valjoux-7750": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 108,
+      "internal_conflicts_nondecorative": 72,
+      "meshes": 197,
+      "total_height_mm": 8.31,
+      "unmapped": 0
+    },
+    "vostok-2416b": {
+      "dial_conflicts": 4,
+      "floating": 0,
+      "internal_conflicts": 34,
+      "internal_conflicts_nondecorative": 29,
+      "meshes": 115,
+      "total_height_mm": 7.2,
+      "unmapped": 0
+    },
+    "westclox-big-ben": {
+      "dial_conflicts": 0,
+      "floating": 0,
+      "internal_conflicts": 36,
+      "internal_conflicts_nondecorative": 36,
+      "meshes": 55,
+      "total_height_mm": 54.6,
+      "unmapped": 0
+    }
+  }
+}

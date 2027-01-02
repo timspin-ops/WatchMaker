@@ -523,6 +523,11 @@ struct PieceByPieceBenchView: View {
         .benchBackdrop()
         .navigationTitle(caliber.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                VerificationTierBadge(tier: caliber.effectiveVerificationTier, compact: true)
+            }
+        }
         .onChange(of: mode) { _, _ in setupMode() }
         .onChange(of: useCADViewer) { _, _ in setupMode() }
         .onAppear { setupMode() }
@@ -1648,45 +1653,21 @@ struct PieceByPieceBenchView: View {
                         }
                         .buttonStyle(.plain)
 
-                    // Relative-Size Screw Tray Picker (Build Up / Challenge!)
-                    if mode != .teardown {
-                        let remainingScrews = ScrewTrayCatalog.remainingScrews(for: caliber, removed: removed)
-                        if let active = currentActiveTarget, active.isScrew && !active.isPushDetent(for: caliber) {
-                            ScrewInlineStrip(
-                                caliber: caliber,
-                                targetPiece: active,
-                                removed: removed,
-                                onOpenFullTray: {
-                                    HapticsManager.shared.detent(intensity: 0.35)
-                                    showScrewTraySheet = true
-                                }
-                            )
-                        } else if !remainingScrews.isEmpty {
-                            Button {
+                    // Live Smallest → Biggest Screw Lineup (Teardown: counts INCREASE as removed; Build Up: counts DECREASE as installed!)
+                    let remainingScrews = ScrewTrayCatalog.remainingScrews(for: caliber, removed: removed)
+                    if !remainingScrews.isEmpty {
+                        ScrewLineupStrip(
+                            caliber: caliber,
+                            targetPiece: (mode != .teardown) ? currentActiveTarget : nil,
+                            removed: removed,
+                            modeLabel: mode == .teardown
+                                ? "Counts increase as screws are removed into your tray."
+                                : "Counts decrease as screws are installed back onto the movement.",
+                            onOpenFullTray: {
                                 HapticsManager.shared.detent(intensity: 0.35)
                                 showScrewTraySheet = true
-                            } label: {
-                                HStack(spacing: 8) {
-                                    Image(systemName: "scope")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(BenchTheme.brassBright)
-                                    Text("Compare Remaining Screws (\(remainingScrews.count) left)")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(BenchTheme.pearl)
-                                    Spacer()
-                                    Text("Smallest → Largest")
-                                        .font(BenchTheme.monoSpec(8.5))
-                                        .foregroundStyle(BenchTheme.pewter)
-                                    Image(systemName: "chevron.right")
-                                        .font(.caption2.weight(.bold))
-                                        .foregroundStyle(BenchTheme.brass)
-                                }
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 10)
-                                .benchCard(cornerRadius: 12, border: BenchTheme.brass.opacity(0.32))
                             }
-                            .buttonStyle(.plain)
-                        }
+                        )
                     }
 
                     // Technical Reference Details (Part, Mfg Ref, Tool, Torque, Oil)

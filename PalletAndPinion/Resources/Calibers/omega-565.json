@@ -13,13 +13,13 @@
   "difficulty": "Advanced",
   "specs": {
     "diameterMM": "27.90 mm",
-    "heightMM": "5.05 mm",
+    "heightMM": "5.00 mm",
     "jewels": 24,
     "vph": 19800,
     "frequencyHz": "2.75 Hz",
-    "powerReserveHours": "~50 h (38–50 h documented)",
+    "powerReserveHours": "38 h",
     "liftAngleDeg": 49,
-    "stemTap": "Tap 10 (0.90 mm)",
+    "stemTap": "unverified (not listed on TG-19-C-097-FDES)",
     "screwCountApprox": 24,
     "hacking": false,
     "handWinding": true
@@ -1164,7 +1164,12 @@
         "Document any brass dust or rotor rub marks before disassembling."
       ],
       "caution": "Do not blow compressed air across the movement before removing debris, or brass dust can migrate into the hairspring and jewels.",
-      "tools": ["Caseback wrench / friction ball", "Crystal lift (monocoque cases)", "Loupe (10×)", "Rodico"],
+      "tools": [
+        "Caseback wrench / friction ball",
+        "Crystal lift (monocoque cases)",
+        "Loupe (10×)",
+        "Rodico"
+      ],
       "recommendedTray": "Case / Exterior Tray",
       "recommendedBasket": "Case / Rotor",
       "rebuildOilCue": "Apply a thin film of silicone grease to a fresh caseback gasket on reassembly.",
@@ -1181,7 +1186,10 @@
         "Use minimal downward pressure on the push-button detent."
       ],
       "caution": "Pressing the push-button too hard or deep causes the yoke to slip out of the sliding pinion groove and jams the button depressed — requiring full dial-side teardown to fix!",
-      "tools": ["Blunted pegwood", "Fine tweezers (#3)"],
+      "tools": [
+        "Blunted pegwood",
+        "Fine tweezers (#3)"
+      ],
       "recommendedTray": "Keyless & Calendar Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Lightly grease the stem square and detent groove with Moebius 9501 or 8300.",
@@ -1198,7 +1206,11 @@
         "Keep case clamps and screws grouped in the case tray."
       ],
       "caution": "Verify the movement holder jaws do not press against the tangential dial foot screws or protruding calendar edges.",
-      "tools": ["Screwdriver (1.2 mm)", "Movement holder", "Tweezers (#3)"],
+      "tools": [
+        "Screwdriver (1.2 mm)",
+        "Movement holder",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Case / Exterior Tray",
       "recommendedBasket": "Case / Rotor",
       "rebuildOilCue": "Dry threads on case clamp screws.",
@@ -1215,7 +1227,11 @@
         "Place each hand face-up in a covered compartment."
       ],
       "caution": "Do not press directly onto the dial lacquer; always use a dial protector sheet.",
-      "tools": ["Dial protector foil", "Balanced hand levers", "Rodico"],
+      "tools": [
+        "Dial protector foil",
+        "Balanced hand levers",
+        "Rodico"
+      ],
       "recommendedTray": "Dial & Hands Box",
       "recommendedBasket": "Hand-Clean Only",
       "rebuildOilCue": "Zero oil on hands or hand tubes.",
@@ -1232,7 +1248,10 @@
         "Check dial feet for old solder joints or bending."
       ],
       "caution": "Over-loosening can eject the tiny side screws; keep them captured in the mainplate rim.",
-      "tools": ["Screwdriver (0.8–1.0 mm)", "Dial dome / box"],
+      "tools": [
+        "Screwdriver (0.8–1.0 mm)",
+        "Dial dome / box"
+      ],
       "recommendedTray": "Dial & Hands Box",
       "recommendedBasket": "Hand-Clean Only",
       "rebuildOilCue": "Dry threads.",
@@ -1249,7 +1268,11 @@
         "Photograph spring orientation before releasing any tension."
       ],
       "caution": "Never ultrasonicate the painted date ring — hand-clean gently with Rodico or pithwood.",
-      "tools": ["Screwdriver (0.6–0.8 mm)", "Pegwood", "Tweezers (#3)"],
+      "tools": [
+        "Screwdriver (0.6–0.8 mm)",
+        "Pegwood",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Keyless & Calendar Tray",
       "recommendedBasket": "Hand-Clean Only",
       "rebuildOilCue": "Apply only a whisper of Moebius 9501/8300 on the recessed track under the ring — keep printed face dry.",
@@ -1266,7 +1289,11 @@
         "Keep every tiny calendar spring inside a fine mesh basket capsule."
       ],
       "caution": "Later versions use a sacrificial tip on #1530 that snaps if quick-set is forced between 10 PM and 2 AM.",
-      "tools": ["Tweezers (#3 / #5)", "Pegwood", "Rodico"],
+      "tools": [
+        "Tweezers (#3 / #5)",
+        "Pegwood",
+        "Rodico"
+      ],
       "recommendedTray": "Keyless & Calendar Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Micro-trace Moebius 9501/8300 on sliding posts and jumper beak; leave return spring dry.",
@@ -1283,7 +1310,10 @@
         "Removing the cannon pinion now unblocks the center wheel for later teardown."
       ],
       "caution": "Never twist or lever unevenly against mainplate jewels when pulling a tight cannon pinion.",
-      "tools": ["Cannon pinion puller", "Tweezers (#3)"],
+      "tools": [
+        "Cannon pinion puller",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Keyless & Calendar Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Trace Moebius HP-1300 inside the cannon pinion pipe and on the minute/setting wheel posts.",
@@ -1300,7 +1330,11 @@
         "Check the yoke nose for wear or sharp burrs."
       ],
       "caution": "Keep firm control on the yoke spring so it cannot fly across the bench.",
-      "tools": ["Screwdriver (0.8–1.0 mm)", "Pegwood", "Tweezers (#3)"],
+      "tools": [
+        "Screwdriver (0.8–1.0 mm)",
+        "Pegwood",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Keyless & Calendar Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Moebius 9501 or 8300 grease on setting lever post, yoke sliding pad, clutch groove, and winding stem square.",
@@ -1317,7 +1351,10 @@
         "Check for worn gold/brass dust deposited underneath on the barrel bridge."
       ],
       "caution": "Keep the module level while lifting so the reversing or reduction wheels do not spill onto the floor.",
-      "tools": ["Screwdriver (1.2 mm)", "Tweezers (#3)"],
+      "tools": [
+        "Screwdriver (1.2 mm)",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Automatic Module Tray",
       "recommendedBasket": "Plates & Bridges",
       "rebuildOilCue": "Dry bridge faces; lubricate module pivots with HP-1300 after cleaning.",
@@ -1334,7 +1371,11 @@
         "Also remove the dual reversing wheels and reduction/transmission gears from the bridge."
       ],
       "caution": "DO NOT hand-oil the dual reversing wheels! After gentle cleaning, immerse in Moebius Lubeta V105 for 30–60 s, blow off excess, and air-dry completely.",
-      "tools": ["Screwdriver (1.0–1.2 mm)", "Tweezers (#3)", "10×–20× loupe"],
+      "tools": [
+        "Screwdriver (1.0–1.2 mm)",
+        "Tweezers (#3)",
+        "10×–20× loupe"
+      ],
       "recommendedTray": "Automatic Module Tray",
       "recommendedBasket": "Case / Rotor",
       "rebuildOilCue": "Tiny trace of HP-1300 on rotor axle #1400 / bushing; reversing wheels immersed in Lubeta V105 only.",
@@ -1351,7 +1392,10 @@
         "Verify zero ratchet recoil before moving to the escapement."
       ],
       "caution": "Mainspring power MUST be 100% let down BEFORE removing the pallet fork or train bridge!",
-      "tools": ["Winding stem / bench key", "Pegwood"],
+      "tools": [
+        "Winding stem / bench key",
+        "Pegwood"
+      ],
       "recommendedTray": "Barrel & Winding Tray",
       "recommendedBasket": "Plates & Bridges",
       "rebuildOilCue": "No oil applied during let-down.",
@@ -1368,7 +1412,11 @@
         "Remember: the stud is fixed — the boot screw adjusts pin clearance, NOT stud centering."
       ],
       "caution": "Never blow sharply or touch the Nivarox hairspring with steel tweezers; hand-clean in fresh One-Dip only (no ultrasonic!).",
-      "tools": ["Screwdriver (1.0 mm)", "Balance tack", "Tweezers (#3 / #5)"],
+      "tools": [
+        "Screwdriver (1.0 mm)",
+        "Balance tack",
+        "Tweezers (#3 / #5)"
+      ],
       "recommendedTray": "Escapement & Balance Tray",
       "recommendedBasket": "Hand-Clean Only",
       "rebuildOilCue": "Keep balance wheel, hairspring, collet, and roller jewel completely DRY.",
@@ -1385,7 +1433,11 @@
         "Inspect jewel holes and cap jewel flats for dried oil rings or hairline cracks."
       ],
       "caution": "Restrain each lyre spring with pegwood while unlatching to prevent launch.",
-      "tools": ["Pegwood", "Fine tweezers (#5)", "Rodico"],
+      "tools": [
+        "Pegwood",
+        "Fine tweezers (#5)",
+        "Rodico"
+      ],
       "recommendedTray": "Escapement & Balance Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Place one centered droplet of Moebius 9010 (~1/2–2/3 jewel diameter) on each clean cap jewel flat before reassembling.",
@@ -1402,7 +1454,10 @@
         "Keep pallet fork in a Hand-Clean Only tray."
       ],
       "caution": "Do NOT ultrasonic or soak the pallet fork in alcohol — prolonged solvent exposure softens shellac and shifts the pallet stones!",
-      "tools": ["Screwdriver (0.8–1.0 mm)", "Fine tweezers (#3 / #5)"],
+      "tools": [
+        "Screwdriver (0.8–1.0 mm)",
+        "Fine tweezers (#3 / #5)"
+      ],
       "recommendedTray": "Escapement & Balance Tray",
       "recommendedBasket": "Hand-Clean Only",
       "rebuildOilCue": "Pallet arbor pivots stay 100% DRY! Apply Moebius 9415 only to pallet impulse faces via every 3rd–5th escape wheel tooth.",
@@ -1419,7 +1474,11 @@
         "Hand-clean the fragile spring on pithwood or inside a protected capsule."
       ],
       "caution": "Avoid aggressive ultrasonic cleaning for friction spring #1255.",
-      "tools": ["Ultra-fine tweezers (#5)", "Pithwood", "Loupe (10×)"],
+      "tools": [
+        "Ultra-fine tweezers (#5)",
+        "Pithwood",
+        "Loupe (10×)"
+      ],
       "recommendedTray": "Gear Train Tray",
       "recommendedBasket": "Hand-Clean Only",
       "rebuildOilCue": "Run dry or apply an absolute micro-trace of Moebius 9010 only at the friction pad — over-oiling causes seconds lag.",
@@ -1436,7 +1495,10 @@
         "Inspect every pivot tip for grooves or scoring."
       ],
       "caution": "Never pry underneath bridge jewels — lift straight up symmetrically.",
-      "tools": ["Screwdriver (1.0 mm)", "Tweezers (#3)"],
+      "tools": [
+        "Screwdriver (1.0 mm)",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Gear Train Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Moebius HP-1300 on center & third wheel pivots; Moebius 9010 on fourth & escape wheel pivots.",
@@ -1453,7 +1515,10 @@
         "Inspect ratchet and crown wheel teeth for chipping."
       ],
       "caution": "Forcing the crown wheel screw counter-clockwise WILL shear the screw head instantly!",
-      "tools": ["Exact-fit screwdriver (1.2 mm)", "Tweezers (#3)"],
+      "tools": [
+        "Exact-fit screwdriver (1.2 mm)",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Barrel & Winding Tray",
       "recommendedBasket": "Wheels & Pinions",
       "rebuildOilCue": "Light film of Moebius HP-1300 under crown wheel core and ratchet driving bearing seat; dry gear teeth.",
@@ -1470,7 +1535,11 @@
         "Check barrel bridge arbor hole for ovalization."
       ],
       "caution": "Control the click spring with pegwood so it cannot ping across the workbench.",
-      "tools": ["Screwdriver (1.0–1.2 mm)", "Pegwood", "Tweezers (#3)"],
+      "tools": [
+        "Screwdriver (1.0–1.2 mm)",
+        "Pegwood",
+        "Tweezers (#3)"
+      ],
       "recommendedTray": "Barrel & Winding Tray",
       "recommendedBasket": "Plates & Bridges",
       "rebuildOilCue": "Moebius HP-1300 on barrel arbor bearings inside drum lid and barrel bridge.",
@@ -1487,7 +1556,12 @@
         "Peg all pressed-in ruby jewel holes cleanly with fresh tapered pegwood before washing."
       ],
       "caution": "Never force a bent barrel lid back on; wear eye protection and gloves when uncoiling a mainspring by hand.",
-      "tools": ["Barrel opener / Delrin tool", "Mainspring winder", "Tapered pegwood", "Fine mesh cleaning baskets"],
+      "tools": [
+        "Barrel opener / Delrin tool",
+        "Mainspring winder",
+        "Tapered pegwood",
+        "Fine mesh cleaning baskets"
+      ],
       "recommendedTray": "Barrel & Winding Tray",
       "recommendedBasket": "Plates & Bridges",
       "rebuildOilCue": "Thin band of Moebius 8217 braking grease on inner barrel wall; HP-1300 on arbor journals.",

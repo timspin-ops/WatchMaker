@@ -1,0 +1,349 @@
+{
+  "id": "westclox-big-ben",
+  "name": "Westclox Big Ben (Style 5/6/7)",
+  "compatibilityNote": "Independent reference based on historical 'First Aid for Injured Westclox' (1950/1953) & published Big Ben Style 5–7 specifications.",
+  "summary": "Iconic American wind-up alarm clock (~73 mm circular steel plates, ~31.8 mm deep). Robust pin-pallet escapement with balance cone bearings, dual time + alarm spring trains, trip cam, and bell hammer.",
+  "windingType": "Manual",
+  "complications": [
+    "Clock",
+    "Alarm",
+    "Pin-Pallet",
+    "Vintage American"
+  ],
+  "difficulty": "Beginner",
+  "specs": {
+    "diameterMM": "~73.0 mm (~2.875 in plates)",
+    "heightMM": "~31.8 mm (~1.25 in depth)",
+    "jewels": 0,
+    "vph": 14400,
+    "frequencyHz": "2.0 Hz (approx.)",
+    "powerReserveHours": "~36–40 h",
+    "liftAngleDeg": 0,
+    "stemTap": "Rear fixed wind & set keys",
+    "screwCountApprox": 6,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.26,
+    "thicknessScale": 1.38,
+    "finish": "nickel"
+  },
+  "parts": [
+    {
+      "id": "westclox-big-ben-front-plate",
+      "name": "Front Steel Movement Plate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~73.0 mm Ø (~2.875 in)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Classic Westclox stamped-steel cylindrical alarm movement."
+    },
+    {
+      "id": "westclox-big-ben-back-plate",
+      "name": "Back Steel Movement Plate",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~73.0 mm Ø (~2.875 in)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify pivot holes and bushings."
+    },
+    {
+      "id": "westclox-big-ben-pillars",
+      "name": "Spacer Pillars & Nuts",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~31.8 mm depth (~1.25 in)",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Hold front/back plates parallel."
+    },
+    {
+      "id": "westclox-big-ben-pillar-nuts",
+      "name": "Plate Retaining Nuts",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Let down BOTH springs first!"
+    },
+    {
+      "id": "westclox-big-ben-case-knobs",
+      "name": "Rear Butterfly Wind/Set Keys & Top Alarm Shutoff Button",
+      "subAssembly": "mainplate",
+      "quantity": 5,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Unscrew rear butterfly keys before opening case shell."
+    },
+    {
+      "id": "westclox-big-ben-bell-dome",
+      "name": "Rounded Rear Alarm Bell Dome",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartMainplate",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Verify bell clearance from hammer rebound."
+    },
+    {
+      "id": "westclox-big-ben-ratchets-clicks",
+      "name": "Time & Alarm Ratchets, Clicks & Screws",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light synthetic oil on click pivots",
+      "benchTip": "Verify ratchet teeth before re-tensioning springs."
+    },
+    {
+      "id": "westclox-big-ben-hands-set",
+      "name": "Hour, Minute & Alarm Indicator Hands",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Vintage dials may have radium paint — do NOT disturb or sand flaking lume."
+    },
+    {
+      "id": "westclox-big-ben-dial",
+      "name": "Big Ben Dial",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Treat vintage luminous dials safely with zero dust."
+    },
+    {
+      "id": "westclox-big-ben-balance-wheel",
+      "name": "Balance Wheel & Flat Spiral Hairspring",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "High-beat robust alarm balance; unscrew bearing cones gently."
+    },
+    {
+      "id": "westclox-big-ben-balance-screw",
+      "name": "Balance Pivot Cone / Adjusting Screw",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Mark turn count before backing off for clean endshake."
+    },
+    {
+      "id": "westclox-big-ben-pallet-fork",
+      "name": "Pin-Pallet Fork & Arbor",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Light synthetic oil on pins only",
+      "benchTip": "Hardened steel pins engage escape teeth."
+    },
+    {
+      "id": "westclox-big-ben-escape-wheel",
+      "name": "Brass Escape Wheel",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry teeth; oiled pivots",
+      "benchTip": "Inspect tooth tips for bending."
+    },
+    {
+      "id": "westclox-big-ben-time-barrel",
+      "name": "Time Mainspring & Great Wheel",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "#51641 (Loud) / #51642 (Chime)",
+      "dimensions": null,
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Clock spring grease",
+      "benchTip": "Styles 4–6: #51641 Loud / #51642 Chime; Style 7 differs."
+    },
+    {
+      "id": "westclox-big-ben-alarm-barrel",
+      "name": "Alarm Mainspring & Winding Arbor",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Clock spring grease",
+      "benchTip": "Separate open spring drives alarm train."
+    },
+    {
+      "id": "westclox-big-ben-time-train",
+      "name": "Time Train Wheels (Center/3rd/4th)",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots only",
+      "benchTip": "Dry teeth."
+    },
+    {
+      "id": "westclox-big-ben-alarm-train",
+      "name": "Alarm Intermediate Wheel, Fan & Hammer",
+      "subAssembly": "geartrain",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots",
+      "benchTip": "Includes trip lever and bell-striking hammer tail."
+    },
+    {
+      "id": "westclox-big-ben-motion-work",
+      "name": "Cannon Pinion, Hour Wheel & Alarm Cam",
+      "subAssembly": "keylessCalendar",
+      "quantity": 3,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light oil on studs",
+      "benchTip": "Trip cam drops lever at set alarm hour."
+    }
+  ],
+  "steps": [
+    {
+      "id": "westclox-big-ben-s1",
+      "order": 1,
+      "title": "Let Down Time & Alarm Springs Fully",
+      "subAssembly": "geartrain",
+      "instruction": "Unwind BOTH the time mainspring and the alarm mainspring completely before removing rear knobs or splitting the case.",
+      "hints": [
+        "Check alarm spring is completely silent/slack too."
+      ],
+      "caution": "Open-spring alarm movements whip violently if opened under tension.",
+      "tools": [
+        "Let-Down Key",
+        "Work Gloves"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Zero tension on both wind keys."
+    },
+    {
+      "id": "westclox-big-ben-s2",
+      "order": 2,
+      "title": "Remove Rear Knobs, Case Shell, Hands & Dial",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew rear wind/set keys, open the steel drum case, lift alarm/hour/minute hands straight off, and remove the dial.",
+      "hints": [
+        "Check luminous dials carefully — avoid disturbing dry/flaking vintage paint."
+      ],
+      "caution": "Never dry-brush or blow dust off vintage radium numerals.",
+      "tools": [
+        "Tweezers",
+        "Dial Guard",
+        "Flat Screwdriver"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Straight center arbor."
+    },
+    {
+      "id": "westclox-big-ben-s3",
+      "order": 3,
+      "title": "Back Out Balance Cones & Remove Pin-Pallet Fork",
+      "subAssembly": "balance",
+      "instruction": "Note the exact position of the balance adjusting screw/cone, lift the balance wheel and flat hairspring cleanly out, then remove the pin-pallet fork.",
+      "hints": [
+        "Check cone tips for grooving/wear."
+      ],
+      "caution": "Never distort the flat hairspring.",
+      "tools": [
+        "Flat Screwdriver",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Tiny drop of fine oil on cone bearings & pin faces.",
+      "rebuildCheck": "Smooth oscillation & even beat."
+    },
+    {
+      "id": "westclox-big-ben-s4",
+      "order": 4,
+      "title": "Split Plates & Service Time + Alarm Trains",
+      "subAssembly": "geartrain",
+      "instruction": "Remove the 4 plate nuts evenly, lift the front plate, remove time train, alarm train, hammer, trip lever, and both springs. Clean thoroughly, inspect pivot bushings for oval wear, oil pivot sinks sparingly, and rebuild in reverse order.",
+      "hints": [
+        "Verify alarm trip lever drops cleanly into the alarm cam slot on rebuild."
+      ],
+      "caution": "Keep fingers clear when handling open alarm mainsprings.",
+      "tools": [
+        "Nut Driver",
+        "Pegwood",
+        "Synthetic Clock Oil"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Clock oil on pivots only; heavy grease on springs.",
+      "rebuildCheck": "Steady tick and crisp alarm ring."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "westclox-big-ben-t1",
+      "symptom": "Alarm rings at the wrong time relative to dial",
+      "causeAndFix": "Align the alarm indicator hand directly over the hour hand when the alarm trip lever drops into the cam notch.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "westclox-big-ben-t2",
+      "symptom": "Clock runs only face-up or face-down",
+      "causeAndFix": "Balance cone screw endshake is worn or out of adjustment; inspect cone tips for pits and re-set endshake delicately.",
+      "relatedSubAssembly": "balance"
+    }
+  ]
+}

@@ -436,6 +436,15 @@
       'tmi-nh35a':      { dia: 27.4, layout: 'three_hand_date', dateR: 10.85, title: 'AUTOMATIC',      sub: '24 JEWELS · DIASHOCK',   foot: 'CAL. NH35A · JAPAN' },
       'as-1130':        { dia: 29.4, layout: 'small_sec_6',     dateR: 11.60, title: 'WEHRMACHTSWERK', sub: '17 JEWELS · MANUAL',     foot: 'CAL. AS 1130 · SWISS' },
       'omega-565':      { dia: 27.9, layout: 'three_hand_date', dateR: 11.05, title: 'CHRONOMETER',    sub: '24 JEWELS · ADJUSTED',   foot: 'CAL. 565 · SWISS MADE' },
+      'omega-601':      { dia: 27.9, layout: 'three_hand_nodate', dateR: 11.05, title: 'MANUAL WIND',  sub: '17 JEWELS · 19,800 vph', foot: 'CAL. 601 · SWISS MADE' },
+      'omega-265':      { dia: 30.5, layout: 'small_sec_6',     dateR: 12.10, title: '30MM CLASSIC',   sub: '15 JEWELS · MANUAL',     foot: 'CAL. 265 · SWISS MADE' },
+      'longines-30l':   { dia: 30.0, layout: 'small_sec_6',     dateR: 11.90, title: 'MANUAL WIND',    sub: '17 JEWELS · 18,000 vph', foot: 'CAL. 30L · SWISS MADE' },
+      'hamilton-992b':  { dia: 43.18, layout: 'small_sec_6',    dateR: 17.20, title: 'RAILWAY SPECIAL', sub: '21 JEWELS · LEVER SET', foot: 'GRADE 992B · LANCASTER' },
+      'bulova-10ak':    { dia: 23.8, layout: 'small_sec_6',     dateR:  9.40, title: 'ORDNANCE MIL.',  sub: '15 JEWELS · MANUAL',     foot: 'CAL. 10AK · TM 9-1575' },
+      'hermle-130':     { dia: 90.0, layout: 'three_hand_nodate', dateR: 35.0, title: 'MANTEL CLOCK',  sub: '8-DAY · 5J PLATFORM',    foot: 'HERMLE 130 · GERMANY' },
+      'regula-34':      { dia: 85.0, layout: 'three_hand_nodate', dateR: 33.0, title: 'CUCKOO CLOCK',  sub: '8-DAY · 2-WEIGHT',       foot: 'REGULA 34 · BLACK FOREST' },
+      'westclox-big-ben': { dia: 73.0, layout: 'three_hand_nodate', dateR: 29.0, title: 'BIG BEN',     sub: 'PIN-PALLET · ALARM',     foot: 'STYLE 5/6/7 · WESTCLOX' },
+      'seth-thomas-89': { dia: 100.0, layout: 'three_hand_nodate', dateR: 40.0, title: 'MANTEL CLOCK', sub: '8-DAY · GONG STRIKE',    foot: 'SETH THOMAS #89 · USA' },
       'valjoux-72':     { dia: 29.5, layout: 'chrono_3compax',  dateR: 11.60, title: 'CHRONOGRAPH',    sub: 'COLUMN WHEEL · 17J',     foot: 'CAL. 72 · SWISS MADE' },
       'seagull-st1901': { dia: 31.3, layout: 'chrono_2compax',  dateR: 12.40, title: 'CHRONOGRAPH',    sub: '21 JEWELS · COLUMN WHL', foot: 'CAL. ST1901' },
       'vostok-2416b':   { dia: 24.0, layout: 'three_hand_date', dateR:  9.50, title: 'AUTOMATIC',      sub: '31 JEWELS',              foot: 'CAL. 2416B · CHISTOPOL' },
@@ -949,15 +958,15 @@
     let baseOverheadDist = 8.4;
 
     let currentModelURL = defaultModel;
-    // Only show heat-blued screws on movements commonly finished w/ blued screws (e.g. dress/chrono showcases);
-    // standard raw-steel ETA/SEIKO/MIYOTA/ST1901/V72 remain authentic polished steel!
-    const BLUED_SCREW_MODELS = ['eta-6497', 'eta-6498', 'eta-7001', 'valjoux-7750', 'eta-2824'];
+    // Standard production ETA/Valjoux/Seiko/Miyota technical communications do NOT specify heat-blued screws;
+    // keep default screws polished steel to match screw_catalog.json honestly.
+    const BLUED_SCREW_MODELS = [];
     function useBluedScrews() {
       const u = (currentModelURL || '').toLowerCase();
       return BLUED_SCREW_MODELS.some((k) => u.includes(k));
     }
     // Modern Nivarox / Spron / Anachron hairsprings are metallic silver alloy; keep blued only on vintage classic showcase models
-    const BLUED_HAIRSPRING_MODELS = ['as-1130', 'valjoux-72', 'omega-565', 'seagull-st1901'];
+    const BLUED_HAIRSPRING_MODELS = ['as-1130', 'valjoux-72', 'omega-565', 'omega-601', 'omega-265', 'longines-30l', 'hamilton-992b', 'bulova-10ak', 'seagull-st1901'];
     function useBluedHairspring() {
       const u = (currentModelURL || '').toLowerCase();
       return BLUED_HAIRSPRING_MODELS.some((k) => u.includes(k));
@@ -1065,14 +1074,20 @@
       // Bridges & screws (matches S1..S5, BS1..BS5, CS1..CS4, VS1..VS5, OS1..OS5, MS1..MS5, AS1..AS5, etc.!)
       if (lo.includes('cap_jewel_spring_clip') || lo.includes('cap_jewel_clip')) return new THREE.Vector3(0, s * 0.32, 0);
       if (lo.includes('bridge_screw') || /^[a-z]{0,2}s\d/.test(lo) || (lo.includes('screw') && !lo.includes('timing_screw') && !lo.includes('lower_plate') && !lo.includes('pallet'))) return new THREE.Vector3(0, s * 0.36, 0);
-      // Lower mainplate jewels stay seated right in the mainplate; upper bridge jewels lift WITH the bridges (never floating between gears!)
-      if (lo.includes('mainplate_jewel')) return new THREE.Vector3(0, s * 0.015, 0);
-      if ((lo.includes('jewel') || /^[a-z]{0,2}j\d*$|^cj|^tj|^fj/.test(lo)) && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.31, 0);
-      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_bridge') || lo.includes('barrel_train_bridge')) return new THREE.Vector3(0, s * 0.29, 0);
+      // Lower mainplate jewels + chatons + counterbores stay FLUSH with the mainplate (never floating rings!)
+      if (lo.includes('mainplate_jewel') || lo.includes('mainplate_hole_counterbore') || lo.includes('well_walls_dark')) return new THREE.Vector3(0, 0, 0);
+      // Upper bridge jewels + chatons stay WITH their bridges (never floating between gears!)
+      if (lo.includes('jewel_auto_') || lo.includes('auto_bridge_1142_counterbore')) return new THREE.Vector3(0, s * 0.42, 0);
+      if (lo.includes('jewel_incabloc_balance') || lo.includes('jewel_balance')) return new THREE.Vector3(0, s * 0.37, 0);
+      if (lo.includes('jewel_minute_counter')) return new THREE.Vector3(0, s * 0.42, 0);
+      if (lo.includes('chrono_bridge_8500_counterbore')) return new THREE.Vector3(0, s * 0.29, 0);
+      if (lo.includes('pallet_bridge_jewel')) return new THREE.Vector3(0, s * 0.26, 0);
+      if ((lo.includes('jewel') || /^[a-z]{0,2}j\d*$|^cj|^tj|^fj/.test(lo)) && !lo.includes('pallet_pivot') && !lo.includes('diashock') && !lo.includes('impulse')) return new THREE.Vector3(0, s * 0.29, 0);
+      if (lo.includes('bridge_106_counterbore') || lo.includes('train_wheel_bridge') || lo.includes('barrel_bridge') || lo.includes('barrel_train_bridge')) return new THREE.Vector3(0, s * 0.29, 0);
       if (lo.includes('barrel_and_train_bridge') || lo.includes('barrel_bridge_upper_terrace') || lo.includes('full_bridge') ||
           lo.includes('full_chrono_bridge') || lo.includes('rose_copper_bridge') || lo.includes('bridge_tower') ||
           lo.includes('bridge_counterbore')) return new THREE.Vector3(0, s * 0.29, 0);
-      if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw')) return new THREE.Vector3(0, s * 0.24, 0);
+      if (lo.includes('lower_bridge_plate') || lo.includes('lower_plate_screw') || lo.includes('lower_plate_train_bridge') || lo.includes('0012_354_lower_plate')) return new THREE.Vector3(0, s * 0.275, 0);
       if (lo.includes('pallet_bridge_screw')) return new THREE.Vector3(0, s * 0.285, 0);
       if (lo.includes('pallet_bridge') || lo.includes('pallet_pivot_jewel')) return new THREE.Vector3(0, s * 0.26, 0);
       // Distinct, cleanly separated gear-train explode tiers (NO wheels stacked on the same plane!)
@@ -1080,6 +1095,7 @@
       if (lo.includes('mainspring_barrel') || lo.includes('barrel_arbor')) return new THREE.Vector3(0, s * 0.050, 0);
       if (lo.includes('mainspring_coil')) return new THREE.Vector3(0, s * 0.082, 0);
       if (lo.includes('barrel_lid')) return new THREE.Vector3(0, s * 0.112, 0);
+      if (lo.includes('screw_0012_354_center_bridge')) return new THREE.Vector3(0, s * 0.135, 0);
       if (lo.includes('center_wheel_bridge')) return new THREE.Vector3(0, s * 0.125, 0);
       if (lo.includes('center_wheel') || lo.includes('intermediate_wheel_10') || lo.includes('intermediate_pinion')) return new THREE.Vector3(0, s * 0.140, 0);
       if (lo.includes('third_wheel')) return new THREE.Vector3(0, s * 0.175, 0);
@@ -1148,8 +1164,12 @@
       for (const p of allParts) {
         if (p.isCasePart || p.isLegacyCollar || latSet.has(p) || ownerNameOf(p.rawName)) continue;
         const lo = p.rawName.toLowerCase();
-        if ((lo.includes('mainplate') && !lo.includes('jewel')) || lo.includes('outer_flange') || lo.includes('well_wall') || lo.includes('bore_shadows')) {
+        if ((lo.includes('mainplate') && !lo.includes('jewel')) || lo.includes('incabloc_lower') || lo.includes('outer_flange') || lo.includes('well_wall') || lo.includes('bore_shadows') || lo.includes('mainplate_jewel') || lo.includes('hole_counterbore')) {
           p.explodeVec.set(0, 0, 0);
+          continue;
+        }
+        // Keep pressed-in rubies, chatons, and machined bridge counterbores glued to their host bridge (never de-clumped as loose O-rings!)
+        if (lo.includes('jewel_') || lo.includes('_counterbores')) {
           continue;
         }
         // Assign crisp semantic tier for newly named clips/springs/keyless/dial-washer/date-cover parts
@@ -1169,7 +1189,12 @@
         else if (lo.includes('dial_cannon')) p.explodeVec.set(0, -0.24 * s, 0);
         else if (lo.includes('dial_hour')) p.explodeVec.set(0, -0.20 * s, 0);
         else if (lo.includes('dial_minute')) p.explodeVec.set(0, -0.16 * s, 0);
+        else if (lo.includes('setting_wheel_9')) p.explodeVec.set(0, -0.15 * s, 0);
+        else if (lo.includes('setting_wheel_8')) p.explodeVec.set(0, -0.14 * s, 0);
+        else if (lo.includes('screw_901_setting_lever_jumper')) p.explodeVec.set(0, -0.13 * s, 0);
+        else if (lo.includes('setting_lever_jumper') && !lo.includes('screw_')) p.explodeVec.set(0, -0.11 * s, 0);
         else if (lo.includes('setting_lever_screw')) p.explodeVec.set(0, -0.13 * s, 0);
+        else if (lo.includes('screw_900_setting_lever')) p.explodeVec.set(0, 0.04 * s, 0);
         else if (lo.includes('keyless_yoke_spring')) p.explodeVec.set(0, -0.10 * s, 0);
         else if (lo.includes('keyless_yoke')) p.explodeVec.set(0, -0.07 * s, 0);
         else if (lo.includes('keyless_setting_lever')) p.explodeVec.set(0, -0.04 * s, 0);
@@ -1406,7 +1431,7 @@
       'barrelBridgeScrew1', 'barrelBridgeScrew2', 'ratchetScrew',
       'crownScrew', 'clickScrew', 'dateCoverScrews', 'dialFootScrews'
     ]);
-    const MANUAL_DETENT_MODELS = ['eta-6497', 'eta-6498', 'eta-7001', 'as-1130', 'valjoux-72', 'seagull-st3600', 'landeron-48'];
+    const MANUAL_DETENT_MODELS = ['eta-6497', 'eta-6498', 'eta-7001', 'as-1130', 'valjoux-72', 'seagull-st3600', 'landeron-48', 'bulova-10ak', 'omega-601', 'omega-265', 'longines-30l'];
     function toolKindForTarget(key) {
       if (SCREW_TARGET_KEYS.has(key)) return 'screwdriver';
       if (key === 'settingLeverScrew') {
@@ -1421,60 +1446,65 @@
       const lo = (rawName || '').toLowerCase();
       if (lo.includes('watchcase_backplate')) return ['caseBackPlate'];
       if (lo.includes('watchcase_gasket')) return ['casebackGasket'];
-      if (lo.includes('watchcase_holderring') || lo.includes('watchcase_clamp')) return ['movementHolderRing'];
+      if (lo.includes('watchcase_holderring') || lo.includes('watchcase_clamp') || lo.includes('outer_ring')) return ['movementHolderRing'];
       if (lo.includes('watchcase_midcase') || lo.includes('watchcase_lug') || lo.includes('watchcase_crowntube') || lo.includes('watchcase_pushertube') || lo.includes('watchcase_bezel') || lo.includes('watchcase_frontcrystal')) return ['frontCrystal'];
       if (lo.includes('mainplate_') || lo === 'mainplate') return ['mainplate'];
-      if (lo.includes('5125_pallet_1') || lo.includes('pallet_bridge_screw_1')) return ['palletBridgeScrew1'];
-      if (lo.includes('5125_pallet_2') || lo.includes('pallet_bridge_screw_2')) return ['palletBridgeScrew2'];
+      if (lo.includes('5125_pallet_1') || lo.includes('pallet_bridge_screw_1') || lo.includes('0012_354_pallet_1') || lo.includes('901_pallet_1') || lo.includes('906_pallet_1')) return ['palletBridgeScrew1'];
+      if (lo.includes('5125_pallet_2') || lo.includes('pallet_bridge_screw_2') || lo.includes('0012_354_pallet_2') || lo.includes('901_pallet_2') || lo.includes('906_pallet_2')) return ['palletBridgeScrew2'];
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet') || lo.includes('0012_354_pallet') || lo.includes('923_600_pallet') || lo.includes('922_820_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
-      if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('906_rotor')) return ['rotorScrew'];
+      if (lo.includes('rotor_center_screw') || lo.includes('rotor_mount_screw') || lo.includes('rotor_screw') || lo.includes('51143') || lo.includes('51497') || lo.includes('906_rotor')) return ['rotorScrew'];
       if (isRotorPart(lo)) return ['rotor'];
       if (lo.includes('51142_auto_top') || lo.includes('904_auto') || lo.includes('51134_auto_left') || lo.includes('auto_bridge_screw_1') || lo.includes('0012_354_auto_top') || lo.includes('screw_auto_bridge_1')) return ['autoBridgeScrew1'];
-      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('auto_bridge_screw_2') || lo.includes('0012_354_auto_bot') || lo.includes('screw_auto_bridge_2')) return ['autoBridgeScrew2'];
+      if (lo.includes('51142_auto_bot') || lo.includes('905_auto') || lo.includes('51134_auto_right') || lo.includes('51141') || lo.includes('auto_bridge_screw_2') || lo.includes('0012_354_auto_bot') || lo.includes('screw_auto_bridge_2')) return ['autoBridgeScrew2'];
       if (lo.includes('51142') || lo.includes('51134') || lo.includes('auto_bridge_screw')) return ['autoBridgeScrew1', 'autoBridgeScrew2'];
-      if (lo.includes('auto_magic_lever') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('auto_drive_wheel') || lo.includes('auto_drive_cap')) return ['autoWindingWheels'];
-      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('jewel_reverser') || lo.includes('jewel_auto')) return ['autoBridge'];
+      if (lo.includes('auto_magic_lever') || lo.includes('pawl_winding') || lo.includes('reduction_wheel') || lo.includes('reduction_pinion') || lo.includes('reversing_wheel') || lo.includes('reversing_pinion') || lo.includes('reversing_arbor') || lo.includes('ratchet_driver') || lo.includes('bearing_drive') || lo.includes('auto_drive_wheel') || lo.includes('auto_drive_cap')) return ['autoWindingWheels'];
+      if (lo.includes('automatic_device_bridge') || lo.includes('auto_device_framework') || lo.includes('auto_lower_bridge') || lo.includes('automatic_train_bridge') || lo.includes('auto_bridge') || lo.includes('auto_pillar') || lo.includes('jewel_reverser') || lo.includes('jewel_auto') || lo.includes('jewel_minute_counter')) return ['autoBridge'];
       if (lo.includes('pusher')) return ['chronoPushers', 'pusherSpringsAndClips'];
-      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58500') || lo.includes('screw_column_wheel') || lo.includes('screw_blocking')) return ['chronoShoulderScrews'];
-      if (lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('minute_counter_bridge')) return ['chronoBridge'];
+      if (lo.includes('58139') || lo.includes('58171') || lo.includes('58200') || lo.includes('58270') || lo.includes('58500') || lo.includes('screw_column_wheel') || lo.includes('screw_blocking')) return ['chronoShoulderScrews'];
+      if (lo.includes('chrono_bridge') || lo.includes('chronograph_bridge') || lo.includes('minute_counter_bridge') || lo.includes('jewel_chrono_')) return ['chronoBridge'];
       if (lo.includes('operating_lever') || lo.includes('operating_spring') || lo.includes('reset_hammer') || lo.includes('hammer_cam_jumper') || lo.includes('minute_counter_jumper') || lo.includes('column_wheel_jumper')) return ['chronoBrakeAndJumper'];
+      if (lo.includes('balance_stop_lever')) return ['yokeAndYokeSpring'];
       if (lo.includes('chronograph_cam') || lo.includes('column_wheel') || lo.includes('column_pillar') || lo.includes('shuttle_cam') || lo.includes('clutch_lever') || lo.includes('oscillating_pinion') || lo.includes('blocking_lever') || lo.includes('locking_lever') || lo.includes('stop_lever')) return ['chronoCamAndClutch'];
-      if (lo.includes('chrono_wheel') || lo.includes('chrono_center_wheel') || lo.includes('chrono_coupling_wheel') || lo.includes('chrono_driving_wheel') || lo.includes('minute_counter') || lo.includes('minute_driving') || lo.includes('heart_cam') || lo.includes('jewel_chrono_')) return ['chronoRunners'];
-      if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring')) return ['shockLyreSpring'];
+      if (lo.includes('chrono_wheel') || lo.includes('chrono_center_wheel') || lo.includes('chrono_coupling_wheel') || lo.includes('chrono_driving_wheel') || lo.includes('minute_counter') || lo.includes('minute_driving') || lo.includes('heart_cam')) return ['chronoRunners'];
+      if (lo.includes('lyre_spring') || lo.includes('shock_spring') || lo.includes('cap_jewel_spring') || lo.includes('parashock_wire_spring')) return ['shockLyreSpring'];
       if (lo.includes('5121') || lo.includes('901_balance') || lo.includes('902_balance') || lo.includes('0012_100_balance') || lo.includes('924_460_balance') || lo.includes('923_998_balance') || lo.includes('balance_cock_screw') || lo.includes('balance_bridge_screw')) return ['balanceCockScrew'];
-      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('balance_stud') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc')) return ['balanceComplete'];
+      if (lo.includes('balance_wheel') || lo.includes('balance_cock') || lo.includes('balance_bridge') || lo.includes('balance_staff') || lo.includes('balance_roller') || lo.includes('balance_stud') || lo.includes('balance_pendulum') || lo.includes('impulse_jewel') || lo.includes('etachron') || lo.includes('hairspring') || lo.includes('regulator') || lo.includes('timing_screw') || lo.includes('jewel_incabloc') || lo.includes('chaton_incabloc') || lo.includes('incabloc_housing') || lo.includes('parashock_housing') || lo.includes('920_010_stud') || lo.includes('927_020_stud')) return ['balanceComplete'];
       if (lo.includes('pallet_bridge_screw') || lo.includes('5125') || lo.includes('906_pallet')) return ['palletBridgeScrew1', 'palletBridgeScrew2'];
-      if (lo.includes('pallet_bridge')) return ['palletBridge'];
+      if (lo.includes('pallet_bridge') || lo.includes('jewel_pallet')) return ['palletBridge'];
       if (lo.includes('pallet_fork') || lo.includes('pallet_entry') || lo.includes('pallet_exit') || lo.includes('pallet_arbor')) return ['palletFork'];
-      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left') || lo.includes('924_460_train_right') || lo.includes('923_998_train_right') || lo.includes('901_train_topl') || lo.includes('screw_lower_plate_1')) return ['trainBridgeScrew1'];
-      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot') || lo.includes('924_460_train_bot') || lo.includes('923_998_train_top') || lo.includes('901_train_topr') || lo.includes('screw_lower_plate_2')) return ['trainBridgeScrew2'];
-      if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3') || lo.includes('923_600_train_top') || lo.includes('923_998_train_left')) return ['trainBridgeScrew3'];
-      if (lo.includes('5106') || lo.includes('901_train') || lo.includes('902_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
-      if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top') || lo.includes('screw_barrel_left')) return ['barrelBridgeScrew1'];
-      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right') || lo.includes('screw_barrel_bot')) return ['barrelBridgeScrew2'];
-      if (lo.includes('901_barrel') || lo.includes('902_barrel')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
-      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('barrel_and_train_bridge') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center')) return ['trainBridge'];
+      if (lo.includes('5106_top') || lo.includes('901_train_right') || lo.includes('902_train_upper') || lo.includes('train_bridge_screw_1') || lo.includes('0012_100_train_left') || lo.includes('924_460_train_right') || lo.includes('923_998_train_right') || lo.includes('923_998_center_bridge') || lo.includes('901_train_topl') || lo.includes('screw_lower_plate_1') || lo.includes('5110_train_upper')) return ['trainBridgeScrew1'];
+      if (lo.includes('5106_train_left') || lo.includes('901_train_bot') || lo.includes('902_train_lower') || lo.includes('train_bridge_screw_2') || lo.includes('0012_100_train_bot') || lo.includes('924_460_train_bot') || lo.includes('923_998_train_top') || lo.includes('923_998_train_bottomright') || lo.includes('901_train_topr') || lo.includes('screw_lower_plate_2') || lo.includes('5110_train_lower')) return ['trainBridgeScrew2'];
+      if (lo.includes('5106_train_right') || lo.includes('train_bridge_screw_3') || lo.includes('0012_100_train_right') || lo.includes('923_600_train_top') || lo.includes('923_998_train_left') || lo.includes('923_998_train_bottomleft') || lo.includes('924_460_train_top')) return ['trainBridgeScrew3'];
+      if (lo.includes('5106') || lo.includes('5110') || lo.includes('901_train') || lo.includes('902_train') || lo.includes('train_bridge_screw')) return ['trainBridgeScrew1', 'trainBridgeScrew2', 'trainBridgeScrew3'];
+      if (lo.includes('901_barrel_left') || lo.includes('902_barrel_top') || lo.includes('screw_barrel_left') || lo.includes('5105_barrel_top')) return ['barrelBridgeScrew1'];
+      if (lo.includes('901_barrel_mid') || lo.includes('901_barrel_bot') || lo.includes('902_barrel_bot') || lo.includes('902_barrel_right') || lo.includes('screw_barrel_bot') || lo.includes('5105_barrel_bot') || lo.includes('5105_barrel_right')) return ['barrelBridgeScrew2'];
+      if (lo.includes('901_barrel') || lo.includes('902_barrel') || lo.includes('5105')) return ['barrelBridgeScrew1', 'barrelBridgeScrew2'];
+      if (lo.includes('train_wheel_bridge') || lo.includes('barrel_train_bridge') || lo.includes('barrel_and_train_bridge') || lo.includes('lower_plate_train_bridge') || lo.includes('0012_354_lower_plate') || lo.includes('ratchet_sliding_spring') || lo.includes('bridge_106') || lo.includes('full_bridge') || lo.includes('full_chrono_bridge') || lo.includes('jewel_train_center') || lo.includes('jewel_train_third') || lo.includes('jewel_train_fourth') || lo.includes('jewel_bridge_lower')) return ['trainBridge'];
       if (lo.includes('barrel_bridge')) return ['barrelBridge'];
-      if (lo.includes('ratchet_screw') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415') || lo.includes('0012_919_ratchet') || lo.includes('923_600_ratchet') || lo.includes('923_998_ratchet')) return ['ratchetScrew'];
+      if (lo.includes('ratchet_screw') || lo.includes('screw_ratchet_wheel') || lo.includes('903_ratchet') || lo.includes('905_ratchet') || lo.includes('5415') || lo.includes('0012_919_ratchet') || lo.includes('923_600_ratchet') || lo.includes('923_998_ratchet')) return ['ratchetScrew'];
       if (lo.includes('ratchet_wheel')) return ['ratchetWheel'];
       if (lo.includes('crown_screw') || lo.includes('902_crown') || lo.includes('903_crown') || lo.includes('5423') || lo.includes('screw_crown_wheel')) return ['crownScrew'];
       if (lo.includes('crown_wheel')) return ['crownWheel'];
-      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('screw_click_') || lo.includes('904_click') || lo.includes('0012_168_click') || lo.includes('924_460_click') || lo.includes('922_820_click')) return ['clickScrew'];
+      if (lo.includes('click_spring_screw') || lo.includes('click_pivot_screw') || lo.includes('click_screw') || lo.includes('screw_click_') || lo.includes('923_600_click_spring') || lo.includes('5511') || lo.includes('5425') || lo.includes('904_click') || lo.includes('0012_168_click') || lo.includes('924_460_click') || lo.includes('922_820_click')) return ['clickScrew'];
       if (lo.includes('click_spring')) return ['clickReturnSpring'];
-      if (lo.includes('click_pawl')) return ['clickPawl'];
+      if (lo.includes('click_pawl') || lo.includes('click_plate')) return ['clickPawl'];
       if (lo.includes('escape_wheel') || lo.includes('escape_pinion') || lo.includes('jewel_escape')) return ['escapeWheel'];
-      if (lo.includes('fourth_wheel') || lo.includes('second_wheel_12') || lo.includes('second_wheel_pinion') || lo.includes('jewel_fourth')) return ['fourthWheel'];
-      if (lo.includes('third_wheel') || lo.includes('jewel_train_third')) return ['thirdWheel'];
-      if (lo.includes('center_wheel') || lo.includes('intermediate_wheel_10') || lo.includes('intermediate_pinion')) return ['centerWheel'];
+      if (lo.includes('fourth_wheel') || lo.includes('second_wheel_12') || lo.includes('second_wheel_pinion') || lo.includes('jewel_fourth') || lo.includes('sweep_second_') || lo.includes('friction_spring_903_690')) return ['fourthWheel'];
+      if (lo.includes('third_wheel')) return ['thirdWheel'];
+      if (lo.includes('center_wheel') || lo.includes('0012_354_center_bridge') || lo.includes('923_600_center_cock') || lo.includes('intermediate_wheel_10') || lo.includes('intermediate_pinion')) return ['centerWheel'];
+      if (lo.includes('dial_foot_screw') || lo.includes('dial_fix_screw') || lo.includes('5750') || lo.includes('929_610_dial') || lo.includes('929_808')) return ['dialFootScrews'];
       if (lo.includes('hands_')) return ['handsStack'];
       if (lo.includes('watch_dial') || lo.includes('dial_window')) return ['watchDial'];
-      if (lo.includes('date_cover_screw')) return ['dateCoverScrews'];
+      if (lo.includes('date_cover_screw') || lo.includes('52595') || lo.includes('52536')) return ['dateCoverScrews'];
       if (lo.includes('date_cover_plate')) return ['dateCoverPlate'];
-      if (lo.includes('date_jumper') || lo.includes('date_driving') || lo.includes('date_ring')) return ['dateRing'];
+      if (lo.includes('date_jumper') || lo.includes('date_driving') || lo.includes('date_ring') || lo.includes('intermediate_date_wheel')) return ['dateRing'];
       if (lo.includes('dial_washer')) return ['dialWasher'];
       if (lo.includes('day_disc')) return ['dayWheelCClip'];
-      if (lo.includes('dial_cannon') || lo.includes('dial_minute') || lo.includes('dial_hour')) return ['cannonPinionAndMinute'];
-      if (lo.includes('keyless_')) return ['yokeAndYokeSpring'];
+      if (lo.includes('dial_cannon') || lo.includes('dial_minute') || lo.includes('dial_hour') || lo.includes('dial_24hour_wheel') || lo.includes('dial_seconds_post') || lo.includes('dial_setting_wheel') || lo.includes('minute_train_bridge') || lo.includes('907_minute') || lo.includes('minute_wheel_guard') || lo.includes('923_630_minute_guard') || lo.includes('intermediate_wheel_087')) return ['cannonPinionAndMinute'];
+      if (lo.includes('setting_wheel')) return ['cannonPinionAndMinute'];
+      if (lo.includes('923_640_yoke') || lo.includes('923_640_setting_lever_spring')) return ['yokeAndYokeSpring'];
+      if (lo.includes('setting_lever') || lo.includes('900_setting') || lo.includes('901_setting')) return ['settingLeverScrew'];
+      if (lo.includes('keyless_') || lo.includes('corrector_lever')) return ['yokeAndYokeSpring'];
       if (lo.includes('barrel_lid')) return ['barrelLidAndMainspring'];
       if (lo.includes('mainspring_barrel') || lo.includes('barrel_floor') || lo.includes('barrel_arbor') || lo.includes('mainspring_coil')) return ['mainspringBarrel'];
       if (lo.includes('winding_stem') || lo.includes('winding_crown') || lo.includes('sliding_pinion') || lo.includes('winding_pinion')) return ['windingStem'];

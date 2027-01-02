@@ -1,0 +1,452 @@
+{
+  "id": "hermle-130",
+  "name": "Hermle 130 (8-Day Mantel Clock)",
+  "compatibilityNote": "Independent reference based on published Franz Hermle & Sohn 130-series specifications, Boley/Clockworks diagrams & Roy A. Hovey manual.",
+  "summary": "Standardized German 90 mm circular 8-day mechanical time-and-strike mantel clock movement. Features twin enclosed mainspring barrels (12.0 mm springs), a self-contained 5-jewel floating/platform balance (10,800 BPH, no pendulum leveling needed), rack-and-snail strike, and fan fly governor.",
+  "windingType": "Manual",
+  "complications": [
+    "Clock",
+    "8-Day",
+    "Time & Strike",
+    "Floating Balance"
+  ],
+  "difficulty": "Intermediate",
+  "specs": {
+    "diameterMM": "90.0 mm circular plates",
+    "heightMM": "~30.0 mm plates (~76 mm w/ hands & bell)",
+    "jewels": 5,
+    "vph": 10800,
+    "frequencyHz": "1.5 Hz",
+    "powerReserveHours": "192 h (8 days)",
+    "liftAngleDeg": 0,
+    "stemTap": "Key-wound (twin winding arbors)",
+    "screwCountApprox": 8,
+    "hacking": false,
+    "handWinding": true
+  },
+  "layer3D": {
+    "hasRotor": false,
+    "hasChronograph": false,
+    "hasCalendar": false,
+    "hasDayWheel": false,
+    "hasGMTHand": false,
+    "radiusScale": 1.35,
+    "thicknessScale": 1.45,
+    "finish": "gilt"
+  },
+  "parts": [
+    {
+      "id": "hermle-130-front-plate",
+      "name": "Front Brass Movement Plate (90 mm Ø)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "90.0 mm Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Check all pivot holes for oval wear before reassembly."
+    },
+    {
+      "id": "hermle-130-back-plate",
+      "name": "Back Brass Movement Plate (90 mm Ø)",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "90.0 mm Ø",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Inspect back-plate bushings and hammer mounts."
+    },
+    {
+      "id": "hermle-130-pillars",
+      "name": "Turned Brass Movement Pillars",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~30.0 mm plate depth",
+      "imageName": "PartMainplate",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Four spacer pillars join front and back plates."
+    },
+    {
+      "id": "hermle-130-pillar-nuts",
+      "name": "Pillar Hex Nuts / Retaining Screws",
+      "subAssembly": "mainplate",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Loosen evenly ONLY after both mainsprings are completely let down."
+    },
+    {
+      "id": "hermle-130-hands-set",
+      "name": "Hour & Minute Hands + Retaining Nut",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartHands",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Remove minute nut carefully before pulling hands vertically."
+    },
+    {
+      "id": "hermle-130-dial",
+      "name": "Clock Dial & Mounting Hardware",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartDial",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry",
+      "benchTip": "Keep painted/enamel dials away from solvents."
+    },
+    {
+      "id": "hermle-130-cannon-pipe",
+      "name": "Cannon Pipe / Center Shaft & Friction Spring",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPinion",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil light film",
+      "benchTip": "Check minute-hand setting friction."
+    },
+    {
+      "id": "hermle-130-motion-work",
+      "name": "Minute Wheel & Hour Wheel",
+      "subAssembly": "keylessCalendar",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on studs",
+      "benchTip": "Mark orientation relative to 12:00 strike release."
+    },
+    {
+      "id": "hermle-130-rack",
+      "name": "Strike Count Rack",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light synthetic clock oil on pivot",
+      "benchTip": "Counts 1–12 hour strikes against the snail."
+    },
+    {
+      "id": "hermle-130-snail",
+      "name": "12-Step Hour Snail",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Mounted on hour-wheel tube; sets strike count."
+    },
+    {
+      "id": "hermle-130-rack-hook",
+      "name": "Rack Hook / Warning Lever",
+      "subAssembly": "keylessCalendar",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivot",
+      "benchTip": "Must drop cleanly into rack teeth."
+    },
+    {
+      "id": "hermle-130-platform-balance",
+      "name": "Floating / Platform Balance Unit (5J)",
+      "subAssembly": "balance",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "10,800 BPH",
+      "imageName": "PartBalance",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Fine watch/clock oil on 5 jewels",
+      "benchTip": "Remove complete platform escapement FIRST before splitting plates."
+    },
+    {
+      "id": "hermle-130-platform-screws",
+      "name": "Platform Mounting Screws",
+      "subAssembly": "balance",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Store separately in Tray B1."
+    },
+    {
+      "id": "hermle-130-escape-wheel",
+      "name": "Escape Wheel (Platform)",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Dry teeth; oiled pivots",
+      "benchTip": "Inspect teeth carefully."
+    },
+    {
+      "id": "hermle-130-pallet-fork",
+      "name": "Pallet Fork & Arbor",
+      "subAssembly": "pallet",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartPallet",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Minimal synthetic oil on pallets",
+      "benchTip": "Part of self-contained floating balance escapement."
+    },
+    {
+      "id": "hermle-130-bushings",
+      "name": "Raised Brass Oil-Sink Bushings (Front Plate)",
+      "subAssembly": "mainplate",
+      "quantity": 6,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartWasher",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Tiny drop of synthetic clock oil",
+      "benchTip": "Check for oval wear around high-load time and strike pivots."
+    },
+    {
+      "id": "hermle-130-time-barrel",
+      "name": "Time-Train Mainspring Barrel & Mainspring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "12.0 × 0.34–0.42 × 1,150–1,350 mm",
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Heavy clock barrel grease",
+      "benchTip": "Enclosed barrel — use spring winder; high stored energy!"
+    },
+    {
+      "id": "hermle-130-strike-barrel",
+      "name": "Strike-Train Mainspring Barrel & Mainspring",
+      "subAssembly": "geartrain",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "12.0 × 0.34–0.42 × 1,150–1,350 mm",
+      "imageName": "PartBarrel",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Heavy clock barrel grease",
+      "benchTip": "Separate enclosed barrel drives chime/strike."
+    },
+    {
+      "id": "hermle-130-time-train",
+      "name": "Time Train Wheels (Great/Center/3rd/4th)",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots only",
+      "benchTip": "Dry brass teeth; oil pivot oil-sinks sparingly."
+    },
+    {
+      "id": "hermle-130-strike-train",
+      "name": "Strike Train Wheels (Great/Pin/Warning/Fly)",
+      "subAssembly": "geartrain",
+      "quantity": 4,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartGear",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Synthetic clock oil on pivots only",
+      "benchTip": "Includes fan fly governor controlling strike speed."
+    },
+    {
+      "id": "hermle-130-hammer-bell",
+      "name": "Strike Hammer, Lift Lever & Rear Bell/Rod",
+      "subAssembly": "mainplate",
+      "quantity": 1,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": "~76 mm total depth w/ hammer/hand shaft",
+      "imageName": "PartLever",
+      "cleaningRule": "Hand Clean Only — No Ultrasonic!",
+      "oilType": "Synthetic clock oil on arbor",
+      "benchTip": "Verify hammer lifts cleanly and rebounds without buzzing bell."
+    },
+    {
+      "id": "hermle-130-click-ratchets",
+      "name": "Clicks, Click Springs & Ratchets (Time + Strike)",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartLever",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Light synthetic oil on click pivots",
+      "benchTip": "Inspect ratchet teeth for rounding."
+    },
+    {
+      "id": "hermle-130-click-screws",
+      "name": "Click & Lever Retaining Screws",
+      "subAssembly": "geartrain",
+      "quantity": 2,
+      "referenceCode": "Unpublished factory ref",
+      "dimensions": null,
+      "imageName": "PartScrew",
+      "cleaningRule": "Ultrasonic Safe",
+      "oilType": "Dry",
+      "benchTip": "Verify threads clean."
+    }
+  ],
+  "steps": [
+    {
+      "id": "hermle-130-s1",
+      "order": 1,
+      "title": "Let Down BOTH Mainsprings Completely",
+      "subAssembly": "geartrain",
+      "instruction": "Using a fitted let-down key or bench key, wind slightly to unload each click, hold the click disengaged, and slowly unwind BOTH the time barrel AND the strike barrel until zero tension remains.",
+      "hints": [
+        "Verify with gentle key wiggle that neither barrel pulls back."
+      ],
+      "caution": "NEVER loosen plate pillar nuts while either 12 mm clock mainspring holds tension — severe injury & stripped teeth risk!",
+      "tools": [
+        "Let-Down Key",
+        "Heavy Work Gloves"
+      ],
+      "recommendedTray": "Tray A1",
+      "recommendedBasket": "Case / Rotor",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Zero torque on both winding arbors."
+    },
+    {
+      "id": "hermle-130-s2",
+      "order": 2,
+      "title": "Remove Hands, Dial & Unmount Movement",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Unscrew the minute-hand retaining nut, lift minute and hour hands straight off, remove dial fasteners, and extract the 90 mm movement from its mantel case.",
+      "hints": [
+        "Photograph front rack/snail positions before touching a screw."
+      ],
+      "caution": "Never twist hands off square/tapered arbors.",
+      "tools": [
+        "Nut Driver",
+        "Brass Tweezers"
+      ],
+      "recommendedTray": "Tray A2",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Dry.",
+      "rebuildCheck": "Straight hand shaft."
+    },
+    {
+      "id": "hermle-130-s3",
+      "order": 3,
+      "title": "Remove Floating / Platform Balance Unit (5J)",
+      "subAssembly": "balance",
+      "instruction": "Unscrew the platform mounting screws and lift the self-contained floating balance escapement straight off the back plate so its balance and hairspring stay protected during cleaning.",
+      "hints": [
+        "Hermle 130 platform beats at 10,800 BPH — keep out of harsh ammonia cleaners."
+      ],
+      "caution": "Never drop or ultrasonic-soak the assembled balance hairspring.",
+      "tools": [
+        "Medium Flat Screwdriver",
+        "Dust Cover Box"
+      ],
+      "recommendedTray": "Tray B1",
+      "recommendedBasket": "Hand-Clean Only",
+      "rebuildOilCue": "Tiny drops of fine oil on 5 jewels only.",
+      "rebuildCheck": "Free crisp balance oscillation."
+    },
+    {
+      "id": "hermle-130-s4",
+      "order": 4,
+      "title": "Remove Front-Plate Motion Work, Rack & Snail",
+      "subAssembly": "keylessCalendar",
+      "instruction": "Lift the minute wheel, hour wheel, hour snail, rack, rack hook, and warning lever. Photograph the gathering-pallet stop angle before lifting.",
+      "hints": [
+        "Confirm the rack returns smoothly when lifted."
+      ],
+      "caution": "Do not bend thin brass lifting arms.",
+      "tools": [
+        "Small Pliers / Tweezers",
+        "Camera"
+      ],
+      "recommendedTray": "Tray A3",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Synthetic clock oil on pivot studs; teeth dry.",
+      "rebuildCheck": "Smooth rack drop onto every snail step."
+    },
+    {
+      "id": "hermle-130-s5",
+      "order": 5,
+      "title": "Split Plates & Lift Time + Strike Trains",
+      "subAssembly": "geartrain",
+      "instruction": "Unscrew the 4 pillar nuts evenly, lift the front plate straight up, and lift the time barrel, strike barrel, time train wheels, strike train wheels, pin wheel, warning wheel, and fan fly governor out into labeled pockets.",
+      "hints": [
+        "Keep time train (left) and strike train (right) strictly separated in trays."
+      ],
+      "caution": "Confirm BOTH mainsprings are unwound before loosening pillar nuts.",
+      "tools": [
+        "Nut Driver / Wrench",
+        "Tweezers"
+      ],
+      "recommendedTray": "Tray C1",
+      "recommendedBasket": "Wheels & Pinions",
+      "rebuildOilCue": "Oil pivot holes AFTER plates are bolted back together.",
+      "rebuildCheck": "Verify every wheel spins freely with proper endshake."
+    },
+    {
+      "id": "hermle-130-s6",
+      "order": 6,
+      "title": "Inspect Bushings, Service Barrels & Rebuild",
+      "subAssembly": "mainplate",
+      "instruction": "Clean plates and wheels in clock-safe solution. Check every pivot hole for oval wear (bush as needed). Inspect/relubricate both 12 mm enclosed mainsprings with heavy clock grease using a spring winder, rebuild in reverse order, sync rack-and-snail, and refit platform balance.",
+      "hints": [
+        "Test strike synchronization on 12:00 and 12:30 before re-casing."
+      ],
+      "caution": "Use a proper clock mainspring winder — never bare hands — on 12 mm mainsprings.",
+      "tools": [
+        "Clock Mainspring Winder",
+        "Pegwood",
+        "Synthetic Clock Oil"
+      ],
+      "recommendedTray": "Tray C3",
+      "recommendedBasket": "Plates & Bridges",
+      "rebuildOilCue": "Heavy grease in barrels; sparing clock oil in pivot sinks.",
+      "rebuildCheck": "Clean strike count 1–12 & brisk balance swing."
+    }
+  ],
+  "troubleshooting": [
+    {
+      "id": "hermle-130-t1",
+      "symptom": "Clock strikes wrong hour count",
+      "causeAndFix": "Hour hand or snail is out of sync with the rack drop. Re-align the hour wheel/hand to match the actual number of strikes counted from the rack.",
+      "relatedSubAssembly": "keylessCalendar"
+    },
+    {
+      "id": "hermle-130-t2",
+      "symptom": "Hammer rests against bell and kills chime resonance",
+      "causeAndFix": "Adjust the hammer tail / lift clearance slightly so the hammer rebounds cleanly off the bell after striking.",
+      "relatedSubAssembly": "mainplate"
+    },
+    {
+      "id": "hermle-130-t3",
+      "symptom": "Clock stops after running a few hours despite fresh oil",
+      "causeAndFix": "Inspect pivot holes for oval wear (especially around the great/center wheels) and verify floating balance escapement depth.",
+      "relatedSubAssembly": "geartrain"
+    }
+  ]
+}

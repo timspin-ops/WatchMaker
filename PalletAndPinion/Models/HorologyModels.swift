@@ -203,6 +203,70 @@ struct TroubleshootTip: Codable, Identifiable, Hashable {
     let relatedSubAssembly: SubAssemblyID
 }
 
+enum VerificationTier: String, Codable, CaseIterable, Identifiable {
+    case illustrativeCAD = "illustrativeCAD"
+    case techSheetChecked = "techSheetChecked"
+    case caliperVerified = "caliperVerified"
+    case watchmakerReviewed = "watchmakerReviewed"
+
+    var id: String { rawValue }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = (try? container.decode(String.self)) ?? ""
+        self = VerificationTier(rawValue: raw) ?? .illustrativeCAD
+    }
+
+    var label: String {
+        switch self {
+        case .illustrativeCAD: return "Illustrative CAD"
+        case .techSheetChecked: return "Tech-Sheet Checked"
+        case .caliperVerified: return "Caliper-Verified"
+        case .watchmakerReviewed: return "Watchmaker Reviewed"
+        }
+    }
+
+    var shortLabel: String {
+        switch self {
+        case .illustrativeCAD: return "Illustrative"
+        case .techSheetChecked: return "Tech-Sheet"
+        case .caliperVerified: return "Caliper"
+        case .watchmakerReviewed: return "Reviewed"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .illustrativeCAD: return BenchTheme.amberWarn
+        case .techSheetChecked: return BenchTheme.bluedSteel
+        case .caliperVerified: return .teal
+        case .watchmakerReviewed: return BenchTheme.emerald
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .illustrativeCAD: return "cube.transparent"
+        case .techSheetChecked: return "doc.text.magnifyingglass"
+        case .caliperVerified: return "ruler"
+        case .watchmakerReviewed: return "checkmark.seal.fill"
+        }
+    }
+
+    var honestSummary: String {
+        switch self {
+        case .illustrativeCAD:
+            return "3D geometry is a parametric approximation built for visual orientation and service sequencing—not an OEM STEP file or manufacturing blueprint."
+        case .techSheetChecked:
+            return "Key dimensions, bridge layout, and teardown sequence have been cross-checked against published 2D technical documents and service sheets."
+        case .caliperVerified:
+            return "Primary geometry, clearances, and screw counts have been directly measured with calipers against a physical donor movement."
+        case .watchmakerReviewed:
+            return "Geometry, disassembly order, lubrication notes, and cautions have been reviewed and signed off by a practicing watchmaker."
+        }
+    }
+}
+
 struct Caliber: Codable, Identifiable, Hashable {
     let id: String
     let name: String
@@ -216,6 +280,12 @@ struct Caliber: Codable, Identifiable, Hashable {
     let parts: [PartItem]
     let steps: [ServiceStep]
     let troubleshooting: [TroubleshootTip]
+    /// Optional verification status decoded from JSON; defaults to `.illustrativeCAD` when omitted.
+    let verificationTier: VerificationTier?
+
+    var effectiveVerificationTier: VerificationTier {
+        verificationTier ?? .illustrativeCAD
+    }
 }
 
 // MARK: - On-Device Project / Bench Session State
